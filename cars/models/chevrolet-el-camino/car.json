@@ -1,0 +1,28 @@
+{
+  "lengthMm": 5357,
+  "rotateYDeg": -90,
+  "materials": {
+    "CP-Ferrari_Red": "paint",
+    "paint-wheel": "paint"
+  },
+  "looks": {
+    "lens": {
+      "color": "#eef2f4",
+      "metalness": 0,
+      "roughness": 0.12,
+      "opacity": 0.3
+    },
+    "Material.016": {
+      "color": "#a81a18",
+      "metalness": 0,
+      "roughness": 0.2
+    },
+    "Material.007": {
+      "color": "#868c92",
+      "metalness": 0,
+      "roughness": 0.55
+    }
+  },
+  "join": true,
+  "lining": true
+}

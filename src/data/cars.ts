@@ -20,7 +20,7 @@ const sketchfab = 'https://sketchfab.com/3d-models/';
 export const all: Car[] = [
   {
     slug: 'benz-patent-motorwagen', make: 'Benz', model: 'Patent-Motorwagen', chassis: 'Nr. 1', country: 'Germany', year: 1886, interior: true,
-    story: 'Carl Benz filed the patent for this car, the first with a gasoline engine, on 29 January 1886. Two years later Bertha Benz drove a later version about 80 km with her two sons.',
+    story: 'The patent of this car, from 29 January 1886, is often called the birth certificate of the automobile. Carl Benz did not put an engine in a carriage: he designed the engine and the frame together, on three wheels.',
     specs: [['Engine', '1.0', 'L single cylinder'], ['Power', '0.5', 'kW (0.7 PS)'], ['Length', '2,480', 'mm'], ['Weight', '256', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Original black', color: '#16181a', metalness: 0 },
@@ -30,7 +30,7 @@ export const all: Car[] = [
   },
   {
     slug: 'bugatti-type-37', make: 'Bugatti', model: 'Type 37', country: 'France', year: 1926, interior: true,
-    story: 'Bugatti sold this car to private drivers who wanted to race, with the body of the famous Type 35 and a simpler engine with four cylinders. About 290 cars were built from 1926 to 1930, and some of them had a supercharger.',
+    story: 'The Type 35 made Bugatti famous with more than a thousand race wins, and this is its simpler sister for private drivers, with the same body. Each Bugatti of today still has a grille in this horseshoe shape.',
     specs: [['Engine', '1.5', 'L inline four'], ['Power', '44', 'kW (60 hp)'], ['Top speed', '150', 'km/h'], ['Weight', '720', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Bugatti Blue', color: '#2f78a8', metalness: 0 },
@@ -43,7 +43,7 @@ export const all: Car[] = [
   },
   {
     slug: 'bentley-blower', make: 'Bentley', model: '4½ Litre Supercharged', country: 'United Kingdom', year: 1929, interior: true,
-    story: 'The racing driver Tim Birkin wanted a supercharger for more power, and W. O. Bentley did not like the idea. Only 55 of these cars were built, with the supercharger in front of the radiator, and in 1930 Birkin finished second with one in the French Grand Prix.',
+    story: 'Tim Birkin came second with one in the French Grand Prix of 1930, and James Bond drives one in the first novels about him. People call this Bentley the Blower, after the supercharger in front of the radiator.',
     specs: [['Engine', '4.4', 'L inline four'], ['Power', '130', 'kW (175 hp)'], ['Length', '4,380', 'mm'], ['Weight', '1,727', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'British Racing Green', color: '#1a3324', metalness: 0 },
@@ -56,7 +56,7 @@ export const all: Car[] = [
   },
   {
     slug: 'cadillac-v16', make: 'Cadillac', model: 'V-16 Roadster', country: 'United States', year: 1930, interior: true,
-    story: 'This was the first American car in series production with an engine of sixteen cylinders, and customers chose the body from a long list. About 4,000 cars were built in eleven years, and most of them in the first year.',
+    story: 'No American company sold a car with sixteen cylinders before this one. It came in January 1930, just after the crash on Wall Street, and it still stands for the luxury of the years before the Great Depression.',
     specs: [['Engine', '7.4', 'L V16'], ['Power', '123', 'kW (165 hp)'], ['Torque', '434', 'Nm'], ['Weight', '2,409', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Red', color: '#8d1216', metalness: 0 },
@@ -70,7 +70,7 @@ export const all: Car[] = [
   },
   {
     slug: 'fiat-500-topolino', make: 'Fiat', model: '500 Topolino', country: 'Italy', year: 1936, interior: true,
-    story: 'Fiat made this very small car with two seats for people who could not pay for a larger one, and the engine sits in front of the front axle. About 520,000 cars were built until 1955, and Simca made the same car in France as the Simca 5.',
+    story: 'Fiat made this tiny car for Italians who could not pay for a larger one, and it helped to put the country on the road. People named it Topolino, little mouse, which is also the Italian name of Mickey Mouse.',
     specs: [['Engine', '0.6', 'L inline four'], ['Power', '10', 'kW (13 PS)'], ['Torque', '27', 'Nm'], ['Weight', '550', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Dark Red', color: '#5c1216', metalness: 0 },
@@ -84,7 +84,7 @@ export const all: Car[] = [
   },
   {
     slug: 'ford-f1', make: 'Ford', model: 'F-1', country: 'United States', year: 1948, interior: true,
-    story: 'This truck started the Ford F-Series, and the trucks of this series have been the best-selling trucks in the United States since 1977. The headlamps and the five bars of the grille sit together in one wide opening.',
+    story: 'The Ford F-Series starts with this truck, and since 1977 no other line of trucks has sold better in the United States. Earlier Ford pickups used parts of cars, but this one got a frame made only for trucks.',
     specs: [['Engine', '3.9', 'L V8'], ['Power', '75', 'kW (100 hp)'], ['Length', '4,795', 'mm'], ['Wheelbase', '2,896', 'mm'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Vermilion Red', color: '#951a14', metalness: 0 },
@@ -98,7 +98,7 @@ export const all: Car[] = [
   },
   {
     slug: 'frazer-nash-le-mans', make: 'Frazer Nash', model: 'Le Mans Replica', country: 'United Kingdom', year: 1949, interior: true,
-    story: 'This narrow race car has a six-cylinder engine from Bristol, and the design of that engine came from the BMW 328. One car finished third at Le Mans in 1949, and the model received its name after this race. Only about 34 cars were built.',
+    story: 'Few people know this name today, but this is the only British car that won the Targa Florio, the hard road race in Sicily. That was in 1951, and in 1952 another one won the first 12 Hours of Sebring.',
     specs: [['Engine', '2.0', 'L inline six'], ['Power', '93', 'kW (125 hp)'], ['Weight', '673', 'kg'], ['Wheelbase', '2,438', 'mm'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'British Racing Green', color: '#16392c', metalness: 0 },
@@ -111,7 +111,7 @@ export const all: Car[] = [
   },
   {
     slug: 'mercedes-benz-300sl-gullwing', make: 'Mercedes-Benz', model: '300 SL', chassis: 'W198', country: 'Germany', year: 1954, interior: false,
-    story: 'The frame has very high sides, so normal doors could not fit. The doors open upward because they had to, not for style.',
+    story: 'In 1954 no production car was faster, and the doors made it a symbol of the 1950s. They open upward because the sides of the frame are too high for normal doors.',
     specs: [['Engine', '3.0', 'L straight six'], ['Power', '158', 'kW (215 PS)'], ['Torque', '275', 'Nm'], ['Weight', '1,295', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Silver Grey', code: 'DB 180', color: '#8b9094', metalness: 0.8 },
@@ -125,7 +125,7 @@ export const all: Car[] = [
   },
   {
     slug: 'chevrolet-corvette-c1', make: 'Chevrolet', model: 'Corvette', chassis: 'C1', country: 'United States', year: 1954, interior: true,
-    story: 'The body is fiberglass, not steel. The car of 1954 has a six-cylinder engine and an automatic gearbox with two speeds, and most of the cars were white.',
+    story: 'The long story of the Corvette, the sports car of America, starts here, with a body of fiberglass and not of steel. It sold so badly at first that General Motors almost stopped it.',
     specs: [['Engine', '3.9', 'L straight six'], ['Power', '112', 'kW (150 hp)'], ['Torque', '302', 'Nm'], ['Weight', '1,293', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Polo White', color: '#dcdacf', metalness: 0 },
@@ -138,7 +138,7 @@ export const all: Car[] = [
   },
   {
     slug: 'citroen-ds', make: 'Citroën', model: 'DS 19', country: 'France', year: 1955, interior: true,
-    story: 'Gas and oil under pressure replace the steel springs, and the driver can select the height of the car. On its first day at the Paris motor show in 1955, Citroën took 12,000 orders.',
+    story: 'It looked like a car from the future, and Citroën took 12,000 orders on the first day at the Paris motor show of 1955. Gas and oil under pressure replace the steel springs, and the driver can select the height.',
     specs: [['Engine', '1.9', 'L straight four'], ['Power', '55', 'kW (75 PS)'], ['Torque', '137', 'Nm'], ['Weight', '1,170', 'kg'], ['Drive', 'Front wheels']],
     paints: [
       { name: 'Spring Green', code: 'AC 505', color: '#7f9f83', metalness: 0 },
@@ -152,7 +152,7 @@ export const all: Car[] = [
   },
   {
     slug: 'porsche-550-spyder', make: 'Porsche', model: '550 Spyder', country: 'Germany', year: 1955, interior: true,
-    story: 'Porsche built only 90 of these race cars. The engine is in front of the rear axle, and not behind it as in the 356.',
+    story: 'People called it the giant killer, because this small race car often beat cars with much larger engines. It is also known for a sad reason: the actor James Dean died in his 550 Spyder in September 1955.',
     specs: [['Engine', '1.5', 'L flat four'], ['Power', '81', 'kW (110 PS)'], ['Torque', '121', 'Nm'], ['Weight', '550', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Silver', color: '#9aa0a3', metalness: 0.8 },
@@ -166,7 +166,7 @@ export const all: Car[] = [
   },
   {
     slug: 'bmw-isetta', make: 'BMW', model: 'Isetta 250', country: 'Germany', year: 1955, interior: true,
-    story: 'The front of the car is the only door, and the steering wheel moves away with it. BMW built the car under a license from Iso in Italy, with the engine of a BMW motorcycle.',
+    story: 'Many Germans of the 1950s could not pay for a large car, and this tiny one sold so well that it helped BMW to survive. The front of the car is the only door, and the steering wheel moves away with it.',
     specs: [['Engine', '247', 'cc single cylinder'], ['Power', '9', 'kW (12 PS)'], ['Torque', '14', 'Nm'], ['Weight', '370', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Pale Green', color: '#9db7a0', metalness: 0 },
@@ -179,8 +179,22 @@ export const all: Car[] = [
     sources: ['https://www.bmwgroup-classic.com/en/models/bmw-classics/product-description-page.ad-222-1.bmw-isetta-250-standard.html', 'https://www.auto-data.net/en/bmw-isetta-250-12hp-44635', 'https://en.wikipedia.org/wiki/Isetta'],
   },
   {
+    slug: 'peugeot-403', make: 'Peugeot', model: '403', country: 'France', year: 1955, interior: true,
+    story: 'It was the first Peugeot to sell more than a million, and Pinin Farina helped to draw its round body. Later, an old gray convertible version became the car of detective Columbo on television.',
+    specs: [['Engine', '1.5', 'L inline 4'], ['Power', '43', 'kW (58 hp)'], ['Torque', '101', 'Nm'], ['Weight', '1,030', 'kg'], ['Drive', 'Rear wheels']],
+    paints: [
+      { name: 'Gray', color: '#7f868a', metalness: 0 },
+      { name: 'Black', color: '#0a0a0b', metalness: 0 },
+      { name: 'Ivory', color: '#d3c8ad', metalness: 0 },
+      { name: 'Dark Blue', color: '#172338', metalness: 0 },
+      { name: 'Maroon', color: '#451316', metalness: 0 },
+    ],
+    credit: { title: 'Peugeot 403', author: 'boitaloran', url: `${sketchfab}fc72672a08cd4c13b845c85545367213` },
+    sources: ['https://en.wikipedia.org/wiki/Peugeot_403', 'https://fr.wikipedia.org/wiki/Peugeot_403', 'https://www.caradisiac.com/Peugeot-403-1955-67-51303.htm'],
+  },
+  {
     slug: 'renault-dauphine', make: 'Renault', model: 'Dauphine', country: 'France', year: 1956, interior: true,
-    story: 'The car has two horns, a soft one for the town and a loud one for the country. The textile artist Paule Marrot chose the bright paint colors, and Renault made more than two million cars until 1967.',
+    story: 'From 1957 to 1961 this was the best-selling car in France, and Renault made more than two million of them. The engine is at the back, so it gets its air through the openings behind the rear doors.',
     specs: [['Engine', '0.8', 'L inline 4'], ['Power', '20', 'kW (27 hp)'], ['Torque', '66', 'Nm'], ['Weight', '650', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Rouge Montijo', color: '#a8322a', metalness: 0 },
@@ -193,7 +207,7 @@ export const all: Car[] = [
   },
   {
     slug: 'fiat-600-multipla', make: 'Fiat', model: '600 Multipla', country: 'Italy', year: 1956, interior: true,
-    story: 'Fiat put six seats on the base of the small 600, because the driver sits above the front axle and the engine is behind the last seats. Many of these cars worked as taxis in Italian cities.',
+    story: 'Long before people used the word minivan, this car carried six people in a length of about three and a half meters. The driver sits above the front wheels, and many worked as taxis in Italian cities.',
     specs: [['Engine', '0.6', 'L inline four'], ['Power', '16', 'kW (21.5 hp)'], ['Torque', '39', 'Nm'], ['Weight', '720', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Light Green', color: '#7fb5a2', metalness: 0 },
@@ -207,7 +221,7 @@ export const all: Car[] = [
   },
   {
     slug: 'morris-minor-1000', make: 'Morris', model: 'Minor 1000', country: 'United Kingdom', year: 1956, interior: true,
-    story: 'Alec Issigonis, who later drew the Mini, designed the Morris Minor, and the first cars came in 1948. The Minor 1000 of 1956 received a larger engine and a windshield from one piece of curved glass, and more than 840,000 of this version were built.',
+    story: 'No British car sold a million before the Morris Minor, and for many people it still stands for the Britain of the 1950s. Its designer, Alec Issigonis, later made the Mini.',
     specs: [['Engine', '0.9', 'L inline four'], ['Power', '28', 'kW (37 hp)'], ['Torque', '65', 'Nm'], ['Length', '3,760', 'mm'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Maroon', color: '#3a1724', metalness: 0 },
@@ -221,7 +235,7 @@ export const all: Car[] = [
   },
   {
     slug: 'ferrari-250-gt-california', make: 'Ferrari', model: '250 GT California Spyder', country: 'Italy', year: 1959, interior: true,
-    story: 'Ferrari made 50 of these open cars with the long wheelbase from 1957 to 1960. In 1959 Bob Grossman and Fernand Tavano drove one to fifth place in the 24 Hours of Le Mans.',
+    story: 'Ferrari made this open car for rich buyers in California, and film stars such as James Coburn had one. In the film Ferris Bueller’s Day Off you see the later, shorter version, and most scenes use a copy.',
     specs: [['Engine', '3.0', 'L V12'], ['Power', '179', 'kW (240 hp)'], ['Torque', '264', 'Nm'], ['Weight', '1,100', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Rosso Corsa', color: '#9d0f14', metalness: 0 },
@@ -234,8 +248,22 @@ export const all: Car[] = [
     sources: ['https://en.wikipedia.org/wiki/Ferrari_250_GT_California_Spyder', 'https://www.ultimatecarpage.com/spec/6641/Ferrari-250-GT-LWB-California-Spyder-Competizione.html', 'https://www.conceptcarz.com/s12475/Ferrari-250-GT-California.aspx', 'https://rmsothebys.com/auctions/am23/lots/r0086-1959-ferrari-250-gt-lwb-california-spider-by-scaglietti'],
   },
   {
+    slug: 'chevrolet-el-camino', make: 'Chevrolet', model: 'El Camino', country: 'United States', year: 1959, interior: true,
+    story: 'The El Camino put the bed of a truck on a low family car, and Chevrolet sold cars with this name until 1987. The wide tail fins and the rear lamps in the shape of cat eyes come from the Chevrolet cars of 1959.',
+    specs: [['Engine', '4.6', 'L V8'], ['Power', '138', 'kW (185 hp)'], ['Torque', '373', 'Nm'], ['Length', '5,357', 'mm'], ['Drive', 'Rear wheels']],
+    paints: [
+      { name: 'Frost Blue', code: '910', color: '#6f96b0', metalness: 0.35 },
+      { name: 'Roman Red', code: '923', color: '#971a18', metalness: 0 },
+      { name: 'Highland Green', code: '905', color: '#2f5243', metalness: 0.3 },
+      { name: 'Snowcrest White', code: '936', color: '#e3e3dc', metalness: 0 },
+      { name: 'Tuxedo Black', code: '900', color: '#101113', metalness: 0 },
+    ],
+    credit: { title: '1959 Chevrolet El Camino', author: 'Kryox Shade', url: `${sketchfab}69bf1b25b0474838af6e8000f28a90e1` },
+    sources: ['https://en.wikipedia.org/wiki/Chevrolet_El_Camino', 'https://over-drive-magazine.com/2023/03/27/1959-chevrolet-full-size-cars-fact-sheet', 'https://motor-car.net/chevrolet/item/10949-el-camino-1st-gen-1959-60'],
+  },
+  {
     slug: 'chevrolet-impala-1960', make: 'Chevrolet', model: 'Impala Sport Sedan', country: 'United States', year: 1960, interior: true,
-    story: 'The roof is almost flat, and the rear window goes around the corners, so drivers call this body the “flat top”. The three round lamps on each side came back in 1960, after one year with large lamps in the shape of a drop.',
+    story: 'In the 1960s the Impala was the car of America: in 1965 alone, more than a million people bought one. This is the model of 1960, with an almost flat roof and three round lamps on each side at the back.',
     specs: [['Engine', '5.7', 'L V8'], ['Power', '186', 'kW (250 hp)'], ['Torque', '481', 'Nm'], ['Weight', '1,644', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Roman Red', code: '923', color: '#9c1116', metalness: 0 },
@@ -251,7 +279,7 @@ export const all: Car[] = [
   },
   {
     slug: 'aston-martin-db4-gt-zagato', make: 'Aston Martin', model: 'DB4 GT Zagato', country: 'United Kingdom', year: 1960, interior: false,
-    story: 'Zagato in Milan made the light body for this car, a drawing of the young designer Ercole Spada. Aston Martin planned 25 cars, but only 19 were finished from 1960 to 1963.',
+    story: 'People remember it for its beauty and not for its wins: it seldom beat the Ferraris that it was made to race. Only 19 were finished, and one of them sold for 14.3 million dollars in 2015.',
     specs: [['Engine', '3.7', 'L inline six'], ['Power', '234', 'kW (314 hp)'], ['Torque', '377', 'Nm'], ['Weight', '1,225', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Aston Racing Green', color: '#1d3a2c', metalness: 0.3 },
@@ -265,7 +293,7 @@ export const all: Car[] = [
   },
   {
     slug: 'alfa-romeo-giulietta-sz', make: 'Alfa Romeo', model: 'Giulietta SZ', country: 'Italy', year: 1960, interior: false,
-    story: 'Zagato made this light body for races, and Alfa Romeo showed the car at Geneva in 1960. Ercole Spada drew it with a round tail, and the last 30 of about 200 cars received a longer tail that ends in a flat cut.',
+    story: 'Fans of Alfa Romeo know this small coupe as a favorite for races in the class of 1.3 liters, where it was hard to beat. The secret is the light aluminum body by Zagato, round on all sides to let the air pass.',
     specs: [['Engine', '1.3', 'L inline four'], ['Power', '75', 'kW (100 hp)'], ['Torque', '113', 'Nm'], ['Weight', '857', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Red', color: '#a3161a', metalness: 0 },
@@ -278,7 +306,7 @@ export const all: Car[] = [
   },
   {
     slug: 'peugeot-404', make: 'Peugeot', model: '404', country: 'France', year: 1960, interior: true,
-    story: 'Pininfarina designed it, and Peugeot and its partners built almost 2.9 million cars of all types. It won the Safari Rally four times in the 1960s, and factories in Africa built it until 1991.',
+    story: 'In East Africa this quiet family car became a hero, because it won the hard Safari Rally four times from 1963 to 1968. The winners were almost the same as the cars that people could buy in a showroom.',
     specs: [['Engine', '1.6', 'L inline 4'], ['Power', '54', 'kW (72 hp)'], ['Torque', '127', 'Nm'], ['Weight', '1,070', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Blue Green', color: '#2c6a72', metalness: 0 },
@@ -293,7 +321,7 @@ export const all: Car[] = [
   },
   {
     slug: 'volkswagen-type-2-bus', make: 'Volkswagen', model: 'Type 2 Samba', chassis: 'T1', country: 'Germany', year: 1962, interior: false,
-    story: 'The Samba is the most luxurious version of the bus, with 23 windows, eight of them in the edge of the roof. The idea for the bus came from Ben Pon, the Volkswagen importer in the Netherlands.',
+    story: 'In the 1960s young Americans lived and traveled in old Volkswagen buses, and the bus became a symbol of the hippies. The Samba is the luxury version, with 23 windows, eight of them in the edge of the roof.',
     specs: [['Engine', '1.2', 'L flat four'], ['Power', '25', 'kW (34 PS)'], ['Torque', '82', 'Nm'], ['Length', '4,280', 'mm'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Sealing Wax Red', color: '#8f2a1d', metalness: 0 },
@@ -307,7 +335,7 @@ export const all: Car[] = [
   },
   {
     slug: 'maserati-tipo-151', make: 'Maserati', model: 'Tipo 151', country: 'Italy', year: 1962, interior: false,
-    story: 'Maserati built three of these cars for the new four litre class at Le Mans in 1962, one for its dealer in France and two for the American team of Briggs Cunningham. All three stopped with technical problems during the race.',
+    story: 'This car was very fast, but it never won Le Mans: in 1963 one led the race for two hours, and then the transmission failed. Maserati built only three, and in 1962 none of them reached the finish.',
     specs: [['Engine', '3.9', 'L V8'], ['Power', '268', 'kW (360 hp)'], ['Torque', '488', 'Nm'], ['Weight', '895', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Italian Red', color: '#a3161a', metalness: 0 },
@@ -320,7 +348,7 @@ export const all: Car[] = [
   },
   {
     slug: 'alfa-romeo-giulia-sprint-gt', make: 'Alfa Romeo', model: 'Giulia Sprint GT', chassis: '105.02', country: 'Italy', year: 1963, interior: true,
-    story: 'Giorgetto Giugiaro drew this coupe when he worked at Bertone. The front edge of the hood is one centimeter above the nose, so the first cars have the name scalino, which means step.',
+    story: 'The light race version of this coupe, the GTA, won the European championship for touring cars several times in the 1960s. Giorgetto Giugiaro, then a young designer at Bertone, drew the body.',
     specs: [['Engine', '1.6', 'L twin-cam four'], ['Power', '78', 'kW (106 PS)'], ['Torque', '140', 'Nm'], ['Weight', '950', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Rosso Alfa', color: '#8e0f0d', metalness: 0 },
@@ -335,7 +363,7 @@ export const all: Car[] = [
   },
   {
     slug: 'chevrolet-corvette-sting-ray', make: 'Chevrolet', model: 'Corvette Sting Ray', chassis: 'C2', country: 'United States', year: 1963, interior: true,
-    story: 'Only the cars of 1963 have a rear window in two halves. The headlamps turn out of sight, for the first time in an American car since the DeSoto of 1942.',
+    story: 'The rear window in two halves makes this the Corvette that collectors look for, because only the cars of 1963 have it. Drivers could not see much through it, so Chevrolet used one large window from 1964.',
     specs: [['Engine', '5.4', 'L V8'], ['Power', '224', 'kW (300 hp)'], ['Torque', '488', 'Nm'], ['Length', '4,450', 'mm'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Silver Blue', code: '912', color: '#7f95a3', metalness: 0.7 },
@@ -351,7 +379,7 @@ export const all: Car[] = [
   },
   {
     slug: 'volkswagen-beetle', make: 'Volkswagen', model: 'Beetle 1200', chassis: 'Typ 1', country: 'Germany', year: 1963, interior: true,
-    story: 'Volkswagen built 21,529,464 cars of this type between 1938 and 2003. In 1972 it passed the record of the Ford Model T, and the last car came from Puebla in Mexico.',
+    story: 'From 1938 to 2003 Volkswagen made more than 21 million cars with this basic shape, and no other single design reached that number. A Beetle of 1963 with the name Herbie even became a film star.',
     specs: [['Engine', '1.2', 'L flat four'], ['Power', '25', 'kW (34 PS)'], ['Torque', '82', 'Nm'], ['Length', '4,070', 'mm'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Turquoise', color: '#4f8f92', metalness: 0 },
@@ -366,7 +394,7 @@ export const all: Car[] = [
   },
   {
     slug: 'aston-martin-db5', make: 'Aston Martin', model: 'DB5', country: 'United Kingdom', year: 1963, interior: false,
-    story: 'Aston Martin made 1,059 of these cars from 1963 to 1965. In 1964 the DB5 was the car of James Bond in the film Goldfinger.',
+    story: 'James Bond made this car famous: in the film Goldfinger of 1964, his DB5 has machine guns at the front and a seat that throws the passenger out. It came back in many later Bond films.',
     specs: [['Engine', '4.0', 'L inline six'], ['Power', '210', 'kW (282 hp)'], ['Torque', '390', 'Nm'], ['Weight', '1,502', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Silver Birch', color: '#a8adaf', metalness: 0.6 },
@@ -381,7 +409,7 @@ export const all: Car[] = [
   },
   {
     slug: 'jaguar-e-type', make: 'Jaguar', model: 'E-Type 4.2', chassis: 'Series 1', country: 'United Kingdom', year: 1964, interior: false,
-    story: 'Its structure comes from the D-Type, which won the race at Le Mans three times in a row from 1955. The car of 1964 has a larger engine and a new gearbox, with synchromesh also on first gear.',
+    story: 'Its shape made it famous: the Museum of Modern Art in New York has an E-Type in its collection, next to very few other cars. The long hood and the front fenders are one part, and they open together to the front.',
     specs: [['Engine', '4.2', 'L straight six'], ['Power', '198', 'kW (269 PS)'], ['Torque', '384', 'Nm'], ['Weight', '1,232', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Opalescent Silver Blue', code: '7410S', color: '#6f8799', metalness: 0.7 },
@@ -397,7 +425,7 @@ export const all: Car[] = [
   },
   {
     slug: 'marcos-1800-gt', make: 'Marcos', model: '1800 GT', country: 'United Kingdom', year: 1964, interior: true,
-    story: 'The chassis is made of plywood, and the body is made of fiberglass. The engine comes from Volvo.',
+    story: 'Only about a hundred were built, but fans of British sports cars remember it because its chassis is made of wood. One founder of Marcos got this idea from the Mosquito, an airplane made of plywood.',
     specs: [['Engine', '1.8', 'L inline 4'], ['Power', '85', 'kW (114 hp)'], ['Torque', '149', 'Nm'], ['Weight', '772', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Silver', color: '#a0a4a6', metalness: 0.8 },
@@ -412,7 +440,7 @@ export const all: Car[] = [
   },
   {
     slug: 'fiat-500', make: 'Fiat', model: '500 F', country: 'Italy', year: 1965, interior: true,
-    story: 'The engine has two cylinders and is at the back, so a car of less than three metres has room for four people. The F of 1965 is the first 500 with doors that have their hinges at the front.',
+    story: 'After the war, Italy needed a cheap small car, and this one became a symbol of the country. The Museum of Modern Art in New York has a 500 F, the same version as this one, in its collection.',
     specs: [['Engine', '0.5', 'L straight two'], ['Power', '13', 'kW (18 PS)'], ['Torque', '31', 'Nm'], ['Weight', '520', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Aquamarine Blue', code: '433', color: '#8fb4bd', metalness: 0 },
@@ -427,7 +455,7 @@ export const all: Car[] = [
   },
   {
     slug: 'bizzarrini-5300-gt', make: 'Bizzarrini', model: '5300 GT', country: 'Italy', year: 1965, interior: false,
-    story: 'Giotto Bizzarrini worked on the Ferrari 250 GTO, and then he built this low car under his own name with a V8 engine from the Chevrolet Corvette. One car finished ninth at Le Mans in 1965 and won its class.',
+    story: 'Giotto Bizzarrini worked on the Ferrari 250 GTO, and then he made his own car to beat Ferrari. One came ninth at Le Mans in 1965 and won its class, with the V8 engine of a Chevrolet Corvette.',
     specs: [['Engine', '5.4', 'L V8'], ['Power', '272', 'kW (365 hp)'], ['Torque', '511', 'Nm'], ['Length', '4,370', 'mm'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Red', color: '#a8141a', metalness: 0 },
@@ -440,7 +468,7 @@ export const all: Car[] = [
   },
   {
     slug: 'porsche-911', make: 'Porsche', model: '911', chassis: '2.0', country: 'Germany', year: 1966, interior: true,
-    story: 'Porsche showed this car in 1963 with the name 901. Peugeot had the right to names with a zero in the middle in France, so Porsche changed the name to 911 after 82 cars.',
+    story: 'Porsche still builds the 911, and a new one still has the round lamps, the sloping roof and the engine at the back of this early car. Few sports cars have kept one idea for more than sixty years.',
     specs: [['Engine', '2.0', 'L flat six'], ['Power', '96', 'kW (130 PS)'], ['Torque', '175', 'Nm'], ['Weight', '1,080', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Irish Green', code: '6606', color: '#1f5a3c', metalness: 0 },
@@ -456,7 +484,7 @@ export const all: Car[] = [
   },
   {
     slug: 'mini-cooper', make: 'Austin', model: 'Mini Cooper', chassis: 'Mk II', country: 'United Kingdom', year: 1967, interior: true,
-    story: 'The engine sits across the car and drives the front wheels, so most of the length is space for people. The Mk II of October 1967 has a larger rear window and larger rear lamps.',
+    story: 'It put the engine sideways in the front and gave the space to the people, and many small cars after it did the same. The faster Cooper S won the Monte Carlo Rally in 1964, 1965 and 1967.',
     specs: [['Engine', '998', 'cc straight four'], ['Power', '41', 'kW (55 bhp)'], ['Torque', '77', 'Nm'], ['Weight', '635', 'kg'], ['Drive', 'Front wheels']],
     paints: [
       { name: 'British Racing Green', code: 'GN-25', color: '#0f3324', metalness: 0 },
@@ -471,7 +499,7 @@ export const all: Car[] = [
   },
   {
     slug: 'plymouth-barracuda', make: 'Plymouth', model: 'Barracuda', country: 'United States', year: 1967, interior: true,
-    story: 'This is the second Barracuda, with its own body panels and curved side windows. The first one shared more of its body with the Plymouth Valiant.',
+    story: 'Most people know the Ford Mustang as the first pony car, but the Barracuda came two weeks earlier, in April 1964. The first one looked much like a Plymouth Valiant, and this second version got a shape of its own.',
     specs: [['Engine', '4.5', 'L V8'], ['Power', '175', 'kW (235 hp)'], ['Torque', '380', 'Nm'], ['Length', '4,897', 'mm'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Dark Green', code: 'G', color: '#25401f', metalness: 0.7 },
@@ -487,7 +515,7 @@ export const all: Car[] = [
   },
   {
     slug: 'volkswagen-karmann-ghia', make: 'Volkswagen', model: 'Karmann Ghia 1500', chassis: 'Typ 14', country: 'Germany', year: 1967, interior: true,
-    story: 'The Italian company Ghia designed it, and Karmann in Osnabrück built it with the technology of the Beetle. Nobody knows for certain which person at Ghia drew the body.',
+    story: 'A buyer got the look of an Italian sports car with the simple engine of a Beetle. It was not fast, and Volkswagen even made jokes about this in its own advertisements.',
     specs: [['Engine', '1.5', 'L flat four'], ['Power', '32', 'kW (44 PS)'], ['Torque', '100', 'Nm'], ['Weight', '870', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Sea Blue', color: '#3a6a80', metalness: 0 },
@@ -502,7 +530,7 @@ export const all: Car[] = [
   },
   {
     slug: 'ford-mustang-fastback', make: 'Ford', model: 'Mustang Fastback', country: 'United States', year: 1967, interior: false,
-    story: 'Ford made the Mustang larger for 1967, and offered it with a 6.4-litre V8 for the first time. One year later, a Mustang fastback became well known in the film Bullitt.',
+    story: 'The Mustang of 1964 started a new class of American cars, and people call them pony cars after it. A fastback of 1967 with the name Eleanor is the star of the film Gone in 60 Seconds from 2000.',
     specs: [['Engine', '4.7', 'L V8'], ['Power', '168', 'kW (225 hp)'], ['Torque', '414', 'Nm'], ['Weight', '1,196', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Acapulco Blue', code: 'D', color: '#1f4f78', metalness: 0.5 },
@@ -518,7 +546,7 @@ export const all: Car[] = [
   },
   {
     slug: 'lancia-fulvia', make: 'Lancia', model: 'Fulvia Coupé Rallye 1.3 HF', country: 'Italy', year: 1967, interior: true,
-    story: 'Lancia won the Italian Rally Championship with the Fulvia in each year from 1965 to 1973, except 1970. In 1972 the car also won the International Championship for Manufacturers.',
+    story: 'With this small coupe Lancia became a great name in rallies. In 1972 a later version, the 1.6 HF, won the Monte Carlo Rally, and Lancia won the international championship for manufacturers.',
     specs: [['Engine', '1.3', 'L V4'], ['Power', '74', 'kW (101 PS)'], ['Length', '3,975', 'mm'], ['Weight', '825', 'kg'], ['Drive', 'Front wheels']],
     paints: [
       { name: 'Amaranto Montebello', color: '#5c1518', metalness: 0 },
@@ -533,7 +561,7 @@ export const all: Car[] = [
   },
   {
     slug: 'alfa-romeo-33-stradale', make: 'Alfa Romeo', model: '33 Stradale', country: 'Italy', year: 1967, interior: true,
-    story: 'Franco Scaglione drew this road version of the Tipo 33 race car. Alfa Romeo made only 18 cars from 1967 to 1969, and the doors open to the front and up.',
+    story: 'Many writers call it one of the most beautiful cars of all time, and Alfa Romeo made only 18. Under the body is a race car, and the doors open to the front and up, with glass that goes into the roof.',
     specs: [['Engine', '2.0', 'L V8'], ['Power', '169', 'kW (230 PS)'], ['Torque', '206', 'Nm'], ['Weight', '700', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Red', color: '#9c1318', metalness: 0 },
@@ -548,7 +576,7 @@ export const all: Car[] = [
   },
   {
     slug: 'nsu-1200-tt', make: 'NSU', model: '1200 TT', country: 'Germany', year: 1967, interior: false,
-    story: 'NSU put a four-cylinder engine of 1.2 liters behind the seats of its small sedan, and until the middle of the 1970s the TT was the most successful German car in the hill climbs of its country. This car has the wide fenders and the open engine lid of a race car.',
+    story: 'In Germany this small sedan is a hero of hill climbs, where it won against larger cars until the middle of the 1970s. Race drivers keep the engine lid open, so that the engine at the back gets cool air.',
     specs: [['Engine', '1.2', 'L inline four'], ['Power', '48', 'kW (65 PS)'], ['Torque', '88', 'Nm'], ['Length', '3,793', 'mm'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Red', color: '#a8200f', metalness: 0 },
@@ -562,7 +590,7 @@ export const all: Car[] = [
   },
   {
     slug: 'ford-gt40', make: 'Ford', model: 'GT40', chassis: 'Mk I', country: 'United States', year: 1968, interior: false,
-    story: 'The 40 in the name is the height of the car in inches. One car of this type won the 24 Hours of Le Mans in 1968 and again in 1969.',
+    story: 'Ford built it to beat Ferrari at Le Mans, and it won there four times in a row from 1966 to 1969. The 40 in the name is the height of the car in inches, which is only about one meter.',
     specs: [['Engine', '4.9', 'L V8'], ['Power', '317', 'kW (425 hp)'], ['Torque', '536', 'Nm'], ['Weight', '1,075', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Powder Blue', color: '#7fa6b8', metalness: 0 },
@@ -577,7 +605,7 @@ export const all: Car[] = [
   },
   {
     slug: 'peugeot-504', make: 'Peugeot', model: '504', country: 'France', year: 1968, interior: true,
-    story: 'The Italian studio Pininfarina drew the car, and it was the Car of the Year in Europe in 1969. Factories in Africa made it for a long time after the end in France: the last cars came from Nigeria in 2006.',
+    story: 'In many countries of Africa this strong car did every job, from taxi to government car, and a newspaper called it the workhorse of Africa. Nigeria still assembled it in 2006, 38 years after its start in France.',
     specs: [['Engine', '1.8', 'L inline 4'], ['Power', '60', 'kW (81 hp)'], ['Torque', '147', 'Nm'], ['Weight', '1,200', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Dark Blue', color: '#1e3a5c', metalness: 0 },
@@ -592,7 +620,7 @@ export const all: Car[] = [
   },
   {
     slug: 'dodge-charger', make: 'Dodge', model: 'Charger R/T', country: 'United States', year: 1969, interior: true,
-    story: 'The headlamps are behind doors in the grille, which open when the lamps are on. The center divider of the grille is new for 1969.',
+    story: 'This is the muscle car of film and television, best known as the orange car in The Dukes of Hazzard. The headlamps are behind doors in the grille.',
     specs: [['Engine', '7.2', 'L V8'], ['Power', '280', 'kW (375 hp)'], ['Torque', '651', 'Nm'], ['Weight', '1,725', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Dark Green', code: 'F8', color: '#22392a', metalness: 0.5 },
@@ -608,7 +636,7 @@ export const all: Car[] = [
   },
   {
     slug: 'nissan-fairlady-z', make: 'Nissan', model: 'Fairlady Z-L', chassis: 'S30', country: 'Japan', year: 1969, interior: true,
-    story: 'Nissan started to sell the Fairlady Z in Japan in 1969, and sold it as the Datsun 240Z in other countries. The company sold about 520,000 cars of this generation until 1978.',
+    story: 'It showed the world that Japan could build a real sports car, with a long hood like a Jaguar E-Type, but for much less money. Outside Japan its name was Datsun 240Z.',
     specs: [['Engine', '2.0', 'L inline six'], ['Power', '96', 'kW (130 PS)'], ['Torque', '172', 'Nm'], ['Weight', '995', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Orange', color: '#c4501b', metalness: 0 },
@@ -624,7 +652,7 @@ export const all: Car[] = [
   },
   {
     slug: 'citroen-type-hy', make: 'Citroën', model: 'Type HY', country: 'France', year: 1969, interior: true, height: 2.4,
-    story: 'The waves in the thin steel panels make them stiff, an idea from the Junkers airplanes. Citroën made more than 470,000 of these vans from 1947 to 1981, and the front wheels drive it, so the floor at the back is very low.',
+    story: 'For more than thirty years, bakers, butchers and the police of France used this van, and today many sell food and coffee from it. The waves in the thin steel panels make them stiff.',
     specs: [['Engine', '1.9', 'L inline 4'], ['Power', '43', 'kW (58 hp)'], ['Torque', '137', 'Nm'], ['Weight', '1,400', 'kg'], ['Drive', 'Front wheels']],
     paints: [
       { name: 'Grey', color: '#a3a7a6', metalness: 0 },
@@ -637,8 +665,50 @@ export const all: Car[] = [
     sources: ['https://en.wikipedia.org/wiki/Citro%C3%ABn_H_Van', 'https://citroenhyonline.co.uk/hy-technical.php', 'https://citroenet.org.uk/utilities/h-van/hvan1.htm', 'https://www.techno-science.net/fr/definitions/citroen-type-h'],
   },
   {
+    slug: 'ford-mustang-boss-429', make: 'Ford', model: 'Mustang Boss 429', country: 'United States', year: 1969, interior: true,
+    story: 'Ford built this Mustang so that its new V8 engine was allowed in NASCAR races. The engine was too wide for the normal car, so the front was changed for it, and the large scoop on the hood gives it cold air.',
+    specs: [['Engine', '7.0', 'L V8'], ['Power', '280', 'kW (375 hp)'], ['Torque', '610', 'Nm'], ['Weight', '1,755', 'kg'], ['Drive', 'Rear wheels']],
+    paints: [
+      { name: 'Black Jade', code: 'C', color: '#17322a', metalness: 0.2 },
+      { name: 'Candyapple Red', code: 'T', color: '#8f1016', metalness: 0 },
+      { name: 'Royal Maroon', code: 'B', color: '#47141c', metalness: 0.2 },
+      { name: 'Wimbledon White', code: 'M', color: '#e4e2d8', metalness: 0 },
+      { name: 'Raven Black', code: 'A', color: '#0f1011', metalness: 0 },
+    ],
+    credit: { title: '1969 Ford Mustang Boss 429', author: 'Kryox Shade', url: `${sketchfab}d5f65553eec0435aa25a1f649c1dde8b` },
+    sources: ['https://en.wikipedia.org/wiki/Boss_429_Mustang', 'https://over-drive-magazine.com/2023/11/10/1969-ford-mustang-fact-sheet', 'https://www.cjponyparts.com/resources/boss-429-mustang'],
+  },
+  {
+    slug: 'chevrolet-camaro-copo', make: 'Chevrolet', model: 'Camaro COPO 427', country: 'United States', year: 1969, interior: true,
+    story: 'General Motors did not allow its largest V8 in the Camaro, but dealers got it with a COPO, the order form for fleets and special cars. It was made for drag races, and it looks plain, with steel wheels and small caps.',
+    specs: [['Engine', '7.0', 'L V8'], ['Power', '317', 'kW (425 hp)'], ['Torque', '624', 'Nm'], ['Length', '4,724', 'mm'], ['Drive', 'Rear wheels']],
+    paints: [
+      { name: 'Azure Turquoise', code: '55', color: '#1b5060', metalness: 0.35 },
+      { name: 'Hugger Orange', code: '72', color: '#c23f17', metalness: 0 },
+      { name: 'Le Mans Blue', code: '71', color: '#1d4478', metalness: 0.35 },
+      { name: 'Fathom Green', code: '57', color: '#1f3b31', metalness: 0.35 },
+      { name: 'Daytona Yellow', code: '76', color: '#d9a916', metalness: 0 },
+    ],
+    credit: { title: '1969 Copo Camaro Chevy', author: 'Kryox Shade', url: `${sketchfab}523cd491be494b76a665029c20000336` },
+    sources: ['https://over-drive-magazine.com/2024/03/28/1969-chevrolet-camaro-fact-sheet', 'https://en.wikipedia.org/wiki/Yenko_Camaro', 'https://www.supercars.net/blog/1969-chevrolet-camaro-yenkosc'],
+  },
+  {
+    slug: 'chevrolet-corvette-stingray', make: 'Chevrolet', model: 'Corvette Stingray', country: 'United States', year: 1969, interior: true,
+    story: 'Its shape comes from the Mako Shark II show car, with fenders that stand high over the wheels, and it changed little until 1982. The headlamps are hidden under the two lids on the nose, and the roof panels come off.',
+    specs: [['Engine', '5.7', 'L V8'], ['Power', '224', 'kW (300 hp)'], ['Torque', '515', 'Nm'], ['Length', '4,635', 'mm'], ['Drive', 'Rear wheels']],
+    paints: [
+      { name: 'Le Mans Blue', code: '976', color: '#1d4478', metalness: 0.35 },
+      { name: 'Tuxedo Black', code: '900', color: '#0f1012', metalness: 0.1 },
+      { name: 'Monza Red', code: '974', color: '#9c1219', metalness: 0 },
+      { name: 'Daytona Yellow', code: '984', color: '#d9a916', metalness: 0 },
+      { name: 'Cortez Silver', code: '986', color: '#a6a8aa', metalness: 0.6 },
+    ],
+    credit: { title: 'Chevrolet Corvette C3 Stingray', author: 'Kryox Shade', url: `${sketchfab}98ebe847ca9541ad894fbb9c3988dfd9` },
+    sources: ['https://en.wikipedia.org/wiki/Chevrolet_Corvette_(C3)', 'https://over-drive-magazine.com/2025/04/01/1969-corvette-fact-sheet/', 'https://uniquecarsandparts.com.au/chevy_corvette_1969_technical_specifications'],
+  },
+  {
     slug: 'lancia-stratos-zero', make: 'Lancia', model: 'Stratos Zero', country: 'Italy', year: 1970, interior: false,
-    story: 'Marcello Gandini drew this concept car at Bertone, and it is only 84 cm high. There are no doors: the driver gets in through the windshield, which opens upward.',
+    story: 'Few cars look so extreme: it is only 84 cm high, and the driver gets in through the windshield. Nuccio Bertone drove it to Lancia himself, and then the two companies made the Stratos rally car.',
     specs: [['Engine', '1.6', 'L V4'], ['Power', '86', 'kW (115 PS)'], ['Length', '3,581', 'mm'], ['Height', '846', 'mm'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Bronze', color: '#a8500f', metalness: 0.75 },
@@ -648,7 +718,7 @@ export const all: Car[] = [
   },
   {
     slug: 'lada-2101', make: 'Lada', model: '2101', country: 'Soviet Union', year: 1970, interior: true,
-    story: 'It started as a Fiat 124, but the factory in Tolyatti changed about 800 things for bad roads and cold winters. The steel is thicker, the car is higher, and the engine is new.',
+    story: 'For many families in the Soviet Union this was the first car, and people waited years to buy one. It started as a Fiat 124, but the engineers changed about 800 things for bad roads and cold winters.',
     specs: [['Engine', '1.2', 'L straight four'], ['Power', '46', 'kW (63 PS)'], ['Torque', '87', 'Nm'], ['Weight', '945', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Yellow', color: '#c08a1e', metalness: 0 },
@@ -663,7 +733,7 @@ export const all: Car[] = [
   },
   {
     slug: 'alpine-a110', make: 'Alpine', model: 'A110 1600 S', country: 'France', year: 1970, interior: true,
-    story: 'The body is made of glass fiber, and the engine from a Renault 16 TS is behind the rear wheels. The A110 won the Monte Carlo Rally in 1971 and 1973, and Alpine became the first world rally champion.',
+    story: 'A small company from Dieppe won the first World Rally Championship with this car in 1973, ahead of Fiat and Ford. The body is fiberglass, so the car is light, and the engine is behind the rear wheels.',
     specs: [['Engine', '1.6', 'L straight four'], ['Power', '92', 'kW (125 PS)'], ['Torque', '144', 'Nm'], ['Weight', '680', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Alpine Blue', color: '#12559a', metalness: 0.45 },
@@ -677,7 +747,7 @@ export const all: Car[] = [
   },
   {
     slug: 'porsche-914-6-gt', make: 'Porsche', model: '914/6 GT', country: 'Germany', year: 1970, interior: true,
-    story: 'Porsche and Volkswagen made the 914 together, with the engine in the middle and a roof that you can take off. The GT has wider arches of steel over the wheels, and in 1970 one of them came sixth at the 24 Hours of Le Mans.',
+    story: 'Some people did not see the 914 as a real Porsche, because Volkswagen helped to make it, but the GT gave the answer. One came sixth at Le Mans in 1970 and won its class, and the wider arches over the wheels are the sign of the GT.',
     specs: [['Engine', '2.0', 'L flat six'], ['Power', '81', 'kW (110 PS)'], ['Torque', '157', 'Nm'], ['Weight', '940', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Tangerine', color: '#c93f0a', metalness: 0 },
@@ -691,7 +761,7 @@ export const all: Car[] = [
   },
   {
     slug: 'dodge-challenger', make: 'Dodge', model: 'Challenger R/T', country: 'United States', year: 1970, interior: false,
-    story: 'Dodge showed it in the autumn of 1969, as an answer to the Ford Mustang and the Chevrolet Camaro. The buyer could select engines from a small six-cylinder to the 426 Hemi, and very bright colors.',
+    story: 'A white Challenger R/T of 1970 is the real star of the film Vanishing Point from 1971, a long chase through the American West. Dodge sold it in very bright colors, with engines up to the 426 Hemi.',
     specs: [['Engine', '6.3', 'L V8'], ['Power', '250', 'kW (335 hp)'], ['Torque', '576', 'Nm'], ['Weight', '1,655', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Plum Crazy', code: 'FC7', color: '#4a1f70', metalness: 0.4 },
@@ -706,7 +776,7 @@ export const all: Car[] = [
   },
   {
     slug: 'alfa-romeo-montreal', make: 'Alfa Romeo', model: 'Montreal', country: 'Italy', year: 1970, interior: false,
-    story: 'Alfa Romeo showed two white cars without a name at the 1967 world fair in Montreal, and visitors gave them the name of the city. Marcello Gandini of Bertone drew the body, and the car for customers followed in 1970 with a V8 engine.',
+    story: 'It began as a dream car for the world fair of 1967 in Montreal, and visitors liked it so much that Alfa Romeo put it in production. The covers above the front lamps move away when the lamps are on.',
     specs: [['Engine', '2.6', 'L V8'], ['Power', '147', 'kW (200 PS)'], ['Torque', '235', 'Nm'], ['Weight', '1,270', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Orange', code: 'AR 601', color: '#c4430f', metalness: 0 },
@@ -720,8 +790,21 @@ export const all: Car[] = [
     sources: ['https://en.wikipedia.org/wiki/Alfa_Romeo_Montreal', 'https://alfamontreal.info/Montreal/Finish.html'],
   },
   {
+    slug: 'renault-12', make: 'Renault', model: '12 Gordini', country: 'France', year: 1970, interior: true,
+    story: 'Blue paint with white stripes was the signature of Gordini, the name for the fast Renaults. This car came after the famous Renault 8 Gordini, and with 113 hp in a family sedan it reached 185 km/h.',
+    specs: [['Engine', '1.6', 'L inline 4'], ['Power', '83', 'kW (113 PS)'], ['Torque', '140', 'Nm'], ['Weight', '980', 'kg'], ['Drive', 'Front wheels']],
+    paints: [
+      { name: 'Blue with white stripes', color: '#123f8c', metalness: 0 },
+      { name: 'Yellow with white stripes', color: '#d7a518', metalness: 0 },
+      { name: 'Red with white stripes', color: '#9c1a18', metalness: 0 },
+      { name: 'Green with white stripes', color: '#2e5d3f', metalness: 0 },
+    ],
+    credit: { title: 'Renault 12', author: 'boitaloran', url: `${sketchfab}f8c26a68a3dd45b492d6d9a33cda6fcd` },
+    sources: ['https://theoriginals.renault.com/en/r12-gordini', 'https://en.wikipedia.org/wiki/Renault_12', 'https://zeperfs.com/en/fiche2843-renault-12-gordini.htm', 'https://www.caradisiac.com/quand-renault-utilisait-l-appellation-gordini-pour-creer-une-berline-de-sport-qui-n-a-jamais-su-qui-elle-etait-reellement-225720.htm'],
+  },
+  {
     slug: 'fiat-127', make: 'Fiat', model: '127', country: 'Italy', year: 1971, interior: true,
-    story: 'It was the European Car of the Year for 1972, and Fiat built a million of them in just over three years. The engine lies across the front, so 80 percent of the floor is left for people and luggage.',
+    story: 'Most small cars after it used the same plan: the engine across the front, front-wheel drive and a short body with much space. It was the Car of the Year in Europe for 1972, and one of the best-selling cars there.',
     specs: [['Engine', '0.9', 'L inline 4'], ['Power', '35', 'kW (46 hp)'], ['Torque', '62', 'Nm'], ['Weight', '705', 'kg'], ['Drive', 'Front wheels']],
     paints: [
       { name: 'Turquoise', color: '#1f7387', metalness: 0 },
@@ -736,7 +819,7 @@ export const all: Car[] = [
   },
   {
     slug: 'triumph-spitfire', make: 'Triumph', model: 'Spitfire', chassis: 'Mk IV', country: 'United Kingdom', year: 1972, interior: true,
-    story: 'The Mk IV has a new tail, similar to the larger Triumph Stag. The seats and the wood in this car are not the factory parts.',
+    story: 'Young people who could not pay for a Jaguar bought this small open car, and Triumph made about 314,000 from 1962 to 1980. It has the name of the fighter plane, and the hood and front fenders open as one part.',
     specs: [['Engine', '1,296', 'cc straight four'], ['Power', '46', 'kW (63 PS)'], ['Torque', '92', 'Nm'], ['Weight', '775', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Wedgwood Blue', code: '26', color: '#7d9db8', metalness: 0 },
@@ -751,7 +834,7 @@ export const all: Car[] = [
   },
   {
     slug: 'fiat-126', make: 'Fiat', model: '126', country: 'Italy', year: 1972, interior: true,
-    story: 'It has the two-cylinder engine of the Fiat 500, at the back of a larger body. Poland built 3.3 million of them until 2000, and people there call the car Maluch, which means the little one.',
+    story: 'In Poland this is more than a car: for many families it was the first one, and people call it Maluch, the little one. Poland built 3.3 million of them until 2000, with the engine at the back as in the Fiat 500.',
     specs: [['Engine', '0.6', 'L straight two'], ['Power', '17', 'kW (23 PS)'], ['Torque', '39', 'Nm'], ['Weight', '580', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Tahiti Yellow', code: '276', color: '#d79a12', metalness: 0 },
@@ -765,7 +848,7 @@ export const all: Car[] = [
   },
   {
     slug: 'fiat-x1-9', make: 'Fiat', model: 'X1/9', country: 'Italy', year: 1972, interior: true,
-    story: 'Marcello Gandini designed it at Bertone, with the engine in the middle and the front-wheel-drive parts of the Fiat 128. The hard roof comes off, and you can put it in the front luggage space.',
+    story: 'Race cars and very expensive sports cars had the engine in the middle, and the X1/9 brought this idea to people with a normal income. The hard roof comes off, and you can put it in the front luggage space.',
     specs: [['Engine', '1.3', 'L straight four'], ['Power', '55', 'kW (75 PS)'], ['Torque', '97', 'Nm'], ['Weight', '880', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Yellow', color: '#d8a214', metalness: 0 },
@@ -778,7 +861,7 @@ export const all: Car[] = [
   },
   {
     slug: 'ford-capri-rs', make: 'Ford', model: 'Capri RS 2600', country: 'Germany', year: 1973, interior: true,
-    story: 'Ford built it in Cologne so that the Capri could start in touring car races. It was the first German Ford with fuel injection, and Capri race cars won the European Touring Car Championship in 1971 and 1972.',
+    story: 'The Capri was the Ford Mustang for Europe, a family car with the look of a sports car. The RS 2600 made it a winner: its race version took the European Touring Car Championship in 1971 and 1972.',
     specs: [['Engine', '2.6', 'L V6'], ['Power', '110', 'kW (150 PS)'], ['Torque', '224', 'Nm'], ['Weight', '1,080', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Yellow', color: '#d9a00c', metalness: 0 },
@@ -792,7 +875,7 @@ export const all: Car[] = [
   },
   {
     slug: 'nissan-skyline-gt-r-kenmeri', make: 'Nissan', model: 'Skyline GT-R', chassis: 'C110', country: 'Japan', year: 1973, interior: false,
-    story: 'Nissan built only 197 cars, from January to April 1973, and then stopped because of stricter emission rules. There was no new GT-R until 1989.',
+    story: 'Nissan built only 197 and then made no GT-R for sixteen years, so this is one of the rarest. Fans call it Kenmeri, after Ken and Mary, a young couple who drove a Skyline through Japan in its advertisements.',
     specs: [['Engine', '2.0', 'L straight six'], ['Power', '119', 'kW (160 hp)'], ['Torque', '176', 'Nm'], ['Weight', '1,145', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Silver', color: '#a3a8ab', metalness: 0.6 },
@@ -805,7 +888,7 @@ export const all: Car[] = [
   },
   {
     slug: 'lancia-stratos-hf', make: 'Lancia', model: 'Stratos HF', country: 'Italy', year: 1973, interior: false,
-    story: 'Lancia built this short car to win rallies, with a body by Marcello Gandini of Bertone and the V6 engine of the Ferrari Dino behind the seats. It won the World Rally Championship in 1974, 1975 and 1976, and only 492 cars were made.',
+    story: 'Lancia built this short car only to win rallies, with a body by Marcello Gandini of Bertone and the V6 engine of the Ferrari Dino behind the seats. It won the World Rally Championship in 1974, 1975 and 1976.',
     specs: [['Engine', '2.4', 'L V6'], ['Power', '140', 'kW (190 PS)'], ['Torque', '226', 'Nm'], ['Weight', '980', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Rosso Arancio', color: '#c0250f', metalness: 0 },
@@ -817,8 +900,23 @@ export const all: Car[] = [
     sources: ['https://en.wikipedia.org/wiki/Lancia_Stratos_HF', 'https://girardo.com/car/1976-lancia-stratos-hf-stradale-1'],
   },
   {
+    slug: 'renault-6', make: 'Renault', model: '6 TL', country: 'France', year: 1973, interior: true,
+    story: 'It was the Renault 4 for people who wanted more: the same simple base, but a larger and more modern body with five doors. The square lamps show that this is the version from 1973.',
+    specs: [['Engine', '1.1', 'L inline 4'], ['Power', '35', 'kW (47 hp)'], ['Torque', '77', 'Nm'], ['Weight', '820', 'kg'], ['Drive', 'Front wheels']],
+    paints: [
+      { name: 'Vert Amazone', code: '921', color: '#3a6b4a', metalness: 0 },
+      { name: 'Gray', color: '#8f9694', metalness: 0 },
+      { name: 'Orange', color: '#c4561c', metalness: 0 },
+      { name: 'Blue', color: '#27507f', metalness: 0 },
+      { name: 'Beige', color: '#c9b893', metalness: 0 },
+      { name: 'White', color: '#dddbd2', metalness: 0 },
+    ],
+    credit: { title: 'Renault 6 TL', author: 'boitaloran', url: `${sketchfab}f1767c81b7d34c629decae678ac4487d` },
+    sources: ['https://www.autotitre.com/fiche-technique/Renault/6/TL', 'https://en.wikipedia.org/wiki/Renault_6', 'https://r4club.nl/files/media/kleurcodes.pdf'],
+  },
+  {
     slug: 'porsche-911-turbo-930', make: 'Porsche', model: '911 Turbo', chassis: '930', country: 'Germany', year: 1975, interior: false,
-    story: 'Porsche built it to get approval for the 1976 racing season, then found that many people wanted one for the road. The flared rear wings make it 12 cm wider than the normal 911.',
+    story: 'For many people this is the car that made the word turbo famous, and it was not easy to drive: the power came late and all at once. The wide rear fenders and the large spoiler became the signs of each 911 Turbo after it.',
     specs: [['Engine', '3.0', 'L turbo flat six'], ['Power', '191', 'kW (260 PS)'], ['Torque', '343', 'Nm'], ['Weight', '1,195', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Silver Metallic', code: '936', color: '#9a9ea2', metalness: 0.8 },
@@ -833,7 +931,7 @@ export const all: Car[] = [
   },
   {
     slug: 'opel-manta', make: 'Opel', model: 'Manta', chassis: 'B', country: 'Germany', year: 1975, interior: true,
-    story: 'Opel built this coupe from 1975 to 1988, with the technology of the Ascona family car. Hideo Kodama drew the low nose, which has only two small slots between the headlights.',
+    story: 'Around 1990 people all over Germany told jokes about the drivers of this car, and the film Manta, Manta of 1991 made it a cult car. The low nose has no normal grille, only two small slots between the headlamps.',
     specs: [['Engine', '1.9', 'L straight four'], ['Power', '77', 'kW (105 PS)'], ['Torque', '152', 'Nm'], ['Weight', '1,000', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Yellow', color: '#d9a200', metalness: 0 },
@@ -847,7 +945,7 @@ export const all: Car[] = [
   },
   {
     slug: 'citroen-dyane', make: 'Citroën', model: 'Dyane 6', country: 'France', year: 1975, interior: true,
-    story: 'It uses the chassis and the suspension of the 2CV, with a new body and a large tailgate. The 2CV stayed in production and lived longer: the last Dyane came in 1983, the last 2CV in 1990.',
+    story: 'Many people thought that it would replace the older 2CV, but the 2CV lived longer: until 1990, and the Dyane only until 1983. It has the same simple technology, in a more practical body with a large tailgate.',
     specs: [['Engine', '0.6', 'L flat 2'], ['Power', '24', 'kW (32 hp)'], ['Torque', '41', 'Nm'], ['Weight', '600', 'kg'], ['Drive', 'Front wheels']],
     paints: [
       { name: 'Orange', color: '#d3500f', metalness: 0 },
@@ -862,7 +960,7 @@ export const all: Car[] = [
   },
   {
     slug: 'renault-5', make: 'Renault', model: '5 GTL', country: 'France', year: 1976, interior: true,
-    story: 'The designer Michel Boué drew the car in his spare time, and died in 1972, the year when it came on the market. The plastic bumpers were new at that time, and the door handles are only cuts in the metal, so that the sides stay smooth.',
+    story: 'For about ten years this was the best-selling car in France, and its short shape with a large tailgate became the model for small cars. Michel Boué drew it in his spare time, and he died in the year when it came out.',
     specs: [['Engine', '1.3', 'L inline 4'], ['Power', '31', 'kW (42 hp)'], ['Torque', '84', 'Nm'], ['Weight', '785', 'kg'], ['Drive', 'Front wheels']],
     paints: [
       { name: 'Orange', code: '331', color: '#cf4e12', metalness: 0 },
@@ -876,7 +974,7 @@ export const all: Car[] = [
   },
   {
     slug: 'alpine-a310', make: 'Alpine', model: 'A310 V6', country: 'France', year: 1976, interior: true,
-    story: 'The body is one piece of fiberglass on a steel backbone, and it took about 130 hours to build a car. The V6 engine at the back is also in the DeLorean, and the steering is from a Peugeot 504.',
+    story: 'Fans never loved it as much as the A110 before it, because it was larger and more comfortable. But the sharp shape has its own friends, and in 1977 an A310 V6 won the French rally championship.',
     specs: [['Engine', '2.7', 'L V6'], ['Power', '110', 'kW (148 hp)'], ['Weight', '980', 'kg'], ['Length', '4,180', 'mm'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Yellow', color: '#d39a12', metalness: 0 },
@@ -890,8 +988,22 @@ export const all: Car[] = [
     sources: ['https://en.wikipedia.org/wiki/Alpine_A310'],
   },
   {
+    slug: 'honda-accord', make: 'Honda', model: 'Accord Hatchback', country: 'Japan', year: 1976, interior: true,
+    story: 'This is the first Accord, a name that Honda counted as the best-selling car in America over 40 years. It gave small cars the comfort of large ones, and it was one of the first cars of this size with power steering.',
+    specs: [['Engine', '1.6', 'L inline 4'], ['Power', '59', 'kW (80 PS)'], ['Torque', '127', 'Nm'], ['Weight', '918', 'kg'], ['Drive', 'Front wheels']],
+    paints: [
+      { name: 'Bronze Metallic', color: '#6b4f22', metalness: 0.5 },
+      { name: 'Livorno Beige', color: '#c3ad85', metalness: 0 },
+      { name: 'Dark Red', color: '#5f1519', metalness: 0 },
+      { name: 'Silver', color: '#a9adb0', metalness: 0.6 },
+      { name: 'Dark Brown', color: '#3f2a1e', metalness: 0 },
+    ],
+    credit: { title: 'Honda  Accord Hatchback 1978', author: 'boitaloran', url: `${sketchfab}bb853259a542400eb3e6eaed0a4557a1` },
+    sources: ['https://en.wikipedia.org/wiki/Honda_Accord', 'https://cararac.com/spec/honda/accord/hatchback-1976/', 'https://global.honda/en/heritage/episodes/1976accord.html', 'https://global.honda/en/newsroom/worldnews/2016/4160630Celebrates-Four-Decades-Accord.html'],
+  },
+  {
     slug: 'matra-rancho', make: 'Matra-Simca', model: 'Rancho', country: 'France', year: 1977, interior: true,
-    story: 'It looks like an off-road car, but only the front wheels drive it. Matra put a body of fiberglass and polyester on the pick-up of the Simca 1100, and its next idea for a family car became the Renault Espace.',
+    story: 'Many cars of today look like off-road cars but have only front-wheel drive, and the Rancho did this already in 1977. It was for people who liked the Range Rover but could not pay for one.',
     specs: [['Engine', '1.4', 'L inline 4'], ['Power', '59', 'kW (80 hp)'], ['Weight', '1,130', 'kg'], ['Length', '4,315', 'mm'], ['Drive', 'Front wheels']],
     paints: [
       { name: 'Green', color: '#1d5a40', metalness: 0 },
@@ -905,7 +1017,7 @@ export const all: Car[] = [
   },
   {
     slug: 'bmw-m1', make: 'BMW', model: 'M1', country: 'Germany', year: 1978, interior: true,
-    story: 'It was the first car of BMW with the engine in the middle, and Giorgetto Giugiaro drew the body. In the Procar series, Formula One drivers raced against each other in identical M1s.',
+    story: 'This is where the M cars of BMW begin, and it was the first BMW in production with the engine in the middle. In the Procar series, Formula One stars such as Niki Lauda raced each other in identical M1s.',
     specs: [['Engine', '3.5', 'L straight six'], ['Power', '204', 'kW (277 PS)'], ['Torque', '330', 'Nm'], ['Weight', '1,300', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Orange', color: '#c8420c', metalness: 0 },
@@ -920,7 +1032,7 @@ export const all: Car[] = [
   },
   {
     slug: 'renault-4-gtl', make: 'Renault', model: '4 GTL', country: 'France', year: 1978, interior: true,
-    story: 'The right wheelbase is 45 mm longer than the left one, because the rear wheels are not directly opposite each other. Renault made more than eight million cars of the Renault 4 from 1961, and this GTL with a larger engine and gray bumpers came in 1978.',
+    story: 'Renault wanted a car that was good for the farm, the city and the holiday, and more than eight million were built. It was one of the first small cars with a large tailgate, which most small cars have today.',
     specs: [['Engine', '1.1', 'L inline 4'], ['Power', '25', 'kW (34 hp)'], ['Torque', '74', 'Nm'], ['Weight', '720', 'kg'], ['Drive', 'Front wheels']],
     paints: [
       { name: 'Jaune Tournesol', code: '308', color: '#e0a526', metalness: 0 },
@@ -935,8 +1047,22 @@ export const all: Car[] = [
     sources: ['https://en.wikipedia.org/wiki/Renault_4', 'https://www.auto-motor-und-sport.de/oldtimer/renault-4-gtl-dauerbrenner-unter-den-ultrakompakten/technische-daten/', 'https://auto-data.net/en/renault-4-1.1-34hp-10654', 'https://r4club.nl/files/media/kleurcodes.pdf'],
   },
   {
+    slug: 'subaru-brat', make: 'Subaru', model: 'BRAT', country: 'Japan', year: 1978, interior: true,
+    story: 'Two seats in the bed made the BRAT a car for the customs of the United States, so its import tax was much lower than for a truck. It had four-wheel drive, and the name stands in large letters behind the doors.',
+    specs: [['Engine', '1.6', 'L boxer four'], ['Power', '50', 'kW (67 hp)'], ['Torque', '110', 'Nm'], ['Wheelbase', '2,455', 'mm'], ['Drive', 'All wheels']],
+    paints: [
+      { name: 'Green', color: '#1f5f49', metalness: 0.25 },
+      { name: 'Red', color: '#9a1c17', metalness: 0 },
+      { name: 'White', color: '#e2e1da', metalness: 0 },
+      { name: 'Yellow', color: '#d3a51f', metalness: 0 },
+      { name: 'Dark Blue', color: '#1d3156', metalness: 0.2 },
+    ],
+    credit: { title: '1978 Subaru Brat', author: 'Kryox Shade', url: `${sketchfab}caf33ded9a4842cfa6df6b88236fc3eb` },
+    sources: ['https://en.wikipedia.org/wiki/Subaru_BRAT', 'https://www.carandclassic.com/us/buyer-guides/subaru-brat-models-and-specs', 'https://www.hotcars.com/detailed-look-back-at-the-subaru-brat/', 'https://www.slashgear.com/1914569/subaru-brat-seats-pickup-bed-reason/'],
+  },
+  {
     slug: 'citroen-gsa', make: 'Citroën', model: 'GSA Pallas', country: 'France', year: 1979, interior: true,
-    story: 'The GSA is the GS with a large tailgate and a new dashboard. Air cools its engine, and a suspension with gas and oil keeps the height of the car constant, which was unusual for a car of this size.',
+    story: 'It gave families the technology of the large Citroëns: gas and oil in the suspension keep the car level and very comfortable. The GS, the same car without the tailgate, was the European Car of the Year for 1971.',
     specs: [['Engine', '1.3', 'L flat 4'], ['Power', '48', 'kW (65 hp)'], ['Torque', '94', 'Nm'], ['Weight', '950', 'kg'], ['Drive', 'Front wheels']],
     paints: [
       { name: 'Blue', color: '#5b7da6', metalness: 0.2 },
@@ -951,7 +1077,7 @@ export const all: Car[] = [
   },
   {
     slug: 'aston-martin-bulldog', make: 'Aston Martin', model: 'Bulldog', country: 'United Kingdom', year: 1980, interior: false,
-    story: 'Aston Martin built only one, to have the fastest road car in the world. It reached 307 km/h in 1979, and 330 km/h in 2023, after a full restoration.',
+    story: 'Aston Martin built only one, to have the fastest road car in the world, but it did not reach 200 miles per hour in 1979. The same car did it in 2023, after a restoration: 330 km/h, 44 years later.',
     specs: [['Engine', '5.3', 'L V8, two turbos'], ['Power', '447', 'kW (608 PS)'], ['Torque', '678', 'Nm'], ['Weight', '1,727', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Silver', color: '#a6a9ab', metalness: 0.6 },
@@ -962,7 +1088,7 @@ export const all: Car[] = [
   },
   {
     slug: 'renault-5-turbo', make: 'Renault', model: '5 Turbo', country: 'France', year: 1980, interior: true,
-    story: 'Renault took out the rear seat of a small family car, and put a turbo engine there. Alpine built the cars in Dieppe, and each new one was blue or red.',
+    story: 'Renault took the rear seat out of a small family car, put a turbo engine there, and made a winner. In 1981 it won the Monte Carlo Rally, the first time that it started in the world championship.',
     specs: [['Engine', '1.4', 'L turbo straight four'], ['Power', '118', 'kW (160 hp)'], ['Torque', '221', 'Nm'], ['Weight', '970', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Olympic Blue', color: '#0d3f8f', metalness: 0.35 },
@@ -973,7 +1099,7 @@ export const all: Car[] = [
   },
   {
     slug: 'delorean-dmc-12', make: 'DeLorean', model: 'DMC-12', country: 'United Kingdom', year: 1981, interior: false,
-    story: 'The body is brushed stainless steel without any paint, and the doors open upward like wings. The factory near Belfast made about 9,000 cars in two years, and then the company had no more money.',
+    story: 'Most people know it as the time machine in the film Back to the Future. The real car was no success: after about 9,000 cars, with bodies of stainless steel without paint, the company had no more money.',
     specs: [['Engine', '2.8', 'L V6'], ['Power', '97', 'kW (130 hp)'], ['Torque', '207', 'Nm'], ['Weight', '1,233', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Stainless steel, no paint', color: '#9a9da0', metalness: 1 },
@@ -983,7 +1109,7 @@ export const all: Car[] = [
   },
   {
     slug: 'toyota-sprinter-trueno-ae86', make: 'Toyota', model: 'Sprinter Trueno', chassis: 'AE86', country: 'Japan', year: 1983, interior: true,
-    story: 'It kept the engine in the front and the drive at the back, while the other cars of this Corolla and Sprinter family changed to front-wheel drive. It became famous in the 1990s, when it was the car of the hero in a popular manga.',
+    story: 'It became famous in the 1990s as the car of the hero in the manga Initial D, and drift drivers love it. It kept the engine in the front and the drive at the back, when other Corollas changed to front-wheel drive.',
     specs: [['Engine', '1.6', 'L straight four'], ['Power', '96', 'kW (130 PS)'], ['Torque', '149', 'Nm'], ['Weight', '960', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'White and Black', code: '2N2', color: '#d6d6d2', metalness: 0 },
@@ -995,7 +1121,7 @@ export const all: Car[] = [
   },
   {
     slug: 'ferrari-testarossa', make: 'Ferrari', model: 'Testarossa', country: 'Italy', year: 1984, interior: true,
-    story: 'The name means “red head”, after the red covers on the engine. The long ribs on the doors go across the air intakes of the radiators, because some countries did not allow large open holes in the side of a car.',
+    story: 'For many people this car is the 1980s: it is in the series Miami Vice and in the video game Out Run. The long ribs on the doors go across the air intakes, because some countries did not allow large open holes.',
     specs: [['Engine', '4.9', 'L flat twelve'], ['Power', '287', 'kW (390 PS)'], ['Torque', '490', 'Nm'], ['Weight', '1,506', 'kg (dry)'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Rosso Corsa', code: 'FER 300/6', color: '#a50d0d', metalness: 0 },
@@ -1011,7 +1137,7 @@ export const all: Car[] = [
   },
   {
     slug: 'range-rover', make: 'Land Rover', model: 'Range Rover', country: 'United Kingdom', year: 1985, interior: true,
-    story: 'It came in 1970 with two side doors and drive to all four wheels at all times, for the road and for the field. A body with four doors came in 1981, but this one stayed in production until 1994, mainly for France.',
+    story: 'Before it, most off-road cars were simple tools for work, but the Range Rover was also comfortable on the road. One with two side doors, like this one, won the class for cars in the first Paris-Dakar Rally in 1979.',
     specs: [['Engine', '3.5', 'L V8'], ['Power', '93', 'kW (127 PS)'], ['Torque', '258', 'Nm'], ['Weight', '1,895', 'kg'], ['Drive', 'All wheels']],
     paints: [
       { name: 'Lincoln Green', color: '#1f3d25', metalness: 0 },
@@ -1024,7 +1150,7 @@ export const all: Car[] = [
   },
   {
     slug: 'bmw-m3-e30', make: 'BMW', model: 'M3', chassis: 'E30', country: 'Germany', year: 1986, interior: false,
-    story: 'BMW had to sell a road version before it could race the car in touring car championships. The square wheel arches make space for wider wheels.',
+    story: 'BMW made this M3 to win races, and it took the world, European and German touring car titles in 1987 alone. The rules asked for a road version, and the square wheel arches make space for wide wheels.',
     specs: [['Engine', '2.3', 'L straight four'], ['Power', '147', 'kW (200 PS)'], ['Torque', '240', 'Nm'], ['Weight', '1,165', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Henna Red', code: '052', color: '#a3130f', metalness: 0 },
@@ -1039,7 +1165,7 @@ export const all: Car[] = [
   },
   {
     slug: 'citroen-cx', make: 'Citroën', model: 'CX 25 Prestige Turbo 2', country: 'France', year: 1986, interior: true,
-    story: 'The Prestige is 25 cm longer than the normal CX, and the rear passengers get all of that space. The name CX comes from the French symbol for the drag coefficient, and the suspension uses gas and oil and keeps the car level.',
+    story: 'Presidents of France used the CX Prestige, this long version with 25 cm more space for the people in the back. Many fans call the CX the last real Citroën, because Peugeot took control of the company in 1976.',
     specs: [['Engine', '2.5', 'L turbo inline 4'], ['Power', '124', 'kW (168 hp)'], ['Torque', '294', 'Nm'], ['Weight', '1,490', 'kg'], ['Drive', 'Front wheels']],
     paints: [
       { name: 'Dark Red', color: '#5a1020', metalness: 0.3 },
@@ -1053,7 +1179,7 @@ export const all: Car[] = [
   },
   {
     slug: 'mazda-mx-5-miata-na', make: 'Mazda', model: 'MX-5', chassis: 'NA', country: 'Japan', year: 1989, interior: true,
-    story: 'Mazda took the idea of the small British sports cars of the postwar years and made it reliable. The world saw it first in Chicago, in February 1989.',
+    story: 'Small, simple open sports cars were almost gone when Mazda brought them back with this one. More than a million MX-5s were sold, and no other open sports car with two seats reached that number.',
     specs: [['Engine', '1.6', 'L straight four'], ['Power', '85', 'kW (115 PS)'], ['Torque', '135', 'Nm'], ['Weight', '955', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Classic Red', code: 'SU', color: '#b3100f', metalness: 0 },
@@ -1066,7 +1192,7 @@ export const all: Car[] = [
   },
   {
     slug: 'fiat-uno', make: 'Fiat', model: 'Uno Turbo i.e.', country: 'Italy', year: 1989, interior: true,
-    story: 'Giorgetto Giugiaro drew the Uno as a small car with a high roof and a lot of space, and it was the European Car of the Year for 1984. The Turbo of the second series reached 204 km/h with an engine of only 1.4 liters.',
+    story: 'Millions of European families had an Uno, one of the most popular small cars of the 1980s. The Turbo made this shopping car one of the fastest small cars of its time, with more than 200 km/h from only 1.4 liters.',
     specs: [['Engine', '1.4', 'L turbo inline 4'], ['Power', '87', 'kW (117 hp)'], ['Torque', '161', 'Nm'], ['Weight', '925', 'kg'], ['Drive', 'Front wheels']],
     paints: [
       { name: 'Red', color: '#a80f12', metalness: 0 },
@@ -1080,7 +1206,7 @@ export const all: Car[] = [
   },
   {
     slug: 'honda-nsx', make: 'Honda', model: 'NSX', chassis: 'NA1', country: 'Japan', year: 1990, interior: false,
-    story: 'The first production car with an all-aluminium body structure, which saved almost 200 kg. Ayrton Senna drove a test car at Suzuka and told Honda to make the chassis stiffer.',
+    story: 'It showed that a supercar can be easy to drive every day, and it was an example for the designer of the McLaren F1. It was the first production car with an all-aluminum body, which saved almost 200 kg.',
     specs: [['Engine', '3.0', 'L V6'], ['Power', '206', 'kW (280 PS)'], ['Torque', '294', 'Nm'], ['Weight', '1,350', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Formula Red', code: 'R77', color: '#b80f0c', metalness: 0 },
@@ -1092,7 +1218,7 @@ export const all: Car[] = [
   },
   {
     slug: 'lancia-delta-hf-integrale', make: 'Lancia', model: 'Delta HF Integrale Evoluzione', country: 'Italy', year: 1991, interior: true,
-    story: 'Lancia won the World Rally Championship for manufacturers six times in a row with the Delta, from 1987 to 1992. The Evoluzione has wider wheel arches and a wing that you can move on the roof.',
+    story: 'Lancia won the World Rally Championship for manufacturers six times in a row with the Delta, from 1987 to 1992. The Evoluzione has wider wheel arches and a wing on the roof with an angle that you can change.',
     specs: [['Engine', '2.0', 'L straight four, turbo'], ['Power', '154', 'kW (210 PS)'], ['Torque', '298', 'Nm'], ['Weight', '1,300', 'kg'], ['Drive', 'All wheels']],
     paints: [
       { name: 'Rosso Monza', color: '#a3130e', metalness: 0 },
@@ -1107,7 +1233,7 @@ export const all: Car[] = [
   },
   {
     slug: 'toyota-supra-a80', make: 'Toyota', model: 'Supra Turbo', chassis: 'A80', country: 'Japan', year: 1993, interior: true,
-    story: 'It is more than 100 kg lighter than the Supra before it, and it has the first six-speed manual gearbox in a Toyota. The high rear wing was an option.',
+    story: 'The film The Fast and the Furious from 2001 made this car a star: Paul Walker drives an orange one. Tuners love it, because its six-cylinder engine can take much more power than the factory gave it.',
     specs: [['Engine', '3.0', 'L twin-turbo six'], ['Power', '239', 'kW (320 hp)'], ['Torque', '427', 'Nm'], ['Weight', '1,565', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Renaissance Red', code: '3L2', color: '#a30d10', metalness: 0 },
@@ -1121,7 +1247,7 @@ export const all: Car[] = [
   },
   {
     slug: 'nissan-skyline-gt-r-r34', make: 'Nissan', model: 'Skyline GT-R', chassis: 'R34', country: 'Japan', year: 1999, interior: false,
-    story: 'The last GT-R to carry the Skyline name. It is 75 mm shorter than the R33 it replaced, and a 5.8-inch screen on the dashboard shows seven live readings, such as turbo pressure.',
+    story: 'Many people met this car in the video game Gran Turismo or in the film 2 Fast 2 Furious long before they saw a real one. It is the last GT-R with the name Skyline, and Nissan never sold it in the United States.',
     specs: [['Engine', '2.6', 'L twin-turbo six'], ['Power', '206', 'kW (280 PS)'], ['Torque', '392', 'Nm'], ['Weight', '1,540', 'kg'], ['Drive', 'All wheels']],
     paints: [
       { name: 'Bayside Blue', code: 'TV2', color: '#0a3fae', metalness: 0.55 },
@@ -1137,7 +1263,7 @@ export const all: Car[] = [
   },
   {
     slug: 'mazda-rx-7-fd', make: 'Mazda', model: 'RX-7 Type RS', chassis: 'FD', country: 'Japan', year: 1999, interior: false,
-    story: 'The engine has no pistons: two rotors turn, and two turbochargers start one after the other. This last version, with a larger opening in the nose, was sold only in Japan.',
+    story: 'It has no pistons: Mazda stayed with the rotary engine when other makers did not, and in 1991 a Mazda race car with such an engine won Le Mans. In the manga Initial D, a yellow RX-7 is one of the main cars.',
     specs: [['Engine', '1.3', 'L twin-turbo rotary'], ['Power', '206', 'kW (280 PS)'], ['Torque', '314', 'Nm'], ['Weight', '1,280', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Sunburst Yellow', code: 'HZ', color: '#dd9f00', metalness: 0 },

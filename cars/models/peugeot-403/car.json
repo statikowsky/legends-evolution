@@ -1,0 +1,73 @@
+{
+  "lengthMm": 4470,
+  "rotateYDeg": 0,
+  "materials": {
+    "Material": "paint",
+    "vITRE ": "glass"
+  },
+  "looks": {
+    "calandre": {
+      "color": "#dfe1e2",
+      "metalness": 1,
+      "roughness": 0.2
+    },
+    "calandre.001": {
+      "color": "#dfe1e2",
+      "metalness": 1,
+      "roughness": 0.2
+    },
+    "Material.001": {
+      "color": "#dfe1e2",
+      "metalness": 1,
+      "roughness": 0.2
+    },
+    "nOIR": {
+      "color": "#131314",
+      "metalness": 0,
+      "roughness": 0.65
+    },
+    "jante": {
+      "color": "#8e9295",
+      "metalness": 0.35,
+      "roughness": 0.45
+    },
+    "Beige": {
+      "color": "#a08a6c",
+      "metalness": 0,
+      "roughness": 0.7
+    },
+    "Bois": {
+      "color": "#3a2415",
+      "metalness": 0,
+      "roughness": 0.45
+    },
+    "Phareavt": {
+      "metalness": 0,
+      "roughness": 0.25
+    },
+    "Caboc-arr": {
+      "metalness": 0,
+      "roughness": 0.25
+    },
+    "cLIGNO": {
+      "metalness": 0,
+      "roughness": 0.25
+    },
+    "insigne": {
+      "metalness": 0,
+      "roughness": 0.35
+    },
+    "Compteur": {
+      "metalness": 0,
+      "roughness": 0.4
+    }
+  },
+  "reduceMm": {
+    "*": 0.5,
+    "paint": 0.35,
+    "nOIR": 3,
+    "calandre": 1,
+    "Beige": 2,
+    "Bois": 1.5
+  }
+}

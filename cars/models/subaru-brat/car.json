@@ -1,0 +1,39 @@
+{
+  "lengthMm": 4196,
+  "rotateYDeg": -90,
+  "materials": {
+    "Car_Paint": "paint"
+  },
+  "parts": {
+    "Plane.002_2-body": "grille",
+    "Cylinder.001_46-body": "grille",
+    "Cylinder.002_47-body": "grille"
+  },
+  "looks": {
+    "grille": {
+      "color": "#26282a",
+      "metalness": 0.4,
+      "roughness": 0.45
+    },
+    "lens": {
+      "color": "#eef2f4",
+      "metalness": 0,
+      "roughness": 0.12,
+      "opacity": 0.3
+    },
+    "Material.012": {
+      "color": "#a01412",
+      "metalness": 0,
+      "roughness": 0.2,
+      "opacity": 0.95
+    },
+    "Car_Windshield": {
+      "color": "#3a4144",
+      "metalness": 0,
+      "roughness": 0.05,
+      "opacity": 0.25
+    }
+  },
+  "join": true,
+  "lining": true
+}

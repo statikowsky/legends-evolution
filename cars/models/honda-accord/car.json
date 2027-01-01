@@ -1,0 +1,129 @@
+{
+  "lengthMm": 4125,
+  "rotateYDeg": 90,
+  "materials": {
+    "Carros": "paint",
+    "Vitres": "glass"
+  },
+  "looks": {
+    "Chrome": {
+      "color": "#dfe1e2",
+      "metalness": 1,
+      "roughness": 0.2
+    },
+    "Argent": {
+      "color": "#b2b5b8",
+      "metalness": 0.5,
+      "roughness": 0.38
+    },
+    "bronze": {
+      "color": "#3b2b20",
+      "metalness": 0.3,
+      "roughness": 0.45
+    },
+    "Noir": {
+      "color": "#131314",
+      "metalness": 0,
+      "roughness": 0.6
+    },
+    "Noir brillant": {
+      "color": "#0c0c0d",
+      "metalness": 0,
+      "roughness": 0.35
+    },
+    "gomme": {
+      "color": "#101011",
+      "metalness": 0,
+      "roughness": 0.78,
+      "plain": true
+    },
+    "Pneu": {
+      "color": "#101011",
+      "metalness": 0,
+      "roughness": 0.8,
+      "plain": true
+    },
+    "Cuir": {
+      "color": "#17171a",
+      "metalness": 0,
+      "roughness": 0.6
+    },
+    "Cuir si\u00e8ge": {
+      "color": "#4a1216",
+      "metalness": 0,
+      "roughness": 0.55
+    },
+    "Velours": {
+      "metalness": 0,
+      "roughness": 0.9
+    },
+    "Rouge": {
+      "color": "#a30d0a",
+      "metalness": 0,
+      "roughness": 0.3
+    },
+    "Toile": {
+      "color": "#bcbdba",
+      "metalness": 0,
+      "roughness": 0.9,
+      "plain": true
+    },
+    "Moket": {
+      "metalness": 0,
+      "roughness": 0.9
+    },
+    "Cligno": {
+      "color": "#d9620d",
+      "metalness": 0,
+      "roughness": 0.25,
+      "plain": true
+    },
+    "Cligno 2": {
+      "metalness": 0,
+      "roughness": 0.25
+    },
+    "Phare": {
+      "metalness": 0,
+      "roughness": 0.25
+    },
+    "Feu": {
+      "metalness": 0,
+      "roughness": 0.25
+    },
+    "plak": {
+      "color": "#dcdcd8",
+      "metalness": 0,
+      "roughness": 0.45,
+      "plain": true
+    },
+    "Plak jaune": {
+      "color": "#d8b61c",
+      "metalness": 0,
+      "roughness": 0.45,
+      "plain": true
+    },
+    "Compteur": {
+      "metalness": 0,
+      "roughness": 0.4
+    },
+    "Horloge": {
+      "metalness": 0,
+      "roughness": 0.4
+    },
+    "PoGo": {
+      "metalness": 0,
+      "roughness": 0.4
+    }
+  },
+  "lining": true,
+  "reduceMm": {
+    "*": 0.4,
+    "paint": 0.09,
+    "Noir": 1.4,
+    "Noir brillant": 0.6,
+    "gomme": 1.8,
+    "Cuir si\u00e8ge": 2,
+    "Rouge": 0.6,
+    "Blanc": 0.1
+  }
+}

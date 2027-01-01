@@ -72,6 +72,12 @@ What we changed: fewer triangles (from 555,000). The body is one thin sheet, so 
 
 What we changed: fewer triangles (from 1,364,000): the rubber and the chrome have new normals for this. Most of the body was inside out, and we turned it, because the page shows the paint from the outside only. The red roof is darker, because it looked pink in our light. We compressed the source file without loss, from 72 MB.
 
+### Peugeot 403 (1955)
+
+"Peugeot 403" by [boitaloran](https://sketchfab.com/3d-models/fc72672a08cd4c13b845c85545367213), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: fewer triangles (from 2.3 million). The outer faces of the doors, the hood and the trunk lid were turned to the outside. The pictures of the lamps, the badge and the dials are connected to their parts again. The lamps, the metal and the plastic parts have new material values.
+
 ### Renault Dauphine (1956)
 
 "Renault Dauphine" by [boitaloran](https://sketchfab.com/3d-models/2676f92953b647b29b490883b103a5eb), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -95,6 +101,12 @@ What we changed: the tires, the front seats and the wipers are our own shapes, b
 "1959 Ferrari 250GT California Spyder Competition" by [Kryox Shade](https://sketchfab.com/3d-models/0c930de8760a42b19c9f55ba3411c6dc), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 What we changed: the wire wheels, the tires, the seats, the tunnel, the door panels and the bowls of the headlamps are our own shapes, because the origin of the original parts was not clear. The steering wheel is a different model by the same artist: "Classic Steering Wheel" by [Kryox Shade](https://sketchfab.com/3d-models/ec505b832bfa4061b6f9e86c0560f474), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We removed the racing number 16. The paint has new normals, because the original shows each small triangle in our light. Fewer triangles (from 2,105,000).
+
+### Chevrolet El Camino (1959)
+
+"1959 Chevrolet El Camino" by [Kryox Shade](https://sketchfab.com/3d-models/69bf1b25b0474838af6e8000f28a90e1), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the wheels, the tires, the headlamps, the door handles and the wipers are our own shapes, because the origin of the original parts was not clear. The original has large modern chrome wheels. We use steel wheels with hub caps and white walls, as in 1959. There is no name on the fender, no exhaust and no number plate. The seats are gray, so that they agree with each paint. Fewer triangles (from 1,872,000).
 
 ### Chevrolet Impala Sport Sedan (1960)
 
@@ -240,6 +252,24 @@ What we changed: the model has an open door and an open hood. We closed them and
 
 What we changed: fewer triangles (from 8.2 million). The wheels, the lamps and the metal parts have new material values, because some of them looked black in our room.
 
+### Ford Mustang Boss 429 (1969)
+
+"1969 Ford Mustang Boss 429" by [Kryox Shade](https://sketchfab.com/3d-models/d5f65553eec0435aa25a1f649c1dde8b), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the tires, the wheel caps, the seats, the steering wheel, the mirrors, the wipers and the bowls of the headlamps are our own shapes, because the origin of the original parts was not clear. The stripes with the name are not there; the real car of 1969 had only a small name on the fender. The rear lamps are a darker red. Fewer triangles (from 2,106,000).
+
+### Chevrolet Camaro COPO 427 (1969)
+
+"1969 Copo Camaro Chevy" by [Kryox Shade](https://sketchfab.com/3d-models/523cd491be494b76a665029c20000336), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the seats, the steering wheel, the wipers and the headlamps are our own shapes, because the origin of the original parts was not clear or the part was not there. The tires are also ours: the original tires have a very fine profile with 309,000 triangles and the name of a tire brand. There are no number plates and no names on the body. The rear lamps are a darker red. Fewer triangles (from 1,426,000).
+
+### Chevrolet Corvette Stingray (1969)
+
+"Chevrolet Corvette C3 Stingray" by [Kryox Shade](https://sketchfab.com/3d-models/98ebe847ca9541ad894fbb9c3988dfd9), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the seats, the steering wheel and the dashboard are our own simple shapes, because the origin of the original parts was not clear. The original has black wheels and tires for rough ground. We use silver steel wheels with five slots, which agree better with the car of 1969. The grille is dark gray and not in the body color, and the rear lamps are a darker red. Fewer triangles (from 1,573,000).
+
 ### Lancia Stratos Zero (1970)
 
 "Lancia Stratos Zero HF" by [Blue3D](https://sketchfab.com/3d-models/d5bdf66e08a747a29756421ae69c1830), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -275,6 +305,12 @@ What we changed: the number plates are black and empty, because the original had
 "1970 Alfa Romeo Montreal" by [Kryox Shade](https://sketchfab.com/3d-models/67e6533a622f48afaf60752752e147de), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 What we changed: the tires are our own shapes, because the origin of the original tires was not clear. The windows are dark, because we removed the seats and the steering wheel for the same reason. The chrome does not have the gold tone of the original. Fewer triangles (from 1,777,000).
+
+### Renault 12 Gordini (1970)
+
+"Renault 12" by [boitaloran](https://sketchfab.com/3d-models/f8c26a68a3dd45b492d6d9a33cda6fcd), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: fewer triangles (from 1.7 million). The outer faces of the doors and the trunk lid were turned to the outside. There is a dark wall behind the open grille, so you do not see the floor through it. The lamps, the metal and the plastic parts have new material values.
 
 ### Fiat 127 (1971)
 
@@ -318,6 +354,12 @@ What we changed: we removed the shadow plane. The colors in the lamps are bright
 
 What we changed: the tires, the wheel bolts, the mirrors and the wiper are our own shapes, because the origin of the original parts was not clear. The windows are dark, because we removed the seats and the steering wheel for the same reason. The front wheels are straight; in the original they are turned. We removed the letters on the wheels. The colors of the lamps and of the black parts are corrected to agree with the original page. Fewer triangles (from 1,629,000).
 
+### Renault 6 TL (1973)
+
+"Renault 6 TL" by [boitaloran](https://sketchfab.com/3d-models/f1767c81b7d34c629decae678ac4487d), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: fewer triangles (from 2.5 million). There is a dark wall behind the open grille, so you do not see the floor through it. The lamps, the metal and the plastic parts have new material values.
+
 ### Porsche 911 Turbo (1975)
 
 "Porsche 911 (930) Turbo 1975" by [Lexyc16](https://sketchfab.com/3d-models/de1ffd344c41481892511f7fd332c136), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -348,6 +390,12 @@ What we changed: fewer triangles (from 2.4 million). Some body parts were inside
 
 What we changed: fewer triangles (from 2.9 million). The number plates are black panels without letters, the seats are brown instead of light blue, and the chrome and the black parts have new material values.
 
+### Honda Accord Hatchback (1976)
+
+"Honda  Accord Hatchback 1978" by [boitaloran](https://sketchfab.com/3d-models/bb853259a542400eb3e6eaed0a4557a1), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: fewer triangles (from 3.6 million). The number plates are blank. The tires have no brand name. The front turn signals and the roof lining have plain colors instead of pictures. The lamps, the metal and the plastic parts have new material values.
+
 ### Matra-Simca Rancho (1977)
 
 "Rancho Matra" by [boitaloran](https://sketchfab.com/3d-models/cf17a8882a184bb9922144baaf4f811e), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -365,6 +413,12 @@ What we changed: fewer triangles (from 914,000). The covers of the headlights we
 "Renault 4 GTL" by [boitaloran](https://sketchfab.com/3d-models/ad9eb4be145d45889bb6e79c51336c70), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 What we changed: fewer triangles (from 2.9 million). The bumpers and the plastic parts are gray, as on the real GTL; they are chrome and red in the original. The number plates are removed, the front turn signals have a plain color instead of a photo, and the lamps and the metal parts have new material values.
+
+### Subaru BRAT (1978)
+
+"1978 Subaru Brat" by [Kryox Shade](https://sketchfab.com/3d-models/caf33ded9a4842cfa6df6b88236fc3eb), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the wheels, the tires, the headlamps, the front seats, the steering wheel and the wipers are our own shapes, because the origin of the original parts was not clear. We also removed the two long antennas, the winch and the number plates, because they are not parts of the factory car. The grille is dark and not in the body color. The red part of the rear lamps is darker. Fewer triangles (from 2,400,000).
 
 ### Citroën GSA Pallas (1979)
 

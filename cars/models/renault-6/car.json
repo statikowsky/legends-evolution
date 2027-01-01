@@ -1,0 +1,107 @@
+{
+  "lengthMm": 3860,
+  "rotateYDeg": 90,
+  "materials": {
+    "carosserie": "paint",
+    "Vitres": "glass"
+  },
+  "looks": {
+    "Chrome": {
+      "color": "#dfe1e2",
+      "metalness": 1,
+      "roughness": 0.2
+    },
+    "Chrome.001": {
+      "color": "#dfe1e2",
+      "metalness": 1,
+      "roughness": 0.2
+    },
+    "Chrome.002": {
+      "color": "#9a9da0",
+      "metalness": 0.8,
+      "roughness": 0.3
+    },
+    "Alu": {
+      "color": "#a9adb1",
+      "metalness": 0.4,
+      "roughness": 0.45
+    },
+    "Noir": {
+      "color": "#131314",
+      "metalness": 0,
+      "roughness": 0.6
+    },
+    "nOIR": {
+      "color": "#131314",
+      "metalness": 0,
+      "roughness": 0.6
+    },
+    "plastic": {
+      "color": "#161617",
+      "metalness": 0,
+      "roughness": 0.65
+    },
+    "Material.001": {
+      "color": "#161617",
+      "metalness": 0,
+      "roughness": 0.5
+    },
+    "Caout.001": {
+      "color": "#131314",
+      "metalness": 0,
+      "roughness": 0.7
+    },
+    "Pneu": {
+      "color": "#101011",
+      "metalness": 0,
+      "roughness": 0.78
+    },
+    "Cuir.001": {
+      "color": "#654a14",
+      "metalness": 0,
+      "roughness": 0.55
+    },
+    "Plage": {
+      "color": "#2c3f5e",
+      "metalness": 0,
+      "roughness": 0.8
+    },
+    "Moket": {
+      "metalness": 0,
+      "roughness": 0.9
+    },
+    "Jaune": {
+      "color": "#d8b61c",
+      "metalness": 0,
+      "roughness": 0.45
+    },
+    "Blanc": {
+      "color": "#dcdcd8",
+      "metalness": 0,
+      "roughness": 0.5
+    },
+    "ph-avt": {
+      "metalness": 0,
+      "roughness": 0.25
+    },
+    "Cligno-avt": {
+      "metalness": 0,
+      "roughness": 0.25
+    },
+    "Feu-Arr": {
+      "metalness": 0,
+      "roughness": 0.25
+    }
+  },
+  "lining": true,
+  "reduceMm": {
+    "*": 0.5,
+    "paint": 0.15,
+    "Noir": 1.2,
+    "plastic": 1,
+    "Pneu": 1.2,
+    "Caout.001": 1.2,
+    "Cuir.001": 0.4,
+    "Chrome": 0.4
+  }
+}

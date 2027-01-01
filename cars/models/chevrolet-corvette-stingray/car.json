@@ -1,0 +1,46 @@
+{
+  "lengthMm": 4635,
+  "rotateYDeg": -90,
+  "materials": {
+    "CW-Paint-shiny_0": "paint"
+  },
+  "split": [
+    {
+      "from": "CW-Paint-shiny_0",
+      "to": "grille",
+      "box": [
+        [
+          -0.6,
+          0.372,
+          1.98
+        ],
+        [
+          0.6,
+          0.5,
+          2.17
+        ]
+      ]
+    }
+  ],
+  "looks": {
+    "grille": {
+      "color": "#3c3f42",
+      "metalness": 0.8,
+      "roughness": 0.35
+    },
+    "Material.002": {
+      "color": "#a01412",
+      "metalness": 0,
+      "roughness": 0.2,
+      "opacity": 0.95
+    },
+    "ekRealistic_Glass_PLANE": {
+      "color": "#3a4144",
+      "metalness": 0,
+      "roughness": 0.05,
+      "opacity": 0.25
+    }
+  },
+  "join": true,
+  "lining": true
+}

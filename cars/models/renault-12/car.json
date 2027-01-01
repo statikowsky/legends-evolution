@@ -1,0 +1,69 @@
+{
+  "lengthMm": 4330,
+  "rotateYDeg": 0,
+  "materials": {
+    "Material": "paint",
+    "Vitre": "glass"
+  },
+  "looks": {
+    "Chrome": {
+      "color": "#dfe1e2",
+      "metalness": 1,
+      "roughness": 0.2
+    },
+    "Alu": {
+      "color": "#9fa3a6",
+      "metalness": 0.4,
+      "roughness": 0.45
+    },
+    "Pneu": {
+      "color": "#131314",
+      "metalness": 0,
+      "roughness": 0.7
+    },
+    "Material.001": {
+      "color": "#161617",
+      "metalness": 0,
+      "roughness": 0.6
+    },
+    "Moquette": {
+      "color": "#19191a",
+      "metalness": 0,
+      "roughness": 0.9
+    },
+    "Blanc": {
+      "color": "#e4e3de",
+      "metalness": 0,
+      "roughness": 0.3
+    },
+    "Phare avt": {
+      "metalness": 0,
+      "roughness": 0.25
+    },
+    "cLIGNO AVT": {
+      "metalness": 0,
+      "roughness": 0.25
+    },
+    "Feu arr": {
+      "metalness": 0,
+      "roughness": 0.25
+    },
+    "compteur": {
+      "metalness": 0,
+      "roughness": 0.4
+    },
+    "Horloge": {
+      "metalness": 0,
+      "roughness": 0.4
+    }
+  },
+  "lining": true,
+  "reduceMm": {
+    "*": 0.5,
+    "paint": 0.15,
+    "Blanc": 0.2,
+    "Pneu": 1,
+    "Material.001": 1.5,
+    "Chrome": 0.2
+  }
+}
