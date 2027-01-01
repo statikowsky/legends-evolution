@@ -19,6 +19,7 @@ export const scales: Record<string, number> = {
   'ford-mustang-boss-429': 1.035,
   'ford-mustang-fastback': 1.014,
   'hudson-hornet': 1.148,
+  'land-rover-series-iii': 1.22,
   'plymouth-barracuda': 1.065,
   'porsche-935': 1.048,
   'renault-estafette': 1.2,

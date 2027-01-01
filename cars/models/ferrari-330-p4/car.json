@@ -1,0 +1,596 @@
+{
+  "lengthMm": 4185,
+  "rotateYDeg": 161.4,
+  "remove": [
+    "lisenceplate_ATLAS_0",
+    "polySurface963_TEXTURE_0"
+  ],
+  "parts": {
+    "polySurface961_BAKE_0": "tire",
+    "polySurface514_BAKE_0": "tire",
+    "polySurface516_BAKE_0": "tire",
+    "polySurface517_BAKE_0": "tire",
+    "polySurface518_BAKE_0": "tire",
+    "polySurface1004_TEXTURE_0": "well",
+    "polySurface1005_TEXTURE_0": "well",
+    "polySurface1006_TEXTURE_0": "well",
+    "polySurface1007_TEXTURE_0": "well"
+  },
+  "split": [
+    {
+      "from": "TEXTURE",
+      "to": "podzone",
+      "uv": [
+        0.1738,
+        0.0215,
+        0.3887,
+        0.2559
+      ]
+    },
+    {
+      "from": "TEXTURE",
+      "to": "podzone",
+      "uv": [
+        0.6211,
+        0.0215,
+        0.8477,
+        0.2559
+      ]
+    },
+    {
+      "from": "podzone",
+      "to": "pod",
+      "color": "#3e3e3a",
+      "near": 40
+    },
+    {
+      "from": "podzone",
+      "to": "paint",
+      "uv": [
+        -9,
+        -9,
+        9,
+        9
+      ]
+    },
+    {
+      "from": "TEXTURE",
+      "to": "frame",
+      "uv": [
+        0.4258,
+        0.3984,
+        0.5781,
+        0.6074
+      ]
+    },
+    {
+      "from": "TEXTURE",
+      "to": "framezone",
+      "uv": [
+        0.2773,
+        0.7227,
+        0.4004,
+        0.7676
+      ]
+    },
+    {
+      "from": "TEXTURE",
+      "to": "framezone",
+      "uv": [
+        0.5215,
+        0.7207,
+        0.6328,
+        0.7637
+      ]
+    },
+    {
+      "from": "TEXTURE",
+      "to": "framezone",
+      "uv": [
+        0.3223,
+        0.5469,
+        0.4219,
+        0.6777
+      ]
+    },
+    {
+      "from": "TEXTURE",
+      "to": "framezone",
+      "uv": [
+        0.5879,
+        0.5547,
+        0.6777,
+        0.6816
+      ]
+    },
+    {
+      "from": "TEXTURE",
+      "to": "framezone",
+      "uv": [
+        0.418,
+        0.5664,
+        0.4639,
+        0.6367
+      ]
+    },
+    {
+      "from": "framezone",
+      "to": "frame",
+      "color": "#ececec",
+      "near": 50
+    },
+    {
+      "from": "framezone",
+      "to": "paint",
+      "uv": [
+        -9,
+        -9,
+        9,
+        9
+      ]
+    },
+    {
+      "from": "TEXTURE",
+      "to": "paint",
+      "uv": [
+        0.4375,
+        0.084,
+        0.5762,
+        0.2207
+      ]
+    },
+    {
+      "from": "TEXTURE",
+      "to": "paint",
+      "uv": [
+        0.2168,
+        0.5098,
+        0.332,
+        0.6406
+      ]
+    },
+    {
+      "from": "TEXTURE",
+      "to": "paint",
+      "uv": [
+        0.6738,
+        0.5195,
+        0.7812,
+        0.6445
+      ]
+    },
+    {
+      "from": "TEXTURE",
+      "to": "paint",
+      "uv": [
+        0.1758,
+        0.3369,
+        0.2559,
+        0.4443
+      ]
+    },
+    {
+      "from": "TEXTURE",
+      "to": "paint",
+      "uv": [
+        0.7324,
+        0.3369,
+        0.8105,
+        0.4443
+      ]
+    },
+    {
+      "from": "TEXTURE",
+      "to": "paint",
+      "uv": [
+        0.043,
+        0.334,
+        0.1035,
+        0.3945
+      ]
+    },
+    {
+      "from": "TEXTURE",
+      "to": "paint",
+      "uv": [
+        0.8828,
+        0.3184,
+        0.9512,
+        0.3848
+      ]
+    },
+    {
+      "from": "TEXTURE",
+      "to": "paint",
+      "uv": [
+        0.5938,
+        0.8887,
+        0.6738,
+        0.9434
+      ]
+    },
+    {
+      "from": "TEXTURE",
+      "to": "paint",
+      "uv": [
+        0.4199,
+        0.8057,
+        0.5527,
+        0.8457
+      ]
+    },
+    {
+      "from": "TEXTURE",
+      "to": "paint",
+      "uv": [
+        0.3955,
+        0.8691,
+        0.5898,
+        0.9668
+      ]
+    },
+    {
+      "from": "TEXTURE",
+      "to": "paint",
+      "uv": [
+        0.0273,
+        0.75,
+        0.1387,
+        0.8633
+      ]
+    },
+    {
+      "from": "TEXTURE",
+      "to": "holezone",
+      "uv": [
+        0.0,
+        0.415,
+        0.0938,
+        0.6689
+      ]
+    },
+    {
+      "from": "TEXTURE",
+      "to": "holezone",
+      "uv": [
+        0.9082,
+        0.4297,
+        1.0,
+        0.6465
+      ]
+    },
+    {
+      "from": "TEXTURE",
+      "to": "holezone",
+      "uv": [
+        0.8359,
+        0.5664,
+        0.8848,
+        0.625
+      ]
+    },
+    {
+      "from": "TEXTURE",
+      "to": "holezone",
+      "uv": [
+        0.0977,
+        0.6367,
+        0.1289,
+        0.7207
+      ]
+    },
+    {
+      "from": "TEXTURE",
+      "to": "holezone",
+      "uv": [
+        0.877,
+        0.6328,
+        0.9102,
+        0.7207
+      ]
+    },
+    {
+      "from": "holezone",
+      "to": "hole",
+      "color": "#64140a",
+      "near": 100
+    },
+    {
+      "from": "holezone",
+      "to": "hole",
+      "box": [
+        [
+          -1,
+          0.1,
+          0.35
+        ],
+        [
+          1,
+          0.288,
+          1.0
+        ]
+      ]
+    },
+    {
+      "from": "holezone",
+      "to": "hole",
+      "box": [
+        [
+          -1,
+          0.1,
+          -1.0
+        ],
+        [
+          1,
+          0.288,
+          -0.2
+        ]
+      ]
+    },
+    {
+      "from": "holezone",
+      "to": "paint",
+      "uv": [
+        -9,
+        -9,
+        9,
+        9
+      ]
+    },
+    {
+      "from": "TEXTURE",
+      "to": "hole",
+      "color": "#0c0a0a",
+      "near": 45
+    },
+    {
+      "from": "TEXTURE",
+      "to": "paint",
+      "uv": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "lines": true
+    },
+    {
+      "from": "TEXTURE",
+      "to": "paint",
+      "uv": [
+        -9,
+        -9,
+        9,
+        9
+      ]
+    },
+    {
+      "from": "ATLAS",
+      "to": "paint",
+      "color": "#ff2a04",
+      "near": 40
+    },
+    {
+      "from": "ATLAS",
+      "to": "paint",
+      "color": "#a01808",
+      "near": 40
+    },
+    {
+      "from": "ATLAS",
+      "to": "gold",
+      "color": "#ad8a63",
+      "near": 32
+    },
+    {
+      "from": "ATLAS",
+      "to": "amber",
+      "color": "#f79a10",
+      "near": 40
+    },
+    {
+      "from": "ATLAS",
+      "to": "red",
+      "color": "#d84010",
+      "near": 30
+    },
+    {
+      "from": "ATLAS",
+      "to": "alloy",
+      "color": "#ececec",
+      "near": 60
+    },
+    {
+      "from": "alloy",
+      "to": "badge",
+      "box": [
+        [
+          -0.05,
+          0.3,
+          1.45
+        ],
+        [
+          0.05,
+          0.7,
+          1.98
+        ]
+      ]
+    },
+    {
+      "from": "ATLAS",
+      "to": "gray",
+      "color": "#8c8c8c",
+      "near": 40
+    },
+    {
+      "from": "tire",
+      "to": "rubber",
+      "uv": [
+        -9,
+        -2,
+        9,
+        -1.949
+      ]
+    },
+    {
+      "from": "tire",
+      "to": "rubber",
+      "uv": [
+        -9,
+        -1,
+        9,
+        -0.949
+      ]
+    },
+    {
+      "from": "tire",
+      "to": "rubber",
+      "uv": [
+        -9,
+        0,
+        9,
+        0.051
+      ]
+    },
+    {
+      "from": "tire",
+      "to": "rubber",
+      "uv": [
+        -9,
+        1,
+        9,
+        1.051
+      ]
+    },
+    {
+      "from": "tire",
+      "to": "rubber",
+      "uv": [
+        -9,
+        2,
+        9,
+        2.051
+      ]
+    },
+    {
+      "from": "tire",
+      "to": "gold",
+      "color": "#ad8a63",
+      "near": 40
+    }
+  ],
+  "materials": {
+    "BAKE": "glass"
+  },
+  "looks": {
+    "rubber": {
+      "plain": true,
+      "color": "#121212",
+      "metalness": 0,
+      "roughness": 0.8
+    },
+    "BlackAreas": {
+      "color": "#040404",
+      "metalness": 1,
+      "roughness": 1
+    },
+    "well": {
+      "plain": true,
+      "color": "#060606",
+      "metalness": 0,
+      "roughness": 0.95
+    },
+    "hole": {
+      "plain": true,
+      "color": "#050505",
+      "metalness": 0,
+      "roughness": 0.95
+    },
+    "badge": {
+      "plain": true,
+      "color": "#dcae1c",
+      "metalness": 0,
+      "roughness": 0.4
+    },
+    "BAKE": {
+      "plain": true,
+      "color": "#0b0d0f",
+      "metalness": 0,
+      "roughness": 0.05
+    },
+    "tire": {
+      "plain": true,
+      "color": "#121212",
+      "metalness": 0,
+      "roughness": 0.8
+    },
+    "gold": {
+      "plain": true,
+      "color": "#a8814a",
+      "metalness": 0.7,
+      "roughness": 0.4
+    },
+    "ATLAS": {
+      "plain": true,
+      "color": "#121213",
+      "metalness": 0,
+      "roughness": 0.55
+    },
+    "alloy": {
+      "plain": true,
+      "color": "#c6c9cb",
+      "metalness": 1,
+      "roughness": 0.25
+    },
+    "gray": {
+      "plain": true,
+      "color": "#8b8d8f",
+      "metalness": 0.8,
+      "roughness": 0.4
+    },
+    "amber": {
+      "plain": true,
+      "color": "#d87a12",
+      "metalness": 0,
+      "roughness": 0.3
+    },
+    "red": {
+      "plain": true,
+      "color": "#a31a10",
+      "metalness": 0,
+      "roughness": 0.3
+    },
+    "pod": {
+      "plain": true,
+      "color": "#6d7073",
+      "metalness": 0.6,
+      "roughness": 0.5
+    },
+    "frame": {
+      "plain": true,
+      "color": "#d5d5d2",
+      "metalness": 0,
+      "roughness": 0.35
+    },
+    "paint-lines": {
+      "opacity": 0.75
+    },
+    "TRANSPARENCY": {
+      "color": "#e9eef0",
+      "metalness": 0,
+      "roughness": 0.05,
+      "opacity": 0.16
+    }
+  },
+  "lining": {
+    "color": "#050505",
+    "reduceMm": 2
+  },
+  "reduceMm": {
+    "TRANSPARENCY": 0.4,
+    "alloy": 0.3,
+    "gold": 0.3,
+    "pod": 0.3,
+    "tire": 0.3
+  }
+}

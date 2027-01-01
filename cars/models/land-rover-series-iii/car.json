@@ -1,0 +1,174 @@
+{
+  "lengthMm": 4668,
+  "rotateYDeg": 0,
+  "remove": [
+    "Object_154",
+    "Object_161",
+    "Object_163",
+    "Object_165",
+    "Object_167"
+  ],
+  "parts": {
+    "Object_184": "plate-front",
+    "Object_171": "grille",
+    "Object_173": "grille",
+    "Object_59": "seat",
+    "Object_52": "seat",
+    "Object_177": "bezel",
+    "Object_148": "side-lens",
+    "Object_64": "side-lens",
+    "Object_66": "side-lens",
+    "Object_103": "wheel",
+    "Object_89": "wheel",
+    "Object_102": "tire",
+    "Object_88": "tire",
+    "Object_112": "trim"
+  },
+  "materials": {
+    "Car_Paint_Bottom": "paint",
+    "Car_Paint_Bottom2": "paint",
+    "Window": "glass"
+  },
+  "looks": {
+    "Bottomofthebottom": {
+      "color": "#1a1917",
+      "metalness": 0,
+      "roughness": 0.9
+    },
+    "Black_Paint": {
+      "color": "#141415",
+      "metalness": 0,
+      "roughness": 0.6
+    },
+    "Black_Paint_2": {
+      "color": "#1a1a1b",
+      "metalness": 0,
+      "roughness": 0.7
+    },
+    "Black_Paint_3": {
+      "color": "#0f0f10",
+      "metalness": 0,
+      "roughness": 0.35
+    },
+    "Rubber": {
+      "color": "#131313",
+      "metalness": 0,
+      "roughness": 0.8
+    },
+    "tire": {
+      "color": "#121212",
+      "metalness": 0,
+      "roughness": 0.85
+    },
+    "seat": {
+      "color": "#1c1b1a",
+      "metalness": 0,
+      "roughness": 0.55
+    },
+    "Glasses": {
+      "color": "#a9adaf",
+      "metalness": 1,
+      "roughness": 0.35
+    },
+    "bezel": {
+      "color": "#a9adaf",
+      "metalness": 0.6,
+      "roughness": 0.4
+    },
+    "Bolts": {
+      "color": "#5b5d60",
+      "metalness": 0.8,
+      "roughness": 0.5
+    },
+    "Stainless": {
+      "color": "#b3b6b8",
+      "metalness": 0.9,
+      "roughness": 0.42
+    },
+    "Rivets": {
+      "color": "#8f9294",
+      "metalness": 0.8,
+      "roughness": 0.5
+    },
+    "grille": {
+      "color": "#a5a8a8",
+      "metalness": 0.2,
+      "roughness": 0.45
+    },
+    "Grill": {
+      "color": "#0c0c0d",
+      "metalness": 0,
+      "roughness": 0.9
+    },
+    "Roof": {
+      "color": "#cfc8b8",
+      "metalness": 0,
+      "roughness": 0.35
+    },
+    "Roofs_Roof": {
+      "color": "#cfc8b8",
+      "metalness": 0,
+      "roughness": 0.35
+    },
+    "wheel": {
+      "color": "#cfc8b8",
+      "metalness": 0,
+      "roughness": 0.4
+    },
+    "Numberplate": {
+      "color": "#c59a1c",
+      "metalness": 0,
+      "roughness": 0.5
+    },
+    "plate-front": {
+      "color": "#d9d9d4",
+      "metalness": 0,
+      "roughness": 0.5
+    },
+    "side-lens": {
+      "color": "#c6cacc",
+      "metalness": 0,
+      "roughness": 0.2
+    },
+    "Blinkers": {
+      "color": "#b95a12",
+      "metalness": 0,
+      "roughness": 0.3
+    },
+    "Rear_Light": {
+      "color": "#9d120c",
+      "metalness": 0,
+      "roughness": 0.3
+    },
+    "Window": {
+      "color": "#2a3135",
+      "metalness": 0,
+      "roughness": 0.05,
+      "opacity": 0.2
+    },
+    "trim": {
+      "color": "#9fa3a5",
+      "metalness": 0.5,
+      "roughness": 0.65
+    }
+  },
+  "lining": true,
+  "own": [
+    {
+      "part": "headlamp",
+      "at": [
+        0.5125,
+        0.828,
+        2.181
+      ],
+      "r": 0.084,
+      "tilt": 0,
+      "depth": 0.019,
+      "ring": 0.005,
+      "bulb": 0.011,
+      "dome": 0.022,
+      "both": true
+    }
+  ],
+  "previewScale": 1.22
+}

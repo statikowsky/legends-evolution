@@ -312,6 +312,12 @@ What we changed: the wheels, the tires, the mirrors and the wipers are our own s
 
 What we changed: fewer triangles (from 3.2 million). The number plates are blank. A sticker of an oil company, a tax disc and the small protectors at the door edges are removed. The seat cloth and the floor have plain colors instead of pictures. The lamps, the metal and the plastic parts have new material values.
 
+### Ferrari 330 P4 (1967)
+
+"Ferrari 330 P4" by [soltastic](https://sketchfab.com/3d-models/0c42a3e729114e71861d124ddfb270df), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the start number 26, the white circles, the badges, the texts on the tail, the number plate and the name on the tires are not there. The paint, the gold wheels, the metal and the lamps have new materials. The vents and the wheel wells are black. The windows are dark, because the model has no interior.
+
 ### Ford GT40 Mk I (1968)
 
 "Ford GT40" by [PapaX007](https://sketchfab.com/3d-models/58ceb34b4b3f466cbee2acc0c1779497), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -413,6 +419,12 @@ What we changed: the original is only black, and here the paint can change. The 
 "Fiat 127" by [boitaloran](https://sketchfab.com/3d-models/5aa6f7a81c6249018b4fe3bc7e01822a), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 What we changed: fewer triangles (from 2.7 million). The number plates are blank. The front turn signals have a plain orange color and the roof lining has a plain gray color instead of pictures. The lamps, the metal and the plastic parts have new material values.
+
+### Land Rover Series III (109 Station Wagon) (1971)
+
+"Land Rover Defender Series III "Brand New"" by [Tapoapo](https://sketchfab.com/3d-models/86a37531f3b2492da2fbd57da9dbe85a), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the headlamps are our own shapes, because the original has closed gray domes there. The empty holder for a second spare wheel on the hood is not there. The spaces in the grille are black, and not blue-gray. The front number plate is white and not yellow. The metal is less blue, and the tires and seats are dark gray. The roof and the wheels are always Limestone.
 
 ### Triumph Spitfire Mk IV (1972)
 

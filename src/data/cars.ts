@@ -797,6 +797,16 @@ export const all: Car[] = [
     sources: ['https://en.wikipedia.org/wiki/Shelby_Mustang', 'https://en.wikipedia.org/wiki/Eleanor_(automobile)', 'https://nvsaac.com/Details/67_shelby_info.htm', 'https://news.classicindustries.com/shelby-mustang-paint-colors'],
   },
   {
+    slug: 'ferrari-330-p4', make: 'Ferrari', model: '330 P4', country: 'Italy', year: 1967, interior: false,
+    story: 'At Daytona in 1967, two of these cars and a sister model crossed the line side by side in the first three places: the answer to Ford and Le Mans. Each clear cover in the low nose has two headlamps behind it.',
+    specs: [['Engine', '4.0', 'L V12'], ['Power', '331', 'kW (450 PS)'], ['Length', '4,185', 'mm'], ['Weight', '792', 'kg'], ['Drive', 'Rear wheels']],
+    paints: [
+      { name: 'Rosso Corsa', color: '#a3140f', metalness: 0 },
+    ],
+    credit: { title: 'Ferrari 330 P4', author: 'soltastic', url: `${sketchfab}0c42a3e729114e71861d124ddfb270df` },
+    sources: ['https://en.wikipedia.org/wiki/Ferrari_P', 'https://supercarnostalgia.com/blog/review-ferrari-330-p4-and-330-p3/4-1967-world-sportscar-championship', 'https://supercarnostalgia.com/blog/ferrari-330-p4-and-330-p3/4'],
+  },
+  {
     slug: 'ford-gt40', make: 'Ford', model: 'GT40', chassis: 'Mk I', country: 'United States', year: 1968, interior: false,
     story: 'Ford built it to beat Ferrari at Le Mans, and it won there four times in a row from 1966 to 1969. The 40 in the name is the height of the car in inches, which is only about one meter.',
     specs: [['Engine', '4.9', 'L V8'], ['Power', '317', 'kW (425 hp)'], ['Torque', '536', 'Nm'], ['Weight', '1,075', 'kg'], ['Drive', 'Rear wheels']],
@@ -1052,6 +1062,21 @@ export const all: Car[] = [
     ],
     credit: { title: 'Fiat 127', author: 'boitaloran', url: `${sketchfab}5aa6f7a81c6249018b4fe3bc7e01822a` },
     sources: ['https://en.wikipedia.org/wiki/Fiat_127'],
+  },
+  {
+    slug: 'land-rover-series-iii', make: 'Land Rover', model: 'Series III', chassis: '109 Station Wagon', country: 'United Kingdom', year: 1971, interior: true,
+    story: 'Farmers and armies used these simple cars around the world, and in 1976 the one millionth Land Rover left the factory. The body is aluminum, because steel was rare after the war, and the grille of the Series III is plastic.',
+    specs: [['Engine', '2.3', 'L straight four'], ['Power', '54', 'kW (73 hp)'], ['Length', '4,445', 'mm'], ['Wheelbase', '2,769', 'mm'], ['Drive', 'Four wheels']],
+    paints: [
+      { name: 'Pastel Green', code: 'LRC005', color: '#5a7168', metalness: 0 },
+      { name: 'Bronze Green', code: 'LRC001', color: '#3d4238', metalness: 0 },
+      { name: 'Marine Blue', code: 'LRC006', color: '#40555f', metalness: 0 },
+      { name: 'Masai Red', code: 'LRC378', color: '#8f1b1b', metalness: 0 },
+      { name: 'Sand', code: 'LRC004', color: '#a8946e', metalness: 0 },
+      { name: 'Limestone', code: 'LRC007', color: '#cfc8b8', metalness: 0 },
+    ],
+    credit: { title: 'Land Rover Defender Series III "Brand New"', author: 'Tapoapo', url: `${sketchfab}86a37531f3b2492da2fbd57da9dbe85a` },
+    sources: ['https://en.wikipedia.org/wiki/Land_Rover_series', 'https://4x4s.org/land-rover/marques/series-iii/paint-codes/', 'https://www.hagerty.com/media/news/year-of-the-millionth-land-rover-also-spawned-weird-range-rovers/'],
   },
   {
     slug: 'triumph-spitfire', make: 'Triumph', model: 'Spitfire', chassis: 'Mk IV', country: 'United Kingdom', year: 1972, interior: true,
