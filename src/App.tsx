@@ -5,6 +5,7 @@ import { cars } from './cars';
 import type { Paint } from './data/cars';
 import { Studio, preload } from './Studio';
 import { Controls } from './Controls';
+import { AllCars, type Tour } from './AllCars';
 import { FIRST, looks, type Look } from './looks/looks';
 import type { Animation } from './play/animations';
 import { open } from './opening';
@@ -29,6 +30,8 @@ export function App() {
   const [bare, setBare] = useState(false); // only the car, without the interface
   const [look, setLook] = useState<Look>(looks.find((l) => l.id === asked)?.id ?? FIRST);
   const [animation, setAnimation] = useState<Animation | null>(null), [last, setLast] = useState<Animation>('slow'), [tour, setTour] = useState(false);
+  const [route, setRoute] = useState<Tour | null>(null); // the collection of a tour
+  const [all, setAll] = useState(() => history.state?.all === true); // the page with all cars. It has its own step in the history, so that the Back button of a phone closes it.
   const [news, setNews] = useState<Look | null>(null); // the name of a new look, for a moment, when the controls are hidden
   useEffect(() => setNews(null), [bare]);
   const [awake, setAwake] = useState(true); // while an animation plays, the button goes away when the pointer rests
@@ -45,9 +48,17 @@ export function App() {
   }, []);
 
   const see = useCallback((l: Look) => { setLook(l); setNews(l); history.replaceState(null, '', `${location.pathname}${[l !== FIRST && `look=${l}`, Debug && 'debug'].filter(Boolean).join('&').replace(/^(?=.)/, '?')}${location.hash}`); }, []);
-  const play = useCallback((a: Animation) => { setLast(a); setAnimation(a); setBare(true); setDetails(false); }, []);
-  const stop = useCallback(() => { setAnimation(null); setBare(false); }, []);
-  const next = useCallback(() => go(index + 1), [go, index]);
+  const play = useCallback((a: Animation, r: Tour | null = null) => { setLast(a); setAnimation(a); setRoute(r); setBare(true); setDetails(false); }, []);
+  const stop = useCallback(() => { setAnimation(null); setRoute(null); setBare(false); }, []);
+  /** The car before or after this one. During the tour of a collection, it is the next car of the collection. */
+  const beside = useCallback((step: 1 | -1) => {
+    const at = route ? route.cars.indexOf(index) : -1;
+    return route && at >= 0 ? route.cars[(at + step + route.cars.length) % route.cars.length] : (index + step + cars.length) % cars.length;
+  }, [index, route]);
+  const next = useCallback(() => go(beside(1)), [go, beside]);
+  const openAll = useCallback(() => { history.pushState({ all: true }, ''); setAll(true); }, []);
+  const closeAll = useCallback(() => { if (history.state?.all) history.back(); else setAll(false); }, []);
+  const choose = useCallback((i: number) => { setAll(false); go(i); }, [go]); // Back goes to the car before
   useEffect(() => {
     if (!animation) return;
     let timer = 0, lock: WakeLockSentinel | undefined, over = false;
@@ -60,26 +71,27 @@ export function App() {
 
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
-      if (e.altKey || e.ctrlKey || e.metaKey || e.target instanceof HTMLInputElement) return;
-      if (e.key === 'ArrowRight') go(index + 1);
-      if (e.key === 'ArrowLeft') go(index - 1);
+      if (e.altKey || e.ctrlKey || e.metaKey || e.target instanceof HTMLInputElement || all) return;
+      if (e.key === 'ArrowRight') go(beside(1));
+      if (e.key === 'ArrowLeft') go(beside(-1));
+      if (e.key === '/' && !e.repeat) { e.preventDefault(); openAll(); }
       if (e.key.toLowerCase() === 'h' && !e.repeat) setBare((b) => !b);
       if (e.key === 'Escape') stop();
       if (e.key.toLowerCase() === 'l' && !e.repeat) see(looks[(looks.findIndex((x) => x.id === look) + 1) % looks.length].id);
       if (e.key.toLowerCase() === 'p' && !e.repeat) { if (animation) stop(); else play(last); }
     };
-    const address = () => setIndex(fromAddress());
+    const address = () => { setIndex(fromAddress()); setAll(history.state?.all === true); };
     addEventListener('keydown', key);
-    addEventListener('hashchange', address);
-    return () => { removeEventListener('keydown', key); removeEventListener('hashchange', address); };
-  }, [go, index, look, see, animation, last, play, stop]);
+    addEventListener('popstate', address); // also for a new name after # in the address
+    return () => { removeEventListener('keydown', key); removeEventListener('popstate', address); };
+  }, [go, beside, look, see, animation, last, play, stop, all, openAll]);
 
   useEffect(() => {
     document.title = `${car.make} ${car.model}, Legends Evolution`;
     if (here !== car.slug) return; // the car comes alone, then its neighbors
-    preload(cars[(index + 1) % cars.length].slug);
-    preload(cars[(index + cars.length - 1) % cars.length].slug);
-  }, [car, index, here]);
+    preload(cars[beside(1)].slug);
+    preload(cars[beside(-1)].slug);
+  }, [car, beside, here]);
 
   return (
     <>
@@ -87,13 +99,15 @@ export function App() {
       <div className={awake ? 'stage' : 'stage resting'} data-look={look} onPointerDown={(e) => { pressed.current = { x: e.clientX, y: e.clientY }; }}
         onPointerMove={(e) => { if (!bare && e.buttons && Math.hypot(e.clientX - pressed.current.x, e.clientY - pressed.current.y) > 10 && phone()) setBare(true); }}
         onClick={(e) => { if (Math.hypot(e.clientX - pressed.current.x, e.clientY - pressed.current.y) < 6) setBare((b) => animation !== null && !b); }}>
-        <Canvas shadows="percentage" dpr={[1, 2]} camera={{ fov: 17, near: 0.5, far: 90, position: [7.6, 1.75, 13] }}
+        <Canvas frameloop={all ? 'never' : 'always'} shadows="percentage" dpr={[1, 2]} camera={{ fov: 17, near: 0.5, far: 90, position: [7.6, 1.75, 13] }}
           gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.05 }}>
           <color attach="background" args={['#0b0c0e']} />
-          <Studio car={car} paint={paint} turning={turning} instant={reduced} bare={bare} details={details} look={look} animation={animation} onNext={animation && tour ? next : undefined} onArrive={setHere} />
+          <Studio car={car} paint={paint} turning={turning} instant={reduced} bare={bare} details={details} look={look} animation={animation} onNext={animation && (tour || route) ? next : undefined} onArrive={setHere} />
           {Debug && <Suspense fallback={null}><Debug look={look} slug={here} /></Suspense>}
         </Canvas>
       </div>
+
+      {all && <AllCars index={index} onSelect={choose} onClose={closeAll} onTour={(t) => { choose(t.cars[0]); play(last, t); }} />}
 
       <div className={bare ? 'ui bare' : 'ui'} inert={bare}>
         <header className="top">
@@ -122,11 +136,11 @@ export function App() {
           {looks.map((l) => <label key={l.id}><input type="radio" name="look" checked={l.id === look} onChange={() => see(l.id)} />{l.name}</label>)}
         </fieldset>
 
-        <Controls index={index} paint={paint} turning={turning} instant={reduced} onSelect={go}
+        <Controls index={index} paint={paint} turning={turning} instant={reduced} onSelect={go} onPrevious={() => go(beside(-1))} onNext={next} onAll={openAll}
           onPaint={(p) => setChosen((c) => ({ ...c, [car.slug]: p }))} onTurn={() => setTurning((t) => !t)}
           animation={animation} last={last} tour={tour} onPlay={play} onStop={stop} onTour={setTour} />
       </div>
-      {bare && <p className="caption" key={car.slug} role="status"><span>{car.year}</span>{car.make} {car.model}</p>}
+      {bare && <p className="caption" key={car.slug} role="status"><span>{car.year}</span>{car.make} {car.model}{route && route.cars.includes(index) && <small>{route.name}, {route.cars.indexOf(index) + 1} of {route.cars.length}</small>}</p>}
       {bare && news && <p className="look-name" key={news} role="status">{looks.find((l) => l.id === news)!.name}</p>}
       <button type="button" className="key hide" aria-label={bare ? 'Show the controls' : 'Hide the controls'} aria-keyshortcuts="H" title={`${bare ? 'Show' : 'Hide'} the controls (H)`} onClick={() => setBare((b) => !b)}
         onPointerDown={(e) => { pressed.current = { x: e.clientX, y: e.clientY }; }} onPointerMove={(e) => { if (bare && e.buttons && pressed.current.y - e.clientY > 16 && phone()) setBare(false); }}>

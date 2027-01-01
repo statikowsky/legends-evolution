@@ -12,7 +12,7 @@ function Key({ name, icon, on, open, as, onClick }: { name: string; icon: string
 
 type Props = {
   index: number; paint: Paint; turning: boolean; instant: boolean;
-  onSelect: (index: number) => void; onPaint: (paint: Paint) => void; onTurn: () => void;
+  onSelect: (index: number) => void; onPrevious: () => void; onNext: () => void; onAll: () => void; onPaint: (paint: Paint) => void; onTurn: () => void;
   animation: Animation | null; last: Animation; tour: boolean; onPlay: (animation: Animation) => void; onStop: () => void; onTour: (tour: boolean) => void;
 };
 
@@ -46,7 +46,7 @@ function PlayMenu({ animation, last, tour, onPlay, onStop, onTour }: Pick<Props,
 }
 
 /** Paints, timeline and buttons. The row of car pictures opens above them when the pointer or the focus is on the timeline. */
-export function Controls({ index, paint, turning, instant, onSelect, onPaint, onTurn, animation, last, tour, onPlay, onStop, onTour }: Props) {
+export function Controls({ index, paint, turning, instant, onSelect, onPrevious, onNext, onAll, onPaint, onTurn, animation, last, tour, onPlay, onStop, onTour }: Props) {
   const { film, near } = useFilm(index, onSelect, instant);
 
   // The row also opens for a short time after a car change or a touch, so that people find it.
@@ -125,8 +125,9 @@ export function Controls({ index, paint, turning, instant, onSelect, onPaint, on
           <div className="cap" ref={cap} />
         </div>
         <div className="keys">
-          <Key as="previous" name="Previous" icon="M15 5l-7 7 7 7" onClick={() => onSelect(index - 1)} />
-          <Key as="next" name="Next" icon="M9 5l7 7-7 7" onClick={() => onSelect(index + 1)} />
+          <Key as={cars[index].paints.length > 6 ? 'every slim' : 'every'} name="All cars" icon="M3.5 5.5h7v5.5h-7zM13.5 5.5h7v5.5h-7zM3.5 13.5h7V19h-7zM13.5 13.5h7V19h-7z" onClick={onAll} />
+          <Key as="previous" name="Previous" icon="M15 5l-7 7 7 7" onClick={onPrevious} />
+          <Key as="next" name="Next" icon="M9 5l7 7-7 7" onClick={onNext} />
           <Key as="turn" name="Turntable" icon="M20 12a8 8 0 1 1-2.6-5.9M20 3v5h-5" on={turning} onClick={onTurn} />
           <PlayMenu {...{ animation, last, tour, onPlay, onStop, onTour }} />
         </div>

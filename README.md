@@ -12,11 +12,11 @@ There are no ads, no sales and no tracking.
 
 ## What you can do
 
-- Select a car on a timeline that starts in 1886.
+- Select a car on a timeline that starts in 1886, or open the page with all cars: collections, years, makers, countries and a search.
 - Turn the car, go closer, and change the paint. The colors are real colors of that car.
 - Read a short story and the specifications. Each number has a source.
 - Change the look of the room: Studio, Film, Sunny, Night or 2004.
-- Play a camera animation, or a tour of all cars.
+- Play a camera animation, a tour of all cars, or a tour of a collection, such as rally winners.
 
 It works on a computer and on a phone.
 
