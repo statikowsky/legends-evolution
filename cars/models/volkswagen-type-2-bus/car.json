@@ -1,5 +1,6 @@
 {
   "lengthMm": 4280,
+  "previewScale": 1.18,
   "rotateYDeg": 180,
   "materials": {
     "Material.002": "paint",
