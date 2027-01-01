@@ -1,0 +1,30 @@
+{
+  "lengthMm": 3848,
+  "rotateYDeg": -90,
+  "materials": {
+    "CP-Ferrari_Red": "paint",
+    "Car_Windshield": "glass"
+  },
+  "parts": {
+    "Object_14": "badge"
+  },
+  "looks": {
+    "badge": {
+      "color": "#8b8f92",
+      "metalness": 0.6,
+      "roughness": 0.6
+    },
+    "Headlight_glass": {
+      "color": "#ffffff",
+      "metalness": 0,
+      "roughness": 0.05,
+      "opacity": 0.2
+    },
+    "Clean_silverShiny_Metal.002": {
+      "color": "#cdd0d2",
+      "metalness": 1,
+      "roughness": 0.17
+    }
+  },
+  "join": true
+}

@@ -155,6 +155,19 @@ export const all: Car[] = [
     sources: ['https://en.wikipedia.org/wiki/Aston_Martin_DB4_GT_Zagato', 'https://astonmartins.com/?p=1406'],
   },
   {
+    slug: 'alfa-romeo-giulietta-sz', make: 'Alfa Romeo', model: 'Giulietta SZ', country: 'Italy', year: 1960, interior: false,
+    story: 'Zagato made this light body for races, and Alfa Romeo showed the car at Geneva in 1960. Ercole Spada drew it with a round tail, and the last 30 of about 200 cars received a longer tail that ends in a flat cut.',
+    specs: [['Engine', '1.3', 'L inline four'], ['Power', '75', 'kW (100 hp)'], ['Torque', '113', 'Nm'], ['Weight', '857', 'kg'], ['Drive', 'Rear wheels']],
+    paints: [
+      { name: 'Red', color: '#a3161a', metalness: 0 },
+      { name: 'White', color: '#e6e3da', metalness: 0 },
+      { name: 'Silver', color: '#a9acae', metalness: 0.6 },
+      { name: 'Dark Blue', color: '#1b2c4a', metalness: 0.3 },
+    ],
+    credit: { title: '1961 Alfa Romeo Giuletta SZ', author: 'Kryox Shade', url: `${sketchfab}ab81ccd0d9034be6a1c7a307daa7e060` },
+    sources: ['https://www.supercars.net/blog/?p=207386', 'https://www.ultimatecarpage.com/car/643/Alfa-Romeo-Giulietta-SZ-Coda-Tonda.html'],
+  },
+  {
     slug: 'volkswagen-type-2-bus', make: 'Volkswagen', model: 'Type 2 Samba', chassis: 'T1', country: 'Germany', year: 1962, interior: false,
     story: 'The Samba is the most luxurious version of the bus, with 23 windows, eight of them in the edge of the roof. The idea for the bus came from Ben Pon, the Volkswagen importer in the Netherlands.',
     specs: [['Engine', '1.2', 'L flat four'], ['Power', '25', 'kW (34 PS)'], ['Torque', '82', 'Nm'], ['Length', '4,280', 'mm'], ['Drive', 'Rear wheels']],
@@ -612,6 +625,19 @@ export const all: Car[] = [
     sources: ['https://www.nissan-global.com/EN/HERITAGE_COLLECTION/069_skyline_2000gtr.html', 'https://supercarnostalgia.com/blog/nissan-kpgc-110-skyline-gt-r'],
   },
   {
+    slug: 'lancia-stratos-hf', make: 'Lancia', model: 'Stratos HF', country: 'Italy', year: 1973, interior: false,
+    story: 'Lancia built this short car to win rallies, with a body by Marcello Gandini of Bertone and the V6 engine of the Ferrari Dino behind the seats. It won the World Rally Championship in 1974, 1975 and 1976, and only 492 cars were made.',
+    specs: [['Engine', '2.4', 'L V6'], ['Power', '140', 'kW (190 PS)'], ['Torque', '226', 'Nm'], ['Weight', '980', 'kg'], ['Drive', 'Rear wheels']],
+    paints: [
+      { name: 'Rosso Arancio', color: '#c0250f', metalness: 0 },
+      { name: 'Azzurro Chiaro', color: '#7fa9c9', metalness: 0 },
+      { name: 'Yellow', color: '#d9a514', metalness: 0 },
+      { name: 'Lime Green', color: '#6fae2a', metalness: 0 },
+    ],
+    credit: { title: '1975 Lancia Stratos', author: 'Kryox Shade', url: `${sketchfab}64eb216efb79462b939ddcf159dd7788` },
+    sources: ['https://en.wikipedia.org/wiki/Lancia_Stratos_HF', 'https://girardo.com/car/1976-lancia-stratos-hf-stradale-1'],
+  },
+  {
     slug: 'porsche-911-turbo-930', make: 'Porsche', model: '911 Turbo', chassis: '930', country: 'Germany', year: 1975, interior: false,
     story: 'Porsche built it to get approval for the 1976 racing season, then found that many people wanted one for the road. The flared rear wings make it 12 cm wider than the normal 911.',
     specs: [['Engine', '3.0', 'L turbo flat six'], ['Power', '191', 'kW (260 PS)'], ['Torque', '343', 'Nm'], ['Weight', '1,195', 'kg'], ['Drive', 'Rear wheels']],
@@ -653,6 +679,21 @@ export const all: Car[] = [
     ],
     credit: { title: 'Renault 5', author: 'boitaloran', url: `${sketchfab}6a984d7ebad3463d82312882fb4e6f1f` },
     sources: ['https://en.wikipedia.org/wiki/Renault_5', 'https://www.encycarpedia.com/us/renault/76-r5-gtl-hatch', 'https://r4club.nl/files/media/kleurcodes.pdf'],
+  },
+  {
+    slug: 'alpine-a310', make: 'Alpine', model: 'A310 V6', country: 'France', year: 1976, interior: true,
+    story: 'The body is one piece of fiberglass on a steel backbone, and it took about 130 hours to build a car. The V6 engine at the back is also in the DeLorean, and the steering is from a Peugeot 504.',
+    specs: [['Engine', '2.7', 'L V6'], ['Power', '110', 'kW (148 hp)'], ['Weight', '980', 'kg'], ['Length', '4,180', 'mm'], ['Drive', 'Rear wheels']],
+    paints: [
+      { name: 'Yellow', color: '#d39a12', metalness: 0 },
+      { name: 'Blue', color: '#123f86', metalness: 0.4 },
+      { name: 'Red', color: '#9b1512', metalness: 0 },
+      { name: 'Silver', color: '#a7aaac', metalness: 0.7 },
+      { name: 'White', color: '#dcdbd4', metalness: 0 },
+      { name: 'Green', color: '#25513b', metalness: 0.4 },
+    ],
+    credit: { title: 'Renault Alpine A310', author: 'boitaloran', url: `${sketchfab}97d7336f9d9d47b3b4f8d292e23d0d16` },
+    sources: ['https://en.wikipedia.org/wiki/Alpine_A310'],
   },
   {
     slug: 'bmw-m1', make: 'BMW', model: 'M1', country: 'Germany', year: 1978, interior: true,

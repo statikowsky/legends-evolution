@@ -1,0 +1,52 @@
+{
+  "lengthMm": 3710,
+  "rotateYDeg": -90,
+  "materials": {
+    "CP-Ferrari_Red": "paint",
+    "HeadLight_Glass": "glass",
+    "HeadLight_Glass_0": "glass"
+  },
+  "lining": true,
+  "looks": {
+    "CW-Plastic-Dapple": {
+      "color": "#141516",
+      "metalness": 0,
+      "roughness": 0.7
+    },
+    "CW-Plastic-Dapple_0": {
+      "color": "#111213",
+      "metalness": 0,
+      "roughness": 0.6
+    },
+    "Glass_Imperfecftions_Red_Misted": {
+      "color": "#9c1010",
+      "metalness": 0,
+      "roughness": 0.15,
+      "opacity": 0.94
+    },
+    "Glass_Imperfecftions_Orange_Misted": {
+      "color": "#c0560a",
+      "metalness": 0,
+      "roughness": 0.15,
+      "opacity": 0.94
+    },
+    "Glass_Imperfecftions_Clear_Misted": {
+      "color": "#d9d6c8",
+      "metalness": 0,
+      "roughness": 0.15,
+      "opacity": 0.9
+    },
+    "Glass_Imperfecftions_Gold": {
+      "color": "#c98a3a",
+      "metalness": 0,
+      "roughness": 0.15,
+      "opacity": 0.92
+    },
+    "Patterned_metal_plate": {
+      "color": "#4a4c4f",
+      "metalness": 0.5,
+      "roughness": 0.6
+    }
+  },
+  "join": true
+}

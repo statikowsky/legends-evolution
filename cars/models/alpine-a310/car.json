@@ -1,0 +1,85 @@
+{
+  "lengthMm": 4180,
+  "rotateYDeg": -90,
+  "materials": {
+    "Carros": "paint",
+    "Vitre": "glass"
+  },
+  "looks": {
+    "Chrome": {
+      "color": "#e3e5e6",
+      "metalness": 1,
+      "roughness": 0.18
+    },
+    "Argent": {
+      "color": "#a4a7a9",
+      "metalness": 0.6,
+      "roughness": 0.38
+    },
+    "Joint": {
+      "color": "#0e0e0f",
+      "metalness": 0,
+      "roughness": 0.65
+    },
+    "Noir brillant": {
+      "color": "#0b0b0c",
+      "metalness": 0,
+      "roughness": 0.45
+    },
+    "Pneu": {
+      "color": "#0e0e0f",
+      "metalness": 0,
+      "roughness": 0.7
+    },
+    "Brun": {
+      "color": "#1a1512",
+      "metalness": 0,
+      "roughness": 0.6
+    },
+    "Rouge": {
+      "color": "#8e1110",
+      "metalness": 0,
+      "roughness": 0.35
+    },
+    "Siege": {
+      "color": "#5a3a24",
+      "metalness": 0,
+      "roughness": 0.55
+    },
+    "Moket": {
+      "color": "#2a2522",
+      "metalness": 0,
+      "roughness": 0.9
+    },
+    "Cuir": {
+      "color": "#1a1817",
+      "metalness": 0,
+      "roughness": 0.6
+    },
+    "Feu arr": {
+      "metalness": 0,
+      "roughness": 0.25
+    },
+    "Cligno-avt": {
+      "metalness": 0,
+      "roughness": 0.25
+    },
+    "Phares": {
+      "metalness": 0,
+      "roughness": 0.25
+    }
+  },
+  "lining": true,
+  "reduceMm": {
+    "*": 0.7,
+    "paint": 0.2,
+    "glass": 0.3,
+    "Chrome": 0.6,
+    "Argent": 0.7,
+    "Noir brillant": 1,
+    "Siege": 2,
+    "Joint": 2,
+    "Pneus": 3.5,
+    "Tabord": 3
+  }
+}

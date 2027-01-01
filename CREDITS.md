@@ -60,6 +60,12 @@ What we changed: fewer triangles (from 7.8 million), because the tires had 5.5 m
 
 What we changed: the wire wheels, the tires, the fuel caps and the bowls of the headlamps are our own shapes, because the origin of the original parts was not clear. The windows are dark, because we removed the seats and the steering wheel for the same reason. The chrome is a little less sharp. Fewer triangles (from 2,030,000).
 
+### Alfa Romeo Giulietta SZ (1960)
+
+"1961 Alfa Romeo Giuletta SZ" by [Kryox Shade](https://sketchfab.com/3d-models/ab81ccd0d9034be6a1c7a307daa7e060), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the wheels, the tires, the door handles and the bowls of the headlamps are our own shapes, because the origin of the original parts was not clear. The wipers are not there, and the windows are dark, because we removed the seats and the steering wheel for the same reason. The front wheels are straight; in the original they are turned. Fewer triangles (from 1,634,000).
+
 ### Volkswagen Type 2 Samba (1962)
 
 "VW Bus" by [PapaX007](https://sketchfab.com/3d-models/dd15ecf964bf46abb3b307bcf6674ad4), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -228,6 +234,12 @@ What we changed: fewer triangles (from 540,000). The front spoiler was inside ou
 
 What we changed: we removed the shadow plane. The colors in the lamps are brighter, because they were almost black in our room. Fewer triangles in the small parts. The back of the paint is black, so that no light comes through the gaps.
 
+### Lancia Stratos HF (1973)
+
+"1975 Lancia Stratos" by [Kryox Shade](https://sketchfab.com/3d-models/64eb216efb79462b939ddcf159dd7788), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the tires, the wheel bolts, the mirrors and the wiper are our own shapes, because the origin of the original parts was not clear. The windows are dark, because we removed the seats and the steering wheel for the same reason. The front wheels are straight; in the original they are turned. We removed the letters on the wheels. The colors of the lamps and of the black parts are corrected to agree with the original page. Fewer triangles (from 1,629,000).
+
 ### Porsche 911 Turbo (1975)
 
 "Porsche 911 (930) Turbo 1975" by [Lexyc16](https://sketchfab.com/3d-models/de1ffd344c41481892511f7fd332c136), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -245,6 +257,12 @@ What we changed: the red, orange and white lenses have a stronger color, because
 "Renault 5" by [boitaloran](https://sketchfab.com/3d-models/6a984d7ebad3463d82312882fb4e6f1f), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 What we changed: fewer triangles (from 2.4 million). Some body parts were inside out, so we turned them. The bumpers and the side strips are gray, as on the real GTL; they are beige in the original. The number plates are removed, and the trim behind the rear windows has a plain color instead of a photo.
+
+### Alpine A310 V6 (1976)
+
+"Renault Alpine A310" by [boitaloran](https://sketchfab.com/3d-models/97d7336f9d9d47b3b4f8d292e23d0d16), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: fewer triangles (from 2.9 million). The number plates are black panels without letters, the seats are brown instead of light blue, and the chrome and the black parts have new material values.
 
 ### BMW M1 (1978)
 

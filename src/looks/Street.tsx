@@ -6,18 +6,18 @@ import * as THREE from 'three';
 const SUN = new THREE.Vector3(-0.62, 0.92, 0.56).normalize();
 const random = (seed: number) => () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
 
-/** The sky, and the city below it in the haze. It follows the eye, so the horizon is always correct. */
+/** The sky, and the city below it in the haze. It follows the eye, so the horizon is always correct. It is always at the far end of the view, because the camera cuts off all things that are further away. */
 function Sky() {
   const material = useMemo(() => new THREE.ShaderMaterial({
     side: THREE.BackSide, depthWrite: false, toneMapped: false,
-    vertexShader: 'varying vec3 vP; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vP = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
+    vertexShader: 'varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * vec4(mat3(viewMatrix) * position, 1.0); gl_Position.z = gl_Position.w * 0.99999; }',
     fragmentShader: `varying vec3 vP;
       float hash(vec2 p){ vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
       float noise(float x){ float i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f); return mix(hash(vec2(i, 3.0)), hash(vec2(i + 1.0, 3.0)), f); }
       float tower(float az, float width, float seed, float peak){ float i = floor(az / width), f = fract(az / width), h = hash(vec2(i, seed));
         float shape = exp(-pow((az - peak) / 0.11, 2.0)); return step(0.1, f) * step(f, 0.92) * (0.010 + 0.062 * shape * h * h) * step(0.3, h + shape * 0.5); }
       void main(){
-        vec3 d = normalize(vP - cameraPosition); float az = atan(d.x, d.z), el = d.y;
+        vec3 d = normalize(vP); float az = atan(d.x, d.z), el = d.y;
         vec3 haze = vec3(2.15, 1.98, 1.90), c = mix(haze, vec3(1.25, 1.48, 1.84), smoothstep(0.03, 0.5, el));
         float ridge = 0.016 + 0.014 * noise(az * 7.0) + 0.006 * noise(az * 23.0);
         c = mix(c, haze * vec3(0.80, 0.80, 0.86), step(el, ridge));
@@ -35,7 +35,7 @@ function Sky() {
         gl_FragColor = vec4(c, 1.0);
       }`,
   }), []);
-  return <mesh material={material} renderOrder={-3}><sphereGeometry args={[80, 48, 32]} /></mesh>;
+  return <mesh material={material} renderOrder={-3} frustumCulled={false}><sphereGeometry args={[80, 48, 32]} /></mesh>;
 }
 
 /** A material with a pattern that follows the position in the world. vW is that position in meters. */
