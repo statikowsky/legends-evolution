@@ -1,0 +1,19 @@
+{
+  "lengthMm": 4545,
+  "rotateYDeg": 0,
+  "materials": {
+    "paint": "paint",
+    "black_windows": "glass",
+    "widnows": "glass",
+    "tyre": "tyre"
+  },
+  "looks": {
+    "headlights": { "color": "#14171a", "metalness": 0, "roughness": 0.05, "opacity": 0.1 },
+    "rear_lights": { "color": "#c4120e", "metalness": 0.2, "roughness": 0.14 },
+    "rear_lights2": { "color": "#5a0807", "metalness": 0.2, "roughness": 0.16 },
+    "headlights.001": { "color": "#eef1f4", "metalness": 0.85, "roughness": 0.22 },
+    "headlights_orange": { "color": "#e06a10", "metalness": 0, "roughness": 0.16 },
+    "headlights.002": { "color": "#d9dcdd", "metalness": 0.3, "roughness": 0.2 },
+    "Material.001": { "color": "#d6d6d1", "metalness": 0, "roughness": 0.45, "flat": true }
+  }
+}

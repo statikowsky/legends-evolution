@@ -672,6 +672,12 @@ What we changed: clear glass, because the model has an interior. We added an exh
 
 What we changed: fewer triangles (from 4.1 million). The number plates are blank. Two boxes with a cigarette brand on the center console are removed, and the steering wheel has no brand logo. The roof lining has a plain color. The lamps, the metal and the plastic parts have new material values.
 
+### Nissan Skyline GT-R (R32) (1989)
+
+"Nissan Skyline R32 GTR" by [Blue3D](https://sketchfab.com/3d-models/e2a16f567a7e4d0ab99c0bd6460ba396), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the headlamps have a clear cover and a brighter reflector. The turn signals are more orange, the rear lamps are a deeper red, and the glass is dark.
+
 ### Honda NSX (1990)
 
 "Honda NSX 1990" by [Lexyc16](https://sketchfab.com/3d-models/1cc15628a00a4739a6b6c01128927c8d), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

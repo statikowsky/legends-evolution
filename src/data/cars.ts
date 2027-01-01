@@ -1685,6 +1685,21 @@ export const all: Car[] = [
     sources: ['https://en.wikipedia.org/wiki/Nissan_300ZX', 'https://www.nissan-global.com/EN/HERITAGE_COLLECTION/402_fairladyz_2by2_300zx_twin-turbo.html', 'https://www.carsales.com.au/research/nissan/fairlady-z/1989/no-badge/', 'https://paultan.org/2017/01/31/video-did-the-lambo-diablo-use-nissan-headlamps/'],
   },
   {
+    slug: 'nissan-skyline-gt-r-r32', make: 'Nissan', model: 'Skyline GT-R', chassis: 'R32', country: 'Japan', year: 1989, interior: false,
+    story: 'It won all 29 of its races in the Japanese Touring Car Championship, and an Australian magazine gave it the name Godzilla. At the back, look for the four round red lamps and the GT-R badge between them.',
+    specs: [['Engine', '2.6', 'L twin-turbo six'], ['Power', '206', 'kW (280 PS)'], ['Torque', '353', 'Nm'], ['Weight', '1,430', 'kg'], ['Drive', 'All wheels']],
+    paints: [
+      { name: 'Gun Gray Metallic', code: 'KH2', color: '#5b6066', metalness: 0.7 },
+      { name: 'Black Pearl Metallic', code: '732', color: '#08090b', metalness: 0.4 },
+      { name: 'Crystal White', code: '326', color: '#d9dad7', metalness: 0 },
+      { name: 'Spark Silver Metallic', code: 'KL0', color: '#a3a7aa', metalness: 0.8 },
+      { name: 'Dark Blue Pearl', code: 'TH1', color: '#0f1a3d', metalness: 0.5 },
+      { name: 'Red Pearl Metallic', code: 'AH3', color: '#7d0f14', metalness: 0.45 },
+    ],
+    credit: { title: 'Nissan Skyline R32 GTR', author: 'Blue3D', url: `${sketchfab}e2a16f567a7e4d0ab99c0bd6460ba396` },
+    sources: ['https://www.nissan-global.com/EN/HERITAGE_COLLECTION/skyline_gt-r_1989.html', 'https://www.supercars.net/blog/1989-nissan-skyline-r32-gt-r/', 'https://www.importavehicle.com/blog/colors-paint-codes-what-paint-colors-were-original-on-nissan-skyline-gt-r-r32', 'https://www.motorauthority.com/news/1144704_why-the-nissan-gt-r-is-known-as-godzilla'],
+  },
+  {
     slug: 'honda-nsx', make: 'Honda', model: 'NSX', chassis: 'NA1', country: 'Japan', year: 1990, interior: false,
     story: 'It showed that a supercar can be easy to drive every day, and it was an example for the designer of the McLaren F1. It was the first production car with an all-aluminum body, which saved almost 200 kg.',
     specs: [['Engine', '3.0', 'L V6'], ['Power', '206', 'kW (280 PS)'], ['Torque', '294', 'Nm'], ['Weight', '1,350', 'kg'], ['Drive', 'Rear wheels']],
