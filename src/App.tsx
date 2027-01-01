@@ -122,11 +122,16 @@ export function App() {
   }, [go, beside, look, see, animation, last, play, stop, page, car, here, leave, openAll]);
 
   useEffect(() => {
-    document.title = `${car.make} ${car.model}, Legends Evolution`;
     if (here !== car.slug) return; // the car comes alone, then its neighbors
     preload(cars[beside(1)].slug);
     preload(cars[beside(-1)].slug);
   }, [car, beside, here]);
+
+  // The name of the site is first, for bookmarks. The first car has no name until a person selects a car.
+  const above = leaving ? null : page;
+  useEffect(() => {
+    document.title = `Legends Evolution: ${above === 'about' ? 'About' : above === 'all' ? 'All cars' : above ? above.name : location.hash ? `${car.make} ${car.model}` : 'the history of cars in 3D'}`;
+  }, [car, above]);
 
   return (
     <>
