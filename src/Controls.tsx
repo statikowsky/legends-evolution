@@ -3,6 +3,7 @@ import { cars } from './cars';
 import type { Paint } from './data/cars';
 import type { Tour } from './AllCars';
 import { decades, everyone, useFilm } from './film';
+import { canFull, toggleFull, useFull } from './full';
 import { small } from './flight';
 import { animations, type Animation } from './play/animations';
 
@@ -20,7 +21,7 @@ type Props = {
 
 /** Opens the list of animations. While one of them plays, the button stops it. */
 function PlayMenu({ set, animation, last, tour, onPlay, onStop, onTour }: Pick<Props, 'set' | 'animation' | 'last' | 'tour' | 'onPlay' | 'onStop' | 'onTour'>) {
-  const [open, setOpen] = useState(false), box = useRef<HTMLDivElement>(null!);
+  const [open, setOpen] = useState(false), box = useRef<HTMLDivElement>(null!), full = useFull();
   useEffect(() => {
     if (!open) return;
     box.current.querySelector<HTMLElement>('[aria-current]')?.focus({ preventScroll: true });
@@ -30,7 +31,7 @@ function PlayMenu({ set, animation, last, tour, onPlay, onStop, onTour }: Pick<P
   }, [open]);
   const keys = (e: KeyboardEvent) => {
     if (!open) return;
-    const items = [...box.current.querySelectorAll<HTMLElement>('.menu button, .menu input')], i = items.indexOf(document.activeElement as HTMLElement);
+    const items = [...box.current.querySelectorAll<HTMLElement>('.menu button, .menu input')].filter((e) => e.offsetParent), i = items.indexOf(document.activeElement as HTMLElement);
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { items[(i + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length].focus(); e.preventDefault(); }
     if (e.key === 'Escape') { setOpen(false); box.current.querySelector<HTMLElement>('.play')?.focus(); e.nativeEvent.stopPropagation(); }
   };
@@ -41,6 +42,7 @@ function PlayMenu({ set, animation, last, tour, onPlay, onStop, onTour }: Pick<P
         <div className="menu" role="group" aria-label="Animations">
           {animations.map((a) => <button key={a.id} type="button" aria-current={a.id === last || undefined} onClick={() => { setOpen(false); onPlay(a.id); }}>{a.name}</button>)}
           <label><input type="checkbox" role="switch" checked={tour} onChange={(e) => onTour(e.target.checked)} /><i />{set ? 'Tour of the collection' : 'Tour of all cars'}</label>
+          {canFull && <label className="menu-full"><input type="checkbox" role="switch" checked={full} onChange={() => { setOpen(false); toggleFull(); }} /><i />Full screen</label>}
         </div>
       )}
     </div>

@@ -10,6 +10,7 @@ import { Controls } from './Controls';
 import { AllCars, tours, type Tour } from './AllCars';
 import { Credit, license } from './Credit';
 import { Search } from './Search';
+import { canFull, toggleFull, useFull } from './full';
 import { arrived, leaveRoom, pictureOf, toRoom } from './flight';
 import { FIRST, looks, type Look } from './looks/looks';
 import type { Animation } from './play/animations';
@@ -69,7 +70,7 @@ export function App() {
   const next = useCallback(() => go(beside(1)), [go, beside]);
 
   /* The pages above the room. In the history, `up` is the number of pages above the room, and `page` is true if the room came from the page of its collection. */
-  const gone = useRef(0), [ask, setAsk] = useState<string | null>(null); // the words for the search of the page "All cars"
+  const full = useFull(), gone = useRef(0), [ask, setAsk] = useState<string | null>(null); // the words for the search of the page "All cars"
   const openPage = useCallback((to: NonNullable<Page>, up: number) => {
     if (!page) leaveRoom(car.slug);
     history.pushState({ up }, '', `#${typeof to === 'string' ? to : to.slug}`);
@@ -113,6 +114,7 @@ export function App() {
       if (e.key === 'ArrowLeft') go(beside(-1));
       if (e.key === '/' && !e.repeat) { e.preventDefault(); openAll(''); } // on a large screen, Search takes this key
       if (e.key.toLowerCase() === 'h' && !e.repeat) setBare((b) => !b);
+      if (e.key.toLowerCase() === 'f' && !e.repeat && canFull) toggleFull();
       if (e.key === 'Escape') stop();
       if (e.key.toLowerCase() === 'l' && !e.repeat) see(looks[(looks.findIndex((x) => x.id === look) + 1) % looks.length].id);
       if (e.key.toLowerCase() === 'p' && !e.repeat) { if (animation) stop(); else play(last); }
@@ -186,6 +188,9 @@ export function App() {
         <fieldset className="looks" aria-label="Look">
           {looks.map((l) => <label key={l.id}><input type="radio" name="look" checked={l.id === look} onChange={() => see(l.id)} />{l.name}</label>)}
         </fieldset>
+        {/* On a phone in portrait, this is in the Play menu. */}
+        {canFull && <button type="button" className="full-screen" aria-label={full ? 'Leave the full screen' : 'Full screen'} aria-keyshortcuts="F" title={`${full ? 'Leave the full screen' : 'Full screen'} (F)`} onClick={toggleFull}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d={full ? 'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5' : 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'} /></svg></button>}
 
         <Controls index={index} set={set} paint={paint} turning={turning} instant={reduced} onSelect={go} onPrevious={() => go(beside(-1))} onNext={next} onAll={() => openAll()} onSearch={() => openAll('')}
           onPage={() => { if (history.state?.page) history.back(); else if (set) openPage(set, 1); }} onLeave={() => { history.replaceState(null, '', place(index, null)); setSet(null); }}
