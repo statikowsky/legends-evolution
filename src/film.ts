@@ -12,16 +12,22 @@ places.forEach((p, i) => { places[i] = p / end; });
 /** The pieces of the line. A piece without cars for more than ten years is a jump. */
 export const pieces = places.slice(1).map((to, i) => ({ from: places[i], to, jump: cars[i + 1].year - cars[i].year > 10 }));
 
-/** The names below the line: one for each ten years, in the middle of its cars. If two names are too near, the one with more cars stays. A small screen has space for fewer names. */
-export const decades = (() => {
-  const all = [...new Set(cars.map((c) => Math.floor(c.year / 10)))].map((d) => {
-    const own = cars.flatMap((c, i) => (Math.floor(c.year / 10) === d ? [i] : [])), one = own.every((i) => cars[i].year === cars[own[0]].year);
-    return { name: one ? `${cars[own[0]].year}` : `${d}0s`, place: (places[own[0]] + places[own[own.length - 1]]) / 2, count: own[0] === 0 ? Infinity : own.length };
-  });
-  const fit = (space: number) => { const kept: typeof all = []; for (const d of [...all].sort((a, b) => b.count - a.count)) if (kept.every((k) => Math.abs(k.place - d.place) >= space)) kept.push(d); return kept; };
-  const small = fit(0.115);
-  return fit(0.085).map((d) => ({ ...d, small: small.includes(d) }));
+/** The cars of each ten years. The short name is for phones. It keeps all four numbers before 1900, because "80s" means the 1980s. */
+export const decades = [...new Set(cars.map((c) => Math.floor(c.year / 10)))].map((d) => {
+  const own = cars.flatMap((c, i) => (Math.floor(c.year / 10) === d ? [i] : [])), from = own[0], to = own[own.length - 1];
+  const name = cars[from].year === cars[to].year ? `${cars[from].year}` : `${d}0s`;
+  return { name, short: d < 190 ? name : `${d % 10}0s`, from, to };
+});
+
+/** The names below the line, in the middle of their cars. If two names are too near, the one with more cars stays. The first one always stays. */
+export const names = (() => {
+  const kept: { name: string; place: number }[] = [], size = (d: (typeof decades)[number]) => (d.from ? d.to - d.from : Infinity);
+  for (const d of [...decades].sort((a, b) => size(b) - size(a))) { const place = (places[d.from] + places[d.to]) / 2; if (kept.every((k) => Math.abs(k.place - place) >= 0.085)) kept.push({ name: d.name, place }); }
+  return kept;
 })();
+
+/** The same as `places`, but for phones: each ten years get the same width, so that a finger can touch them. */
+export const steps = decades.flatMap(({ from, to }, k) => Array.from({ length: to - from + 1 }, (_, i) => (k + (from === to ? 0.5 : 0.14 + (0.72 * i) / (to - from))) / decades.length));
 
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
@@ -44,10 +50,10 @@ export function useFilm(index: number, onSelect: (index: number) => void, instan
     const run = () => { if (!frame && !held) { then = performance.now(); frame = requestAnimationFrame(tick); } };
     return {
       get pos() { return pos; },
-      /** The position on the timeline, from 0 to 1. */
-      get place() { const i = clamp(Math.floor(pos), 0, Math.max(0, last - 1)); return places[i] + ((places[i + 1] ?? places[i]) - places[i]) * clamp(pos - i, 0, 1); },
-      posAt(place: number) {
-        for (let i = 0; i < last; i++) if (place < places[i + 1]) return i + clamp((place - places[i]) / (places[i + 1] - places[i]), 0, 1);
+      /** The position on a scale (`places` or `steps`), from 0 to 1. */
+      on(scale: number[]) { const i = clamp(Math.floor(pos), 0, Math.max(0, last - 1)); return scale[i] + ((scale[i + 1] ?? scale[i]) - scale[i]) * clamp(pos - i, 0, 1); },
+      posAt(scale: number[], place: number) {
+        for (let i = 0; i < last; i++) if (place < scale[i + 1]) return i + clamp((place - scale[i]) / (scale[i + 1] - scale[i]), 0, 1);
         return last;
       },
       /** Follow the pointer. After the first and the last car, the row resists. */

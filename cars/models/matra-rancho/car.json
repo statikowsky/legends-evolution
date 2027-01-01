@@ -1,0 +1,89 @@
+{
+  "lengthMm": 4315,
+  "rotateYDeg": -90,
+  "materials": {
+    "Caross": "paint",
+    "Vitres": "glass"
+  },
+  "looks": {
+    "Chrome": {
+      "color": "#e3e5e6",
+      "metalness": 1,
+      "roughness": 0.18
+    },
+    "Argent": {
+      "color": "#adb0b2",
+      "metalness": 0.5,
+      "roughness": 0.38
+    },
+    "Noir": {
+      "color": "#161718",
+      "metalness": 0,
+      "roughness": 0.6
+    },
+    "Noir Brillant": {
+      "color": "#0c0c0d",
+      "metalness": 0,
+      "roughness": 0.4
+    },
+    "Noir brillant": {
+      "color": "#0c0c0d",
+      "metalness": 0,
+      "roughness": 0.4
+    },
+    "Pneu": {
+      "color": "#0e0e0f",
+      "metalness": 0,
+      "roughness": 0.75
+    },
+    "Beige": {
+      "color": "#8a4a28",
+      "metalness": 0,
+      "roughness": 0.6
+    },
+    "Brun": {
+      "color": "#1c1613",
+      "metalness": 0,
+      "roughness": 0.6
+    },
+    "PO-GO": {
+      "color": "#1a1a1b",
+      "metalness": 0,
+      "roughness": 0.4
+    },
+    "Compt": {
+      "color": "#101011",
+      "metalness": 0,
+      "roughness": 0.4
+    },
+    "cligno": {
+      "color": "#dcdcda",
+      "metalness": 0,
+      "roughness": 0.3
+    },
+    "Cabochon": {
+      "metalness": 0,
+      "roughness": 0.25
+    },
+    "Phare avt": {
+      "metalness": 0,
+      "roughness": 0.25
+    },
+    "Material": {
+      "metalness": 0,
+      "roughness": 0.3
+    }
+  },
+  "lining": true,
+  "reduceMm": {
+    "*": 0.7,
+    "paint": 0.2,
+    "Noir": 1.5,
+    "Noir Brillant": 1,
+    "Noir brillant": 1,
+    "Argent": 0.35,
+    "Pneu": 1.5,
+    "Beige": 1.5,
+    "Plan.041": 2
+  }
+}

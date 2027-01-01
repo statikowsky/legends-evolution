@@ -182,6 +182,19 @@ export const all: Car[] = [
     sources: ['https://de.wikipedia.org/wiki/VW_T1', 'https://en.wikipedia.org/wiki/Volkswagen_Type_2'],
   },
   {
+    slug: 'maserati-tipo-151', make: 'Maserati', model: 'Tipo 151', country: 'Italy', year: 1962, interior: false,
+    story: 'Maserati built three of these cars for the new four litre class at Le Mans in 1962, one for its dealer in France and two for the American team of Briggs Cunningham. All three stopped with technical problems during the race.',
+    specs: [['Engine', '3.9', 'L V8'], ['Power', '268', 'kW (360 hp)'], ['Torque', '488', 'Nm'], ['Weight', '895', 'kg'], ['Drive', 'Rear wheels']],
+    paints: [
+      { name: 'Italian Red', color: '#a3161a', metalness: 0 },
+      { name: 'White', color: '#e6e3da', metalness: 0 },
+      { name: 'Dark Blue', color: '#1b2c4a', metalness: 0.3 },
+      { name: 'Silver', color: '#a9acae', metalness: 0.6 },
+    ],
+    credit: { title: 'Maserati Tipo 151 Le Mans 1962', author: 'Kryox Shade', url: `${sketchfab}807d00afea73430180fc1d06c9fb5d4b` },
+    sources: ['https://en.wikipedia.org/wiki/Maserati_Tipo_151', 'https://supercarnostalgia.com/blog/maserati-151'],
+  },
+  {
     slug: 'alfa-romeo-giulia-sprint-gt', make: 'Alfa Romeo', model: 'Giulia Sprint GT', chassis: '105.02', country: 'Italy', year: 1963, interior: true,
     story: 'Giorgetto Giugiaro drew this coupe when he worked at Bertone. The front edge of the hood is one centimeter above the nose, so the first cars have the name scalino, which means step.',
     specs: [['Engine', '1.6', 'L twin-cam four'], ['Power', '78', 'kW (106 PS)'], ['Torque', '140', 'Nm'], ['Weight', '950', 'kg'], ['Drive', 'Rear wheels']],
@@ -694,6 +707,20 @@ export const all: Car[] = [
     ],
     credit: { title: 'Renault Alpine A310', author: 'boitaloran', url: `${sketchfab}97d7336f9d9d47b3b4f8d292e23d0d16` },
     sources: ['https://en.wikipedia.org/wiki/Alpine_A310'],
+  },
+  {
+    slug: 'matra-rancho', make: 'Matra-Simca', model: 'Rancho', country: 'France', year: 1977, interior: true,
+    story: 'It looks like an off-road car, but only the front wheels drive it. Matra put a body of fiberglass and polyester on the pick-up of the Simca 1100, and its next idea for a family car became the Renault Espace.',
+    specs: [['Engine', '1.4', 'L inline 4'], ['Power', '59', 'kW (80 hp)'], ['Weight', '1,130', 'kg'], ['Length', '4,315', 'mm'], ['Drive', 'Front wheels']],
+    paints: [
+      { name: 'Green', color: '#1d5a40', metalness: 0 },
+      { name: 'Orange', color: '#c4501a', metalness: 0 },
+      { name: 'Beige', color: '#b59c70', metalness: 0 },
+      { name: 'Blue', color: '#2b5c84', metalness: 0 },
+      { name: 'White', color: '#dcdbd4', metalness: 0 },
+    ],
+    credit: { title: 'Rancho Matra', author: 'boitaloran', url: `${sketchfab}cf17a8882a184bb9922144baaf4f811e` },
+    sources: ['https://en.wikipedia.org/wiki/Matra_Rancho'],
   },
   {
     slug: 'bmw-m1', make: 'BMW', model: 'M1', country: 'Germany', year: 1978, interior: true,

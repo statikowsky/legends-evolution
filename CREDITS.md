@@ -72,6 +72,12 @@ What we changed: the wheels, the tires, the door handles and the bowls of the he
 
 What we changed: dark glass, because the model has no interior. Fewer triangles (from 668,000). The glass has new normals, because the reflections showed zigzag lines. Only the lower half changes color; the upper half stays white.
 
+### Maserati Tipo 151 (1962)
+
+"Maserati Tipo 151 Le Mans 1962" by [Kryox Shade](https://sketchfab.com/3d-models/807d00afea73430180fc1d06c9fb5d4b), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the wire wheels, the tires and the bowls of the headlamps are our own shapes, because the origin of the original parts was not clear. The racing stripes, the number 2 and the screws are not there; in the original, the number on the right side is a mirror image. The windows are dark, because we removed the seat. Fewer triangles (from 2,310,000).
+
 ### Alfa Romeo Giulia Sprint GT (1963)
 
 "Alfa Romeo Giulia - 1965" by [MMC Works](https://sketchfab.com/3d-models/ee5f8e442fc443b284d35c917671d144), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -263,6 +269,12 @@ What we changed: fewer triangles (from 2.4 million). Some body parts were inside
 "Renault Alpine A310" by [boitaloran](https://sketchfab.com/3d-models/97d7336f9d9d47b3b4f8d292e23d0d16), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 What we changed: fewer triangles (from 2.9 million). The number plates are black panels without letters, the seats are brown instead of light blue, and the chrome and the black parts have new material values.
+
+### Matra-Simca Rancho (1977)
+
+"Rancho Matra" by [boitaloran](https://sketchfab.com/3d-models/cf17a8882a184bb9922144baaf4f811e), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: fewer triangles (from 2.3 million). The lamps, the chrome and the plastic parts have new material values, because some of them looked black in our room.
 
 ### BMW M1 (1978)
 
