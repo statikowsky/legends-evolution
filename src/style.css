@@ -1,8 +1,14 @@
 :root { --shade: 17 19 22; --text: #e9ecef; --dim: #aab1b9; --lamp: #ffb35c; --room: #111316; --panel: 116px; --pic: 176px; --edge: 40px; color-scheme: dark;
   --left: calc(var(--edge) + env(safe-area-inset-left, 0px)); --right: calc(var(--edge) + env(safe-area-inset-right, 0px)); --floor: calc(var(--panel) + env(safe-area-inset-bottom, 0px)); }
+/* With a type, the browser can mix these values: the colors change softly with the look, together with the light in the room. */
+@property --shade { syntax: '<number>+'; inherits: true; initial-value: 17 19 22; }
+@property --text { syntax: '<color>'; inherits: true; initial-value: #e9ecef; }
+@property --dim { syntax: '<color>'; inherits: true; initial-value: #aab1b9; }
+@property --lamp { syntax: '<color>'; inherits: true; initial-value: #ffb35c; }
+@property --room { syntax: '<color>'; inherits: true; initial-value: #111316; }
 * { box-sizing: border-box; margin: 0; }
 html, body, #root { height: 100%; }
-body { background: var(--room); color: var(--text); font: 400 15px/1.5 Barlow, system-ui, sans-serif; overflow: hidden; }
+body { background: var(--room); color: var(--text); font: 400 15px/1.5 Barlow, system-ui, sans-serif; overflow: hidden; transition: --shade 0.45s, --text 0.45s, --dim 0.45s, --lamp 0.45s, --room 0.45s; }
 :focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
 .tag { font-size: 12px; line-height: 1; color: var(--dim); white-space: nowrap; }
 
@@ -292,7 +298,7 @@ body:has([data-look='sunny']) .key:hover svg { stroke: #000; }
   .ui.bare :is(main, .keys .key) { transform: none; } .ui.bare .looks { transform: translateY(-50px); } .ui.bare .paints { transform: translateY(60px); } .ui.bare .film { transform: translateY(40px); }
   .bare ~ .hide { left: calc(var(--left) + 250px); right: calc(var(--right) + 158px); } .edge { left: 2px; right: 0; } /* the column of the decades */
 }
-@media (prefers-reduced-motion: reduce) { .decades, .decades span, .looks, .paints, .credit, .keys .key, .console, .console::before, .all.gone { transition: none !important; } .ui.bare .decades, .edge { animation: none !important; } main { animation: none; } .loading { animation: none; opacity: 1; background: #7d868f; } main, .film, .stage::after, .story, .specs, .ui, .ui.bare, .hide { transition: none; } .all { animation: none; } .groups { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { body, .decades, .decades span, .looks, .paints, .credit, .keys .key, .console, .console::before, .all.gone { transition: none !important; } .ui.bare .decades, .edge { animation: none !important; } main { animation: none; } .loading { animation: none; opacity: 1; background: #7d868f; } main, .film, .stage::after, .story, .specs, .ui, .ui.bare, .hide { transition: none; } .all { animation: none; } .groups { scroll-behavior: auto; } }
 
 /* ?debug */
 .debug { position: fixed; z-index: 8; top: 118px; left: var(--left); margin: 0; padding: 8px 10px; border-radius: 6px; background: #000b; color: #fff; font: 11px/1.45 ui-monospace, Menlo, monospace; pointer-events: none; }
