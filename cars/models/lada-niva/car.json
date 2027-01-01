@@ -1,0 +1,144 @@
+{
+  "lengthMm": 3740,
+  "rotateYDeg": 0,
+  "pose": [
+    {
+      "nodes": [
+        "215/65 R16.001"
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "translation": [
+        0.7189,
+        0.3412,
+        1.1756
+      ]
+    },
+    {
+      "nodes": [
+        "215/65 R16.002"
+      ],
+      "rotation": [
+        0,
+        -0.9545,
+        -0.2982,
+        0
+      ],
+      "translation": [
+        -0.7189,
+        0.3412,
+        1.1756
+      ]
+    }
+  ],
+  "split": [
+    {
+      "from": "SP_Car paint",
+      "to": "paint",
+      "uv": [
+        0.779,
+        0.82,
+        0.871,
+        0.844
+      ],
+      "lines": true
+    },
+    {
+      "from": "SP_Light",
+      "box": [
+        [
+          0.48,
+          0.62,
+          1.7
+        ],
+        [
+          0.72,
+          0.86,
+          1.8
+        ]
+      ],
+      "both": true
+    },
+    {
+      "from": "SB_Plastic light",
+      "box": [
+        [
+          0.46,
+          0.62,
+          1.7
+        ],
+        [
+          0.72,
+          0.88,
+          1.8
+        ]
+      ],
+      "both": true
+    },
+    {
+      "from": "SP_Decor Chrome ",
+      "to": "plate-base",
+      "box": [
+        [
+          -0.26,
+          0.66,
+          -1.81
+        ],
+        [
+          0.26,
+          0.86,
+          -1.74
+        ]
+      ]
+    }
+  ],
+  "materials": {
+    "SP_Car paint": "paint",
+    "SP_Glass window": "glass"
+  },
+  "texture": 2048,
+  "own": [
+    {
+      "part": "headlamp",
+      "at": [
+        0.59,
+        0.75,
+        1.757
+      ],
+      "r": 0.092,
+      "depth": 0.06,
+      "dome": 0.016,
+      "ring": 0.01
+    },
+    {
+      "part": "plate",
+      "at": [
+        0,
+        0.756,
+        -1.786
+      ],
+      "size": [
+        0.48,
+        0.105
+      ],
+      "back": true
+    }
+  ],
+  "looks": {
+    "plate-base": {
+      "color": "#0c0c0d",
+      "metalness": 0,
+      "roughness": 0.6
+    }
+  },
+  "reduceMm": {
+    "Rim": 0.6,
+    "Bolt": 0.6,
+    "SP_Chrome": 0.3,
+    "Tire": 0.4
+  }
+}

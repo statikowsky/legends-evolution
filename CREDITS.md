@@ -480,6 +480,12 @@ What we changed: fewer triangles (from 2.3 million). The lamps, the chrome and t
 
 What we changed: fewer triangles (from 3.9 million). The number plates are blank. A sticker of an oil company, a tax disc and the air freshener at the mirror are removed. The seats and the floor have plain colors instead of pictures. The lamps, the metal and the plastic parts have new material values.
 
+### Lada Niva 1600 (1977)
+
+"Lada NIVA (1600)" by [zhe_kan](https://sketchfab.com/3d-models/2c50095886bd4b679f06b3d85225b999), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the roof rack, the luggage, the spare wheel, the bull bar, the extra lamps, the side steps, the things on the hood, the number plate, the stripes and the dirt are removed. The front wheels point straight ahead. The headlamps, the pictures of the other lamps and the empty number plate are our own. The body has one color that you can change. The wheels have fewer triangles.
+
 ### BMW M1 (1978)
 
 "BMW M1" by [PapaX007](https://sketchfab.com/3d-models/a65d9f1c5fb64e289c8a0dfebd79ebc7), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -688,8 +694,20 @@ What we changed: we removed the floor. The chrome and the mirrors have our silve
 
 What we changed: none, only the size.
 
+### Porsche 935 K3 (1979)
+
+"Porsche Kremer Racing 935 K3 Midpoly" by [yarzav](https://sketchfab.com/3d-models/bb289f35c8eb4d898700863212a541eb), [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+
+What we changed: all sponsors, the start number and the stripes are removed from the body, and the names from the tires. Only the name of the team on the windshield stays. The body, with the mirrors, has one color that you can change. The lamps are brighter, and their covers are clear. The pictures are smaller.
+
 ### Porsche 959 (1987)
 
 "Porsche 959" by [Yakpower](https://sketchfab.com/3d-models/0530aa8fa4b74427a71c961a5bdd7087), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 What we changed: the lamps, the tires, the rims and the brake calipers have plain colors instead of pictures, because the origin of these pictures was not clear. The headlamps have a plain reflector and clear glass. The red strip between the rear lamps has no text. The back of the paint is black.
+
+### Nissan Fairlady Z 300ZX (Z32) (1989)
+
+"Nissan Fairlady 300ZX (Z32) 1989" by [Lexyc16](https://sketchfab.com/3d-models/8c04336a4ed84f6f836760db8256f9f0), [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+
+What we changed: the text on the number plates and the names on the tires are removed. The badge on the hood is our own drawing. The covers of the headlamps are clear, and the reflectors are brighter.
