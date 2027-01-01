@@ -1,0 +1,105 @@
+{
+  "lengthMm": 4916,
+  "rotateYDeg": 0,
+  "materials": {
+    "Carrosserie": "paint",
+    "Vitre": "glass"
+  },
+  "looks": {
+    "Chrome": {
+      "color": "#d9dbdc",
+      "metalness": 1,
+      "roughness": 0.22
+    },
+    "Argent": {
+      "color": "#b2b5b7",
+      "metalness": 0.55,
+      "roughness": 0.35
+    },
+    "Noir": {
+      "color": "#121213",
+      "metalness": 0,
+      "roughness": 0.6
+    },
+    "Noir brillant": {
+      "color": "#0b0b0c",
+      "metalness": 0,
+      "roughness": 0.3
+    },
+    "Pare-choc": {
+      "color": "#3a3f47",
+      "metalness": 0,
+      "roughness": 0.55
+    },
+    "gris fonce": {
+      "color": "#2a2b2d",
+      "metalness": 0,
+      "roughness": 0.6
+    },
+    "Gris": {
+      "color": "#55585a",
+      "metalness": 0,
+      "roughness": 0.6
+    },
+    "Gris jantes": {
+      "color": "#4c5056",
+      "metalness": 0.4,
+      "roughness": 0.45
+    },
+    "Pneu": {
+      "color": "#101011",
+      "metalness": 0,
+      "roughness": 0.8
+    },
+    "Pneu-2": {
+      "color": "#0e0e0f",
+      "metalness": 0,
+      "roughness": 0.75
+    },
+    "Blanc": {
+      "color": "#dcdcd8",
+      "metalness": 0,
+      "roughness": 0.4
+    },
+    "Jaune": {
+      "color": "#d8b61c",
+      "metalness": 0,
+      "roughness": 0.4
+    },
+    "Feu-Arr": {
+      "metalness": 0,
+      "roughness": 0.25
+    },
+    "Cligno": {
+      "metalness": 0,
+      "roughness": 0.25
+    },
+    "Phare-Avt": {
+      "metalness": 0,
+      "roughness": 0.25
+    },
+    "Tissus portes": {
+      "metalness": 0,
+      "roughness": 0.8
+    },
+    "Moket": {
+      "metalness": 0,
+      "roughness": 0.9
+    },
+    "Compteur": {
+      "metalness": 0,
+      "roughness": 0.4
+    }
+  },
+  "lining": true,
+  "reduceMm": {
+    "*": 0.9,
+    "paint": 0.2,
+    "Noir": 2.5,
+    "Noir brillant": 1.5,
+    "Pare-choc": 1.3,
+    "Argent": 0.9,
+    "Rouille": 2,
+    "Chrome": 0.9
+  }
+}

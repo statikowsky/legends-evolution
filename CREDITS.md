@@ -18,6 +18,18 @@ What we changed: the wire wheels, the tires, the steering wheel and the bowls of
 
 What we changed: the wire wheels, the tires, the seats, the steering wheel and the bowls of the headlamps are our own shapes, because the origin of the original parts was not clear. The green paint is clean and has no wear. The fenders are visible from both sides. Fewer triangles (from 3,467,000).
 
+### Cadillac V-16 Roadster (1930)
+
+"1930 Cadillac V-16 Roadster" by [Kryox Shade](https://sketchfab.com/3d-models/5eee6450ffb145438b3cf548d0795dc0), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the wire wheels, the tires, the steering wheel, the shift lever, the door handles and the latches of the trunk are our own shapes, because the origin of the original parts was not clear. The figure on the radiator and the snaps of the soft top are not there. The doors were inside out, and now they are visible. The chrome and the lenses are a little lighter. Fewer triangles (from 2,155,000).
+
+### Fiat 500 Topolino (1936)
+
+"1938 Fiat/Simca 5 Topolino" by [Kryox Shade](https://sketchfab.com/3d-models/ffca68deb2c74beda5ef5f729949c5cb), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the wheels, the tires, the spare tire, the hub caps, the steering wheel and the wipers are our own shapes, because the origin of the original parts was not clear. The spare wheel has no cover; in the original it has one. The hub caps have no emblem. The glass is a little clearer. Fewer triangles (from 3,040,000).
+
 ### Mercedes-Benz 300 SL (1954)
 
 "Mercedes-Benz 300 SL Gullwing" by [Lexyc16](https://sketchfab.com/3d-models/505241c829c540a4921533000736904e), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -54,6 +66,18 @@ What we changed: fewer triangles (from 1,364,000): the rubber and the chrome hav
 
 What we changed: fewer triangles (from 2.2 million). The lamps, the chrome and the dark parts have new material values, the back of the body is black, so that you cannot look through the wheel arches, and the carpet and the radio have a plain color.
 
+### Fiat 600 Multipla (1956)
+
+"Fiat Multipla 1956" by [Kryox Shade](https://sketchfab.com/3d-models/fa213d03a89349e9966e2e8ab49b0f0a), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the wheels, the tires, the steering wheel, the door handles and the wipers are our own shapes, because the origin of the original parts was not clear. The glass is a little clearer, so that the three rows of seats are visible. Only the lower part of the body changes color, and the roof stays white. Fewer triangles (from 1,649,000).
+
+### Morris Minor 1000 (1956)
+
+"1948 Morris Minor 1000" by [Kryox Shade](https://sketchfab.com/3d-models/091b72e976e04801bbd3603ee92bf391), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the tires, the front seats and the wipers are our own shapes, because the origin of the original parts was not clear. The glass is a little clearer, and the gaps between the doors are dark. Fewer triangles (from 1,328,000).
+
 ### Ferrari 250 GT California Spyder (1959)
 
 "1959 Ferrari 250GT California Spyder Competition" by [Kryox Shade](https://sketchfab.com/3d-models/0c930de8760a42b19c9f55ba3411c6dc), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -77,6 +101,12 @@ What we changed: the wire wheels, the tires, the fuel caps and the bowls of the 
 "1961 Alfa Romeo Giuletta SZ" by [Kryox Shade](https://sketchfab.com/3d-models/ab81ccd0d9034be6a1c7a307daa7e060), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 What we changed: the wheels, the tires, the door handles and the bowls of the headlamps are our own shapes, because the origin of the original parts was not clear. The wipers are not there, and the windows are dark, because we removed the seats and the steering wheel for the same reason. The front wheels are straight; in the original they are turned. Fewer triangles (from 1,634,000).
+
+### Peugeot 404 (1960)
+
+"Peugeot 404" by [boitaloran](https://sketchfab.com/3d-models/b5899c33395642088a2b0ce0797a2c24), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: fewer triangles (from 2.1 million). The faces of the front doors and the trunk lid were inside out, and we turned them. The chrome, the lamps and the tires have new material values.
 
 ### Volkswagen Type 2 Samba (1962)
 
@@ -161,6 +191,12 @@ What we changed: fewer triangles (from 532,000). The back of the paint is black,
 "1967 Ford Mustang Fastback - 4096px²" by [Mark Peters](https://sketchfab.com/3d-models/02933292f4d64a52a9bec5923e24b0af), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 What we changed: the body, the grille and the chrome were one material with one picture. We made the black parts of the body the paint, so the color can change. The original is black. The lamps do not give light in the normal look, but they do in the viewer.
+
+### NSU 1200 TT (1967)
+
+"NSU Prinz 1000 TT/TTS" by [Kryox Shade](https://sketchfab.com/3d-models/e9901a94b0a843ee841d6a14af5d4943), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the wheels, the tires, the mirrors and the wipers are our own shapes. The original has modern wheels with a large diameter, and we used light wheels with eight spokes that agree better with the time of the car. The windows are dark, because we removed the seats and the steering wheel. The roll cage is not there. Fewer triangles (from 4,370,000).
 
 ### Ford GT40 Mk I (1968)
 
@@ -341,6 +377,12 @@ What we changed: the wheels were green, and they are silver now. The number plat
 "BMW M3 E30" by [Martin Trafas](https://sketchfab.com/3d-models/ac3c7013434e403e8faff87948caf422), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 What we changed: dark glass. The rear lights were white in the downloaded file but red in the original viewer, so the lenses have the material `colored-lens`.
+
+### Citroën CX 25 Prestige Turbo 2 (1986)
+
+"Citroen CX Prestige" by [boitaloran](https://sketchfab.com/3d-models/e211fd880b3b4c639ff354309cce9a7a), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: fewer triangles (from 4.7 million). The number plates are blank, and now the white plate is at the front and the yellow plate at the rear, as in France. The three "GTi" badges are removed, because a Prestige did not have them. The lamps, the metal and the plastic parts have new material values.
 
 ### Mazda MX-5 (1989)
 

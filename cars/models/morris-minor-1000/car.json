@@ -1,0 +1,33 @@
+{
+  "lengthMm": 3760,
+  "rotateYDeg": -90,
+  "materials": {
+    "CP-BritishRacingGreen": "paint"
+  },
+  "lining": true,
+  "looks": {
+    "Material": {
+      "color": "#cdd0d2",
+      "metalness": 1,
+      "roughness": 0.16
+    },
+    "HeadLight_Glass": {
+      "color": "#20262a",
+      "metalness": 0,
+      "roughness": 0.05,
+      "opacity": 0.25
+    },
+    "Headlight_glass": {
+      "color": "#eef2f4",
+      "metalness": 0,
+      "roughness": 0.12,
+      "opacity": 0.3
+    },
+    "seat": {
+      "color": "#3a2023",
+      "metalness": 0,
+      "roughness": 0.5
+    }
+  },
+  "join": true
+}

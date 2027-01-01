@@ -1,0 +1,24 @@
+{
+  "lengthMm": 4442,
+  "rotateYDeg": 180,
+  "materials": { "Material": "paint", "Vitre": "glass" },
+  "looks": {
+    "Chrome": { "color": "#e3e5e6", "metalness": 1, "roughness": 0.18 },
+    "Chrome.002": { "color": "#d9dbdc", "metalness": 1, "roughness": 0.25 },
+    "calandre": { "color": "#b9bbbd", "metalness": 0.6, "roughness": 0.4 },
+    "Noir": { "color": "#141415", "metalness": 0, "roughness": 0.65 },
+    "nOIR": { "color": "#111112", "metalness": 0, "roughness": 0.5 },
+    "Caout": { "color": "#0f0f10", "metalness": 0, "roughness": 0.7 },
+    "Caout.001": { "color": "#0f0f10", "metalness": 0, "roughness": 0.55 },
+    "Blanc": { "color": "#d9d8d2", "metalness": 0, "roughness": 0.6 },
+    "bLANC": { "color": "#dcdcda", "metalness": 0, "roughness": 0.3 },
+    "Gris": { "color": "#2b2c2d", "metalness": 0, "roughness": 0.8 },
+    "SVGMat.001": { "color": "#b9a47c", "metalness": 0, "roughness": 0.65 },
+    "Rouge": { "color": "#a30d0a", "metalness": 0, "roughness": 0.25 },
+    "Orange": { "color": "#d9620d", "metalness": 0, "roughness": 0.25 },
+    "Op-avt": { "metalness": 0, "roughness": 0.25 },
+    "Insigne": { "metalness": 0, "roughness": 0.35 }
+  },
+  "lining": true,
+  "reduceMm": { "*": 0.7, "paint": 0.2, "Noir": 1.2, "Chrome": 0.6, "calandre": 0.6, "nOIR": 1 }
+}

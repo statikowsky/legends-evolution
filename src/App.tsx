@@ -18,6 +18,9 @@ const fromAddress = () => {
   return i >= 0 ? i : cars.findIndex((c) => c.slug === DEFAULTS.find((slug) => cars.some((x) => x.slug === slug)));
 };
 
+/** style.css knows the layouts. On phones, the controls go away when you turn the car. */
+const phone = () => getComputedStyle(document.documentElement).getPropertyValue('--phone').trim() === '1';
+
 export function App() {
   const [index, setIndex] = useState(fromAddress);
   const [chosen, setChosen] = useState<Record<string, Paint>>({}); // each car keeps its paint
@@ -82,6 +85,7 @@ export function App() {
     <>
       {/* A click on the stage brings the interface back. During an animation, a second click hides it again. A drag only turns the camera. */}
       <div className={awake ? 'stage' : 'stage resting'} data-look={look} onPointerDown={(e) => { pressed.current = { x: e.clientX, y: e.clientY }; }}
+        onPointerMove={(e) => { if (!bare && e.buttons && Math.hypot(e.clientX - pressed.current.x, e.clientY - pressed.current.y) > 10 && phone()) setBare(true); }}
         onClick={(e) => { if (Math.hypot(e.clientX - pressed.current.x, e.clientY - pressed.current.y) < 6) setBare((b) => animation !== null && !b); }}>
         <Canvas shadows="percentage" dpr={[1, 2]} camera={{ fov: 17, near: 0.5, far: 90, position: [7.6, 1.75, 13] }}
           gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.05 }}>
@@ -124,8 +128,11 @@ export function App() {
       </div>
       {bare && <p className="caption" key={car.slug} role="status"><span>{car.year}</span>{car.make} {car.model}</p>}
       {bare && news && <p className="look-name" key={news} role="status">{looks.find((l) => l.id === news)!.name}</p>}
-      <button type="button" className="key hide" aria-label={bare ? 'Show the controls' : 'Hide the controls'} aria-keyshortcuts="H" title={`${bare ? 'Show' : 'Hide'} the controls (H)`} onClick={() => setBare((b) => !b)}>
+      <button type="button" className="key hide" aria-label={bare ? 'Show the controls' : 'Hide the controls'} aria-keyshortcuts="H" title={`${bare ? 'Show' : 'Hide'} the controls (H)`} onClick={() => setBare((b) => !b)}
+        onPointerDown={(e) => { pressed.current = { x: e.clientX, y: e.clientY }; }} onPointerMove={(e) => { if (bare && e.buttons && pressed.current.y - e.clientY > 16 && phone()) setBare(false); }}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d={`M2.5 12C5 7.5 8.3 5.5 12 5.5s7 2 9.5 6.5c-2.5 4.5-5.8 6.5-9.5 6.5S5 16.5 2.5 12zM9.2 12a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0-5.6 0${bare ? '' : 'M4 20L20 4'}`} /></svg><span className="tag">{bare ? 'Show' : 'Hide'}</span>
+        {/* On phones, this is at the edge, above the line of decades. */}
+        <span className="edge"><i>{car.year}</i><b>{car.make} {car.model}</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7" /></svg></span>
       </button>
     </>
   );

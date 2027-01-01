@@ -1,0 +1,24 @@
+{
+  "lengthMm": 3793,
+  "rotateYDeg": -90,
+  "materials": {
+    "CP-Ferrari_Red": "paint",
+    "HeadLight_Glass": "glass",
+    "HeadLight_Glass_0": "glass"
+  },
+  "looks": {
+    "Material": {
+      "color": "#cdd0d2",
+      "metalness": 1,
+      "roughness": 0.16
+    },
+    "Material.001": {
+      "color": "#eef2f4",
+      "metalness": 0,
+      "roughness": 0.12,
+      "opacity": 0.3
+    }
+  },
+  "lining": true,
+  "join": true
+}

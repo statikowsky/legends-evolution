@@ -120,7 +120,7 @@ export function Controls({ index, paint, turning, instant, onSelect, onPaint, on
           onPointerDown={(e) => { if (!e.button) press.current = { on: true, moved: false, x: e.clientX }; }} onPointerMove={pressMove} onPointerUp={pressUp} onPointerCancel={pressUp}>
           {decades.map((d) => (
             <button key={d.from} type="button" aria-label={d.name} aria-current={(near >= d.from && near <= d.to) || undefined}
-              onClick={(e) => { if (!(press.current.moved && e.detail)) { film.goTo(d.from); onSelect(d.from); wake(); } }}><span>{d.name.slice(0, -d.short.length)}</span>{d.short}</button>
+              onClick={(e) => { if (!(press.current.moved && e.detail)) { film.goTo(d.from); onSelect(d.from); wake(); } }}><span><i>{d.name.slice(0, -d.short.length)}</i>{d.short}</span></button>
           ))}
           <div className="cap" ref={cap} />
         </div>

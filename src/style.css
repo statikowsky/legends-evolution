@@ -72,6 +72,7 @@ body:has(.film.open) :is(.story, .specs) { opacity: 0; }
 .decades button { position: relative; flex: 1 1 0; min-width: 0; padding: var(--name) 0 0; border: 0; background: none; color: var(--dim); font: inherit; font-size: 14px; line-height: 1; cursor: pointer; display: flex; justify-content: center; transition: color 0.2s; }
 .decades button::before { content: ''; position: absolute; inset: calc(var(--bar) - 1px) 2.5px auto; height: 2px; border-radius: 1px; background: currentColor; opacity: 0.45; transition: opacity 0.2s; }
 .decades [aria-current] { color: var(--text); font-weight: 500; } .decades [aria-current]::before { opacity: 0.7; }
+.decades i { font-style: normal; }
 .decades button:focus-visible { outline-offset: -2px; border-radius: 4px; }
 .cap { position: absolute; top: var(--bar); width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--text); pointer-events: none; transition: scale 0.15s; }
 .dragging .cap { scale: 1.25; }
@@ -83,6 +84,7 @@ body:has(.film.open) :is(.story, .specs) { opacity: 0; }
 .hide { position: fixed; z-index: 4; right: var(--right); bottom: calc(var(--floor) - 92px); transition: opacity 0.35s; }
 .hide::before { content: ''; position: absolute; z-index: -1; inset: -2px -2px -8px; border-radius: 10px; background: rgb(var(--shade) / 0.7); opacity: 0; transition: opacity 0.35s; }
 .ui.bare + .hide::before { opacity: 1; } .ui.bare + .hide .tag { color: var(--text); }
+.edge { display: none; }
 
 /* ---- Play ---- */
 .player { position: relative; }
@@ -114,7 +116,7 @@ body:has([data-look='sunny']) :is(.story, .credit, small) { color: #332d28; }
 body:has([data-look='sunny']) .key:hover svg { stroke: #000; }
 
 @media (max-width: 1240px) { .console { gap: 34px; } .keys { gap: 2px; } .credit span { display: none; } }
-@media (max-width: 1100px) { .decades span { display: none; } }
+@media (max-width: 1100px) { .decades i { display: none; } }
 @media (max-width: 960px) { .looks label { padding: 9px 8px; } }
 @media (max-height: 800px) and (min-height: 561px) and (min-width: 861px) { :root { --pic: 150px; --panel: 104px; } .film { height: 134px; } .paints { padding-top: 32px; } .paints legend { top: 74px; } .decades { --bar: 46px; --name: 73px; } .keys { padding-top: 28px; } .hide { bottom: 18px; }
   .stage::after { background: linear-gradient(rgb(var(--shade) / 0.5), rgb(var(--shade) / 0) 14%), radial-gradient(ellipse 56% 62% at 0% 76%, rgb(var(--shade) / 0.9) 34%, rgb(var(--shade) / 0)), radial-gradient(ellipse 42% 66% at 100% 72%, rgb(var(--shade) / 0.9) 52%, rgb(var(--shade) / 0)), linear-gradient(rgb(var(--shade) / 0) 52%, rgb(var(--shade) / 0.9) 88%); } }
@@ -136,12 +138,11 @@ body:has([data-look='sunny']) .key:hover svg { stroke: #000; }
   .film, .film:not(.open) { height: 112px; opacity: 1; transform: none; pointer-events: auto; } .belt { top: 8px; }
   /* The paints are at the bottom: a drag on the timeline must not touch the swipe area of the phone. */
   .console { padding: 0 var(--right) 0 var(--left); display: flex; flex-direction: column; gap: 0; }
-  .decades { --bar: 13px; --name: 22px; order: -1; flex: none; height: 50px; margin: 0 -4px; } .decades button { font-size: 15px; } .decades span { display: none; }
+  .decades { --bar: 13px; --name: 22px; order: -1; flex: none; height: 50px; margin: 0 -4px; } .decades button { font-size: 15px; } .decades i { display: none; }
   .paints { height: 64px; padding-top: 6px; gap: 10px; } .paints legend { top: 42px; }
   .key { width: 44px; height: 44px; justify-content: center; } .key svg { width: 20px; } .key .tag { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden; }
-  .keys :is(.previous, .next) { display: none; } .keys :is(.turn, .play) { position: fixed; top: calc(10px + var(--top)); right: 54px; } .keys .play { right: 98px; }
+  .keys :is(.previous, .next) { display: none; } .keys :is(.turn, .play) { position: fixed; top: calc(10px + var(--top)); right: 8px; } .keys .play { right: 52px; }
   .menu { position: fixed; top: calc(58px + var(--top)); right: 12px; bottom: auto; }
-  .hide { top: calc(10px + var(--top)); bottom: auto; right: 8px; } .hide::before { inset: 2px; }
   .looks { top: auto; bottom: calc(var(--floor) + 116px); gap: 0; } .looks label { padding: 11px 10px; } body:has(.details) .looks { display: none; }
 }
 
@@ -160,16 +161,40 @@ body:has([data-look='sunny']) .key:hover svg { stroke: #000; }
   body:has(.details) .credit { display: block; bottom: calc(var(--floor) + 8px); font-size: 11px; white-space: nowrap; } .credit span { display: none; } body:has(.film.open) .credit { opacity: 0; }
   .film { height: 92px; } .belt { top: 6px; gap: 10px; } .belt button { font-size: 12px; } .belt span { margin-top: 5px; }
   .console { padding: 0 var(--right) 0 var(--left); grid-template-columns: 244px 1fr 92px; gap: 22px; }
-  .decades { --bar: 13px; --name: 22px; height: 52px; } .decades button { font-size: 15px; } .decades span { display: none; }
+  .decades { --bar: 13px; --name: 22px; height: 52px; } .decades button { font-size: 15px; } .decades i { display: none; }
   .paints { padding-top: 6px; gap: 8px; } .paints legend { top: 42px; }
   .keys { padding: 0; gap: 4px; } .key { width: 44px; height: 44px; justify-content: center; } .key .tag { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden; }
   .keys .key svg { width: 20px; } .keys :is(.previous, .next) { position: fixed; top: calc(50% - 52px); width: 48px; height: 72px; } .keys :is(.previous, .next) svg { width: 26px; }
   .keys .previous { left: calc(env(safe-area-inset-left, 0px) + 4px); } .keys .next { right: calc(env(safe-area-inset-right, 0px) + 4px); }
   body:has(.details) .keys :is(.previous, .next) { display: none; }
-  .hide { top: 8px; bottom: auto; right: calc(var(--right) - 10px); } .hide::before { inset: 2px; }
-  .looks { top: 8px; left: auto; right: calc(var(--right) + 40px); translate: none; } .looks label { padding: 11px 9px; font-size: 14px; } body:has(.details) .looks { display: none; }
+  .looks { top: 8px; left: auto; right: calc(var(--right) - 9px); translate: none; } .looks label { padding: 11px 9px; font-size: 14px; } body:has(.details) .looks { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { main { animation: none; } .loading { animation: none; opacity: 1; background: #7d868f; } main, .film, .stage::after, .story, .specs, .ui, .ui.bare, .hide { transition: none; } }
+
+/* ---- All phones: the controls go away when you turn the car. The line of decades moves to the edge, with the name of the car above it. Touch it, and the controls come back ---- */
+@media (max-width: 860px) and (min-height: 561px), (max-aspect-ratio: 11/10), (max-height: 560px) {
+  :root { --phone: 1; --rest: 34px; --drop: 67px; --low: env(safe-area-inset-bottom, 0px); }
+  .ui, .ui.bare { opacity: 1; visibility: visible; transition: none; }
+  main, .looks, .film, .paints, .credit, .decades, .decades span, .keys .key { transition: transform 0.5s cubic-bezier(0.2, 0.75, 0.2, 1), opacity 0.35s; }
+  .ui.bare :is(main, .looks, .film, .paints, .credit, .decades span, .keys .key) { opacity: 0; }
+  .ui.bare :is(main, .keys .key) { transform: translateY(-60px); } .ui.bare :is(.looks, .film, .paints) { transform: translateY(160px); }
+  .ui.bare .decades { transform: translateY(var(--drop)); animation: nudge 1s 0.75s cubic-bezier(0.3, 0, 0.3, 1); }
+  .console { transition: opacity 0.35s; } body:has(.resting) .bare .console { opacity: 0; }
+  .console::before { content: ''; position: absolute; z-index: -1; inset: auto 0 0; height: calc(170px + var(--low)); pointer-events: none; opacity: 0; transition: opacity 0.35s; background: linear-gradient(rgb(var(--shade) / 0), rgb(var(--shade) / 0.62) 60%, rgb(var(--shade) / 0.8)); }
+  .ui.bare .console::before { opacity: 1; }
+  .hide, .hide > :not(.edge) { display: none; }
+  .bare ~ .hide { display: block; inset: auto 0 0; width: auto; height: calc(var(--rest) + 50px + var(--low)); touch-action: none; }
+  .edge { position: absolute; inset: auto var(--right) calc(var(--rest) + 9px + var(--low)) var(--left); display: flex; align-items: center; gap: 7px; color: var(--text); font-size: 15px; line-height: 20px; white-space: nowrap; animation: arrive 0.35s 0.2s both, nudge 1s 0.75s cubic-bezier(0.3, 0, 0.3, 1); }
+  .edge i { font-style: normal; color: var(--dim); } .edge b { font-weight: 400; overflow: hidden; text-overflow: ellipsis; } .edge svg { flex: none; width: 20px; height: 20px; margin-left: auto; }
+  .caption { display: none; } body:has(.resting) .caption { display: block; } /* the line shows the name already, but it goes away during an animation */
+}
+@keyframes nudge { 35% { translate: 0 -9px; } 70% { translate: 0 2px; } }
+@media (max-height: 560px) and (min-aspect-ratio: 11/10) {
+  :root { --rest: 24px; --drop: 27px; }
+  .console::before { height: calc(96px + var(--low)); }
+  .ui.bare :is(main, .keys .key) { transform: none; } .ui.bare .looks { transform: translateY(-50px); } .ui.bare .paints { transform: translateY(60px); } .ui.bare .film { transform: translateY(40px); }
+  .bare ~ .hide { left: calc(var(--left) + 266px); right: calc(var(--right) + 114px); } .edge { left: 2px; right: 0; } /* the column of the decades */
+}
+@media (prefers-reduced-motion: reduce) { .decades, .decades span, .looks, .paints, .credit, .keys .key, .console, .console::before { transition: none !important; } .ui.bare .decades, .edge { animation: none !important; } main { animation: none; } .loading { animation: none; opacity: 1; background: #7d868f; } main, .film, .stage::after, .story, .specs, .ui, .ui.bare, .hide { transition: none; } }
 
 /* ?debug */
 .debug { position: fixed; z-index: 8; top: 118px; left: var(--left); margin: 0; padding: 8px 10px; border-radius: 6px; background: #000b; color: #fff; font: 11px/1.45 ui-monospace, Menlo, monospace; pointer-events: none; }

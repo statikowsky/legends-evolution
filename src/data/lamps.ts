@@ -4,16 +4,21 @@ type Lamp = [x: number, y: number, w: number, h: number, start?: number];
 export const lamps: Record<string, { front: Lamp; rear: Lamp }> = {
   'bugatti-type-37': { front: [0.326, 0.76, 0.097, 0.097, 0.7], rear: [0, -30, 0.01, 0.01, 1] }, // no rear lamps: the red light is far below the floor
   'bentley-blower': { front: [0.319, 0.852, 0.112, 0.112, 0.8], rear: [0.181, 0.49, 0.03, 0.05, 0.86] },
+  'cadillac-v16': { front: [0.346, 1.086, 0.15, 0.15, 0.84], rear: [0.885, 0.704, 0.064, 0.064, 0.84] },
+  'fiat-500-topolino': { front: [0.415, 0.805, 0.078, 0.078, 0.84], rear: [0, -30, 0.01, 0.01, 1] }, // no rear lamps: the red light is far below the floor
   'mercedes-benz-300sl-gullwing': { front: [0.68, 0.57, 0.14, 0.14], rear: [0.55, 0.33, 0.13, 0.055] },
   'chevrolet-corvette-c1': { front: [0.66, 0.68, 0.11, 0.11, 0.85], rear: [0.7, 0.7, 0.075, 0.075, 0.8] },
   'citroen-ds': { front: [0.65, 0.76, 0.13, 0.13, 0.68], rear: [0.58, 0.58, 0.25, 0.075] },
   'porsche-550-spyder': { front: [0.606, 0.62, 0.11, 0.11, 0.86], rear: [0.573, 0.515, 0.045, 0.045, 0.95] },
   'bmw-isetta': { front: [0.603, 0.562, 0.077, 0.077, 0.74], rear: [0.367, 0.524, 0.036, 0.036, 0.97] },
   'renault-dauphine': { front: [0.4, 0.624, 0.08, 0.08, 0.9], rear: [0.477, 0.53, 0.04, 0.04, 0.93] },
+  'fiat-600-multipla': { front: [0.455, 0.817, 0.066, 0.066, 0.86], rear: [0.531, 0.539, 0.031, 0.063, 0.9] },
+  'morris-minor-1000': { front: [0.573, 0.742, 0.071, 0.071, 0.9], rear: [0.6, 0.53, 0.026, 0.042, 0.84] },
   'ferrari-250-gt-california': { front: [0.637, 0.614, 0.09, 0.09, 0.95], rear: [0.64, 0.741, 0.044, 0.099, 0.92] },
   'chevrolet-impala-1960': { front: [0.648, 0.734, 0.205, 0.088, 0.9], rear: [0.719, 0.646, 0.24, 0.046, 0.92] },
   'aston-martin-db4-gt-zagato': { front: [0.65, 0.645, 0.1, 0.1, 0.92], rear: [0.66, 0.535, 0.035, 0.037, 0.95] },
   'alfa-romeo-giulietta-sz': { front: [0.543, 0.612, 0.092, 0.092, 0.8], rear: [0.506, 0.531, 0.052, 0.075, 0.85] },
+  'peugeot-404': { front: [0.669, 0.777, 0.095, 0.095, 0.95], rear: [0.706, 0.69, 0.055, 0.065, 0.9] },
   'volkswagen-type-2-bus': { front: [0.49, 0.81, 0.095, 0.095, 0.86], rear: [0.593, 0.675, 0.055, 0.08, 0.95] },
   'maserati-tipo-151': { front: [0.575, 0.446, 0.084, 0.084, 0.75], rear: [0.48, 0.326, 0.038, 0.058, 0.985] },
   'alfa-romeo-giulia-sprint-gt': { front: [0.49, 0.49, 0.14, 0.14], rear: [0.54, 0.48, 0.13, 0.09] },
@@ -30,6 +35,7 @@ export const lamps: Record<string, { front: Lamp; rear: Lamp }> = {
   'ford-mustang-fastback': { front: [0.715, 0.713, 0.095, 0.105, 0.87], rear: [0.564, 0.65, 0.13, 0.062, 0.93] },
   'lancia-fulvia': { front: [0.56, 0.56, 0.2, 0.085, 0.86], rear: [0.521, 0.686, 0.135, 0.055, 0.93] },
   'alfa-romeo-33-stradale': { front: [0.6, 0.475, 0.12, 0.105, 0.72], rear: [0.543, 0.533, 0.075, 0.075, 0.95] },
+  'nsu-1200-tt': { front: [0.524, 0.63, 0.14, 0.066, 0.94], rear: [0.529, 0.564, 0.093, 0.039, 0.95] },
   'ford-gt40': { front: [0.64, 0.49, 0.11, 0.07, 0.78], rear: [0.608, 0.53, 0.065, 0.065, 0.93] },
   'peugeot-504': { front: [0.56, 0.697, 0.15, 0.092, 0.9], rear: [0.593, 0.715, 0.095, 0.05, 0.94] },
   'dodge-charger': { front: [0.62, 0.43, 0.06, 0.05, 0.85], rear: [0.45, 0.785, 0.34, 0.045, 0.85] }, // the headlamps are behind closed doors, so the parking lamps give the light
@@ -61,6 +67,7 @@ export const lamps: Record<string, { front: Lamp; rear: Lamp }> = {
   'ferrari-testarossa': { front: [0.55, 0.31, 0.165, 0.038, 0.85], rear: [0.77, 0.6, 0.14, 0.05, 0.92] },
   'range-rover': { front: [0.491, 0.754, 0.1, 0.1], rear: [0.743, 0.771, 0.077, 0.12] },
   'bmw-m3-e30': { front: [0.53, 0.57, 0.21, 0.1], rear: [0.57, 0.6, 0.23, 0.1] },
+  'citroen-cx': { front: [0.545, 0.659, 0.16, 0.065, 0.9], rear: [0.635, 0.59, 0.065, 0.035, 0.95] },
   'mazda-mx-5-miata-na': { front: [0.54, 0.5, 0.19, 0.07], rear: [0.55, 0.6, 0.19, 0.1] },
   'honda-nsx': { front: [0.64, 0.36, 0.2, 0.07], rear: [0.38, 0.73, 0.42, 0.1] },
   'lancia-delta-hf-integrale': { front: [0.54, 0.69, 0.11, 0.06, 0.85], rear: [0.644, 0.704, 0.085, 0.137, 0.85] },

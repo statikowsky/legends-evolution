@@ -124,25 +124,27 @@ function Framing({ table, half: long, tall, bare, details, instant, look, driven
   useEffect(home, [home]);
   // Move the picture, not the camera, so that orbiting stays centred on the car. Without the interface, the car goes to the middle.
   const shift = useRef<[number, number] | null>(null);
-  const lens = useRef(0), high = useRef(tall), drove = useRef(false);
+  const lens = useRef(0), high = useRef(tall), near = useRef(0), drove = useRef(false); // near: 1 if the car is alone on a phone
   useFrame((_, dt) => {
     const cam = camera as THREE.PerspectiveCamera;
     if (driven.current) { drove.current = true; return; }
     if (drove.current) { drove.current = false; home(); }
-    if (street) cam.fov = wide ? 30 : Math.min(58, 2 * THREE.MathUtils.radToDeg(Math.atan((long + 0.4) / (10.5 * a))));
+    near.current += ((bare && (short || !wide) ? 1 : 0) - near.current) * (instant ? 1 : 1 - Math.exp(-Math.min(dt, 0.05) * 3));
+    if (street) cam.fov = wide ? 30 - 5 * near.current : Math.min(58, 2 * THREE.MathUtils.radToDeg(Math.atan((long + 0.4 - 0.2 * near.current) / (10.5 * a))));
     else if (wide) {
-      const room = short ? 1 + (tall - 1) * 2.6 : tall;
+      const room = short ? (1 + (tall - 1) * 2.6) * (bare ? 0.91 : 1) : tall;
       high.current += (room - high.current) * (instant ? 1 : 1 - Math.exp(-Math.min(dt, 0.05) * 3)); // a high van stays below the menu
       cam.fov = 17 * high.current;
     }
     else {
       // Phone in portrait: the car always fills the width. The lens goes closer when you see the front or the rear, and wider when you see the side.
       const turn = Math.atan2(cam.position.x, cam.position.z) - table.current.rotation.y, side = Math.abs(Math.sin(turn)), front = Math.abs(Math.cos(turn));
-      const half = ((long * side + 0.92 * front) * 16) / (16 - 0.5 * (long * front + 0.92 * side)) / 0.86;
+      // Without the interface, the car is as large as the width permits.
+      const end = bare ? long + 0.2 : long, half = ((end * side + 0.92 * front) * 16) / (16 - 0.5 * (end * front + 0.92 * side)) / (bare ? 0.97 : 0.86);
       lens.current += (half - lens.current) * (instant || !lens.current ? 1 : 1 - Math.exp(-Math.min(dt, 0.05) * 3));
       cam.fov = Math.min(46, 2 * THREE.MathUtils.radToDeg(Math.atan(lens.current / (16 * a))));
     }
-    if (street) { shift.current = lerp2(shift.current, bare ? 0 : wide ? -0.05 : (2.05 - long) * 0.1, /* the front of a long car comes near the left edge */ bare ? -0.1 : wide ? 0.05 : 0.02, instant ? 1 : 1 - Math.exp(-Math.min(dt, 0.05) * 5)); cam.setViewOffset(size.width, size.height, shift.current[0] * size.width, shift.current[1] * size.height, size.width, size.height); return; }
+    if (street) { shift.current = lerp2(shift.current, bare ? 0 : wide ? -0.05 : (2.05 - long) * 0.1, /* the front of a long car comes near the left edge */ bare ? (short ? -0.02 : -0.1) : wide ? 0.05 : 0.02, instant ? 1 : 1 - Math.exp(-Math.min(dt, 0.05) * 5)); cam.setViewOffset(size.width, size.height, shift.current[0] * size.width, shift.current[1] * size.height, size.width, size.height); return; }
     const x = bare ? 0 : short ? (details ? 0.19 : -0.02) : wide ? (low > 1.15 ? -0.045 : -0.07) : 0;
     const y = bare ? 0 : short ? 0.05 : wide ? 0.1 * low : 0.06;
     const now = shift.current ?? [x, y], k = instant ? 1 : 1 - Math.exp(-Math.min(dt, 0.05) * 5);
