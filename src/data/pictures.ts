@@ -13,11 +13,13 @@ export const scales: Record<string, number> = {
   'dodge-challenger': 1.056,
   'dodge-charger': 1.148,
   'ford-f1': 1.042,
+  'ford-gt': 1.009,
   'ford-mustang-boss-429': 1.035,
   'ford-mustang-fastback': 1.014,
   'hudson-hornet': 1.148,
   'plymouth-barracuda': 1.065,
   'porsche-935': 1.048,
   'renault-estafette': 1.2,
+  'rolls-royce-phantom': 1.266,
   'volkswagen-type-2-bus': 1.18,
 };

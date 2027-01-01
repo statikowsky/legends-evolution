@@ -5,6 +5,7 @@ export const lamps: Record<string, { front: Lamp; rear: Lamp }> = {
   'bugatti-type-37': { front: [0.326, 0.76, 0.097, 0.097, 0.7], rear: [0, -30, 0.01, 0.01, 1] }, // no rear lamps: the red light is far below the floor
   'bentley-blower': { front: [0.319, 0.852, 0.112, 0.112, 0.8], rear: [0.181, 0.49, 0.03, 0.05, 0.86] },
   'cadillac-v16': { front: [0.346, 1.086, 0.15, 0.15, 0.84], rear: [0.885, 0.704, 0.064, 0.064, 0.84] },
+  'rolls-royce-phantom': { front: [0.479, 1.046, 0.125, 0.122, 0.82], rear: [0.692, 0.632, 0.08, 0.056, 0.83] },
   'fiat-500-topolino': { front: [0.415, 0.805, 0.078, 0.078, 0.84], rear: [0, -30, 0.01, 0.01, 1] }, // no rear lamps: the red light is far below the floor
   'willys-mb': { front: [0.371, 0.915, 0.084, 0.084, 0.77], rear: [0.574, 0.609, 0.034, 0.034, 0.86] },
   'ford-f1': { front: [0.514, 0.598, 0.088, 0.088, 0.86], rear: [0.672, 0.58, 0.05, 0.075, 0.88] },
@@ -115,6 +116,7 @@ export const lamps: Record<string, { front: Lamp; rear: Lamp }> = {
   'toyota-supra-a80': { front: [0.512, 0.622, 0.16, 0.068, 0.8], rear: [0.41, 0.806, 0.1, 0.042, 0.85] },
   'nissan-skyline-gt-r-r34': { front: [0.6, 0.6, 0.21, 0.1], rear: [0.58, 0.79, 0.24, 0.12] },
   'mazda-rx-7-fd': { front: [0.617, 0.52, 0.13, 0.055, 0.85], rear: [0.539, 0.764, 0.085, 0.043, 0.85] },
+  'ford-gt': { front: [0.64, 0.692, 0.1, 0.055, 0.76], rear: [0.555, 0.655, 0.083, 0.083, 0.9] },
   'koenigsegg-ccx': { front: [0.63, 0.55, 0.125, 0.075, 0.76], rear: [0.622, 0.709, 0.1, 0.045, 0.86] },
   'lamborghini-gallardo': { front: [0.747, 0.616, 0.06, 0.06, 0.68], rear: [0.615, 0.77, 0.16, 0.055, 0.82] },
 };

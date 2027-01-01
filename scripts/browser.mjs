@@ -8,8 +8,8 @@ const site = process.env.SITE ?? 'http://localhost:5183', port = Number(process.
 const chrome = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-/** Calls work({ showCar, run, drag, picture }) and then closes the browser. The window is 1600 x 1000. */
-export async function withShowroom(work) {
+/** Calls work({ showCar, run, drag, picture }) and then closes the browser. The window is 1600 x 1000. A density of 2 gives pictures with twice the pixels. */
+export async function withShowroom(work, density = 1) {
   const profile = await mkdtemp(join(tmpdir(), 'showroom-'));
   const browser = spawn(chrome, ['--headless=new', '--no-first-run', '--use-angle=metal', '--force-prefers-reduced-motion', `--user-data-dir=${profile}`, `--remote-debugging-port=${port}`, 'about:blank'], { stdio: 'ignore' });
   const closed = new Promise((r) => browser.on('exit', r));
@@ -27,7 +27,7 @@ export async function withShowroom(work) {
     let id = 0;
     const send = (method, params = {}) => new Promise((r) => { waiting.set(++id, r); socket.send(JSON.stringify({ id, method, params })); });
     await send('Runtime.enable');
-    await send('Emulation.setDeviceMetricsOverride', { width: 1600, height: 1000, deviceScaleFactor: 1, mobile: false });
+    await send('Emulation.setDeviceMetricsOverride', { width: 1600, height: 1000, deviceScaleFactor: density, mobile: false });
     const mouse = (type, x, buttons) => send('Input.dispatchMouseEvent', { type, x, y: 300, button: 'left', buttons, clickCount: 1 });
     await work({
       /** Shows one car without the interface. */

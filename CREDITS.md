@@ -24,6 +24,12 @@ What we changed: the wire wheels, the tires, the seats, the steering wheel and t
 
 What we changed: the wire wheels, the tires, the steering wheel, the shift lever, the door handles and the latches of the trunk are our own shapes, because the origin of the original parts was not clear. The figure on the radiator and the snaps of the soft top are not there. The doors were inside out, and now they are visible. The chrome and the lenses are a little lighter. Fewer triangles (from 2,155,000).
 
+### Rolls-Royce Phantom I Jonckheere (1934)
+
+"1925 Rolls Royce Phantom I Jonckheere Coupe" by [Antonio Sagistiano](https://sketchfab.com/3d-models/1043f7cdbe1146df828a047dcbf42cc2), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the headlamps are our own shapes, because the original has a white plate there. The color of the body can change, and this includes the housings of the headlamps and the air slots at the back. The chrome is neutral and not blue, and the rear lamps are a darker red. The small badge on the grille is plain.
+
 ### Fiat 500 Topolino (1936)
 
 "1938 Fiat/Simca 5 Topolino" by [Kryox Shade](https://sketchfab.com/3d-models/ffca68deb2c74beda5ef5f729949c5cb), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -711,3 +717,9 @@ What we changed: the lamps, the tires, the rims and the brake calipers have plai
 "Nissan Fairlady 300ZX (Z32) 1989" by [Lexyc16](https://sketchfab.com/3d-models/8c04336a4ed84f6f836760db8256f9f0), [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
 
 What we changed: the text on the number plates and the names on the tires are removed. The badge on the hood is our own drawing. The covers of the headlamps are clear, and the reflectors are brighter.
+
+### Ford GT (2005)
+
+"Ford GT 2006" by [Pooya_dh](https://sketchfab.com/3d-models/ee5db1918a2b4c8cbe0388b67dee4b17), [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+
+What we changed: the tires, the white side stripes with the letters, the badge and the dials are our own work in place of the old parts and photos. The rear lamps are red, and the second front lamps are orange. The body has one color that you can change. The wheels and the seats have fewer triangles.

@@ -69,6 +69,19 @@ export const all: Car[] = [
     sources: ['https://en.wikipedia.org/wiki/Cadillac_V-16', 'https://www.conceptcarz.com/w11275/cadillac-series-452a-v16.aspx'],
   },
   {
+    slug: 'rolls-royce-phantom', make: 'Rolls-Royce', model: 'Phantom I Jonckheere', country: 'United Kingdom', year: 1934, interior: false,
+    story: 'Its round doors made this one Rolls-Royce famous: the Belgian company Jonckheere put the new body on a chassis of 1925, about nine years later. The grille leans back, and a long fin goes down the tail.',
+    specs: [['Engine', '7.7', 'L inline six'], ['Power', '81', 'kW (108 hp)'], ['Wheelbase', '3,822', 'mm'], ['Weight', '2,770', 'kg'], ['Drive', 'Rear wheels']],
+    paints: [
+      { name: 'Black', color: '#0a0b0c', metalness: 0 },
+      { name: 'Gold', color: '#a88647', metalness: 0.7 },
+      { name: 'Robin’s-egg Blue', color: '#7fb5b3', metalness: 0 },
+      { name: 'Off-white', color: '#e4e2da', metalness: 0 },
+    ],
+    credit: { title: '1925 Rolls Royce Phantom I Jonckheere Coupe', author: 'Antonio Sagistiano', url: `${sketchfab}1043f7cdbe1146df828a047dcbf42cc2` },
+    sources: ['https://heacockclassic.com/articles/the-round-door-rolls-1925-rolls-royce-phantom-i-jonckheere/', 'https://kumquat-disc-ty3a.squarespace.com/vehicle-spotlights/1925-rolls-royce-phantom-1', 'https://www.hagerty.com/marketplace/ufz4bwk7/petersen-automotive-museum/2b608c28-9511-43c1-8847-336862f43e05'],
+  },
+  {
     slug: 'fiat-500-topolino', make: 'Fiat', model: '500 Topolino', country: 'Italy', year: 1936, interior: true,
     story: 'Fiat made this tiny car for Italians who could not pay for a larger one, and it helped to put the country on the road. People named it Topolino, little mouse, which is also the Italian name of Mickey Mouse.',
     specs: [['Engine', '0.6', 'L inline four'], ['Power', '10', 'kW (13 PS)'], ['Torque', '27', 'Nm'], ['Weight', '550', 'kg'], ['Drive', 'Rear wheels']],
@@ -1630,6 +1643,21 @@ export const all: Car[] = [
     ],
     credit: { title: 'Mazda RX-7 FD', author: 'Lexyc16', url: `${sketchfab}d35ff630df614771b82e7b2f59035b1e` },
     sources: ['https://en.wikipedia.org/wiki/Mazda_RX-7', 'https://j-garage.com/mazda/rx7fdspec50.html', 'https://ant-llc.co.jp/car/color_code/mazda/rx7/'],
+  },
+  {
+    slug: 'ford-gt', make: 'Ford', model: 'GT', country: 'United States', year: 2005, interior: true,
+    story: 'It brought the shape of the GT40, which beat Ferrari at Le Mans in the 1960s, back to the road. Ford could not agree on a price for the old name, so this car is only called GT: look at the letters in the white stripes on the side.',
+    specs: [['Engine', '5.4', 'L V8, supercharged'], ['Power', '410', 'kW (550 hp)'], ['Torque', '678', 'Nm'], ['Weight', '1,581', 'kg'], ['Drive', 'Rear wheels']],
+    paints: [
+      { name: 'Mark IV Red', color: '#a5140f', metalness: 0 },
+      { name: 'Centennial White', color: '#e6e6e2', metalness: 0 },
+      { name: 'Midnight Blue', color: '#14213f', metalness: 0.5 },
+      { name: 'Speed Yellow', color: '#e6b70c', metalness: 0 },
+      { name: 'Quick Silver', color: '#9fa4a8', metalness: 0.6 },
+      { name: 'Mark II Black', color: '#0c0c0d', metalness: 0 },
+    ],
+    credit: { title: 'Ford GT 2006', author: 'Pooya_dh', url: `${sketchfab}ee5db1918a2b4c8cbe0388b67dee4b17`, license: 'CC BY-NC' },
+    sources: ['https://en.wikipedia.org/wiki/Ford_GT', 'https://www.supercars.net/blog/2005-ford-gt/', 'https://www.motorious.com/articles/news/2005-ford-gt-design/', 'https://www.autopadre.com/colors/ford-gt'],
   },
   {
     slug: 'koenigsegg-ccx', make: 'Koenigsegg', model: 'CCX', country: 'Sweden', year: 2006, interior: true,

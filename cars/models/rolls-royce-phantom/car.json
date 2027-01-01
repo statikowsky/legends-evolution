@@ -1,0 +1,174 @@
+{
+  "lengthMm": 5825,
+  "rotateYDeg": 0,
+  "centerX": 0,
+  "remove": [
+    "SM_Headlight_Cover_R1",
+    "SM_Headlight_Cover_R",
+    "SM_Headlightbulb_R",
+    "SM_Headlightbulb_L"
+  ],
+  "split": [
+    {
+      "from": "Lights",
+      "to": "pod",
+      "color": "#3b3837",
+      "near": 30
+    },
+    {
+      "from": "Lights",
+      "to": "rear-lens",
+      "color": "#6b2526",
+      "near": 40
+    },
+    {
+      "from": "Car_Base",
+      "to": "base-chrome",
+      "color": "#a9bcc2",
+      "near": 60
+    },
+    {
+      "from": "Trim_Chrome",
+      "to": "plate-dark",
+      "color": "#353231",
+      "near": 45
+    },
+    {
+      "from": "Wheels",
+      "to": "tire",
+      "color": "#0e0e0e",
+      "near": 40
+    }
+  ],
+  "materials": {
+    "Car_Base": "paint",
+    "Vents": "paint",
+    "pod": "paint",
+    "Glass": "glass"
+  },
+  "looks": {
+    "Car_Base": {
+      "plain": true
+    },
+    "Vents": {
+      "plain": true
+    },
+    "pod": {
+      "plain": true
+    },
+    "rear-lens": {
+      "color": "#a0100a",
+      "metalness": 0,
+      "roughness": 0.8,
+      "plain": true
+    },
+    "Glass": {
+      "color": "#0b0e10",
+      "metalness": 0,
+      "roughness": 0.05,
+      "opacity": 1,
+      "plain": true
+    },
+    "Trim_Chrome": {
+      "color": "#cdd0d2",
+      "metalness": 1,
+      "roughness": 0.17,
+      "plain": true
+    },
+    "Side_Grills": {
+      "color": "#cdd0d2",
+      "metalness": 1,
+      "roughness": 0.17,
+      "plain": true
+    },
+    "Car_Ornament": {
+      "color": "#cdd0d2",
+      "metalness": 1,
+      "roughness": 0.17,
+      "plain": true
+    },
+    "Grill": {
+      "color": "#cdd0d2",
+      "metalness": 1,
+      "roughness": 0.17,
+      "plain": true
+    },
+    "base-chrome": {
+      "color": "#cdd0d2",
+      "metalness": 1,
+      "roughness": 0.17,
+      "plain": true
+    },
+    "Lights": {
+      "color": "#cdd0d2",
+      "metalness": 1,
+      "roughness": 0.17,
+      "plain": true
+    },
+    "Wheels": {
+      "color": "#cdd0d2",
+      "metalness": 1,
+      "roughness": 0.2,
+      "plain": true
+    },
+    "badge": {
+      "gray": true
+    },
+    "plate-dark": {
+      "color": "#0c0c0d",
+      "metalness": 0,
+      "roughness": 0.5,
+      "plain": true
+    },
+    "tire": {
+      "color": "#0e0e0f",
+      "metalness": 0,
+      "roughness": 0.75,
+      "plain": true
+    },
+    "shell-badge": {
+      "color": "#8f9396",
+      "metalness": 1,
+      "roughness": 0.4,
+      "plain": true
+    }
+  },
+  "parts": {
+    "pCube65": "shell-badge",
+    "SM_Cover_Design": "badge",
+    "SM_Cover_Design2": "badge",
+    "SM_Grill_logo": "badge",
+    "SM_Logo_R": "badge",
+    "SM_Logo_L": "badge"
+  },
+  "own": [
+    {
+      "part": "headlamp",
+      "at": [
+        0.4712,
+        1.046,
+        2.519
+      ],
+      "r": 0.113,
+      "depth": 0.075,
+      "ring": 0.008,
+      "bulb": 0.014,
+      "dome": 0.022,
+      "both": false
+    },
+    {
+      "part": "headlamp",
+      "at": [
+        -0.4858,
+        1.046,
+        2.519
+      ],
+      "r": 0.113,
+      "depth": 0.075,
+      "ring": 0.008,
+      "bulb": 0.014,
+      "dome": 0.022,
+      "both": false
+    }
+  ]
+}
