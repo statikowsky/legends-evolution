@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
 import * as THREE from 'three';
 import { cars } from './cars';
@@ -11,10 +11,11 @@ import { open } from './opening';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const asked = new URLSearchParams(location.search).get('look');
-const DEFAULT = 'porsche-911-turbo-930';
+const Debug = new URLSearchParams(location.search).has('debug') ? lazy(() => import('./Debug')) : null;
+const DEFAULTS = ['alfa-romeo-33-stradale', 'porsche-911-turbo-930']; // the first car. The open source code does not have the Alfa Romeo, so it starts with the Porsche.
 const fromAddress = () => {
   const i = cars.findIndex((c) => c.slug === location.hash.slice(1));
-  return i >= 0 ? i : cars.findIndex((c) => c.slug === DEFAULT);
+  return i >= 0 ? i : cars.findIndex((c) => c.slug === DEFAULTS.find((slug) => cars.some((x) => x.slug === slug)));
 };
 
 export function App() {
@@ -40,7 +41,7 @@ export function App() {
     setIndex(next);
   }, []);
 
-  const see = useCallback((l: Look) => { setLook(l); setNews(l); history.replaceState(null, '', `${l === FIRST ? location.pathname : `?look=${l}`}${location.hash}`); }, []);
+  const see = useCallback((l: Look) => { setLook(l); setNews(l); history.replaceState(null, '', `${location.pathname}${[l !== FIRST && `look=${l}`, Debug && 'debug'].filter(Boolean).join('&').replace(/^(?=.)/, '?')}${location.hash}`); }, []);
   const play = useCallback((a: Animation) => { setLast(a); setAnimation(a); setBare(true); setDetails(false); }, []);
   const stop = useCallback(() => { setAnimation(null); setBare(false); }, []);
   const next = useCallback(() => go(index + 1), [go, index]);
@@ -86,6 +87,7 @@ export function App() {
           gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.05 }}>
           <color attach="background" args={['#0b0c0e']} />
           <Studio car={car} paint={paint} turning={turning} instant={reduced} bare={bare} details={details} look={look} animation={animation} onNext={animation && tour ? next : undefined} onArrive={setHere} />
+          {Debug && <Suspense fallback={null}><Debug look={look} slug={here} /></Suspense>}
         </Canvas>
       </div>
 

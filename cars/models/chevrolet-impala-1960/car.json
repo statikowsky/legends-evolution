@@ -1,0 +1,83 @@
+{
+  "lengthMm": 5354,
+  "rotateYDeg": -90,
+  "materials": {
+    "Carros": "paint",
+    "Vitre": "glass",
+    "Pneu": "tyre",
+    "Cabochon": "red lamps"
+  },
+  "looks": {
+    "Chrome": {
+      "color": "#e9ebec",
+      "metalness": 1,
+      "roughness": 0.16
+    },
+    "Sky siege": {
+      "color": "#a3100f",
+      "metalness": 0,
+      "roughness": 0.5
+    },
+    "Pneu": {
+      "color": "#0b0b0c",
+      "roughness": 0.85
+    },
+    "Noir": {
+      "color": "#0c0c0d",
+      "roughness": 0.5
+    },
+    "Argent": {
+      "color": "#9a9da0",
+      "metalness": 0.6,
+      "roughness": 0.4
+    },
+    "Blanc": {
+      "color": "#e4e4e0",
+      "metalness": 0,
+      "roughness": 0.5
+    },
+    "Phare": {
+      "metalness": 0,
+      "roughness": 0.25
+    },
+    "Cligno": {
+      "metalness": 0,
+      "roughness": 0.4
+    },
+    "Cabochon": {
+      "metalness": 0,
+      "roughness": 0.2
+    },
+    "underbody": {
+      "color": "#0c0c0d",
+      "metalness": 0,
+      "roughness": 0.8
+    }
+  },
+  "reduceMm": {
+    "*": 0.8,
+    "tyre": 1.5,
+    "paint": 0.25,
+    "Chrome": 0.7,
+    "Noir": 1,
+    "Blanc": 0.2
+  },
+  "split": [
+    {
+      "from": "Carros",
+      "to": "underbody",
+      "box": [
+        [
+          -0.9,
+          0,
+          -1.7
+        ],
+        [
+          0.9,
+          0.31,
+          1.5
+        ]
+      ]
+    }
+  ]
+}

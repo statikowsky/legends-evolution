@@ -36,6 +36,18 @@ What we changed: fewer triangles (from 555,000). The body is one thin sheet, so 
 
 What we changed: fewer triangles (from 1,364,000): the rubber and the chrome have new normals for this. Most of the body was inside out, and we turned it, because the page shows the paint from the outside only. The red roof is darker, because it looked pink in our light. We compressed the source file without loss, from 72 MB.
 
+### Ferrari 250 GT California Spyder (1959)
+
+"1959 Ferrari 250GT California Spyder Competition" by [Kryox Shade](https://sketchfab.com/3d-models/0c930de8760a42b19c9f55ba3411c6dc), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the wire wheels, the tires, the seats, the tunnel, the door panels and the bowls of the headlamps are our own shapes, because the origin of the original parts was not clear. The steering wheel is a different model by the same artist: "Classic Steering Wheel" by [Kryox Shade](https://sketchfab.com/3d-models/ec505b832bfa4061b6f9e86c0560f474), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We removed the racing number 16. The paint has new normals, because the original shows each small triangle in our light. Fewer triangles (from 2,105,000).
+
+### Chevrolet Impala Sport Sedan (1960)
+
+"Chevrolet Impala 4 portes 1960" by [boitaloran](https://sketchfab.com/3d-models/6580cf03be4c4b5ba47878e1637eb90b), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: fewer triangles (from 7.8 million), because the tires had 5.5 million. The chrome, the seats and the lamps have new material values, and the parts under the floor are dark.
+
 ### Volkswagen Type 2 Samba (1962)
 
 "VW Bus" by [PapaX007](https://sketchfab.com/3d-models/dd15ecf964bf46abb3b307bcf6674ad4), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

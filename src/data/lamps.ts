@@ -7,6 +7,8 @@ export const lamps: Record<string, { front: Lamp; rear: Lamp }> = {
   'citroen-ds': { front: [0.65, 0.76, 0.13, 0.13, 0.68], rear: [0.58, 0.58, 0.25, 0.075] },
   'porsche-550-spyder': { front: [0.606, 0.62, 0.11, 0.11, 0.86], rear: [0.573, 0.515, 0.045, 0.045, 0.95] },
   'bmw-isetta': { front: [0.603, 0.562, 0.077, 0.077, 0.74], rear: [0.367, 0.524, 0.036, 0.036, 0.97] },
+  'ferrari-250-gt-california': { front: [0.637, 0.614, 0.09, 0.09, 0.95], rear: [0.64, 0.741, 0.044, 0.099, 0.92] },
+  'chevrolet-impala-1960': { front: [0.648, 0.734, 0.205, 0.088, 0.9], rear: [0.719, 0.646, 0.24, 0.046, 0.92] },
   'volkswagen-type-2-bus': { front: [0.49, 0.81, 0.095, 0.095, 0.86], rear: [0.593, 0.675, 0.055, 0.08, 0.95] },
   'alfa-romeo-giulia-sprint-gt': { front: [0.49, 0.49, 0.14, 0.14], rear: [0.54, 0.48, 0.13, 0.09] },
   'chevrolet-corvette-sting-ray': { front: [0.703, 0.386, 0.03, 0.03, 0.9], rear: [0.625, 0.615, 0.105, 0.05, 0.93] },

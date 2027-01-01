@@ -35,7 +35,7 @@
 import { readFile, stat } from 'node:fs/promises';
 import { NodeIO, ColorUtils, getBounds } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
-import { dedup, prune, weld, flatten, join, metalRough, transformMesh, meshopt, textureCompress, simplifyPrimitive, weldPrimitive } from '@gltf-transform/functions';
+import { dedup, dequantize, prune, weld, flatten, join, metalRough, transformMesh, meshopt, textureCompress, simplifyPrimitive, weldPrimitive } from '@gltf-transform/functions';
 import { MeshoptDecoder, MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
 import sharp from 'sharp';
 
@@ -48,6 +48,7 @@ const io = new NodeIO().registerExtensions(ALL_EXTENSIONS)
   .registerDependencies({ 'meshopt.decoder': MeshoptDecoder, 'meshopt.encoder': MeshoptEncoder });
 const doc = await io.read(`${dir}/source.glb`);
 const root = doc.getRoot();
+if (root.listExtensionsUsed().some((e) => e.extensionName === 'KHR_mesh_quantization')) await doc.transform(dequantize()); // a compressed source file
 const scene = root.getDefaultScene() ?? root.listScenes()[0];
 
 for (const a of root.listAnimations()) a.dispose(); // animated nodes cannot be flattened

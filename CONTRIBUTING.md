@@ -26,6 +26,8 @@ Our own name, logo, interface and sounds must not copy a game or a car brand.
 7. Measure the lamps on the front and back pictures, and add them to `src/data/lamps.ts`. Then look at the car at `/?look=night#<slug>`: only the lamps must give light.
 8. Add the car to `CREDITS.md`, and write what you changed.
 
+To see the speed of the page, add `?debug` to the address. It shows the frames per second, and the mean of each look.
+
 The scripts that take pictures need Google Chrome. Set `CHROME` to its path if it is not in the usual folder of a Mac. Set `SITE` if the page has a different address than `http://localhost:5183`.
 
 ## Write
