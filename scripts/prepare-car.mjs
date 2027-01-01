@@ -17,6 +17,7 @@
 //                          `whole: true` takes only connected pieces that are fully in the area, such as the flat plate in a lamp. `both: true`
 //                          also takes the same area on the other side of the car.
 //                          [{ from, to, color: '#rrggbb', near }] does this where the texture has this color. `near` is the largest difference (0 to 255).
+//                          `copy: true` makes a second layer and keeps the first, such as a glass behind the printed black frame of a windshield.
 //                          `full: true` takes only triangles that have this color everywhere. Put `lines: 'light'` after it for the edge of a second paint.
 //   own                    [{ part, at, ... }] adds our own simple parts, such as a headlamp with a reflector and a clear glass.
 //                          `scripts/own-parts.mjs` describes them. The places are meters on the finished car.
@@ -155,7 +156,7 @@ for (const { node, box: [lo, hi], facing } of cfg.flip ?? []) for (const prim of
   }
   for (const v of turned) normal.setElement(v, normal.getElement(v, []).map((q) => -q));
 }
-for (const { from, to, uv, box, lines, color, near = 40, full, whole, round } of (cfg.split ?? []).flatMap((o) => (o.both ? [o, { ...o, box: [[-o.box[1][0], ...o.box[0].slice(1)], [-o.box[0][0], ...o.box[1].slice(1)]] }] : [o]))) {
+for (const { from, to, uv, box, lines, color, near = 40, full, whole, round, copy } of (cfg.split ?? []).flatMap((o) => (o.both ? [o, { ...o, box: [[-o.box[1][0], ...o.box[0].slice(1)], [-o.box[0][0], ...o.box[1].slice(1)]] }] : [o]))) {
   const old = named(from);
   const hasColor = color && await colorTest(old.getBaseColorTexture(), color, near, full ? 4 : 3);
   const part = !to ? null : root.listMaterials().find((m) => m.getName() === to) ?? (to === 'paint' ? doc.createMaterial(to) : old.clone().setName(to));
@@ -169,6 +170,7 @@ for (const { from, to, uv, box, lines, color, near = 40, full, whole, round } of
       const t = [...index.slice(i, i + 3)], middle = lo.map((_, k) => t.reduce((sum, v) => sum + at.getElement(v, [])[k] / 3, 0));
       ((piece ? piece(t[0]) : color ? hasColor(middle, t.map((v) => at.getElement(v, []))) : middle.every((v, k) => v >= lo[k] && v <= hi[k]) && (!round || Math.hypot(...[0, 1].map((k) => (2 * middle[k] - lo[k] - hi[k]) / (hi[k] - lo[k]))) <= 1)) ? inside : outside).push(...t);
     }
+    if (copy) outside.push(...inside);
     if (!inside.length) continue;
     const indices = (list) => doc.createAccessor().setType('SCALAR').setArray(new Uint32Array(list)).setBuffer(root.listBuffers()[0]);
     if (part) mesh.addPrimitive(prim.clone().setIndices(indices(inside)).setMaterial(part));

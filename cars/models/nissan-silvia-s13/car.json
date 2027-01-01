@@ -1,0 +1,49 @@
+{
+  "lengthMm": 4470,
+  "rotateYDeg": 0,
+  "pose": [
+    {
+      "nodes": [
+        "FL_15",
+        "FR_29"
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "materials": {
+    "CarPaint": "paint",
+    "Windows": "glass",
+    "Tyre": "tyre"
+  },
+  "looks": {
+    "Plate": {
+      "color": "#d6d6d1",
+      "metalness": 0,
+      "roughness": 0.45,
+      "plain": true,
+      "flat": true
+    },
+    "Plateb": {
+      "color": "#d6d6d1",
+      "metalness": 0,
+      "roughness": 0.45,
+      "plain": true,
+      "flat": true
+    },
+    "Tyre": {
+      "color": "#151516",
+      "metalness": 0,
+      "roughness": 0.85
+    },
+    "CarPaint2": {
+      "color": "#a19c90",
+      "metalness": 0.2,
+      "roughness": 0.4
+    }
+  }
+}

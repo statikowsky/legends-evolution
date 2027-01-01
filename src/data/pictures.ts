@@ -1,6 +1,7 @@
 // scripts/take-previews.mjs writes this file. Some cars need a wider small picture: 1.1 is 10 % wider.
 export const scales: Record<string, number> = {
   'aston-martin-bulldog': 1.027,
+  'buick-gnx': 1.108,
   'cadillac-v16': 1.202,
   'chevrolet-bel-air': 1.091,
   'chevrolet-camaro-copo': 1.027,

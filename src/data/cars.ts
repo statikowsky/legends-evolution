@@ -342,6 +342,20 @@ export const all: Car[] = [
     sources: ['https://en.wikipedia.org/wiki/Lotus_Seven', 'https://www.conceptcarz.com/s9652/lotus-seven.aspx'],
   },
   {
+    slug: 'bmw-507', make: 'BMW', model: '507', country: 'Germany', year: 1957, interior: false,
+    story: 'BMW made only 252 of these cars and lost money on each one, but Elvis Presley drove one as a soldier in Germany. The wide, low grille came back on the BMW Z8 more than 40 years later.',
+    specs: [['Engine', '3.2', 'L V8'], ['Power', '110', 'kW (150 PS)'], ['Torque', '235', 'Nm'], ['Weight', '1,330', 'kg'], ['Drive', 'Rear wheels']],
+    paints: [
+      { name: 'Silver Grey', color: '#8b9193', metalness: 0.6 },
+      { name: 'Feather White', color: '#dad8cf', metalness: 0 },
+      { name: 'Red', color: '#8f1210', metalness: 0 },
+      { name: 'Papyrus', color: '#c9c1a9', metalness: 0 },
+      { name: 'Dolomite Grey', color: '#5d6162', metalness: 0 },
+    ],
+    credit: { title: 'Bmw 507', author: 'hsevencg', url: `${sketchfab}c17bed8eb1324788a322ea5053f3c582` },
+    sources: ['https://en.wikipedia.org/wiki/BMW_507', 'https://www.autoscout24.de/auto/bmw/bmw-5er/bmw-507/', 'https://rmsothebys.com/auctions/sm21/lots/r0004-1958-bmw-507-roadster-series-ii/', 'https://bid.goodingco.com/lots/view/1-4I0HQ2'],
+  },
+  {
     slug: 'ferrari-250-gt-california', make: 'Ferrari', model: '250 GT California Spyder', country: 'Italy', year: 1959, interior: true,
     story: 'Ferrari made this open car for rich buyers in California, and film stars such as James Coburn had one. In the film Ferris Bueller’s Day Off you see the later, shorter version, and most scenes use a copy.',
     specs: [['Engine', '3.0', 'L V12'], ['Power', '179', 'kW (240 hp)'], ['Torque', '264', 'Nm'], ['Weight', '1,100', 'kg'], ['Drive', 'Rear wheels']],
@@ -1609,6 +1623,26 @@ export const all: Car[] = [
     sources: ['https://en.wikipedia.org/wiki/Porsche_959', 'https://www.evo.co.uk/porsche/959/11376/porsche-959-1987-1988-review-the-ferrari-f40s-high-tech-nemesis', 'https://www.gearpatrol.com/cars/a133992/porsche-959-icon/', 'https://newsroom.porsche.com/en_US/2023/products/porsche-959-paris-dakar-recommissioning-restoration-fair-retro-classics-31133.html'],
   },
   {
+    slug: 'buick-gnx', make: 'Buick', model: 'GNX', country: 'United States', year: 1987, interior: true,
+    story: 'The quickest Buick of its time, made to beat the Corvette, gave its name to an album by Kendrick Lamar in 2024. All 547 cars are black, and the vents in the front fenders are the sign of the GNX.',
+    specs: [['Engine', '3.8', 'L turbo V6'], ['Power', '206', 'kW (276 hp)'], ['Torque', '488', 'Nm'], ['Weight', '1,608', 'kg'], ['Drive', 'Rear wheels']],
+    paints: [
+      { name: 'Black', code: '19', color: '#08080a', metalness: 0 },
+    ],
+    credit: { title: '1987 Buick Grand National Regal GNX', author: 'bunny', url: `${sketchfab}4572494cd9cd432e8da50efb5c7a47c9` },
+    sources: ['https://en.wikipedia.org/wiki/Buick_Regal', 'https://www.supercars.net/blog/1987-buick-gnx/', 'https://www.motormatchup.com/catalog/Buick/GNX/1987/Coupe', 'https://www.rkmotors.com/vehicles/3337/1987-buick-regal-gnx'],
+  },
+  {
+    slug: 'nissan-silvia-s13', make: 'Nissan', model: 'Silvia', chassis: 'S13', country: 'Japan', year: 1988, interior: false,
+    story: 'It was Car of the Year in Japan in 1988, and then drift drivers made it a star, because it was light and had rear-wheel drive. Look for the name Silvia in the dark panel between the headlamps.',
+    specs: [['Engine', '1.8', 'L four-cylinder turbo'], ['Power', '129', 'kW (175 PS)'], ['Torque', '226', 'Nm'], ['Weight', '1,120', 'kg'], ['Drive', 'Rear wheels']],
+    paints: [
+      { name: 'Warm White Two-Tone', color: '#dcdcd6', metalness: 0 },
+    ],
+    credit: { title: '1992 Nissan Silvia S13', author: 'bagged_ls', url: `${sketchfab}6fa8f1948f954e3b980b5e96f203815a` },
+    sources: ['https://www.nissan-global.com/EN/HERITAGE_COLLECTION/silvia_ks.html', 'https://www.nissan-global.com/EN/HERITAGE_COLLECTION/silvia_qs.html', 'https://initiald.fandom.com/wiki/Nissan_Silvia_K%27s_(S13)'],
+  },
+  {
     slug: 'mazda-mx-5-miata-na', make: 'Mazda', model: 'MX-5', chassis: 'NA', country: 'Japan', year: 1989, interior: true,
     story: 'Small, simple open sports cars were almost gone when Mazda brought them back with this one. More than a million MX-5s were sold, and no other open sports car with two seats reached that number.',
     specs: [['Engine', '1.6', 'L straight four'], ['Power', '85', 'kW (115 PS)'], ['Torque', '135', 'Nm'], ['Weight', '955', 'kg'], ['Drive', 'Rear wheels']],
@@ -1706,6 +1740,20 @@ export const all: Car[] = [
     sources: ['https://global.toyota/en/detail/7868203', 'https://www.supercars.net/blog/1993-toyota-supra-turbo/', 'https://www.edmunds.com/toyota/supra/1993/features-specs', 'https://www.automotivetouchup.com/touch-up-paint/toyota/1994/supra/'],
   },
   {
+    slug: 'lotus-elise', make: 'Lotus', model: 'Elise', country: 'United Kingdom', year: 1996, interior: true,
+    story: 'It saved Lotus in 1996: a light car for two people, with a frame of aluminum parts that are glued together. The engine is behind the seats, so a scoop in each side brings cool air to it.',
+    specs: [['Engine', '1.8', 'L four-cylinder'], ['Power', '88', 'kW (120 PS)'], ['Torque', '165', 'Nm'], ['Weight', '725', 'kg'], ['Drive', 'Rear wheels']],
+    paints: [
+      { name: 'Norfolk Mustard', code: 'B05', color: '#d9a015', metalness: 0 },
+      { name: 'Azure Blue', code: 'B20', color: '#123f8f', metalness: 0.55 },
+      { name: 'Calypso Red', code: 'B03', color: '#a50f12', metalness: 0 },
+      { name: 'British Racing Green', code: 'B04', color: '#0c3323', metalness: 0.3 },
+      { name: 'Black', code: 'B02', color: '#0b0b0c', metalness: 0 },
+    ],
+    credit: { title: 'LOTUS ÉLISE', author: 'Stéphane Agullo', url: `${sketchfab}75e9045ac1af4cdbb69318108c81edfd` },
+    sources: ['https://en.wikipedia.org/wiki/Lotus_Elise', 'https://www.goodwood.com/grr/car-reviews/lotus/elise-s1/', 'https://supercarnostalgia.com/blog/lotus-elise-s1', 'https://wiki.seloc.org/a/Paint_codes'],
+  },
+  {
     slug: 'nissan-skyline-gt-r-r34', make: 'Nissan', model: 'Skyline GT-R', chassis: 'R34', country: 'Japan', year: 1999, interior: false,
     story: 'Many people met this car in the video game Gran Turismo or in the film 2 Fast 2 Furious long before they saw a real one. It is the last GT-R with the name Skyline, and Nissan never sold it in the United States.',
     specs: [['Engine', '2.6', 'L twin-turbo six'], ['Power', '206', 'kW (280 PS)'], ['Torque', '392', 'Nm'], ['Weight', '1,540', 'kg'], ['Drive', 'All wheels']],
@@ -1735,6 +1783,19 @@ export const all: Car[] = [
     ],
     credit: { title: 'Mazda RX-7 FD', author: 'Lexyc16', url: `${sketchfab}d35ff630df614771b82e7b2f59035b1e` },
     sources: ['https://en.wikipedia.org/wiki/Mazda_RX-7', 'https://j-garage.com/mazda/rx7fdspec50.html', 'https://ant-llc.co.jp/car/color_code/mazda/rx7/'],
+  },
+  {
+    slug: 'honda-s2000', make: 'Honda', model: 'S2000', chassis: 'AP1', country: 'Japan', year: 1999, interior: true,
+    story: 'Honda made it for its 50th birthday, and in 1999 no other road car without a turbo had more power for each liter of engine. The hood is long because the engine sits fully behind the front axle.',
+    specs: [['Engine', '2.0', 'L four-cylinder'], ['Power', '184', 'kW (250 PS)'], ['Torque', '218', 'Nm'], ['Weight', '1,240', 'kg'], ['Drive', 'Rear wheels']],
+    paints: [
+      { name: 'New Formula Red', code: 'R510', color: '#a80f12', metalness: 0 },
+      { name: 'Grand Prix White', code: 'NH565', color: '#dcdcd6', metalness: 0 },
+      { name: 'Silverstone Metallic', code: 'NH630M', color: '#9a9ea1', metalness: 0.75 },
+      { name: 'Berlina Black', code: 'NH547', color: '#0b0b0c', metalness: 0 },
+    ],
+    credit: { title: '1999 Honda S2000 AP1', author: 'mc010699', url: `${sketchfab}737fd0a261fd4f32b431c838dcc57c0f` },
+    sources: ['https://en.wikipedia.org/wiki/Honda_S2000', 'https://www.honda.co.uk/engineroom/cars/how-the-honda-s2000-ripped-up-the-rulebook/', 'https://www.jdmbuysell.com/learn/honda/s2000/', 'https://www.s2ki.com/2006/03/04/s2000-paint-color-codes/'],
   },
   {
     slug: 'ford-gt', make: 'Ford', model: 'GT', country: 'United States', year: 2005, interior: true,

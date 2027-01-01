@@ -1,0 +1,123 @@
+{
+  "lengthMm": 5095,
+  "rotateYDeg": 0,
+  "centerX": -2.3243,
+  "parts": {
+    "Object_4": "trim",
+    "Object_5": "trim",
+    "Object_8": "trim",
+    "Object_10": "grille",
+    "Object_12": "trim"
+  },
+  "split": [
+    {
+      "from": "trim",
+      "to": "lamp-back",
+      "box": [
+        [
+          0.5,
+          0.6,
+          2.0
+        ],
+        [
+          1,
+          0.95,
+          2.4
+        ]
+      ],
+      "both": true
+    },
+    {
+      "from": "Lights",
+      "to": "amber",
+      "color": "#9f5f29",
+      "near": 30
+    }
+  ],
+  "materials": {
+    "Body": "paint",
+    "Windows": "glass"
+  },
+  "looks": {
+    "trim": {
+      "color": "#101112",
+      "metalness": 0,
+      "roughness": 0.5,
+      "plain": true
+    },
+    "grille": {
+      "color": "#0d0e0f",
+      "metalness": 0.2,
+      "roughness": 0.35,
+      "plain": true
+    },
+    "lamp-back": {
+      "color": "#c5cacd",
+      "metalness": 0.5,
+      "roughness": 0.55,
+      "plain": true
+    },
+    "Undercarriage": {
+      "color": "#131313",
+      "metalness": 0.2,
+      "roughness": 0.8,
+      "plain": true
+    },
+    "Fake_inside": {
+      "color": "#101010",
+      "metalness": 0,
+      "roughness": 0.8,
+      "plain": true
+    },
+    "amber": {
+      "color": "#a85d1c",
+      "metalness": 0,
+      "roughness": 0.18,
+      "opacity": 0.96,
+      "plain": true
+    },
+    "Emission_Red": {
+      "color": "#8c1512",
+      "metalness": 0,
+      "roughness": 0.4
+    },
+    "White_Emission_Lamp": {
+      "color": "#d8d8d0",
+      "metalness": 0,
+      "roughness": 0.4
+    }
+  },
+  "reduceMm": {
+    "*": 0.4,
+    "paint": 0.05,
+    "Undercarriage": 1
+  },
+  "pose": [
+    {
+      "nodes": [
+        "Object_26",
+        "Object_27",
+        "Object_30",
+        "Object_31"
+      ],
+      "translation": [
+        0,
+        0,
+        0.045
+      ]
+    },
+    {
+      "nodes": [
+        "Object_28",
+        "Object_29",
+        "Object_32",
+        "Object_33"
+      ],
+      "translation": [
+        0,
+        0,
+        0.065
+      ]
+    }
+  ]
+}

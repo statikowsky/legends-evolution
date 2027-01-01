@@ -1,0 +1,141 @@
+{
+  "lengthMm": 4380,
+  "rotateYDeg": 0,
+  "centerX": -0.808,
+  "remove": [
+    "Object_47",
+    "Object_49",
+    "Object_55",
+    "Object_116",
+    "Object_118",
+    "Object_120",
+    "Object_122",
+    "Object_124",
+    "Object_126",
+    "Object_140",
+    "Object_141"
+  ],
+  "parts": {
+    "Object_90": "under",
+    "Object_208": "plate",
+    "Object_164": "badge",
+    "Object_158": "badge",
+    "Object_168": "badge",
+    "Object_204": "plate",
+    "Object_205": "plate",
+    "Object_190": "under",
+    "Object_192": "under",
+    "Object_202": "under"
+  },
+  "materials": {
+    "Car_paint": "paint",
+    "window": "glass",
+    "Tyre_Paint": "tyre"
+  },
+  "own": [
+    {
+      "part": "headlamp",
+      "at": [
+        0.628,
+        0.62,
+        2.05
+      ],
+      "r": 0.083
+    }
+  ],
+  "looks": {
+    "Chrome_Material": {
+      "color": "#c9ccce",
+      "metalness": 1,
+      "roughness": 0.16
+    },
+    "rubber": {
+      "color": "#121213",
+      "metalness": 0,
+      "roughness": 0.7
+    },
+    "rubber.001": {
+      "color": "#121213",
+      "metalness": 0,
+      "roughness": 0.7
+    },
+    "Material.002": {
+      "color": "#161718",
+      "metalness": 0.3,
+      "roughness": 0.6
+    },
+    "under": {
+      "color": "#0e0e0f",
+      "metalness": 0,
+      "roughness": 0.8
+    },
+    "Material": {
+      "color": "#0c0c0d",
+      "metalness": 0,
+      "roughness": 0.8
+    },
+    "Tyre_Paint": {
+      "color": "#151516",
+      "metalness": 0,
+      "roughness": 0.85,
+      "plain": true
+    },
+    "plate": {
+      "color": "#d6d6d1",
+      "metalness": 0,
+      "roughness": 0.45,
+      "plain": true,
+      "flat": true
+    },
+    "Material.004": {
+      "color": "#c9741a",
+      "metalness": 0,
+      "roughness": 0.18
+    },
+    "inside.001": {
+      "color": "#8a4a10",
+      "metalness": 0,
+      "roughness": 0.4
+    },
+    "Material.003": {
+      "color": "#a01412",
+      "metalness": 0,
+      "roughness": 0.18
+    },
+    "inside": {
+      "color": "#6d0e0c",
+      "metalness": 0,
+      "roughness": 0.4
+    },
+    "Material.005": {
+      "color": "#dfe3e4",
+      "metalness": 0,
+      "roughness": 0.12
+    }
+  },
+  "reduceMm": {
+    "*": 0.4,
+    "paint": 0.12,
+    "Object_220": 0.4,
+    "Object_222": 0.4,
+    "Object_224": 0.4,
+    "Object_225": 0.4,
+    "Object_239": 0.4,
+    "Object_241": 0.4,
+    "Object_242": 0.4,
+    "Object_244": 0.4,
+    "Object_254": 0.4,
+    "Object_256": 0.4,
+    "Object_257": 0.4,
+    "Object_259": 0.4,
+    "Object_273": 0.4,
+    "Object_275": 0.4,
+    "Object_276": 0.4,
+    "Object_278": 0.4,
+    "logo": 0.1,
+    "badge": 0.1,
+    "glass": 0,
+    "tyre": 0.15,
+    "under": 1
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "lengthMm": 4135,
+  "rotateYDeg": 0,
+  "remove": [
+    "BoxArt"
+  ],
+  "materials": {
+    "PaintBase": "paint",
+    "GlassTemp": "glass",
+    "Tire": "tyre",
+    "WheelBake": "rim"
+  },
+  "looks": {
+    "Plastic": {
+      "color": "#161718",
+      "metalness": 0,
+      "roughness": 0.7
+    },
+    "PanelGapBlack": {
+      "color": "#060606",
+      "metalness": 0,
+      "roughness": 0.9
+    },
+    "GlossBlack": {
+      "color": "#0c0c0d",
+      "metalness": 0,
+      "roughness": 0.25
+    },
+    "GlossyPlastic": {
+      "color": "#161718",
+      "metalness": 0,
+      "roughness": 0.35
+    },
+    "SeatPlastic": {
+      "color": "#161718",
+      "metalness": 0,
+      "roughness": 0.6
+    },
+    "FloorCarpet": {
+      "color": "#1c1a1a",
+      "metalness": 0,
+      "roughness": 0.95
+    },
+    "CarbonFibre": {
+      "color": "#101112",
+      "metalness": 0,
+      "roughness": 0.5
+    },
+    "LicensePlate": {
+      "color": "#d6d6d1",
+      "metalness": 0,
+      "roughness": 0.45,
+      "plain": true,
+      "flat": true
+    },
+    "RedReflective": {
+      "color": "#a01412",
+      "metalness": 0,
+      "roughness": 0.14
+    },
+    "Taillight": {
+      "color": "#7d100e",
+      "metalness": 0,
+      "roughness": 0.16
+    },
+    "Tire": {
+      "color": "#151516",
+      "metalness": 0,
+      "roughness": 0.85,
+      "plain": true
+    },
+    "WhiteReflective": {
+      "color": "#c3c8cb",
+      "metalness": 0.2,
+      "roughness": 0.14
+    },
+    "ExhaustBake": {
+      "color": "#6f7376",
+      "metalness": 0.8,
+      "roughness": 0.55,
+      "plain": true
+    },
+    "TaillightLens": {
+      "color": "#eef2f4",
+      "metalness": 0,
+      "roughness": 0.05,
+      "opacity": 0.14,
+      "plain": true
+    },
+    "ExhaustMetal": {
+      "color": "#8d9194",
+      "metalness": 0.8,
+      "roughness": 0.5
+    },
+    "HeadlightBumpMap": {
+      "color": "#eef2f4",
+      "metalness": 0,
+      "roughness": 0.05,
+      "opacity": 0.16,
+      "plain": true
+    },
+    "WheelLug": {
+      "color": "#3c3f42",
+      "metalness": 0.6,
+      "roughness": 0.5
+    },
+    "BrakeMetalBake": {
+      "color": "#3a3d40",
+      "metalness": 0.6,
+      "roughness": 0.55
+    },
+    "BrakeDiskCircular": {
+      "color": "#6d7073",
+      "metalness": 0.7,
+      "roughness": 0.5
+    }
+  },
+  "reduceMm": {
+    "*": 0.3,
+    "RedReflective": 0.05,
+    "WhiteReflective": 0.05
+  },
+  "lining": true,
+  "split": [
+    {
+      "from": "WindshieldFrame",
+      "box": [
+        [
+          0.38,
+          0.5,
+          1.45
+        ],
+        [
+          0.76,
+          0.72,
+          2.0
+        ]
+      ],
+      "both": true
+    },
+    {
+      "from": "WindshieldFrame",
+      "to": "glass",
+      "box": [
+        [
+          -1,
+          0.7,
+          -0.5
+        ],
+        [
+          1,
+          1.4,
+          1.3
+        ]
+      ],
+      "copy": true
+    }
+  ]
+}

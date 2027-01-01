@@ -144,6 +144,12 @@ What we changed: the windows are clear, so you can see the interior; in the orig
 
 What we changed: the original colors were made in Blender and were not in the file, so most materials are new: chrome, steel, black paint, leather, rubber and colored lenses. We added a reflector and a bulb to the headlamps. We removed the room around the car, the number plates, the small screws and the switches. Fewer triangles (from 2,900,000).
 
+### BMW 507 (1957)
+
+"Bmw 507" by [hsevencg](https://sketchfab.com/3d-models/c17bed8eb1324788a322ea5053f3c582), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: we removed the wiper on the rear window, because the real car has none. The headlamps were white plates, so we made lamps with a reflector and a clear glass. The number plates are blank. The rear lamps are dark red and amber, the small front lamps are not fully white, and the tires are less shiny. The underside had the color of the body, and it is now black.
+
 ### Ferrari 250 GT California Spyder (1959)
 
 "1959 Ferrari 250GT California Spyder Competition" by [Kryox Shade](https://sketchfab.com/3d-models/0c930de8760a42b19c9f55ba3411c6dc), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -642,6 +648,18 @@ What we changed: dark glass. The rear lights were white in the downloaded file b
 
 What we changed: fewer triangles (from 4.7 million). The number plates are blank, and now the white plate is at the front and the yellow plate at the rear, as in France. The three "GTi" badges are removed, because a Prestige did not have them. The lamps, the metal and the plastic parts have new material values.
 
+### Buick GNX (1987)
+
+"1987 Buick Grand National Regal GNX" by [bunny](https://sketchfab.com/3d-models/4572494cd9cd432e8da50efb5c7a47c9), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the original has marks of dirt and rust on the body, and we gave it the clean black paint of the factory. The wheels are 5 cm higher in the body, and the rear wheels stand as high as the front wheels, so that the car has its real height. The amber lamps have a plain color. The inside of the headlamps is light gray, and the underside is matte black.
+
+### Nissan Silvia S13 (1988)
+
+"1992 Nissan Silvia S13" by [bagged_ls](https://sketchfab.com/3d-models/6fa8f1948f954e3b980b5e96f203815a), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the front wheels point straight ahead, and the number plates are empty. The tires are matte, and the lower body has a little less metal in its paint, so that its beige stays visible in our room.
+
 ### Mazda MX-5 (1989)
 
 "Mazda Miata MX-5 NA" by [Lexyc16](https://sketchfab.com/3d-models/d51fcd44b74f4daf8012c41e0400c041), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -678,6 +696,12 @@ What we changed: fewer triangles (from 2.3 million). The wheels are silver inste
 
 What we changed: the lamps are less metallic, because they were gray in our room. Fewer triangles in the small parts. The back of the paint is black, so that no light comes through the gaps.
 
+### Lotus Elise (1996)
+
+"LOTUS ÉLISE" by [Stéphane Agullo](https://sketchfab.com/3d-models/75e9045ac1af4cdbb69318108c81edfd), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: we removed the driver, the sea and the animation of the original scene. The number plates are blank. The original is black, in a black and white scene, so we gave the lamps red, amber and clear glass, the wheels a silver color and the tires a dark gray. The reflector of the left front turn signal was missing: we made a mirror image of the right one. The body has the paint colors of the factory.
+
 ### Nissan Skyline GT-R (1999)
 
 "Nissan Skyline R34 GT-R" by [Lexyc16](https://sketchfab.com/3d-models/ff8fb2251dfa4bb9979e7022c5a6666c), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -689,6 +713,12 @@ What we changed: dark glass, because the model has no complete interior.
 "Mazda RX-7 FD" by [Lexyc16](https://sketchfab.com/3d-models/d35ff630df614771b82e7b2f59035b1e), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 What we changed: the tires have no brand name. The glass over the small front lamps and over the rear lamps is clearer, because the lamps were too dark in our room. The back of the paint is black.
+
+### Honda S2000 (AP1) (1999)
+
+"1999 Honda S2000 AP1" by [mc010699](https://sketchfab.com/3d-models/737fd0a261fd4f32b431c838dcc57c0f), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: we removed the box of a model kit that stands next to the car. The number plates are blank, and the tires have no letters. The windshield had only its black frame, so we gave it a glass. The thin lines on the glass of the lamps are gone, because they looked broken in our room, and this glass is now clear. The brakes and the exhaust are less shiny, and the back of the paint is black.
 
 ### Koenigsegg CCX (2006)
 

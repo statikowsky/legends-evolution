@@ -1,0 +1,29 @@
+{
+  "lengthMm": 3726,
+  "rotateYDeg": 180,
+  "remove": ["Girl1_mesh", "Girl1", "NANA-black", "NANA-combi", "NANA-po", "NANA-oeil", "NANA-verre", "NANA-lang", "SHADE", "material"],
+  "parts": {
+    "LOTUS-def.3:Layer2_CAR.black_0": "tire", "LOTUS-def.3:Layer16_CAR.black_0": "tire", "LOTUS-def.3:Layer17_CAR.black_0": "tire", "LOTUS-def.3:Layer18_CAR.black_0": "tire",
+    "LOTUS-def.3:Layer2_CAR.chrome_0": "wheel", "LOTUS-def.3:Layer16_CAR.chrome_0": "wheel", "LOTUS-def.3:Layer17_CAR.chrome_0": "wheel", "LOTUS-def.3:Layer18_CAR.chrome_0": "wheel"
+  },
+  "materials": { "CAR.carros": "paint", "CAR.verre": "glass", "tire": "tyre" },
+  "looks": {
+    "CAR.black": { "color": "#121213", "metalness": 0, "roughness": 0.86 },
+    "tire": { "color": "#111112", "metalness": 0, "roughness": 0.82 },
+    "wheel": { "color": "#a9adb1", "metalness": 0.75, "roughness": 0.3 },
+    "CAR.gris": { "color": "#1b1c1e", "metalness": 0, "roughness": 0.75 },
+    "CAR.chrome": { "color": "#c4c8cb", "metalness": 1, "roughness": 0.14 },
+    "CAR.mirroir": { "color": "#aeb4b9", "metalness": 1, "roughness": 0.06 },
+    "CAR.plaque": { "color": "#d6d6d1", "metalness": 0, "roughness": 0.45, "plain": true },
+    "CAR.feu": { "color": "#8f0f0d", "metalness": 0, "roughness": 0.14 },
+    "CAR.feu-2": { "color": "#c86a1c", "metalness": 0, "roughness": 0.16 },
+    "CAR.lamp-arr-bas": { "color": "#a01412", "metalness": 0, "roughness": 0.12, "opacity": 0.92 },
+    "CAR.lamp-arr-rouge": { "color": "#a01412", "metalness": 0, "roughness": 0.12, "opacity": 0.92 },
+    "CAR.lamp-arr-orange": { "color": "#d27a22", "metalness": 0, "roughness": 0.12, "opacity": 0.9 },
+    "CAR.lamp-avant-bas": { "color": "#eef2f4", "metalness": 0, "roughness": 0.06, "opacity": 0.24 },
+    "CAR.lamp-avant-haut": { "color": "#eef2f4", "metalness": 0, "roughness": 0.06, "opacity": 0.24 },
+    "CAR.lamp-avant-milieu": { "color": "#eef2f4", "metalness": 0, "roughness": 0.06, "opacity": 0.24 }
+  },
+  "mirror": [{ "nodes": ["LOTUS-def.3:Layer6_CAR.chrome_0", "LOTUS-def.3:Layer6_CAR.lamp-avant-milieu_0"], "keep": "right" }],
+  "reduceMm": 0.3
+}
