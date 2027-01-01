@@ -155,7 +155,7 @@ body:has(.film.open) :is(.story, .specs) { opacity: 0; }
 .tell a { color: inherit; text-decoration-color: var(--dim); text-underline-offset: 4px; } .tell a:hover { text-decoration-color: currentColor; } .tell a.pill { margin: 26px 0 6px; padding: 0 15px 0 19px; color: #111316; text-decoration: none; }
 .rules { margin-top: 20px; } .rules li { padding: 12px 0; border-top: 1px solid #2b3137; } .rules li:last-child { border-bottom: 1px solid #2b3137; } .tell .hint { margin-top: 8px; font-size: 16px; color: var(--dim); }
 .want { margin-top: 42px; } .want ul { columns: 3 190px; column-gap: 28px; } .want li { padding: 4px 0; break-inside: avoid; font-size: 16px; } .want span { margin-right: 10px; color: var(--dim); }
-.ways li { padding-bottom: 22px; } .ways a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; font-size: 20px; font-weight: 500; text-decoration: none; } .ways a:hover { text-decoration: underline; } .ways p { margin-top: -2px; }
+.ways li { padding: 12px 0; border-top: 1px solid #2b3137; } .ways li:last-child { border-bottom: 1px solid #2b3137; } .tell .ways h4 { margin: 0; }
 .tell .makers { max-width: none; font-size: 16px; line-height: 1.75; color: var(--dim); }
 
 /* ---- The car flies between the room and the pages (src/flight.ts) ---- */

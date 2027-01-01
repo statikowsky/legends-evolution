@@ -1,0 +1,198 @@
+{
+  "lengthMm": 4120,
+  "rotateYDeg": 0,
+  "centerX": -0.01,
+  "remove": [
+    "plate_white_0",
+    "headlight_silver_0",
+    "backlump_glass_0"
+  ],
+  "parts": {
+    "headlightcover_glass_0": "lamp-glass",
+    "Roundcube.004_glass_0": "lamp-glass",
+    "reat_hoile_0": "rim",
+    "frontt_hoile_0": "rim",
+    "reat_black_0": "tire",
+    "frontt_black_0": "tire",
+    "backlump_white_0": "clear-lens",
+    "Vert.023_silver_0": "script",
+    "Vert.001_silver_0": "script",
+    "plate_black_0": "plate"
+  },
+  "materials": {
+    "body01": "paint",
+    "glass": "glass"
+  },
+  "looks": {
+    "body01": {
+      "plain": true
+    },
+    "silver": {
+      "color": "#cdd0d2",
+      "metalness": 1,
+      "roughness": 0.17
+    },
+    "hoile": {
+      "color": "#cdd0d2",
+      "metalness": 1,
+      "roughness": 0.25
+    },
+    "rim": {
+      "color": "#c4c8ca",
+      "metalness": 0.8,
+      "roughness": 0.35
+    },
+    "black": {
+      "color": "#131314",
+      "metalness": 0,
+      "roughness": 0.7
+    },
+    "tire": {
+      "color": "#101011",
+      "metalness": 0,
+      "roughness": 0.8
+    },
+    "glass": {
+      "color": "#1c2226",
+      "metalness": 0,
+      "roughness": 0.05,
+      "opacity": 0.25
+    },
+    "lamp-glass": {
+      "color": "#eef2f4",
+      "metalness": 0,
+      "roughness": 0.05,
+      "opacity": 0.16
+    },
+    "material": {
+      "color": "#a5140d",
+      "metalness": 0,
+      "roughness": 0.3
+    },
+    "yellow": {
+      "color": "#c86a1c",
+      "metalness": 0,
+      "roughness": 0.3
+    },
+    "side": {
+      "color": "#c86a1c",
+      "metalness": 0,
+      "roughness": 0.3
+    },
+    "clear-lens": {
+      "color": "#d9dcdd",
+      "metalness": 0,
+      "roughness": 0.2
+    },
+    "brown": {
+      "color": "#3a1d12",
+      "metalness": 0,
+      "roughness": 0.55
+    },
+    "handle": {
+      "color": "#6b3d24",
+      "metalness": 0,
+      "roughness": 0.4
+    },
+    "script": {
+      "color": "#b9bcbe",
+      "metalness": 1,
+      "roughness": 0.5
+    },
+    "plate": {
+      "color": "#101012",
+      "metalness": 0,
+      "roughness": 0.5
+    }
+  },
+  "lining": true,
+  "own": [
+    {
+      "part": "headlamp",
+      "at": [
+        0.618,
+        0.553,
+        1.62
+      ],
+      "r": 0.092,
+      "tilt": 5,
+      "depth": 0.05,
+      "ring": 0.007,
+      "bulb": 0.012,
+      "dome": 0.02,
+      "both": false
+    },
+    {
+      "part": "headlamp",
+      "at": [
+        -0.655,
+        0.553,
+        1.62
+      ],
+      "r": 0.092,
+      "tilt": 5,
+      "depth": 0.05,
+      "ring": 0.007,
+      "bulb": 0.012,
+      "dome": 0.02,
+      "both": false
+    }
+  ],
+  "flip": [
+    {
+      "node": "backopen_body01_0",
+      "box": [
+        [
+          -1,
+          0.5,
+          -2.2
+        ],
+        [
+          1,
+          1,
+          -0.9
+        ]
+      ]
+    },
+    {
+      "node": "Body_body01_0",
+      "box": [
+        [
+          0.49,
+          0.42,
+          1.6105
+        ],
+        [
+          0.722,
+          0.66,
+          1.97
+        ]
+      ],
+      "facing": [
+        -1,
+        -1,
+        -1
+      ]
+    },
+    {
+      "node": "Body_body01_0",
+      "box": [
+        [
+          -0.765,
+          0.42,
+          1.588
+        ],
+        [
+          -0.53,
+          0.66,
+          1.97
+        ]
+      ],
+      "facing": [
+        1,
+        -1,
+        -1
+      ]
+    }
+  ]
+}

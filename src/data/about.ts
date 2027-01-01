@@ -1,10 +1,9 @@
 // The data of the page "About": the places for messages, and the cars that have no good free model yet.
-const form = (name: string) => `https://github.com/statikowsky/legends-evolution/issues/new?template=${name}.yml`;
-
+/** The forms are on Tally, so a visitor needs no account. The forms on GitHub (.github/ISSUE_TEMPLATE) are the second way. */
 export const contact = {
-  model: form('share-a-model'), fact: form('wrong-fact'), problem: form('problem'), car: form('missing-car'),
-  /** The text below the forms. */
-  hint: 'The form is on GitHub, and you need a free account. All answers are public.',
+  model: 'https://tally.so/r/BEZoaR',
+  feedback: 'https://tally.so/r/0VL07B',
+  github: 'https://github.com/statikowsky/legends-evolution/issues/new/choose',
 };
 export const code = 'https://github.com/statikowsky/legends-evolution';
 

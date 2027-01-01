@@ -6,6 +6,12 @@ The font is [Barlow](https://github.com/jpt/barlow) by Jeremy Tribby, with the S
 
 ## Cars in the open source code
 
+### Ford Model T Runabout (1924)
+
+"1924 Ford Model T 3d model with interior" by [shubhankar.arch.3d](https://sketchfab.com/3d-models/895fd0fbc7cc42aab8f3300a85420b91), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the large letters on the radiator and on the number plate, the plate and a second small figure on the left fender are not there. The body is black paint; in the original it is a black metal without any light on it. The seats had light spots, and now they are fully black. The windshield and the glass of the headlamps are visible now, and the lens of the rear lamp is red. The light plates on the running boards are black.
+
 ### Bugatti Type 37 (1926)
 
 "Bugatti Type 37" by [Kryox Shade](https://sketchfab.com/3d-models/5945485a3b47480185ca7bb6b238f4aa), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -126,6 +132,12 @@ What we changed: the wheels, the tires, the steering wheel, the door handles and
 
 What we changed: the tires, the front seats and the wipers are our own shapes, because the origin of the original parts was not clear. The glass is a little clearer, and the gaps between the doors are dark. Fewer triangles (from 1,328,000).
 
+### Chevrolet Bel Air Sport Coupe (1956)
+
+"1956 Chevy Bel Air" by [Antonio Sagistiano](https://sketchfab.com/3d-models/3dc889a38337472cbd412b39a5b2752d), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the windows are clear, so you can see the interior; in the original they are dark. The interior is gray and ivory, because the original has the turquoise of the body and we show more than one paint. The lower paint can change, and the upper paint is always India Ivory, as in the two-tone codes of the factory. The headlamps are our own shapes, because the original has a white plate there. The chrome is neutral and not blue. Some parts of the roof were inside out, and we turned them.
+
 ### Lotus Seven (1957)
 
 "Lotus 7 (CC0)" by [britdawgmasterfunk](https://sketchfab.com/3d-models/fb54f03709894f31897b228391449cf5), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -215,6 +227,12 @@ What we changed: the original is the car "Herbie" from the films. We removed the
 "Aston Martin DB5 (007)" by [OggPhish3D](https://sketchfab.com/3d-models/ddaf22acac9a43e7831166609af26058), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 What we changed: the whole car was one material with one picture. The gray of the body is now the paint, and the chrome, the wheel hubs and the glass have materials of their own. The windows are dark, because there is no interior. In the viewer they are pale gray, and the lamps give light. The body has a black inner side. Fewer triangles (from 858,000). In the source file we removed five equal copies of the texture coordinates and compressed the rest without loss (61 to 17 MB). The original has a flat plate behind the cover of each headlamp. We replaced it with a round lamp of our own, with a reflector, a bulb, a glass and a chrome ring.
+
+### Citroën 2CV (1963)
+
+"2CV" by [Parasar2022](https://sketchfab.com/3d-models/d2e060f0a7c44e8396828a5e01630ff4), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the prepared file has about 420,000 of the 3.8 million triangles: mostly the tires, the springs of the seats and the hidden sides have fewer. The letters on the rear plate are gone, and the country sticker has an oval form as on the model page. The chrome is a little less sharp, and the yellow glass of the headlamps is brighter. The body has one color that you can change.
 
 ### Jaguar E-Type 4.2 (1964)
 
@@ -383,6 +401,12 @@ What we changed: the tires are our own shapes, because the origin of the origina
 "Renault 12" by [boitaloran](https://sketchfab.com/3d-models/f8c26a68a3dd45b492d6d9a33cda6fcd), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 What we changed: fewer triangles (from 1.7 million). The outer faces of the doors and the trunk lid were turned to the outside. There is a dark wall behind the open grille, so you do not see the floor through it. The lamps, the metal and the plastic parts have new material values.
+
+### Alfa Romeo 1750 Spider Veloce (1970)
+
+"Alfa Romeo Spider" by [Nommoc](https://sketchfab.com/3d-models/c7d2ea0a66094d1aa68c2715722a090b), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the original is only black, and here the paint can change. The trunk lid and the inner side of the headlamp housings were inside out, and we turned them. The headlamps are our own shapes, because the original has a strange grid there. The turn signals are orange and not yellow, the rear lamps are a deeper red, and the chrome is less sharp. The text on the number plate is not there.
 
 ### Fiat 127 (1971)
 
@@ -693,6 +717,12 @@ What we changed: we removed the floor, the shadow and two logos that stood besid
 "Alfa Romeo Stradale 1967" by [Ipatov Kirill](https://sketchfab.com/3d-models/fbb6adc7a6e84c3db6969e1debcd364b), [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
 
 What we changed: we removed the floor. The chrome and the mirrors have our silver color. The file keeps its colors in an old form (specular and glossiness), and `prepare-car.mjs` now converts this. Fewer triangles (from 415,000).
+
+### Shelby Mustang GT500 (1967)
+
+"1967 Ford Mustang Shelby GT500" by [Jacob Williams, Made in Brunel - Cutting Edge](https://sketchfab.com/3d-models/489749d318714b64b09ce3216957d047), [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+
+What we changed: the headlamps and the two lamps in the grille have our own reflectors and clear glass in place of white discs. The front turn signals are orange, and the wide rear lamps are red. The badges are a darker metal. The body has one color that you can change. The chrome and the tires have fewer triangles.
 
 ### Nissan Fairlady Z (1969)
 

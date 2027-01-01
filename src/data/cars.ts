@@ -29,6 +29,16 @@ export const all: Car[] = [
     sources: ['https://digital.deutsches-museum.de/de/digital-catalogue/collection-object/4710/', 'https://en.wikipedia.org/wiki/Benz_Patent-Motorwagen'],
   },
   {
+    slug: 'ford-model-t', make: 'Ford', model: 'Model T Runabout', country: 'United States', year: 1924, interior: true,
+    story: 'Ford built about 15 million of them, because the moving assembly line of 1913 made this car cheap enough for normal families. The wheels have wood spokes, and from 1914 to 1925 black was the only color.',
+    specs: [['Engine', '2.9', 'L straight four'], ['Power', '15', 'kW (20 hp)'], ['Torque', '113', 'Nm'], ['Length', '3,404', 'mm'], ['Drive', 'Rear wheels']],
+    paints: [
+      { name: 'Black', color: '#0a0a0b', metalness: 0 },
+    ],
+    credit: { title: '1924 Ford Model T 3d model with interior', author: 'shubhankar.arch.3d', url: `${sketchfab}895fd0fbc7cc42aab8f3300a85420b91` },
+    sources: ['https://en.wikipedia.org/wiki/Ford_Model_T', 'https://www.fordmodelt.net/model-1924.php', 'https://www.fordmodelt.net/specifications.php'],
+  },
+  {
     slug: 'bugatti-type-37', make: 'Bugatti', model: 'Type 37', country: 'France', year: 1926, interior: true,
     story: 'The Type 35 made Bugatti famous with more than a thousand race wins, and this is its simpler sister for private drivers, with the same body. Each Bugatti of today still has a grille in this horseshoe shape.',
     specs: [['Engine', '1.5', 'L inline four'], ['Power', '44', 'kW (60 hp)'], ['Top speed', '150', 'km/h'], ['Weight', '720', 'kg'], ['Drive', 'Rear wheels']],
@@ -304,6 +314,20 @@ export const all: Car[] = [
     sources: ['https://en.wikipedia.org/wiki/Morris_Minor', 'https://www.motorsportmagazine.com/archive/article/july-1957/33/morris-minor-1000-de-luxe-four-door-saloon', 'https://www.conceptcarz.com/s10503/morris-minor-1000.aspx'],
   },
   {
+    slug: 'chevrolet-bel-air', make: 'Chevrolet', model: 'Bel Air Sport Coupe', country: 'United States', year: 1956, interior: true,
+    story: 'Collectors call the Chevrolets of 1955 to 1957 the Tri-Fives, and love them for their shape and for the small V8 that was new then. On this model of 1956, the fuel cap hides behind the left rear lamp.',
+    specs: [['Engine', '4.3', 'L V8'], ['Power', '121', 'kW (162 hp)'], ['Torque', '348', 'Nm'], ['Length', '5,017', 'mm'], ['Drive', 'Rear wheels']],
+    paints: [
+      { name: 'Tropical Turquoise', code: '754', color: '#6fb0ad', metalness: 0 },
+      { name: 'Matador Red', code: '711', color: '#9c1c18', metalness: 0 },
+      { name: 'Nassau Blue', code: '707', color: '#2f5d86', metalness: 0.3 },
+      { name: 'Pinecrest Green', code: '705', color: '#2e5a48', metalness: 0.3 },
+      { name: 'Onyx Black', code: '701', color: '#0c0d0e', metalness: 0 },
+    ],
+    credit: { title: '1956 Chevy Bel Air', author: 'Antonio Sagistiano', url: `${sketchfab}3dc889a38337472cbd412b39a5b2752d` },
+    sources: ['https://en.wikipedia.org/wiki/Chevrolet_Bel_Air', 'https://www.conceptcarz.com/s2079/chevrolet-bel-air.aspx', 'https://amazingclassiccars.com/tri-five-chevy/', 'https://www.hugegarage.com/cars/chevrolet/bel-air/', 'https://55belair.com/1955-1956-and-1957-chevrolet-paint-codes-for-bel-air-210-and-150/'],
+  },
+  {
     slug: 'lotus-seven', make: 'Lotus', model: 'Seven', country: 'United Kingdom', year: 1957, interior: true,
     story: 'Lotus made this sports car as light and simple as possible, and it is still in production today: Caterham bought the rights in 1973. The steel tubes of the frame are open to view on the sides of the body.',
     specs: [['Engine', '1.2', 'L inline four'], ['Power', '27', 'kW (36 hp)'], ['Torque', '71', 'Nm'], ['Weight', '329', 'kg'], ['Drive', 'Rear wheels']],
@@ -519,6 +543,19 @@ export const all: Car[] = [
     sources: ['https://en.wikipedia.org/wiki/Aston_Martin_DB5', 'https://www.astonstore.co.uk/everything-you-need-to-know-about-the-aston-martin-db5/', 'https://www.classicdriver.com/en/car/aston-martin/db5/1965/1114759'],
   },
   {
+    slug: 'citroen-2cv', make: 'Citroën', model: '2CV', country: 'France', year: 1963, interior: true,
+    story: 'Citroën made the 2CV for farmers: it had to cross a plowed field without breaking the eggs in the car. More than 3.8 million were built until 1990, and the cloth roof rolls back to make space for large things.',
+    specs: [['Engine', '0.4', 'L flat 2'], ['Power', '13', 'kW (18 PS)'], ['Top speed', '95', 'km/h'], ['Drive', 'Front wheels']],
+    paints: [
+      { name: 'Glacier', code: 'AC 606', color: '#a9bcc4', metalness: 0 },
+      { name: 'Dark Red', color: '#76101a', metalness: 0 },
+      { name: 'Panama', code: 'AC 307', color: '#e3cf8a', metalness: 0 },
+      { name: 'Embrun', code: 'AC 511', color: '#9fb3a0', metalness: 0 },
+    ],
+    credit: { title: '2CV', author: 'Parasar2022', url: `${sketchfab}d2e060f0a7c44e8396828a5e01630ff4` },
+    sources: ['https://en.wikipedia.org/wiki/Citro%C3%ABn_2CV', 'https://en.wikipedia.org/wiki/Production_data_of_the_Citro%C3%ABn_2CV', 'https://citroenet.org.uk/passenger-cars/michelin/2cv/technical.html', 'https://www.techno-science.net/fr/definitions/nuancier-des-citroen-type-a'],
+  },
+  {
     slug: 'jaguar-e-type', make: 'Jaguar', model: 'E-Type 4.2', chassis: 'Series 1', country: 'United Kingdom', year: 1964, interior: false,
     story: 'Its shape made it famous: the Museum of Modern Art in New York has an E-Type in its collection, next to very few other cars. The long hood and the front fenders are one part, and they open together to the front.',
     specs: [['Engine', '4.2', 'L straight six'], ['Power', '198', 'kW (269 PS)'], ['Torque', '384', 'Nm'], ['Weight', '1,232', 'kg'], ['Drive', 'Rear wheels']],
@@ -671,7 +708,7 @@ export const all: Car[] = [
   },
   {
     slug: 'ford-mustang-fastback', make: 'Ford', model: 'Mustang Fastback', country: 'United States', year: 1967, interior: false,
-    story: 'The Mustang of 1964 started a new class of American cars, and people call them pony cars after it. A fastback of 1967 with the name Eleanor is the star of the film Gone in 60 Seconds from 2000.',
+    story: 'The Mustang of 1964 started a new class of American cars, and people call them pony cars after it. For 1967 the car became larger, with space for a big V8 below the long hood, and it got a scoop on each side.',
     specs: [['Engine', '4.7', 'L V8'], ['Power', '168', 'kW (225 hp)'], ['Torque', '414', 'Nm'], ['Weight', '1,196', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Acapulco Blue', code: 'D', color: '#1f4f78', metalness: 0.5 },
@@ -742,6 +779,22 @@ export const all: Car[] = [
     ],
     credit: { title: 'Simca / Talbot 1100', author: 'boitaloran', url: `${sketchfab}9dfc288abcad438b81a0b01057104130` },
     sources: ['https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/simca/1100/1generation/351232/', 'https://fr.wikipedia.org/wiki/Simca_1100', 'https://en.wikipedia.org/wiki/Simca_1100'],
+  },
+  {
+    slug: 'shelby-mustang-gt500', make: 'Shelby', model: 'Mustang GT500', country: 'United States', year: 1967, interior: false,
+    story: 'The gray star car of the film Gone in 60 Seconds from 2000 shows a GT500, the Mustang that Carroll Shelby built with a 7.0 L V8. The nose is fiberglass, and the wide rear lamps come from the Mercury Cougar.',
+    specs: [['Engine', '7.0', 'L V8'], ['Power', '265', 'kW (355 hp)'], ['Torque', '569', 'Nm'], ['Weight', '1,470', 'kg'], ['Drive', 'Rear wheels']],
+    paints: [
+      { name: 'Candy Apple Red', code: '9', color: '#a0161b', metalness: 0 },
+      { name: 'Medium Gray', code: '6', color: '#5c6064', metalness: 0.6 },
+      { name: 'Dark Moss Green', code: '5', color: '#2c3b2b', metalness: 0.4 },
+      { name: 'Acapulco Blue', code: '0', color: '#1f4f78', metalness: 0.5 },
+      { name: 'Lime Gold', code: '7', color: '#7d7f45', metalness: 0.5 },
+      { name: 'Raven Black', code: '3', color: '#0a0a0b', metalness: 0 },
+      { name: 'Wimbledon White', code: '4', color: '#e2dfd0', metalness: 0 },
+    ],
+    credit: { title: '1967 Ford Mustang Shelby GT500', author: 'Jacob Williams, Made in Brunel - Cutting Edge', url: `${sketchfab}489749d318714b64b09ce3216957d047`, license: 'CC BY-NC' },
+    sources: ['https://en.wikipedia.org/wiki/Shelby_Mustang', 'https://en.wikipedia.org/wiki/Eleanor_(automobile)', 'https://nvsaac.com/Details/67_shelby_info.htm', 'https://news.classicindustries.com/shelby-mustang-paint-colors'],
   },
   {
     slug: 'ford-gt40', make: 'Ford', model: 'GT40', chassis: 'Mk I', country: 'United States', year: 1968, interior: false,
@@ -970,6 +1023,20 @@ export const all: Car[] = [
     ],
     credit: { title: 'Renault 12', author: 'boitaloran', url: `${sketchfab}f8c26a68a3dd45b492d6d9a33cda6fcd` },
     sources: ['https://theoriginals.renault.com/en/r12-gordini', 'https://en.wikipedia.org/wiki/Renault_12', 'https://zeperfs.com/en/fiche2843-renault-12-gordini.htm', 'https://www.caradisiac.com/quand-renault-utilisait-l-appellation-gordini-pour-creer-une-berline-de-sport-qui-n-a-jamais-su-qui-elle-etait-reellement-225720.htm'],
+  },
+  {
+    slug: 'alfa-romeo-spider', make: 'Alfa Romeo', model: '1750 Spider Veloce', chassis: 'Series 2', country: 'Italy', year: 1970, interior: true,
+    story: 'This was the last project of Battista Pininfarina, the founder of the design house, and Alfa Romeo built it from 1966 to 1993. In 1970 the long round tail became the short flat tail that you see here.',
+    specs: [['Engine', '1.8', 'L twin-cam four'], ['Power', '91', 'kW (124 PS)'], ['Torque', '168', 'Nm'], ['Length', '4,120', 'mm'], ['Drive', 'Rear wheels']],
+    paints: [
+      { name: 'Rosso Farina', code: '514', color: '#8a1216', metalness: 0 },
+      { name: 'Avorio', code: '103', color: '#d9cfb4', metalness: 0 },
+      { name: 'Verde Inglese', code: '219', color: '#1f3a2b', metalness: 0 },
+      { name: 'Celeste', color: '#8fb0c2', metalness: 0 },
+      { name: 'Nero', color: '#0a0a0b', metalness: 0 },
+    ],
+    credit: { title: 'Alfa Romeo Spider', author: 'Nommoc', url: `${sketchfab}c7d2ea0a66094d1aa68c2715722a090b` },
+    sources: ['https://en.wikipedia.org/wiki/Alfa_Romeo_Spider', 'http://www.veloce.se/paint2.htm', 'https://www.uniquecarsandparts.com.au/colour_swatch_alfa_romeo_1970/', 'https://www.carfolio.com/alfa-romeo-1750-spider-veloce-29183'],
   },
   {
     slug: 'fiat-127', make: 'Fiat', model: '127', country: 'Italy', year: 1971, interior: true,

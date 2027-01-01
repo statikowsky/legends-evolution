@@ -14,7 +14,13 @@ const Out = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 
 export function About({ onBack, onClose }: { onBack: () => void; onClose: () => void }) {
   const model = useRef<HTMLHeadingElement>(null!), message = useRef<HTMLHeadingElement>(null!);
   const to = (e: HTMLElement) => { e.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); e.focus({ preventScroll: true }); };
-  const way = (href: string, title: string, text: string) => <li><a href={href} target="_blank" rel="noopener">{title}<Out /></a><p>{text}</p></li>;
+  const way = (title: string, text: string) => <li><h4>{title}</h4><p>{text}</p></li>;
+  const send = (href: string, title: string) => (
+    <>
+      <a className="pill full" href={href} target="_blank" rel="noopener">{title}<Out /></a>
+      <p className="hint">The form is on Tally. You need no account, and your answers are not public. You can also <a href={contact.github} target="_blank" rel="noopener">write on GitHub</a>, where everybody can read them.</p>
+    </>
+  );
   return (
     <>
       <div className="over">
@@ -48,8 +54,7 @@ export function About({ onBack, onClose }: { onBack: () => void; onClose: () => 
               <li>It shows the car as it left the factory or stood on the track.</li>
               <li>You give it a Creative Commons license. CC BY is the best one for us.</li>
             </ul>
-            <a className="pill full" href={contact.model} target="_blank" rel="noopener">Share a model<Out /></a>
-            <p className="hint">{contact.hint}</p>
+            {send(contact.model, 'Share a model')}
             <div className="want"><h4>Cars that we look for</h4><ul>{wanted.map(([year, name]) => <li key={name}><span>{year}</span>{name}</li>)}</ul></div>
           </div>
         </section>
@@ -57,11 +62,11 @@ export function About({ onBack, onClose }: { onBack: () => void; onClose: () => 
           <h3 ref={message} tabIndex={-1}>Send feedback</h3>
           <div>
             <ul className="ways">
-              {way(contact.fact, 'A fact is wrong', 'Tell us the car and, if you can, where you read the correct fact.')}
-              {way(contact.problem, 'Something does not work', 'Tell us what you did, and which phone or browser you use.')}
-              {way(contact.car, 'A car is missing', 'Tell us which car, and why people still know it.')}
+              {way('A fact is wrong', 'Tell us the car and, if you can, where you read the correct fact.')}
+              {way('Something does not work', 'Tell us what you did, and which phone or browser you use.')}
+              {way('A car is missing', 'Tell us which car, and why people still know it.')}
             </ul>
-            <p className="hint">{contact.hint}</p>
+            {send(contact.feedback, 'Send feedback')}
           </div>
         </section>
         <section>

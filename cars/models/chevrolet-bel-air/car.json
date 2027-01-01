@@ -1,0 +1,215 @@
+{
+  "lengthMm": 5017,
+  "rotateYDeg": 0,
+  "remove": [
+    "SM_Headlight_L",
+    "SM_Headlight_R",
+    "SM_Frontlight_L",
+    "SM_Frontlight_R"
+  ],
+  "parts": {
+    "SM_Hood": "body",
+    "SM_Headlight_Base": "body",
+    "SM_Door_R": "body",
+    "SM_Door__L": "body",
+    "SM_R_Backwheel_Cover": "body",
+    "SM_L_Backwheel_Cover": "body",
+    "SM_Back": "body",
+    "SM_Trunk": "body",
+    "SM_Roof": "body",
+    "SM_Frontbumper": "chrome",
+    "SM_Frontbumper_Bullet_L": "chrome",
+    "SM_Frontbumper_Bullet_R": "chrome",
+    "SM_Backbumper": "chrome",
+    "SM_Frontwindow": "window",
+    "SM_Backwindow": "window",
+    "SM_Window_L": "window",
+    "SM_Window_R": "window",
+    "SM_Sidewindow_L": "window",
+    "pCube193": "window",
+    "SM_Backwindow_L": "window",
+    "SM_Backwindow_R": "window",
+    "SM_Dash": "cabin",
+    "SM_Frontseat": "cabin",
+    "SM_Backseat": "cabin",
+    "SM_Backshelf": "cabin",
+    "SM_Steering_Detail": "cabin",
+    "SM_SteeringWheel": "cabin",
+    "SM_Seering_Column": "cabin",
+    "SM_Backlight_R": "rear-lens",
+    "SM_Backlight_L": "rear-lens",
+    "SM_Brakelight_R": "brake",
+    "SM_Brakelight_L": "brake",
+    "SM_Reverselight_R": "clear-lens",
+    "SM_Reverselight_L": "clear-lens",
+    "SM_Foglight__R": "clear-lens",
+    "SM_Foglight_L": "clear-lens",
+    "SM_Emblem_L": "emblem",
+    "SM_Emblem_R": "emblem",
+    "SM_Grill": "grille-back",
+    "pCylinder63": "tire",
+    "pCylinder7": "tire",
+    "SM_B_Lightcase_R1": "lamp-case",
+    "SM_B_Lightcase_L": "lamp-case",
+    "SM_B_Lightcase_R": "lamp-case",
+    "SM_B_Lightcase_L1": "lamp-case"
+  },
+  "split": [
+    {
+      "from": "body",
+      "to": "under",
+      "color": "#5f5b70",
+      "near": 60
+    },
+    {
+      "from": "body",
+      "to": "ivory",
+      "color": "#ffffff",
+      "near": 40,
+      "full": true
+    },
+    {
+      "from": "body",
+      "to": "paint",
+      "uv": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "lines": "light"
+    },
+    {
+      "from": "brake",
+      "to": "rear-lens",
+      "color": "#6b2023",
+      "near": 60
+    },
+    {
+      "from": "Chrome_1001",
+      "box": [
+        [
+          0.653,
+          0.752,
+          2.2
+        ],
+        [
+          0.843,
+          0.942,
+          2.33
+        ]
+      ],
+      "round": true,
+      "both": true
+    }
+  ],
+  "materials": {
+    "window": "glass"
+  },
+  "looks": {
+    "ivory": {
+      "color": "#e9e5d6",
+      "metalness": 0,
+      "roughness": 0.3,
+      "plain": true
+    },
+    "under": {
+      "color": "#0c0c0d",
+      "metalness": 0,
+      "roughness": 0.6,
+      "plain": true
+    },
+    "Chrome_1001": {
+      "color": "#cdd0d2",
+      "metalness": 1,
+      "roughness": 0.17,
+      "plain": true
+    },
+    "chrome": {
+      "color": "#cdd0d2",
+      "metalness": 1,
+      "roughness": 0.17,
+      "plain": true
+    },
+    "brake": {
+      "color": "#cdd0d2",
+      "metalness": 1,
+      "roughness": 0.17,
+      "plain": true
+    },
+    "Wheels_1001": {
+      "color": "#cdd0d2",
+      "metalness": 1,
+      "roughness": 0.22,
+      "plain": true
+    },
+    "window": {
+      "color": "#1c2226",
+      "metalness": 0,
+      "roughness": 0.05,
+      "opacity": 0.4,
+      "plain": true
+    },
+    "cabin": {
+      "color": "#efe9da",
+      "metalness": 0,
+      "roughness": 0.6,
+      "gray": true
+    },
+    "rear-lens": {
+      "color": "#a5140d",
+      "metalness": 0,
+      "roughness": 0.2,
+      "plain": true
+    },
+    "clear-lens": {
+      "color": "#d9dcdd",
+      "metalness": 0,
+      "roughness": 0.15,
+      "plain": true
+    },
+    "emblem": {
+      "metalness": 0.3,
+      "roughness": 0.4
+    },
+    "grille-back": {
+      "color": "#0a0a0b",
+      "metalness": 0,
+      "roughness": 0.7,
+      "plain": true
+    },
+    "tire": {
+      "metalness": 0,
+      "roughness": 0.75
+    },
+    "paint-lines": {
+      "color": "#e9e5d6",
+      "metalness": 0,
+      "roughness": 0.3,
+      "opacity": 1
+    },
+    "lamp-case": {
+      "color": "#b9bcbe",
+      "metalness": 1,
+      "roughness": 0.5,
+      "plain": true
+    }
+  },
+  "lining": true,
+  "turnFaces": true,
+  "own": [
+    {
+      "part": "headlamp",
+      "at": [
+        0.748,
+        0.8467,
+        2.287
+      ],
+      "r": 0.096,
+      "depth": 0.05,
+      "ring": 0.004,
+      "bulb": 0.012,
+      "dome": 0.032
+    }
+  ]
+}

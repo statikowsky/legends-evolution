@@ -1,0 +1,67 @@
+{
+  "lengthMm": 3820,
+  "remove": [
+    "Text.001"
+  ],
+  "materials": {
+    "Body_Paint_Red": "paint",
+    "Body_Paint_Red.001": "paint",
+    "Window_Glass": "glass",
+    "Window_Glass.001": "glass"
+  },
+  "reduceMm": {
+    "Rubber_Blak": 1.2,
+    "Rubber_Black.002": 3,
+    "Chrome_Dull.001": 3,
+    "Metal_White": 1,
+    "Chrome_Dull": 0.15,
+    "Body_Paint_OffWhite.001": 0.1,
+    "Body_Paint_OffWhite": 0.3,
+    "PLastic_White.001": 0.5,
+    "Cloth_Floor": 0.5,
+    "Steel_Black.002": 0.5,
+    "Steel_Black.001": 1,
+    "Steel_Black": 0.3,
+    "Cloth_beading.001": 1,
+    "Cloth_Seat": 1,
+    "Cloth_Seat.Rear": 1,
+    "Rubber_Black": 0.3,
+    "Steel_Grey.002": 1,
+    "Chrome_Shiny": 0.3,
+    "Taillight_Glass": 0.3,
+    "Sidelight_Glass": 0.3,
+    "Cloth_Interior": 0.5,
+    "paint": 0.12,
+    "glass": 0.4,
+    "Rubber_Black.001": 0.5,
+    "Black": 0.5,
+    "Wheelnuts": 0.3
+  },
+  "looks": {
+    "Headlight_Glass_Front": {
+      "color": "#f2bb2a",
+      "opacity": 0.8,
+      "roughness": 0.1
+    },
+    "Chrome_Dull": {
+      "color": "#d9d8dc",
+      "metalness": 1,
+      "roughness": 0.14
+    },
+    "Sidelight_Emission": {
+      "color": "#d8a070",
+      "roughness": 0.4,
+      "plain": true
+    },
+    "Taillight_Emission": {
+      "color": "#c8a0a0",
+      "roughness": 0.4,
+      "plain": true
+    },
+    "Headlight_Emitter_Yellow": {
+      "color": "#e8c060",
+      "roughness": 0.4,
+      "plain": true
+    }
+  }
+}

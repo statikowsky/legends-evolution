@@ -17,6 +17,7 @@
 //                          `whole: true` takes only connected pieces that are fully in the area, such as the flat plate in a lamp. `both: true`
 //                          also takes the same area on the other side of the car.
 //                          [{ from, to, color: '#rrggbb', near }] does this where the texture has this color. `near` is the largest difference (0 to 255).
+//                          `full: true` takes only triangles that have this color everywhere. Put `lines: 'light'` after it for the edge of a second paint.
 //   own                    [{ part, at, ... }] adds our own simple parts, such as a headlamp with a reflector and a clear glass.
 //                          `scripts/own-parts.mjs` describes them. The places are meters on the finished car.
 //   looks                  { name in the file: { color, metalness, roughness, opacity, plain, flat } } for a model without colors.
@@ -25,6 +26,7 @@
 //   tiltDeg                lowers the front (or the back, if negative), for a model that stands on two wheels only
 //   flip                   [{ node, box: [[x0, y0, z0], [x1, y1, z1]] }] turns the triangles and the normals of a part around, for a part
 //                          that is fully inside out. The box is the area of the finished car, in meters.
+//                          With `facing: [x, y, z]`, only the triangles that look in this direction now.
 //   turnFaces              true: turns the triangles that are inside out, as their normals show. Some mirrored parts need this.
 //   turnOut                [name for the page] turns each connected piece of this material whose surface points to the inside of the car.
 //                          The page shows the paint from the outside only, so such a piece is not visible.
@@ -137,19 +139,25 @@ for (const [part, name] of Object.entries(cfg.parts ?? {})) {
   const own = root.listMaterials().find((m) => m.getName() === name) ?? mesh.listPrimitives()[0].getMaterial().clone().setName(name);
   for (const p of mesh.listPrimitives()) p.setMaterial(own);
 }
-for (const { node, box: [lo, hi] } of cfg.flip ?? []) for (const prim of root.listNodes().find((n) => n.getName() === node).getMesh().listPrimitives()) {
+/** Does the triangle a, b, c look in this direction (less than about 70 degrees away)? */
+const faces = ([a, b, c], d) => {
+  const e = b.map((v, k) => v - a[k]), g = c.map((v, k) => v - a[k]), n = [e[1] * g[2] - e[2] * g[1], e[2] * g[0] - e[0] * g[2], e[0] * g[1] - e[1] * g[0]];
+  return n.reduce((sum, v, k) => sum + v * d[k], 0) > 0.35 * Math.hypot(...n) * Math.hypot(...d);
+};
+for (const { node, box: [lo, hi], facing } of cfg.flip ?? []) for (const prim of root.listNodes().find((n) => n.getName() === node).getMesh().listPrimitives()) {
   const at = prim.getAttribute('POSITION'), normal = prim.getAttribute('NORMAL'), index = prim.getIndices().getArray(), turned = new Set();
   for (let i = 0; i < index.length; i += 3) {
     const t = [...index.slice(i, i + 3)];
     if (!t.every((v) => at.getElement(v, []).every((q, k) => q >= lo[k] && q <= hi[k]))) continue;
+    if (facing && !faces(t.map((v) => at.getElement(v, [])), facing)) continue;
     [index[i + 1], index[i + 2]] = [t[2], t[1]];
     for (const v of t) turned.add(v);
   }
   for (const v of turned) normal.setElement(v, normal.getElement(v, []).map((q) => -q));
 }
-for (const { from, to, uv, box, lines, color, near = 40, whole, round } of (cfg.split ?? []).flatMap((o) => (o.both ? [o, { ...o, box: [[-o.box[1][0], ...o.box[0].slice(1)], [-o.box[0][0], ...o.box[1].slice(1)]] }] : [o]))) {
+for (const { from, to, uv, box, lines, color, near = 40, full, whole, round } of (cfg.split ?? []).flatMap((o) => (o.both ? [o, { ...o, box: [[-o.box[1][0], ...o.box[0].slice(1)], [-o.box[0][0], ...o.box[1].slice(1)]] }] : [o]))) {
   const old = named(from);
-  const hasColor = color && await colorTest(old.getBaseColorTexture(), color, near);
+  const hasColor = color && await colorTest(old.getBaseColorTexture(), color, near, full ? 4 : 3);
   const part = !to ? null : root.listMaterials().find((m) => m.getName() === to) ?? (to === 'paint' ? doc.createMaterial(to) : old.clone().setName(to));
   const overlay = lines && doc.createMaterial(`${to}-lines`).setBaseColorFactor(lines === 'light' ? [1, 1, 1, 1] : [0.01, 0.01, 0.01, 1]).setRoughnessFactor(lines === 'light' ? 0.3 : 0.6).setMetallicFactor(0).setAlphaMode('BLEND').setBaseColorTexture(await darkLines(old.getBaseColorTexture(), uv, lines === 'light'));
   for (const mesh of root.listMeshes()) for (const prim of mesh.listPrimitives()) {
@@ -198,11 +206,11 @@ function piecesInside(at, index, lo, hi) {
   return (i) => !outside.has(find(id[i]));
 }
 /** Says if most of a triangle has one color in the texture. */
-async function colorTest(texture, color, near) {
+async function colorTest(texture, color, near, least) {
   const { data, info } = await sharp(Buffer.from(texture.getImage())).removeAlpha().raw().toBuffer({ resolveWithObject: true });
   const want = [1, 3, 5].map((i) => parseInt(color.slice(i, i + 2), 16)), wrap = (v) => v - Math.floor(v);
   const same = ([u, v]) => { const i = (Math.floor(wrap(v) * info.height) * info.width + Math.floor(wrap(u) * info.width)) * info.channels; return want.every((c, k) => Math.abs(data[i + k] - c) <= near); };
-  return (middle, corners) => [middle, ...corners.map((c) => c.map((v, k) => v * 0.6 + middle[k] * 0.4))].filter(same).length > 2;
+  return (middle, corners) => [middle, ...corners.map((c) => c.map((v, k) => v * 0.6 + middle[k] * 0.4))].filter(same).length >= least;
 }
 /** Makes a texture that is black where one area of the old texture is darker than its main color (or white where it is lighter), and clear in all other places. */
 async function darkLines(texture, [u0, v0, u1, v1], light) {
@@ -286,7 +294,7 @@ if (cfg.reduceMm) {
   for (const mesh of root.listMeshes()) for (const prim of mesh.listPrimitives()) {
     const name = prim.getMaterial()?.getName(), own = typeof cfg.reduceMm === 'number' ? { '*': cfg.reduceMm } : cfg.reduceMm;
     const mm = own[root.listNodes().find((n) => n.getMesh() === mesh)?.getName()] ?? own[name] ?? (name === 'paint' ? 0 : own['*']);
-    if (!mm || name?.startsWith('own-')) continue;
+    if (!mm || name?.startsWith('own-') || !root.listNodes().some((n) => n.getMesh() === mesh)) continue; // also skips the mesh of a part that `remove` took away
     const a = prim.getAttribute('POSITION'), lo = a.getMin([]), hi = a.getMax([]), size = Math.max(...hi.map((v, i) => v - lo[i]));
     if (name === 'paint') { // also keeps the normals, to a tenth of a degree, because the reflections show them
       const float = (o) => new Float32Array(o.getArray()), w = (mm / 1000 / size) / 0.002;

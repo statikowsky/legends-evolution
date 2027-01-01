@@ -2,6 +2,7 @@
 export const scales: Record<string, number> = {
   'aston-martin-bulldog': 1.027,
   'cadillac-v16': 1.202,
+  'chevrolet-bel-air': 1.091,
   'chevrolet-camaro-copo': 1.027,
   'chevrolet-camaro-z28': 1.02,
   'chevrolet-corvette-stingray': 1.008,
@@ -14,6 +15,7 @@ export const scales: Record<string, number> = {
   'dodge-charger': 1.148,
   'ford-f1': 1.042,
   'ford-gt': 1.009,
+  'ford-model-t': 1.2,
   'ford-mustang-boss-429': 1.035,
   'ford-mustang-fastback': 1.014,
   'hudson-hornet': 1.148,
@@ -21,5 +23,6 @@ export const scales: Record<string, number> = {
   'porsche-935': 1.048,
   'renault-estafette': 1.2,
   'rolls-royce-phantom': 1.266,
+  'shelby-mustang-gt500': 1.03,
   'volkswagen-type-2-bus': 1.18,
 };
