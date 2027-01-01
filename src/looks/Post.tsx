@@ -83,14 +83,14 @@ const finalShader = `uniform sampler2D tColor, tRays, tPoints; uniform vec2 uSiz
         c = mix(vec3(l), c, 0.9);
         c += mix(vec3(-0.012, 0.004, 0.022), vec3(0.022, 0.006, -0.02), smoothstep(0.1, 0.75, l)); // cold shadows, warm lights
         c = mix(vec3(0.036, 0.038, 0.046), vec3(0.965, 0.950, 0.925), c);
-        c += grain(1.5) * mix(0.075, 0.035, l); c *= 1.0 - 0.75 * edge;
+        c += grain(1.5) * mix(0.045, 0.022, l); c *= 1.0 - 0.75 * edge;
         float bar = min(0.5 - aspect / 2.39 / 2.0, 0.11) * uBars; if (bar > 0.0 && (vUv.y < bar || vUv.y > 1.0 - bar)) c = vec3(0.0);
       #elif LOOK == 2
         v *= 0.98; c = srgb(1.0 - exp(-v * vec3(1.02, 1.0, 0.95))); float l = luma(c); // a soft shoulder: the sky is almost white, but not flat
         c = mix(vec3(l), c, 1.2); c = mix(c, c * c * (3.0 - 2.0 * c), 1.0);
         c += vec3(0.012, -0.002, 0.004) * (1.0 - l);
         c = mix(vec3(0.082, 0.062, 0.060), vec3(0.990, 0.968, 0.955), c);
-        c += grain(1.35) * mix(0.07, 0.03, l); c *= 1.0 - 0.28 * edge;
+        c += grain(1.35) * mix(0.042, 0.018, l); c *= 1.0 - 0.28 * edge;
       #else
         c = srgb(aces(v)); float l = luma(c);
         c += vec3(-0.006, 0.0, 0.014) * (1.0 - l); c = mix(vec3(0.012, 0.014, 0.019), vec3(1.0), c);

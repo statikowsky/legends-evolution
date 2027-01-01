@@ -149,7 +149,7 @@ export function App() {
       <div className={`ui${set ? ' in' : ''}${bare ? ' bare' : ''}`} inert={bare}>
         <header className="top">
           <button type="button" className="mark" title="About Legends Evolution" onClick={() => openPage('about', 1)}><img src={`${import.meta.env.BASE_URL}logo.webp`} alt="About Legends Evolution" width="172" height="64" /></button>
-          <p className="credit">3D model: <a href={car.credit.url}><span>{car.credit.title} by </span>{car.credit.author}</a>, <a href={license === 'CC0' ? 'https://creativecommons.org/publicdomain/zero/1.0/' : `https://creativecommons.org/licenses/${license.slice(3).toLowerCase()}/4.0/`}>{license === 'CC0' ? 'CC0' : `${license} 4.0`}</a>, modified</p>
+          <p className="credit">3D model: <a href={car.credit.url} target="_blank" rel="noopener"><span>{car.credit.title} by </span>{car.credit.author}</a>, <a href={license === 'CC0' ? 'https://creativecommons.org/publicdomain/zero/1.0/' : `https://creativecommons.org/licenses/${license.slice(3).toLowerCase()}/4.0/`} target="_blank" rel="noopener">{license === 'CC0' ? 'CC0' : `${license} 4.0`}</a>, modified</p>
         </header>
 
         {here && here !== car.slug && <p className="loading" role="status" aria-label="The car is loading" />}
