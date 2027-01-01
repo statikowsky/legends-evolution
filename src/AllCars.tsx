@@ -1,7 +1,8 @@
-// The page with all cars: collections, years, makers, countries and a search. A collection also has its own page.
+// The page with all cars: collections, years, makers, countries and a search. A collection also has its own page, and the project has the page "About".
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { cars } from './cars';
 import { collections } from './data/collections';
+import { About } from './About';
 import { CollectionPage } from './CollectionPage';
 import { large, small, toPage } from './flight';
 
@@ -43,10 +44,10 @@ const count = (n: number) => `${n} ${n === 1 ? 'car' : 'cars'}`;
 const short = (way: Way, name: string) => (way === 'years' ? (name.length > 4 ? name.slice(2) : name) : way === 'makers' ? name[0] : name.includes(' ') ? name.split(' ').map((w) => w[0]).join('') : name.slice(0, 2));
 
 type Props = {
-  page: 'all' | Tour; index: number; leaving: boolean;
+  page: 'all' | 'about' | Tour; index: number; leaving: boolean;
   /** A car goes to the room. In a collection, the room shows only that collection. */
   onSelect: (index: number, set: Tour | null, from: HTMLElement | null) => void;
-  onPage: (set: Tour) => void; onBack: () => void; onTour: (set: Tour) => void; onClose: () => void;
+  onPage: (to: 'about' | Tour) => void; onBack: () => void; onTour: (set: Tour) => void; onClose: () => void;
 };
 
 export function AllCars({ page, index, leaving, onSelect, onPage, onBack, onTour, onClose }: Props) {
@@ -54,7 +55,7 @@ export function AllCars({ page, index, leaving, onSelect, onPage, onBack, onTour
   const box = useRef<HTMLDialogElement>(null!), input = useRef<HTMLInputElement>(null!), list = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => { const d = box.current; d.querySelector('h2')!.setAttribute('autofocus', ''); d.showModal(); return () => d.close(); }, []);
 
-  const wide = page !== 'all', spot = wide ? page.slug : 'sets';
+  const wide = page !== 'all', spot = page === 'all' ? 'sets' : page === 'about' ? page : page.slug;
   const asked = text.trim() !== '', shown = useMemo(() => (asked ? search(text) : way === 'sets' ? [] : groups[way]), [asked, text, way]);
   const sections = () => [...list.current!.querySelectorAll<HTMLElement>('section')];
   // Years, makers and countries start at the car that is in the room.
@@ -86,7 +87,7 @@ export function AllCars({ page, index, leaving, onSelect, onPage, onBack, onTour
 
   return (
     <dialog className={leaving ? 'all gone' : 'all'} ref={box} aria-labelledby="all" onKeyDown={type} onCancel={(e) => { e.preventDefault(); if (wide) onBack(); else onClose(); }}>
-      {wide ? <div className="theme" key={spot} onScroll={(e) => { spots[spot] = e.currentTarget.scrollTop; }}><CollectionPage set={page} index={index} onEnter={(i, from) => onSelect(i, page, from)} onPlay={() => onTour(page)} onBack={onBack} onClose={onClose} /></div> : <>
+      {wide ? <div className="theme" key={spot} onScroll={(e) => { spots[spot] = e.currentTarget.scrollTop; }}>{page === 'about' ? <About onBack={onBack} onClose={onClose} /> : <CollectionPage set={page} index={index} onEnter={(i, from) => onSelect(i, page, from)} onPlay={() => onTour(page)} onBack={onBack} onClose={onClose} />}</div> : <>
       <header>
         <img className="all-mark" src={`${import.meta.env.BASE_URL}logo.webp`} alt="" width="150" height="56" />
         <h2 id="all" tabIndex={-1}>All {cars.length} cars</h2>
@@ -95,6 +96,7 @@ export function AllCars({ page, index, leaving, onSelect, onPage, onBack, onTour
         <fieldset aria-label="Order">
           {(Object.keys(ways) as Way[]).map((w) => <label key={w}><input type="radio" name="way" checked={!asked && w === way} onChange={() => { setText(''); setWay((kept = w)); }} />{ways[w]}</label>)}
         </fieldset>
+        <button type="button" className="to-about" onClick={() => onPage('about')}>About</button>
         <button type="button" className="shut" aria-label="Close" onClick={onClose}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg></button>
       </header>
 

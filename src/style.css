@@ -24,7 +24,7 @@ body:has(.bare) .stage::after { opacity: 0; }
 /* ---- Text ---- */
 .top, main { position: fixed; z-index: 1; pointer-events: none; }
 .top { inset: 26px var(--right) auto var(--left); display: flex; justify-content: space-between; align-items: center; }
-.mark img { display: block; width: 172px; height: auto; margin: -10px 0 -24px -4px; }
+.mark { padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; } .mark img { display: block; width: 172px; height: auto; margin: -10px 0 -24px -4px; }
 .credit { max-width: calc(50vw - var(--right) - 180px); font-size: 12px; text-align: right; text-wrap: balance; color: #d3d8dd; } /* it stays clear of the looks in the middle */
 .credit a { color: inherit; text-underline-offset: 3px; pointer-events: auto; }
 
@@ -116,6 +116,7 @@ body:has(.film.open) :is(.story, .specs) { opacity: 0; }
 .all fieldset label:hover, .all fieldset label:has(:checked) { color: var(--text); } .all fieldset label:has(:checked)::after { content: ''; position: absolute; inset: auto 0 7px; height: 1px; background: currentColor; }
 .all fieldset label:has(:focus-visible) { outline: 2px solid var(--text); outline-offset: 3px; border-radius: 4px; } .all fieldset input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
 .shut { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin-right: -12px; padding: 0; border-radius: 50%; } .shut:hover { background: color-mix(in srgb, var(--dim) 20%, transparent); }
+.to-about { flex: none; min-height: 44px; padding: 0; white-space: nowrap; } .to-about:hover { text-decoration: underline; text-underline-offset: 4px; } .all header .to-about { padding-left: 24px; margin-left: -4px; background: linear-gradient(#4b535c, #4b535c) 0 50% / 1px 20px no-repeat; }
 .all svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .all .pick { display: block; min-width: 0; padding: 0; color: var(--dim); font-size: 13.5px; line-height: 1.3; }
 .pick img { display: block; width: 100%; height: auto; border-radius: 3px; background: color-mix(in srgb, var(--dim) 18%, transparent); opacity: 0.88; transition: opacity 0.2s; }
@@ -145,6 +146,17 @@ body:has(.film.open) :is(.story, .specs) { opacity: 0; }
 .items img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 8.6; object-fit: cover; object-position: 50% 44%; border-radius: 4px; } .items h3 { margin: 2px 0 10px; font-size: 32px; font-weight: 500; line-height: 1.1; } .items p { max-width: 46ch; font-size: 16px; color: #dadde0; } .items .when { color: var(--dim); }
 .items h3 button { padding: 0; font-weight: inherit; line-height: inherit; } .items h3 button::after { content: ''; position: absolute; inset: 12px 0; border-radius: 6px; } .items h3 button:focus-visible { outline: none; } .items h3 button:focus-visible::after { outline: 2px solid var(--text); } .items li:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
 .items li:first-child { grid-template-columns: 1fr; padding-top: 30px; } .items li:first-child > img { display: none; } .items li:first-child > div { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; } .items li:first-child > div > p:last-child { grid-area: 1 / 2 / 3; align-self: center; max-width: 54ch; } /* its picture is at the top */
+
+/* ---- The page about the project ---- */
+.tell { max-width: 1260px; margin: 0 auto; padding: 0 var(--right) calc(64px + env(safe-area-inset-bottom, 0px)) var(--left); }
+.tell section { display: grid; grid-template-columns: 1fr 1.9fr; gap: 20px 48px; padding: 52px 0 56px; border-top: 1px solid #3a4149; } .tell section:first-child { padding-top: 30px; border: 0; }
+.tell h3 { scroll-margin-top: 80px; font-size: 32px; font-weight: 500; line-height: 1.1; text-wrap: balance; } .tell h3:focus { outline: none; } .tell h4 { margin-bottom: 12px; font-size: 17px; font-weight: 500; }
+.tell p, .rules li { max-width: 60ch; font-size: 17px; line-height: 1.55; color: #dadde0; } .tell p + p { margin-top: 14px; } .tell ul { padding: 0; list-style: none; } .all .tell svg { width: 17px; height: 17px; }
+.tell a { color: inherit; text-decoration-color: var(--dim); text-underline-offset: 4px; } .tell a:hover { text-decoration-color: currentColor; } .tell a.pill { margin: 26px 0 6px; padding: 0 15px 0 19px; color: #111316; text-decoration: none; }
+.rules { margin-top: 20px; } .rules li { padding: 12px 0; border-top: 1px solid #2b3137; } .rules li:last-child { border-bottom: 1px solid #2b3137; } .tell .hint { margin-top: 8px; font-size: 16px; color: var(--dim); }
+.want { margin-top: 42px; } .want ul { columns: 3 190px; column-gap: 28px; } .want li { padding: 4px 0; break-inside: avoid; font-size: 16px; } .want span { margin-right: 10px; color: var(--dim); }
+.ways li { padding-bottom: 22px; } .ways a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; font-size: 20px; font-weight: 500; text-decoration: none; } .ways a:hover { text-decoration: underline; } .ways p { margin-top: -2px; }
+.tell .makers { max-width: none; font-size: 16px; line-height: 1.75; color: var(--dim); }
 
 /* ---- The car flies between the room and the pages (src/flight.ts) ---- */
 .flyer { position: fixed; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; overflow: hidden; background: none; pointer-events: none; } .flyer > * { position: absolute; transform-origin: 0 0; will-change: transform, clip-path; }
@@ -213,6 +225,7 @@ body:has([data-look='sunny']) .key:hover svg { stroke: #000; }
   .keys .every .tag { position: static; clip-path: none; width: auto; font-size: 14px; color: var(--text); } .keys .every.slim { width: 44px; padding: 0; } .keys .every.slim .tag { position: absolute; clip-path: inset(50%); width: 1px; }
   .all header { flex-wrap: wrap; gap: 0 18px; padding-top: 8px; padding-bottom: 4px; } .all-mark { display: none; } .search { order: 1; flex: 0 0 100%; margin: 2px 0 3px; } .all fieldset { order: 2; width: 100%; }
   .about { flex-wrap: wrap; gap: 0 12px; } .about h3 { font-size: 18px; } .about p { order: 1; width: 100%; margin: -6px 0 6px; font-size: 14px; } .row { gap: 12px; } .row .pick { width: 172px; }
+  .tell section { display: block; padding: 32px 0 36px; } .tell section:first-child { padding-top: 26px; } .tell h3 { margin-bottom: 14px; font-size: 26px; } .tell p, .rules li { font-size: 16px; } .want { margin-top: 32px; } .all header .to-about { order: 0; margin: 0; padding: 0 12px; background: none; }
   .hero h2 { font-size: clamp(31px, 9vw, 42px); } .hero { height: max(68svh, 490px); } .hero > img { object-position: 57% 50%; } .hero::after { background: linear-gradient(rgb(var(--shade) / 0.3), rgb(var(--shade) / 0) 30%, rgb(var(--shade)) 92%); } .hero > div { bottom: 4px; } .hero p { margin: 8px 0 16px; font-size: 17px; }
   .items li, .items li:nth-child(even), .items li:first-child, .items li:first-child > div { display: block; padding: 18px 0; } .items li:first-child, .items li:first-child > div { padding: 0; } .items .when { margin-top: 12px; } .items h3 { margin-bottom: 6px; font-size: 26px; }
   :root:has(.decades.own) { --panel: 120px; } .decades.own { height: 56px; } .decades.own > button { padding-bottom: 26px; }
@@ -243,6 +256,7 @@ body:has([data-look='sunny']) .key:hover svg { stroke: #000; }
   .keys .previous { left: calc(env(safe-area-inset-left, 0px) + 4px); } .keys .next { right: calc(env(safe-area-inset-right, 0px) + 4px); }
   body:has(.details) .keys :is(.previous, .next) { display: none; }
   .all header { gap: 18px; padding-top: 6px; padding-bottom: 2px; } .all-mark { display: none; } .all h2 { font-size: 17px; } .search { flex-basis: 210px; height: 38px; } .all .search svg { top: 8px; } .all fieldset { gap: 15px; font-size: 14px; } .sets section { margin-top: 4px; } .row .pick { width: 168px; } .wall nav { width: 122px; } .grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .tell section { padding: 28px 0 32px; } .tell h3 { font-size: 24px; } .tell p, .rules li { font-size: 15px; } .all header .to-about { padding-left: 16px; margin-left: -2px; }
   .hero { height: 100svh; min-height: 0; } .hero > div { bottom: 14px; } .hero h2 { font-size: 40px; } .hero p { margin: 6px 0 12px; font-size: 16px; } .over button { margin-top: 8px; } .items li, .items li:nth-child(even) { gap: 28px; padding: 14px 0; } .items h3 { font-size: 24px; margin-bottom: 4px; } .items p { font-size: 14px; }
   .own-line { inset: 14px 2px auto; }
   .looks { top: 8px; left: auto; right: calc(var(--right) - 9px); translate: none; } .looks label { padding: 11px 9px; font-size: 14px; } body:has(.details) .looks { display: none; }

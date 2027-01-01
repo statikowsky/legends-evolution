@@ -1,0 +1,12 @@
+name: Something does not work
+description: The site has a fault, or it is slow.
+title: "Problem: "
+body:
+  - type: textarea
+    id: problem
+    attributes: { label: "What did you do, and what happened?", description: "A picture of the screen helps." }
+    validations: { required: true }
+  - type: input
+    id: device
+    attributes: { label: "Which phone or computer, and which browser?", placeholder: "Pixel 9a, Chrome" }
+    validations: { required: true }

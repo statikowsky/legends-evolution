@@ -1,0 +1,14 @@
+name: A car is missing
+description: You want to see a car that is not on the site.
+title: "Car: "
+body:
+  - type: input
+    id: car
+    attributes: { label: "Car", description: "Maker, name and year", placeholder: "Ferrari F40, 1987" }
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes: { label: "Why do people still know it?" }
+  - type: input
+    id: model
+    attributes: { label: "Do you know a free 3D model of it?", description: "A link, if you have one" }

@@ -1,0 +1,34 @@
+name: Share a model
+description: You made a 3D model of a car, and you want to show it on the site.
+title: "Model: "
+body:
+  - type: markdown
+    attributes:
+      value: Thank you! Your answers are public. We look at each model, and we write our answer here.
+  - type: input
+    id: car
+    attributes: { label: "Car", description: "Maker, name and year", placeholder: "Lamborghini Miura P400, 1966" }
+    validations: { required: true }
+  - type: textarea
+    id: link
+    attributes: { label: "Link to the model", description: "Sketchfab, Blend Swap or your own page. You can also put a ZIP file here (up to 25 MB)." }
+    validations: { required: true }
+  - type: input
+    id: credit
+    attributes: { label: "Your name for the credit, and a link to your page" }
+    validations: { required: true }
+  - type: dropdown
+    id: license
+    attributes: { label: "License", description: "With CC BY and CC0, the model can also go into the open source code. We change each model, so a license with ND is not possible.", options: ["CC BY 4.0 (best)", "CC0", "CC BY-SA 4.0", "CC BY-NC 4.0", "CC BY-NC-SA 4.0"] }
+    validations: { required: true }
+  - type: textarea
+    id: work
+    attributes: { label: "How did you make it?", description: "Programs, drawings and photos that you used. Name each part that another person made." }
+    validations: { required: true }
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Please confirm
+      options:
+        - { label: "I made this model. No part comes from a game, a store or another person, or I name that part above.", required: true }
+        - { label: "Legends Evolution may change the model for the web, and show it with my name and license.", required: true }

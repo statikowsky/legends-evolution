@@ -15,13 +15,13 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const asked = new URLSearchParams(location.search).get('look');
 const Debug = new URLSearchParams(location.search).has('debug') ? lazy(() => import('./Debug')) : null;
 const DEFAULTS = ['alfa-romeo-33-stradale', 'porsche-911-turbo-930']; // the first car. The open source code does not have the Alfa Romeo, so it starts with the Porsche.
-type Page = 'all' | Tour | null; // the page that covers the room
-/** The address has the place: #porsche-959 (a car), #rally-winners/porsche-959 (a car in a collection), #rally-winners (the page of the collection) or #all. */
+type Page = 'all' | 'about' | Tour | null; // the page that covers the room
+/** The address has the place: #porsche-959 (a car), #rally-winners/porsche-959 (a car in a collection), #rally-winners (the page of the collection), #all or #about. */
 const place = (i: number, set: Tour | null) => `#${set ? `${set.slug}/` : ''}${cars[i].slug}`;
 const fromAddress = (): { index: number; page: Page; set: Tour | null } => {
   const [a, b] = location.hash.slice(1).split('/'), tour = tours.find((t) => t.slug === a) ?? null, i = cars.findIndex((c) => c.slug === (tour ? b : a));
   const start = tour ? tour.cars[0] : cars.findIndex((c) => c.slug === DEFAULTS.find((slug) => cars.some((x) => x.slug === slug)));
-  return { index: i >= 0 ? i : start, page: a === 'all' ? 'all' : tour && i < 0 ? tour : null, set: tour?.cars.includes(i) ? tour : null };
+  return { index: i >= 0 ? i : start, page: a === 'all' || a === 'about' ? a : tour && i < 0 ? tour : null, set: tour?.cars.includes(i) ? tour : null };
 };
 const first = fromAddress();
 
@@ -65,9 +65,9 @@ export function App() {
 
   /* The pages above the room. In the history, `up` is the number of pages above the room, and `page` is true if the room came from the page of its collection. */
   const gone = useRef(0);
-  const openPage = useCallback((to: 'all' | Tour, up: number) => {
+  const openPage = useCallback((to: NonNullable<Page>, up: number) => {
     if (!page) leaveRoom(car.slug);
-    history.pushState({ up }, '', to === 'all' ? '#all' : `#${to.slug}`);
+    history.pushState({ up }, '', `#${typeof to === 'string' ? to : to.slug}`);
     clearTimeout(gone.current); setLeaving(false); setPage(to);
   }, [page, car]);
   const openAll = useCallback(() => openPage('all', 1), [openPage]);
@@ -81,7 +81,7 @@ export function App() {
     history.replaceState(history.state, '', '#all'); setPage('all');
   }, []);
   const enter = useCallback((i: number, to: Tour | null, from: HTMLElement | null) => {
-    if (to) history.pushState({ page: page !== 'all' }, '', place(i, to)); else history.replaceState(null, '', place(i, null)); // Back goes to the car before
+    if (to) history.pushState({ page: typeof page === 'object' }, '', place(i, to)); else history.replaceState(null, '', place(i, null)); // Back goes to the car before
     toRoom(from, cars[i].slug, here);
     setIndex(i); setSet(to); leave();
   }, [page, here, leave]);
@@ -143,7 +143,7 @@ export function App() {
 
       <div className={`ui${set ? ' in' : ''}${bare ? ' bare' : ''}`} inert={bare}>
         <header className="top">
-          <p className="mark"><img src={`${import.meta.env.BASE_URL}logo.webp`} alt="Legends Evolution" width="172" height="64" /></p>
+          <button type="button" className="mark" title="About Legends Evolution" onClick={() => openPage('about', 1)}><img src={`${import.meta.env.BASE_URL}logo.webp`} alt="About Legends Evolution" width="172" height="64" /></button>
           <p className="credit">3D model: <a href={car.credit.url}><span>{car.credit.title} by </span>{car.credit.author}</a>, <a href={license === 'CC0' ? 'https://creativecommons.org/publicdomain/zero/1.0/' : `https://creativecommons.org/licenses/${license.slice(3).toLowerCase()}/4.0/`}>{license === 'CC0' ? 'CC0' : `${license} 4.0`}</a>, modified</p>
         </header>
 
