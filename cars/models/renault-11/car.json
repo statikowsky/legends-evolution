@@ -1,0 +1,126 @@
+{
+  "lengthMm": 3973,
+  "rotateYDeg": 90,
+  "materials": {
+    "carross": "paint",
+    "Vitre": "glass"
+  },
+  "looks": {
+    "Chrome": {
+      "color": "#dfe1e2",
+      "metalness": 1,
+      "roughness": 0.2
+    },
+    "Chrome.001": {
+      "color": "#dfe1e2",
+      "metalness": 1,
+      "roughness": 0.2
+    },
+    "Chrome.002": {
+      "color": "#dfe1e2",
+      "metalness": 1,
+      "roughness": 0.2
+    },
+    "Argent": {
+      "color": "#adb0b2",
+      "metalness": 0.5,
+      "roughness": 0.38
+    },
+    "Alu": {
+      "color": "#adb0b2",
+      "metalness": 0.5,
+      "roughness": 0.38
+    },
+    "Noir": {
+      "color": "#131314",
+      "metalness": 0,
+      "roughness": 0.5
+    },
+    "Joint": {
+      "color": "#141415",
+      "metalness": 0,
+      "roughness": 0.7
+    },
+    "Gris fonc\u00e9": {
+      "color": "#131314",
+      "metalness": 0,
+      "roughness": 0.8
+    },
+    "Gris": {
+      "color": "#3a3b3d",
+      "metalness": 0,
+      "roughness": 0.8
+    },
+    "Brun": {
+      "color": "#3a1512",
+      "metalness": 0,
+      "roughness": 0.5
+    },
+    "Beige": {
+      "color": "#b5ada0",
+      "metalness": 0,
+      "roughness": 0.9
+    },
+    "Tissu": {
+      "metalness": 0,
+      "roughness": 0.9,
+      "color": "#8a8a8c"
+    },
+    "Moquette": {
+      "color": "#232426",
+      "metalness": 0,
+      "roughness": 0.95,
+      "plain": true
+    },
+    "plaque": {
+      "color": "#dcdcd8",
+      "metalness": 0,
+      "roughness": 0.45,
+      "plain": true
+    },
+    "Blanc": {
+      "color": "#dcdcd8",
+      "metalness": 0,
+      "roughness": 0.5
+    },
+    "bLANC.001": {
+      "color": "#dcdcd8",
+      "metalness": 0,
+      "roughness": 0.5
+    },
+    "Feu-avt": {
+      "metalness": 0,
+      "roughness": 0.25
+    },
+    "Antibr": {
+      "metalness": 0,
+      "roughness": 0.25
+    },
+    "cLIGNO": {
+      "color": "#d9620d",
+      "metalness": 0,
+      "roughness": 0.25,
+      "plain": true
+    },
+    "Feu-arr": {
+      "metalness": 0,
+      "roughness": 0.25
+    },
+    "Compteur": {
+      "metalness": 0,
+      "roughness": 0.4
+    }
+  },
+  "lining": true,
+  "reduceMm": {
+    "*": 0.4,
+    "paint": 0.1,
+    "Noir": 1,
+    "Joint": 1.3,
+    "Argent": 0.3,
+    "plaque": 0.02,
+    "bLANC.001": 0.1,
+    "Blanc": 0.2,
+    "Tissu": 1.2
+  }
+}

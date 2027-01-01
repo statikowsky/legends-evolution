@@ -1,0 +1,100 @@
+{
+  "lengthMm": 4025,
+  "rotateYDeg": 90,
+  "materials": {
+    "Carosserie": "paint",
+    "Vitres": "glass"
+  },
+  "looks": {
+    "Chrome": {
+      "color": "#dfe1e2",
+      "metalness": 1,
+      "roughness": 0.2
+    },
+    "Argent": {
+      "color": "#adb0b2",
+      "metalness": 0.5,
+      "roughness": 0.4
+    },
+    "Noir": {
+      "color": "#161617",
+      "metalness": 0,
+      "roughness": 0.6
+    },
+    "Noir brillant": {
+      "color": "#0c0c0d",
+      "metalness": 0,
+      "roughness": 0.3
+    },
+    "Pneus": {
+      "color": "#101011",
+      "metalness": 0,
+      "roughness": 0.78
+    },
+    "Beige": {
+      "color": "#8f7459",
+      "metalness": 0,
+      "roughness": 0.75
+    },
+    "D\u00e9semb": {
+      "color": "#3a2415",
+      "metalness": 0,
+      "roughness": 0.6
+    },
+    "Toit ciel": {
+      "color": "#b5ada0",
+      "metalness": 0,
+      "roughness": 0.9,
+      "plain": true
+    },
+    "Moket": {
+      "metalness": 0,
+      "roughness": 0.95,
+      "color": "#2a2c2f",
+      "plain": true
+    },
+    "Blanc": {
+      "color": "#dcdcd8",
+      "metalness": 0,
+      "roughness": 0.4
+    },
+    "Plaque": {
+      "color": "#dcdcd8",
+      "metalness": 0,
+      "roughness": 0.45,
+      "plain": true
+    },
+    "Cligno": {
+      "metalness": 0,
+      "roughness": 0.25
+    },
+    "Phare-Avt": {
+      "metalness": 0,
+      "roughness": 0.25
+    },
+    "feu-arriere": {
+      "metalness": 0,
+      "roughness": 0.25
+    },
+    "LED": {
+      "metalness": 0,
+      "roughness": 0.3
+    },
+    "Compteur": {
+      "metalness": 0,
+      "roughness": 0.4
+    }
+  },
+  "lining": true,
+  "reduceMm": {
+    "*": 0.4,
+    "paint": 0.15,
+    "Noir": 2,
+    "Pneus": 2,
+    "Beige": 1.8,
+    "Noir brillant": 1,
+    "Chrome": 0.5,
+    "Blanc": 0.1,
+    "Plaque": 0.02
+  }
+}

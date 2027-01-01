@@ -1,0 +1,29 @@
+{
+  "lengthMm": 4230,
+  "rotateYDeg": 90,
+  "materials": { "Carrosserie": "paint", "Vitres": "glass" },
+  "looks": {
+    "Chome": { "color": "#dfe1e2", "metalness": 1, "roughness": 0.2 },
+    "Argent": { "color": "#a9adb0", "metalness": 0.5, "roughness": 0.4 },
+    "Noir Mat": { "color": "#151516", "metalness": 0, "roughness": 0.65 },
+    "Noir brillant": { "color": "#0f0f10", "metalness": 0, "roughness": 0.4 },
+    "gris fonce": { "color": "#1c1c1e", "metalness": 0, "roughness": 0.7 },
+    "Gris": { "color": "#2c2d2f", "metalness": 0, "roughness": 0.7 },
+    "Ciel": { "color": "#b9b7b0", "metalness": 0, "roughness": 0.9, "plain": true },
+    "Beige": { "color": "#5d1715", "metalness": 0, "roughness": 0.7 },
+    "Brun": { "color": "#3a1512", "metalness": 0, "roughness": 0.5 },
+    "Moket": { "color": "#232426", "metalness": 0, "roughness": 0.95, "plain": true },
+    "Tissu-siege": { "color": "#77777a", "metalness": 0, "roughness": 0.95, "plain": true },
+    "Pneu": { "color": "#101011", "metalness": 0, "roughness": 0.78, "plain": true },
+    "gomme": { "color": "#101011", "metalness": 0, "roughness": 0.78, "plain": true },
+    "plaf": { "color": "#c9c9c4", "metalness": 0, "roughness": 0.5, "plain": true },
+    "plaque": { "color": "#111112", "metalness": 0, "roughness": 0.45, "plain": true },
+    "bLANC": { "color": "#dcdcd8", "metalness": 0, "roughness": 0.5 },
+    "Phare Avt": { "metalness": 0, "roughness": 0.25 },
+    "Cligno": { "color": "#d9620d", "metalness": 0, "roughness": 0.25, "plain": true },
+    "feu Arr": { "metalness": 0, "roughness": 0.25 },
+    "Compter": { "metalness": 0, "roughness": 0.4 }
+  },
+  "lining": true,
+  "reduceMm": { "*": 0.6, "paint": 0.1, "Noir Mat": 1.2, "Noir brillant": 1.2, "Gris": 0.8, "Chome": 0.4, "Argent": 0.4, "Beige": 1.2, "Tissu-siege": 1.2, "Pneu": 0.7, "gomme": 0.7, "bLANC": 0.1, "plaque": 0.05 }
+}

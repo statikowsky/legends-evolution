@@ -1,0 +1,85 @@
+{
+  "lengthMm": 4070,
+  "rotateYDeg": 0,
+  "materials": {
+    "Carros": "paint",
+    "Vitre": "glass"
+  },
+  "looks": {
+    "Chrome": {
+      "color": "#dfe1e2",
+      "metalness": 1,
+      "roughness": 0.2
+    },
+    "Toit": {
+      "color": "#d3cbb4",
+      "metalness": 0,
+      "roughness": 0.3
+    },
+    "Caout": {
+      "color": "#131314",
+      "metalness": 0,
+      "roughness": 0.7
+    },
+    "Blanc": {
+      "color": "#cfd1d1",
+      "metalness": 0.2,
+      "roughness": 0.4
+    },
+    "Blanc-trans": {
+      "color": "#dcdcd8",
+      "metalness": 0,
+      "roughness": 0.5
+    },
+    "Vert trans": {
+      "color": "#3c5a60",
+      "metalness": 0,
+      "roughness": 0.4
+    },
+    "Orange": {
+      "color": "#d9620d",
+      "metalness": 0,
+      "roughness": 0.25
+    },
+    "Rouge": {
+      "color": "#a30d0a",
+      "metalness": 0,
+      "roughness": 0.25
+    },
+    "Ampoule": {
+      "color": "#e9e6c8",
+      "metalness": 0,
+      "roughness": 0.3
+    },
+    "Pl-Avt": {
+      "color": "#dcdcd8",
+      "metalness": 0,
+      "roughness": 0.45,
+      "plain": true
+    },
+    "Pl-Arr": {
+      "color": "#dcdcd8",
+      "metalness": 0,
+      "roughness": 0.45,
+      "plain": true
+    },
+    "Compteur": {
+      "metalness": 0,
+      "roughness": 0.4
+    }
+  },
+  "lining": true,
+  "reduceMm": {
+    "*": 0.8,
+    "paint": 0.11,
+    "Toit": 0.4,
+    "Caout": 4,
+    "Plan.031": 0.15,
+    "Plan.026": 2,
+    "Chrome": 0.5,
+    "Orange": 1,
+    "Blanc": 1,
+    "Cercle.004": 4
+  },
+  "previewScale": 1.2
+}

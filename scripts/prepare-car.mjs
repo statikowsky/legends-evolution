@@ -31,6 +31,10 @@
 //   reduceMm               leaves out triangles where the shape moves less than this distance. The paint keeps all triangles,
 //                          because its reflections show each change. { '*': mm, name: mm } gives a distance for one material (name for the page) or one node.
 //                          With a distance for `paint`, it also keeps the direction of each surface.
+//   centerX                the middle of the car from side to side, in units of the file, if a part stands out on one side only, such as
+//                          exhaust pipes. Without this, the middle of the box around the car is used.
+//   texture                the largest size of a picture in pixels. Without this, 1024. Use 2048 only if small letters on the body are not sharp.
+//   cleanNormals           true: keeps the normal maps without loss, if the compression makes small marks on a smooth metal body.
 //   fine                   true: keeps the position of each point more exactly, if you see short dark lines between the triangles of a flat part.
 import { readFile, stat } from 'node:fs/promises';
 import { NodeIO, ColorUtils, getBounds } from '@gltf-transform/core';
@@ -75,7 +79,7 @@ let b = getBounds(scene);
 const s = cfg.lengthMm / 1000 / (b.max[2] - b.min[2]);
 wrap.setScale([s, s, s]);
 b = getBounds(scene);
-wrap.setTranslation([-(b.min[0] + b.max[0]) / 2, -b.min[1], -(b.min[2] + b.max[2]) / 2]);
+wrap.setTranslation([-(cfg.centerX === undefined ? (b.min[0] + b.max[0]) / 2 : cfg.centerX * s), -b.min[1], -(b.min[2] + b.max[2]) / 2]);
 // Bake the full transform into each mesh, so that the nodes need none.
 for (const n of wrap.listChildren()) {
   const world = n.getWorldMatrix();
@@ -281,8 +285,10 @@ for (const prim of smooth) {
   const accessor = (type, array) => doc.createAccessor().setType(type).setArray(array).setBuffer(root.listBuffers()[0]);
   prim.setAttribute('POSITION', accessor('VEC3', new Float32Array(points))).setAttribute('NORMAL', accessor('VEC3', new Float32Array(normals))).setIndices(accessor('SCALAR', new Uint32Array(corners)));
 }
+const texture = cfg.texture ?? 1024;
 await doc.transform(prune(), ...(cfg.join ? [join()] : []),
-  textureCompress({ encoder: sharp, targetFormat: 'webp', resize: [1024, 1024] }),
+  ...(cfg.cleanNormals ? [textureCompress({ encoder: sharp, targetFormat: 'webp', resize: [texture, texture], slots: /^normalTexture$/, lossless: true }), textureCompress({ encoder: sharp, targetFormat: 'webp', resize: [texture, texture], slots: /^(?!normalTexture)/ })]
+    : [textureCompress({ encoder: sharp, targetFormat: 'webp', resize: [texture, texture] })]),
   meshopt({ encoder: MeshoptEncoder, level: 'medium', ...(cfg.fine && { quantizePosition: 16, quantizeNormal: 12 }) }));
 await io.write(`public/models/${slug}.glb`, doc);
 

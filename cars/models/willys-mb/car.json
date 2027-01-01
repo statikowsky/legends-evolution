@@ -1,0 +1,11 @@
+{
+  "lengthMm": 3327,
+  "rotateYDeg": 180,
+  "texture": 2048,
+  "reduceMm": {
+    "Wheel": 0.25,
+    "Seats": 0.25,
+    "Jeep": 0.15
+  },
+  "materials": {}
+}

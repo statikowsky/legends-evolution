@@ -1,0 +1,20 @@
+{
+  "lengthMm": 3555,
+  "rotateYDeg": 0,
+  "lining": true,
+  "materials": {},
+  "looks": {
+    "lens": {
+      "color": "#eef2f4",
+      "metalness": 0,
+      "roughness": 0.12,
+      "opacity": 0.28
+    },
+    "Glass": {
+      "color": "#3a4144",
+      "metalness": 0,
+      "roughness": 0.05,
+      "opacity": 0.25
+    }
+  }
+}

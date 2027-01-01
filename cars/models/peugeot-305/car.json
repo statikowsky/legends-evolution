@@ -1,0 +1,25 @@
+{
+  "lengthMm": 4237,
+  "rotateYDeg": 90,
+  "materials": { "Caros": "paint", "Vitres": "glass" },
+  "looks": {
+    "Chrome": { "color": "#dfe1e2", "metalness": 1, "roughness": 0.2 },
+    "Argent": { "color": "#a9adb0", "metalness": 0.5, "roughness": 0.4 },
+    "Noir": { "color": "#131314", "metalness": 0, "roughness": 0.6 },
+    "Noir brillant": { "color": "#0f0f10", "metalness": 0, "roughness": 0.4 },
+    "Pare-Choc": { "color": "#161617", "metalness": 0, "roughness": 0.68 },
+    "Gris foncé": { "color": "#1c1c1e", "metalness": 0, "roughness": 0.8 },
+    "Cuir porte": { "color": "#4f2f1c", "metalness": 0, "roughness": 0.75 },
+    "Bronze": { "color": "#43311f", "metalness": 0, "roughness": 0.7 },
+    "Blanc": { "color": "#cfcfca", "metalness": 0, "roughness": 0.6 },
+    "Moket": { "color": "#232426", "metalness": 0, "roughness": 0.95, "plain": true },
+    "Caoutch": { "color": "#131314", "metalness": 0, "roughness": 0.8, "plain": true },
+    "Tissu": { "color": "#4b4b4e", "metalness": 0, "roughness": 0.95, "plain": true },
+    "Cligno": { "metalness": 0, "roughness": 0.25 },
+    "Phare": { "metalness": 0, "roughness": 0.25 },
+    "Feu Arr": { "metalness": 0, "roughness": 0.25 },
+    "Compteur": { "metalness": 0, "roughness": 0.4 }
+  },
+  "lining": true,
+  "reduceMm": { "*": 0.6, "paint": 0.1, "Noir": 1.5, "Noir brillant": 1.2, "Pare-Choc": 1.3, "Chrome": 0.4, "Argent": 0.4, "Gris foncé": 1.2, "Cuir porte": 1, "Blanc": 0.3, "Tissu": 1.2 }
+}

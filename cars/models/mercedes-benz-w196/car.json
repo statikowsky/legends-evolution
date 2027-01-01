@@ -1,0 +1,76 @@
+{
+  "lengthMm": 4169,
+  "rotateYDeg": 90,
+  "materials": {
+    "Carroceria.001": "paint",
+    "Rearview": "paint",
+    "Aleta": "paint"
+  },
+  "join": true,
+  "looks": {
+    "Rin-Embellecedor-1": {
+      "color": "#c4c6c7",
+      "metalness": 0.6,
+      "roughness": 0.3,
+      "plain": true
+    },
+    "Rin-Embellecedor-2": {
+      "color": "#b9bcbe",
+      "metalness": 0.7,
+      "roughness": 0.35,
+      "plain": true
+    },
+    "Rin-Embellecedor-3": {
+      "color": "#cdd0d2",
+      "metalness": 1,
+      "roughness": 0.2,
+      "plain": true
+    },
+    "material": {
+      "color": "#b9bcbe",
+      "metalness": 0.7,
+      "roughness": 0.35,
+      "plain": true
+    },
+    "Parabrisas-01": {
+      "color": "#aeb9b4",
+      "metalness": 0,
+      "roughness": 0.05,
+      "opacity": 0.1
+    },
+    "Parabrisas-02": {
+      "color": "#4d6a5e",
+      "metalness": 0,
+      "roughness": 0.05,
+      "opacity": 0.45
+    },
+    "Soporte-Vidrio": {
+      "color": "#9da1a4",
+      "metalness": 0.7,
+      "roughness": 0.35,
+      "plain": true
+    },
+    "Rueda-01": {
+      "color": "#1a1a1b",
+      "metalness": 0,
+      "roughness": 0.8,
+      "plain": true
+    },
+    "Parrilla": {
+      "color": "#1c1d1e",
+      "metalness": 0.3,
+      "roughness": 0.6
+    },
+    "Carroceria": {
+      "color": "#1c1d1e",
+      "metalness": 0.3,
+      "roughness": 0.6
+    }
+  },
+  "lining": true,
+  "reduceMm": {
+    "Tubo-Escape": 0.5,
+    "Volante-Agarre": 0.3,
+    "Volante": 0.3
+  }
+}

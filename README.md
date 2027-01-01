@@ -54,7 +54,7 @@ Then open the address that the command shows.
 
 Artists made the 3D models and share them with a Creative Commons license. The page shows the artist, a link and the license for each car. [CREDITS.md](CREDITS.md) has the full list, and tells what we changed.
 
-Four cars are only on the website, because their licenses do not allow all types of use. The code works without them: the page shows each car that has a file in `public/models/`.
+A few cars are only on the website, because their licenses do not allow all types of use. `CREDITS.md` lists them. The code works without them: the page shows each car that has a file in `public/models/`.
 
 The font is [Barlow](https://github.com/jpt/barlow) by Jeremy Tribby. The 3D view uses [three.js](https://threejs.org) and [React Three Fiber](https://github.com/pmndrs/react-three-fiber).
 

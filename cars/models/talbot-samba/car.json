@@ -1,0 +1,99 @@
+{
+  "lengthMm": 3506,
+  "rotateYDeg": 0,
+  "materials": {
+    "caross": "paint",
+    "Vitre": "glass"
+  },
+  "looks": {
+    "Chrome": {
+      "color": "#dfe1e2",
+      "metalness": 1,
+      "roughness": 0.2
+    },
+    "Argent": {
+      "color": "#a9adb0",
+      "metalness": 0.5,
+      "roughness": 0.4
+    },
+    "Noir": {
+      "color": "#151516",
+      "metalness": 0,
+      "roughness": 0.65
+    },
+    "Noir brillant": {
+      "color": "#0f0f10",
+      "metalness": 0,
+      "roughness": 0.45
+    },
+    "Ciel toit": {
+      "color": "#b9b7b0",
+      "metalness": 0,
+      "roughness": 0.9,
+      "plain": true
+    },
+    "Moket": {
+      "color": "#232426",
+      "metalness": 0,
+      "roughness": 0.95,
+      "plain": true
+    },
+    "Cuir tapis": {
+      "color": "#1c1c1d",
+      "metalness": 0,
+      "roughness": 0.8,
+      "plain": true
+    },
+    "Beige": {
+      "color": "#8d7f68",
+      "metalness": 0,
+      "roughness": 0.85
+    },
+    "Cuir": {
+      "color": "#1c1c1d",
+      "metalness": 0,
+      "roughness": 0.8,
+      "plain": true
+    },
+    "Blanc": {
+      "color": "#dcdcd8",
+      "metalness": 0,
+      "roughness": 0.5
+    },
+    "Feu-Avt": {
+      "metalness": 0,
+      "roughness": 0.25
+    },
+    "Cligno-Avt": {
+      "metalness": 0,
+      "roughness": 0.25
+    },
+    "Feu-Arr": {
+      "metalness": 0,
+      "roughness": 0.25
+    },
+    "Compteur": {
+      "metalness": 0,
+      "roughness": 0.4
+    },
+    "poGo": {
+      "metalness": 0,
+      "roughness": 0.4
+    },
+    "pendule": {
+      "metalness": 0,
+      "roughness": 0.4
+    }
+  },
+  "lining": true,
+  "reduceMm": {
+    "*": 0.6,
+    "paint": 0.09,
+    "Noir": 1.5,
+    "Noir brillant": 1.2,
+    "Chrome": 0.4,
+    "Argent": 0.4,
+    "Beige": 1.2,
+    "Coffre": 0.03
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "lengthMm": 5283,
+  "rotateYDeg": 0,
+  "materials": {
+    "aiStandard2_body": "paint",
+    "aiStandard6_glass": "glass"
+  },
+  "join": true,
+  "lining": true,
+  "parts": {
+    "polySurface53-body": "red",
+    "polySurface55-body": "red",
+    "polySurface36-body": "mirror",
+    "polySurface38-body": "mirror",
+    "pPlane22-body": "dark"
+  },
+  "looks": {
+    "aiStandard_chrome": {
+      "color": "#cdd0d2",
+      "metalness": 1,
+      "roughness": 0.16,
+      "plain": true
+    },
+    "aiStandard3_engine": {
+      "color": "#101112",
+      "metalness": 0.1,
+      "roughness": 0.7,
+      "plain": true
+    },
+    "lambert1": {
+      "color": "#e6e3da",
+      "metalness": 0,
+      "roughness": 0.3,
+      "plain": true
+    },
+    "lambert3": {
+      "color": "#e6e3da",
+      "metalness": 0,
+      "roughness": 0.3,
+      "plain": true
+    },
+    "lambert4": {
+      "color": "#101112",
+      "metalness": 0.1,
+      "roughness": 0.7,
+      "plain": true
+    },
+    "aiStandard4": {
+      "color": "#eef2f4",
+      "metalness": 0,
+      "roughness": 0.12,
+      "opacity": 0.3,
+      "plain": true
+    },
+    "red": {
+      "color": "#a01412",
+      "metalness": 0,
+      "roughness": 0.2,
+      "opacity": 0.95,
+      "plain": true
+    },
+    "mirror": {
+      "color": "#dfe3e5",
+      "metalness": 1,
+      "roughness": 0.03,
+      "plain": true
+    },
+    "dark": {
+      "color": "#101112",
+      "metalness": 0.1,
+      "roughness": 0.7,
+      "plain": true
+    },
+    "aiStandard7_logo": {
+      "color": "#b8903c",
+      "metalness": 0.8,
+      "roughness": 0.3,
+      "plain": true
+    },
+    "aiStandard11_logo_delta__A": {
+      "color": "#cdd0d2",
+      "metalness": 1,
+      "roughness": 0.16,
+      "plain": true
+    }
+  }
+}

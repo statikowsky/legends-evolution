@@ -1,0 +1,26 @@
+{
+  "lengthMm": 3944,
+  "rotateYDeg": 0,
+  "materials": { "Carross": "paint", "vitres": "glass" },
+  "looks": {
+    "Chrome": { "color": "#dfe1e2", "metalness": 1, "roughness": 0.2 },
+    "Argent": { "color": "#b0b4b7", "metalness": 0.5, "roughness": 0.38 },
+    "Noir": { "color": "#131314", "metalness": 0, "roughness": 0.6 },
+    "Noir.001": { "color": "#131314", "metalness": 0, "roughness": 0.6 },
+    "Noir brillant": { "color": "#0e0e0f", "metalness": 0, "roughness": 0.35 },
+    "Joint": { "color": "#141415", "metalness": 0, "roughness": 0.7 },
+    "Matériau": { "color": "#1a1a1b", "metalness": 0, "roughness": 0.7 },
+    "Siège": { "color": "#5a2a18", "metalness": 0, "roughness": 0.65 },
+    "Tissu": { "color": "#4f4634", "metalness": 0, "roughness": 0.95, "plain": true },
+    "Sol": { "color": "#232426", "metalness": 0, "roughness": 0.95, "plain": true },
+    "Phare": { "metalness": 0, "roughness": 0.25 },
+    "aNTIB": { "metalness": 0, "roughness": 0.25 },
+    "Cligno-avt": { "metalness": 0, "roughness": 0.25 },
+    "Feu-arr": { "metalness": 0, "roughness": 0.25 },
+    "Compt": { "metalness": 0, "roughness": 0.4 },
+    "PO-GO": { "metalness": 0, "roughness": 0.4 },
+    "Ctre": { "metalness": 0, "roughness": 0.5 }
+  },
+  "lining": true,
+  "reduceMm": { "*": 0.6, "paint": 0.1, "Noir": 1.5, "Chrome": 0.4, "Argent": 0.4, "Siège": 1.2, "Tissu": 1.2 }
+}

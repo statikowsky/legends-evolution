@@ -1,0 +1,119 @@
+{
+  "lengthMm": 3226,
+  "rotateYDeg": 0,
+  "materials": {
+    "gloss_paint_green": "paint"
+  },
+  "parts": {
+    "Object_85": "lens",
+    "Object_71": "screen",
+    "wheels.001_38-body": "wheel-tire",
+    "spare wheel.001_40-body": "wheel-tire",
+    "wheels.002_39-body": "wheel-drum",
+    "Object_105": "amber"
+  },
+  "join": true,
+  "lining": false,
+  "looks": {
+    "chrome": {
+      "color": "#cdd0d2",
+      "metalness": 1,
+      "roughness": 0.16,
+      "plain": true
+    },
+    "steel": {
+      "color": "#9a9da0",
+      "metalness": 0.9,
+      "roughness": 0.35,
+      "plain": true
+    },
+    "satin_paint_black": {
+      "color": "#141516",
+      "metalness": 0.2,
+      "roughness": 0.5,
+      "plain": true
+    },
+    "rubber": {
+      "color": "#1a1a1b",
+      "metalness": 0,
+      "roughness": 0.85,
+      "plain": true
+    },
+    "leather": {
+      "color": "#5a2f17",
+      "metalness": 0,
+      "roughness": 0.6,
+      "plain": true
+    },
+    "material_0": {
+      "color": "#b9bcbe",
+      "metalness": 0.7,
+      "roughness": 0.35,
+      "plain": true
+    },
+    "mirror": {
+      "color": "#dfe3e5",
+      "metalness": 1,
+      "roughness": 0.03,
+      "plain": true
+    },
+    "lens": {
+      "color": "#eef2f4",
+      "metalness": 0,
+      "roughness": 0.12,
+      "opacity": 0.3,
+      "plain": true
+    },
+    "screen": {
+      "color": "#8fa09b",
+      "metalness": 0,
+      "roughness": 0.05,
+      "opacity": 0.25,
+      "plain": true
+    },
+    "Tail_Lights": {
+      "color": "#a01412",
+      "metalness": 0,
+      "roughness": 0.2,
+      "opacity": 0.95,
+      "plain": true
+    },
+    "amber": {
+      "color": "#c86a1c",
+      "metalness": 0,
+      "roughness": 0.2,
+      "opacity": 0.95,
+      "plain": true
+    },
+    "wheel-tire": {
+      "color": "#1a1a1b",
+      "metalness": 0,
+      "roughness": 0.85,
+      "plain": true
+    },
+    "wheel-drum": {
+      "color": "#3a3b3d",
+      "metalness": 0.5,
+      "roughness": 0.6,
+      "plain": true
+    },
+    "glass": {
+      "color": "#e6e3da",
+      "metalness": 0,
+      "roughness": 0.2,
+      "plain": true
+    },
+    "carpet1": {
+      "color": "#1d1d1f",
+      "metalness": 0,
+      "roughness": 0.95,
+      "plain": true
+    },
+    "carpet_edging": {
+      "color": "#1d1d1f",
+      "metalness": 0,
+      "roughness": 0.9,
+      "plain": true
+    }
+  }
+}
