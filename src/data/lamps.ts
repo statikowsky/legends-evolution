@@ -2,6 +2,8 @@
 // distance from the middle, height, half width, half height. The last number is where the lamp starts, from 0 (middle of the car) to 1 (nose or tail).
 type Lamp = [x: number, y: number, w: number, h: number, start?: number];
 export const lamps: Record<string, { front: Lamp; rear: Lamp }> = {
+  'bugatti-type-37': { front: [0.326, 0.76, 0.097, 0.097, 0.7], rear: [0, -30, 0.01, 0.01, 1] }, // no rear lamps: the red light is far below the floor
+  'bentley-blower': { front: [0.319, 0.852, 0.112, 0.112, 0.8], rear: [0.181, 0.49, 0.03, 0.05, 0.86] },
   'mercedes-benz-300sl-gullwing': { front: [0.68, 0.57, 0.14, 0.14], rear: [0.55, 0.33, 0.13, 0.055] },
   'chevrolet-corvette-c1': { front: [0.66, 0.68, 0.11, 0.11, 0.85], rear: [0.7, 0.7, 0.075, 0.075, 0.8] },
   'citroen-ds': { front: [0.65, 0.76, 0.13, 0.13, 0.68], rear: [0.58, 0.58, 0.25, 0.075] },

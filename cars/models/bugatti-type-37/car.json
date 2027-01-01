@@ -1,0 +1,59 @@
+{
+  "lengthMm": 3680,
+  "rotateYDeg": -90,
+  "materials": {
+    "Blue_painted_metal": "paint",
+    "Blue_painted_metal_0": "paint",
+    "Blue_painted_metal_1": "paint"
+  },
+  "looks": {
+    "Metal_plates": {
+      "plain": true,
+      "color": "#9a9c9e",
+      "metalness": 0.9,
+      "roughness": 0.35
+    },
+    "material_0": {
+      "plain": true,
+      "color": "#8a8c8e",
+      "metalness": 0.8,
+      "roughness": 0.4
+    },
+    "Material.002": {
+      "color": "#cdd0d2",
+      "metalness": 1,
+      "roughness": 0.15
+    },
+    "Leather_Fabric_-_Black_70": {
+      "plain": true,
+      "color": "#1b1918",
+      "metalness": 0,
+      "roughness": 0.55
+    },
+    "Simple_brown_leather": {
+      "plain": true,
+      "color": "#2e211a",
+      "metalness": 0,
+      "roughness": 0.6
+    },
+    "Rusty_metal.001": {
+      "plain": true,
+      "color": "#8a8c8e",
+      "metalness": 0.9,
+      "roughness": 0.35
+    },
+    "Metal_Old_Rusty_0": {
+      "plain": true,
+      "color": "#8a8c8e",
+      "metalness": 0.9,
+      "roughness": 0.35
+    },
+    "Material.007": {
+      "plain": true,
+      "color": "#d8d4c6",
+      "metalness": 0,
+      "roughness": 0.5
+    }
+  },
+  "join": true
+}

@@ -6,6 +6,18 @@ The font is [Barlow](https://github.com/jpt/barlow) by Jeremy Tribby, with the S
 
 ## Cars in the open source code
 
+### Bugatti Type 37 (1926)
+
+"Bugatti Type 37" by [Kryox Shade](https://sketchfab.com/3d-models/5945485a3b47480185ca7bb6b238f4aa), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the wire wheels, the tires, the steering wheel and the bowls of the headlamps are our own shapes, because the origin of the original parts was not clear. The rivets, the screws and the gear lever are not there. The top of the hood was inside out, and now it is visible. The chrome, the leather and the instrument panel have plain colors without pictures. Fewer triangles (from 2,609,000).
+
+### Bentley 4½ Litre Supercharged (1929)
+
+"1928 Bentley 4.5ltrs Le Mans" by [Kryox Shade](https://sketchfab.com/3d-models/4c3366b417a74f42b46eb24124c35967), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the wire wheels, the tires, the seats, the steering wheel and the bowls of the headlamps are our own shapes, because the origin of the original parts was not clear. The green paint is clean and has no wear. The fenders are visible from both sides. Fewer triangles (from 3,467,000).
+
 ### Mercedes-Benz 300 SL (1954)
 
 "Mercedes-Benz 300 SL Gullwing" by [Lexyc16](https://sketchfab.com/3d-models/505241c829c540a4921533000736904e), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

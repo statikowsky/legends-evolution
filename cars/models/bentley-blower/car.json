@@ -1,0 +1,40 @@
+{
+  "lengthMm": 4380,
+  "rotateYDeg": 90,
+  "materials": {
+    "Edge_Wear_Dull_Green": "paint",
+    "Edge_Wear_Dull_Green_1": "paint"
+  },
+  "looks": {
+    "Rough_aluminium_metal": {
+      "plain": true,
+      "color": "#b4b7b9",
+      "metalness": 0.9,
+      "roughness": 0.35
+    },
+    "Rough_aluminium_metal_0": {
+      "plain": true,
+      "color": "#b4b7b9",
+      "metalness": 0.9,
+      "roughness": 0.35
+    },
+    "Sandblasted_brass": {
+      "plain": true,
+      "color": "#a98238",
+      "metalness": 0.8,
+      "roughness": 0.4
+    },
+    "Headlight_glass": {
+      "color": "#ffffff",
+      "metalness": 0,
+      "roughness": 0.05,
+      "opacity": 0.2
+    },
+    "Material": {
+      "color": "#cdd0d2",
+      "metalness": 1,
+      "roughness": 0.15
+    }
+  },
+  "join": true
+}

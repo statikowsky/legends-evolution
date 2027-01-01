@@ -68,20 +68,14 @@ body:has(.film.open) :is(.story, .specs) { opacity: 0; }
 .paints label:has(:checked)::before { box-shadow: 0 0 0 3px var(--room), 0 0 0 4px var(--text); }
 .paints label:has(:focus-visible) { outline: 2px solid var(--text); outline-offset: 3px; border-radius: 50%; }
 .paints input { position: absolute; inset: -6px; width: 40px; height: 40px; margin: 0; opacity: 0; cursor: pointer; }
-.timeline { position: relative; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
-.timeline:focus-visible { outline: none; } .timeline:focus-visible .cap { outline: 2px solid var(--text); outline-offset: 4px; }
-.line { position: absolute; inset: 52px 17px auto; height: 1px; }
-.line s { position: absolute; height: 1px; background: color-mix(in srgb, var(--dim) 55%, transparent); } .line .jump { background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--dim) 60%, transparent) 0 3px, transparent 3px 7px); }
-.line i { position: absolute; top: -2px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--dim); }
-.cap { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--text); transition: scale 0.15s; }
-.timeline:hover .cap, .dragging .cap { scale: 1.25; }
-.years { position: absolute; inset: 80px 17px auto; } .years span { position: absolute; transform: translateX(-50%); font-variant-numeric: tabular-nums; }
-.decades { display: none; position: relative; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; } /* only on phones */
-.decades button { position: relative; flex: 1 1 0; min-width: 0; padding: 9px 0 0; border: 0; background: none; color: var(--dim); font: inherit; line-height: 1; cursor: inherit; transition: color 0.2s; }
-.decades button::before { content: ''; position: absolute; inset: 12px 2.5px auto; height: 2px; border-radius: 1px; background: currentColor; opacity: 0.45; transition: opacity 0.2s; }
+.decades { --bar: 52px; --name: 79px; position: relative; display: flex; touch-action: none; user-select: none; -webkit-user-select: none; }
+.decades button { position: relative; flex: 1 1 0; min-width: 0; padding: var(--name) 0 0; border: 0; background: none; color: var(--dim); font: inherit; font-size: 14px; line-height: 1; cursor: pointer; display: flex; justify-content: center; transition: color 0.2s; }
+.decades button::before { content: ''; position: absolute; inset: calc(var(--bar) - 1px) 2.5px auto; height: 2px; border-radius: 1px; background: currentColor; opacity: 0.45; transition: opacity 0.2s; }
 .decades [aria-current] { color: var(--text); font-weight: 500; } .decades [aria-current]::before { opacity: 0.7; }
 .decades button:focus-visible { outline-offset: -2px; border-radius: 4px; }
-.decades .cap { top: 13px; width: 12px; height: 12px; margin: -6px 0 0 -6px; pointer-events: none; }
+.cap { position: absolute; top: var(--bar); width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--text); pointer-events: none; transition: scale 0.15s; }
+.dragging .cap { scale: 1.25; }
+@media (hover: hover) { .decades button:hover { color: var(--text); } .decades button:hover::before { opacity: 0.7; } }
 .keys { display: flex; gap: 14px; padding-top: 34px; }
 .key { width: 58px; height: 58px; padding: 0; border: 0; background: none; font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
 .key svg { width: 18px; height: 36px; fill: none; stroke: var(--text); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -120,8 +114,9 @@ body:has([data-look='sunny']) :is(.story, .credit, small) { color: #332d28; }
 body:has([data-look='sunny']) .key:hover svg { stroke: #000; }
 
 @media (max-width: 1240px) { .console { gap: 34px; } .keys { gap: 2px; } .credit span { display: none; } }
+@media (max-width: 1100px) { .decades span { display: none; } }
 @media (max-width: 960px) { .looks label { padding: 9px 8px; } }
-@media (max-height: 800px) and (min-height: 561px) and (min-width: 861px) { :root { --pic: 150px; --panel: 104px; } .film { height: 134px; } .paints { padding-top: 32px; } .paints legend, .years { top: 74px; } .line { top: 46px; } .keys { padding-top: 28px; } .hide { bottom: 18px; }
+@media (max-height: 800px) and (min-height: 561px) and (min-width: 861px) { :root { --pic: 150px; --panel: 104px; } .film { height: 134px; } .paints { padding-top: 32px; } .paints legend { top: 74px; } .decades { --bar: 46px; --name: 73px; } .keys { padding-top: 28px; } .hide { bottom: 18px; }
   .stage::after { background: linear-gradient(rgb(var(--shade) / 0.5), rgb(var(--shade) / 0) 14%), radial-gradient(ellipse 56% 62% at 0% 76%, rgb(var(--shade) / 0.9) 34%, rgb(var(--shade) / 0)), radial-gradient(ellipse 42% 66% at 100% 72%, rgb(var(--shade) / 0.9) 52%, rgb(var(--shade) / 0)), linear-gradient(rgb(var(--shade) / 0) 52%, rgb(var(--shade) / 0.9) 88%); } }
 @media (max-height: 700px) and (min-height: 561px) and (min-width: 861px) { .story { display: none; } }
 
@@ -141,7 +136,7 @@ body:has([data-look='sunny']) .key:hover svg { stroke: #000; }
   .film, .film:not(.open) { height: 112px; opacity: 1; transform: none; pointer-events: auto; } .belt { top: 8px; }
   /* The paints are at the bottom: a drag on the timeline must not touch the swipe area of the phone. */
   .console { padding: 0 var(--right) 0 var(--left); display: flex; flex-direction: column; gap: 0; }
-  .timeline { display: none; } .decades { display: flex; order: -1; flex: none; height: 50px; margin: 0 -4px; }
+  .decades { --bar: 13px; --name: 22px; order: -1; flex: none; height: 50px; margin: 0 -4px; } .decades button { font-size: 15px; } .decades span { display: none; }
   .paints { height: 64px; padding-top: 6px; gap: 10px; } .paints legend { top: 42px; }
   .key { width: 44px; height: 44px; justify-content: center; } .key svg { width: 20px; } .key .tag { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden; }
   .keys :is(.previous, .next) { display: none; } .keys :is(.turn, .play) { position: fixed; top: calc(10px + var(--top)); right: 54px; } .keys .play { right: 98px; }
@@ -165,7 +160,7 @@ body:has([data-look='sunny']) .key:hover svg { stroke: #000; }
   body:has(.details) .credit { display: block; bottom: calc(var(--floor) + 8px); font-size: 11px; white-space: nowrap; } .credit span { display: none; } body:has(.film.open) .credit { opacity: 0; }
   .film { height: 92px; } .belt { top: 6px; gap: 10px; } .belt button { font-size: 12px; } .belt span { margin-top: 5px; }
   .console { padding: 0 var(--right) 0 var(--left); grid-template-columns: 244px 1fr 92px; gap: 22px; }
-  .timeline { display: none; } .decades { display: flex; height: 52px; }
+  .decades { --bar: 13px; --name: 22px; height: 52px; } .decades button { font-size: 15px; } .decades span { display: none; }
   .paints { padding-top: 6px; gap: 8px; } .paints legend { top: 42px; }
   .keys { padding: 0; gap: 4px; } .key { width: 44px; height: 44px; justify-content: center; } .key .tag { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden; }
   .keys .key svg { width: 20px; } .keys :is(.previous, .next) { position: fixed; top: calc(50% - 52px); width: 48px; height: 72px; } .keys :is(.previous, .next) svg { width: 26px; }

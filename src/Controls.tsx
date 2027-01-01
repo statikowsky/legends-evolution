@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type FocusEvent, type KeyboardEvent, type PointerEvent } from 'react';
 import { cars } from './cars';
 import type { Paint } from './data/cars';
-import { decades, names, pieces, places, steps, useFilm } from './film';
+import { decades, useFilm } from './film';
 import { animations, type Animation } from './play/animations';
 
 const label = (i: number) => `${cars[i].year} ${cars[i].make} ${cars[i].model}`;
@@ -62,13 +62,12 @@ export function Controls({ index, paint, turning, instant, onSelect, onPaint, on
     onBlur: () => setFocus(false),
   };
 
-  const belt = useRef<HTMLDivElement>(null!), line = useRef<HTMLDivElement>(null!), cap = useRef<HTMLDivElement>(null!), mark = useRef<HTMLDivElement>(null!);
+  const belt = useRef<HTMLDivElement>(null!), cap = useRef<HTMLDivElement>(null!);
   const pitch = () => { const [a, b] = belt.current.children as unknown as HTMLElement[]; return b ? b.offsetLeft - a.offsetLeft : a.offsetWidth; };
   useEffect(() => {
     const stop = film.follow(() => {
       belt.current.style.transform = `translateX(${-(film.pos * pitch() + (belt.current.children[0] as HTMLElement).offsetWidth / 2)}px)`;
-      cap.current.style.left = `${film.on(places) * 100}%`;
-      mark.current.style.left = `${film.on(steps) * 100}%`;
+      cap.current.style.left = `${film.place * 100}%`;
     });
     const resized = new ResizeObserver(film.emit);
     resized.observe(belt.current);
@@ -93,22 +92,17 @@ export function Controls({ index, paint, turning, instant, onSelect, onPaint, on
     if (g.moved) { film.release(e.timeStamp - g.at > 90 ? 0 : g.speed / g.pitch); setDrag(false); wake(); }
   };
 
-  // Timeline: press anywhere, or grab the cap.
-  const sliding = useRef(false);
-  const slide = (e: PointerEvent, scale = places, box: Element = line.current) => { const b = box.getBoundingClientRect(); film.hold(film.posAt(scale, (e.clientX - b.x) / b.width)); };
-  const slideDown = (e: PointerEvent) => { if (e.button) return; sliding.current = true; e.currentTarget.setPointerCapture(e.pointerId); setDrag(true); slide(e); };
-  const slideUp = () => { if (!sliding.current) return; sliding.current = false; film.release(); setDrag(false); wake(); };
-  // The left and right arrow keys work on the full page: see App.
-  const slideKey = (e: KeyboardEvent) => { if (e.key === 'Home') onSelect(0); if (e.key === 'End') onSelect(cars.length - 1); };
-
-  // Phones have the decades in place of the line: touch one to see its first car, or drag.
+  // Timeline: press a decade to see its first car, or drag.
   const press = useRef({ on: false, moved: false, x: 0 });
   const pressMove = (e: PointerEvent) => {
     const p = press.current;
     if (!p.on || (!p.moved && Math.abs(e.clientX - p.x) < 6)) return;
     if (!p.moved) { p.moved = true; e.currentTarget.setPointerCapture(e.pointerId); setDrag(true); }
-    slide(e, steps, e.currentTarget);
+    const b = e.currentTarget.getBoundingClientRect();
+    film.hold(film.posAt((e.clientX - b.x) / b.width));
   };
+  // The left and right arrow keys work on the full page: see App.
+  const ends = (e: KeyboardEvent) => { if (e.key === 'Home') onSelect(0); if (e.key === 'End') onSelect(cars.length - 1); };
   const pressUp = () => { const p = press.current; if (p.on && p.moved) { film.release(); setDrag(false); wake(); } p.on = false; };
 
   return (
@@ -122,22 +116,13 @@ export function Controls({ index, paint, turning, instant, onSelect, onPaint, on
             </label>
           ))}
         </fieldset>
-        <div className="timeline" role="slider" tabIndex={0} aria-label="Car, by year" aria-valuemin={0} aria-valuemax={cars.length - 1} aria-valuenow={near} aria-valuetext={label(near)}
-          {...opens} onKeyDown={slideKey} onPointerDown={slideDown} onPointerMove={(e) => sliding.current && slide(e)} onPointerUp={slideUp} onPointerCancel={slideUp}>
-          <div className="line" ref={line}>
-            {pieces.map((p) => <s key={p.from} className={p.jump ? 'jump' : undefined} style={{ left: `${p.from * 100}%`, width: `${(p.to - p.from) * 100}%` }} />)}
-            {places.map((p, i) => <i key={cars[i].slug} style={{ left: `${p * 100}%` }} />)}
-            <div className="cap" ref={cap} />
-          </div>
-          <div className="years">{names.map((d) => <span key={d.name} className="tag" style={{ left: `${d.place * 100}%` }}>{d.name}</span>)}</div>
-        </div>
-        <div className="decades" role="group" aria-label="Years" {...opens}
+        <div className="decades" role="group" aria-label="Years" {...opens} onKeyDown={ends}
           onPointerDown={(e) => { if (!e.button) press.current = { on: true, moved: false, x: e.clientX }; }} onPointerMove={pressMove} onPointerUp={pressUp} onPointerCancel={pressUp}>
           {decades.map((d) => (
             <button key={d.from} type="button" aria-label={d.name} aria-current={(near >= d.from && near <= d.to) || undefined}
-              onClick={(e) => { if (!(press.current.moved && e.detail)) { film.goTo(d.from); onSelect(d.from); wake(); } }}>{d.short}</button>
+              onClick={(e) => { if (!(press.current.moved && e.detail)) { film.goTo(d.from); onSelect(d.from); wake(); } }}><span>{d.name.slice(0, -d.short.length)}</span>{d.short}</button>
           ))}
-          <div className="cap" ref={mark} />
+          <div className="cap" ref={cap} />
         </div>
         <div className="keys">
           <Key as="previous" name="Previous" icon="M15 5l-7 7 7 7" onClick={() => onSelect(index - 1)} />

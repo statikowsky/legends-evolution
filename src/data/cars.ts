@@ -29,6 +29,32 @@ export const all: Car[] = [
     sources: ['https://digital.deutsches-museum.de/de/digital-catalogue/collection-object/4710/', 'https://en.wikipedia.org/wiki/Benz_Patent-Motorwagen'],
   },
   {
+    slug: 'bugatti-type-37', make: 'Bugatti', model: 'Type 37', country: 'France', year: 1926, interior: true,
+    story: 'Bugatti sold this car to private drivers who wanted to race, with the body of the famous Type 35 and a simpler engine with four cylinders. About 290 cars were built from 1926 to 1930, and some of them had a supercharger.',
+    specs: [['Engine', '1.5', 'L inline four'], ['Power', '44', 'kW (60 hp)'], ['Top speed', '150', 'km/h'], ['Weight', '720', 'kg'], ['Drive', 'Rear wheels']],
+    paints: [
+      { name: 'Bugatti Blue', color: '#2f78a8', metalness: 0 },
+      { name: 'Dark Blue', color: '#17253f', metalness: 0 },
+      { name: 'Black', color: '#111214', metalness: 0 },
+      { name: 'Red', color: '#8d1216', metalness: 0 },
+    ],
+    credit: { title: 'Bugatti Type 37', author: 'Kryox Shade', url: `${sketchfab}5945485a3b47480185ca7bb6b238f4aa` },
+    sources: ['https://www.bugatti-trust.co.uk/bugatti-type-37-37a/', 'https://www.conceptcarz.com/w17021/bugatti-type-37.aspx', 'https://www.classic.com/veh/1927-bugatti-type-37-37212-WRGNk0p/'],
+  },
+  {
+    slug: 'bentley-blower', make: 'Bentley', model: '4½ Litre Supercharged', country: 'United Kingdom', year: 1929, interior: true,
+    story: 'The racing driver Tim Birkin wanted a supercharger for more power, and W. O. Bentley did not like the idea. Only 55 of these cars were built, with the supercharger in front of the radiator, and in 1930 Birkin finished second with one in the French Grand Prix.',
+    specs: [['Engine', '4.4', 'L inline four'], ['Power', '130', 'kW (175 hp)'], ['Length', '4,380', 'mm'], ['Weight', '1,727', 'kg'], ['Drive', 'Rear wheels']],
+    paints: [
+      { name: 'British Racing Green', color: '#1a3324', metalness: 0 },
+      { name: 'Black', color: '#111214', metalness: 0 },
+      { name: 'Dark Red', color: '#5a1216', metalness: 0 },
+      { name: 'Dark Blue', color: '#17253f', metalness: 0 },
+    ],
+    credit: { title: '1928 Bentley 4.5ltrs Le Mans', author: 'Kryox Shade', url: `${sketchfab}4c3366b417a74f42b46eb24124c35967` },
+    sources: ['https://en.wikipedia.org/wiki/Bentley_4%C2%BD_Litre'],
+  },
+  {
     slug: 'mercedes-benz-300sl-gullwing', make: 'Mercedes-Benz', model: '300 SL', chassis: 'W198', country: 'Germany', year: 1954, interior: false,
     story: 'The frame has very high sides, so normal doors could not fit. The doors open upward because they had to, not for style.',
     specs: [['Engine', '3.0', 'L straight six'], ['Power', '158', 'kW (215 PS)'], ['Torque', '275', 'Nm'], ['Weight', '1,295', 'kg'], ['Drive', 'Rear wheels']],
