@@ -11,11 +11,126 @@
     "CP-Ferrari_Red": "paint"
   },
   "looks": {
-    "Material.003": {
-      "color": "#a01510",
+    "opening": {
+      "color": "#060607",
+      "metalness": 1,
+      "roughness": 0.9
+    },
+    "Headlight_glass": {
+      "color": "#eef2f4",
       "metalness": 0,
-      "roughness": 0.2
+      "roughness": 0.05,
+      "opacity": 0.2
+    },
+    "own-red": {
+      "color": "#c41c12",
+      "metalness": 0,
+      "roughness": 0.16
     }
   },
-  "join": true
+  "join": true,
+  "remove": [
+    "lamp-1",
+    "lamp-2",
+    "Object_58"
+  ],
+  "split": [
+    {
+      "from": "CP-Ferrari_Red",
+      "to": "opening",
+      "box": [
+        [
+          0.45,
+          0.145,
+          -0.8
+        ],
+        [
+          0.556,
+          0.18,
+          0.72
+        ]
+      ],
+      "both": true
+    },
+    {
+      "from": "CP-Ferrari_Red",
+      "to": "opening",
+      "box": [
+        [
+          0.5,
+          0.19,
+          -0.8
+        ],
+        [
+          0.603,
+          0.232,
+          0.72
+        ]
+      ],
+      "both": true
+    },
+    {
+      "from": "CP-Ferrari_Red",
+      "to": "opening",
+      "box": [
+        [
+          -0.335,
+          0.19,
+          1.8
+        ],
+        [
+          0.335,
+          0.312,
+          1.925
+        ]
+      ]
+    },
+    {
+      "from": "CP-Ferrari_Red",
+      "to": "opening",
+      "box": [
+        [
+          0.37,
+          0.17,
+          1.7
+        ],
+        [
+          0.51,
+          0.36,
+          1.789
+        ]
+      ],
+      "both": true
+    }
+  ],
+  "own": [
+    {
+      "part": "headlamp",
+      "at": [
+        0.565,
+        0.453,
+        1.561
+      ],
+      "r": 0.081,
+      "depth": 0.036,
+      "ring": 0,
+      "glass": false
+    },
+    {
+      "part": "lens",
+      "at": [
+        0.48,
+        0.335,
+        -1.994
+      ],
+      "back": true,
+      "size": [
+        0.066,
+        0.11
+      ],
+      "corner": 0.02,
+      "dome": 0.012,
+      "ring": 0.011
+    }
+  ]
 }

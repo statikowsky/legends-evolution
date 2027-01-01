@@ -124,7 +124,7 @@ What we changed: the original colors were made in Blender and were not in the fi
 
 "1959 Ferrari 250GT California Spyder Competition" by [Kryox Shade](https://sketchfab.com/3d-models/0c930de8760a42b19c9f55ba3411c6dc), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-What we changed: the wire wheels, the tires, the seats, the tunnel, the door panels and the bowls of the headlamps are our own shapes, because the origin of the original parts was not clear. The steering wheel is a different model by the same artist: "Classic Steering Wheel" by [Kryox Shade](https://sketchfab.com/3d-models/ec505b832bfa4061b6f9e86c0560f474), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We removed the racing number 16. The paint has new normals, because the original shows each small triangle in our light. Fewer triangles (from 2,105,000).
+What we changed: the wire wheels, the tires, the seats, the tunnel, the door panels, the reflectors of the lamps in the front and the rear lamps are our own shapes, because the origin of the original parts was not clear. The steering wheel is a different model by the same artist: "Classic Steering Wheel" by [Kryox Shade](https://sketchfab.com/3d-models/ec505b832bfa4061b6f9e86c0560f474), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We removed the racing number 16. The paint has new normals, because the original shows each small triangle in our light. Fewer triangles (from 2,105,000). The original has no line around the trunk lid, so we added this line from photos of the real car. The rear lamps are orange and red with a chrome ring. The space behind the grille is dark, and not in the body color.
 
 ### Chevrolet El Camino (1959)
 
@@ -166,7 +166,7 @@ What we changed: dark glass, because the model has no interior. Fewer triangles 
 
 "Maserati Tipo 151 Le Mans 1962" by [Kryox Shade](https://sketchfab.com/3d-models/807d00afea73430180fc1d06c9fb5d4b), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-What we changed: the wire wheels, the tires and the bowls of the headlamps are our own shapes, because the origin of the original parts was not clear. The racing stripes, the number 2 and the screws are not there; in the original, the number on the right side is a mirror image. The windows are dark, because we removed the seat. Fewer triangles (from 2,310,000).
+What we changed: the wire wheels, the tires and the reflectors of the headlamps are our own shapes, because the origin of the original parts was not clear. The covers of the headlamps are clear. The rear lamps are our own lenses with a chrome ring. The air openings in the nose and in the sides are dark inside, and not in the body color. The racing stripes, the number 2 and the screws are not there; in the original, the number on the right side is a mirror image. The windows are dark, because we removed the seat. Fewer triangles (from 2,310,000).
 
 ### Renault Estafette 800 (1962)
 
@@ -274,7 +274,7 @@ What we changed: fewer triangles (from 3.2 million). The number plates are blank
 
 "Ford GT40" by [PapaX007](https://sketchfab.com/3d-models/58ceb34b4b3f466cbee2acc0c1779497), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-What we changed: we removed the texture of the body: it was a drawing with the start number and the names of sponsors, and it was not sharp. The paint is plain now. The right side of the front lid had an error in its shape, so it is a mirror image of the left side. The orange wheels are gray, because they belong to the racing colors. The windows are dark, because the model has no interior. Fewer triangles (from 611,000).
+What we changed: we removed the texture of the body: it was a drawing with the start number and the names of sponsors, and it was not sharp. The paint is plain now. The right side of the front lid had an error in its shape, so it is a mirror image of the left side. The orange wheels are gray, because they belong to the racing colors. The windows are dark, because the model has no interior. Fewer triangles (from 611,000). The covers of the headlamps are clear, and two round lamps of our own are behind each cover, as on the real car. We removed a part with chrome strips that was there. The lower front lamps are orange and not red, and the gray of the wheels is lighter.
 
 ### Peugeot 504 (1968)
 

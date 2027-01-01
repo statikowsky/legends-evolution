@@ -2,7 +2,7 @@
 // prepare-car.mjs adds them with the option `own` in car.json. All numbers are meters on the finished car, and degrees.
 //
 //   { part: 'headlamp', at: [x, y, z], r }   a reflector, a bulb, a clear glass and a chrome ring. `at` is the middle of the edge of the glass.
-//                          `size: [width, height]` with `corner` (radius) in place of `r` makes a rectangular lamp.
+//                          `size: [width, height]` with `corner` (radius) in place of `r` makes a rectangular lamp, and with `oval: true` an oval lamp.
 //                          depth: how deep the reflector is. dome: how far the glass stands out. ring: width of the chrome ring, 0 for none.
 //                          bulb: size of the bulb, 0 for none. glass: false for a lamp that is behind a cover.
 //   { part: 'lens', at, r or size, corner, dome, color: 'red', 'orange' or 'clear', ring }   a colored glass, for a rear lamp or a turn signal.
@@ -22,7 +22,8 @@ const LOOKS = {
 };
 
 /** The edge of a lamp: points around a circle or a rectangle with round corners. */
-function edge({ r, size, corner = 0.012 }, steps = 64) {
+function edge({ r, size, corner = 0.012, oval }, steps = 64) {
+  if (oval) return edge({ r: 1 }, steps).map(([x, y]) => [(x * size[0]) / 2, (y * size[1]) / 2]);
   if (r) return Array.from({ length: steps }, (_, i) => { const a = (i / steps) * 2 * Math.PI; return [r * Math.cos(a), r * Math.sin(a)]; });
   const [w, h] = size.map((v) => v / 2), c = Math.min(corner, w, h), points = [];
   for (const [sx, sy, from] of [[1, 1, 0], [-1, 1, 90], [-1, -1, 180], [1, -1, 270]]) {
@@ -42,15 +43,15 @@ function surface(lines, flip = false) {
 }
 /** A dome or a bowl inside an edge. `high` is the place of the middle: positive for a glass, negative for a reflector. */
 function dome(line, high, rings = 10, z0 = 0) {
-  const [a, b] = [0, 1].map((k) => Math.max(...line.map((p) => p[k]))), round = Math.abs(a - b) < 1e-6 && line.every(([x, y]) => Math.abs(Math.hypot(x, y) - a) < 1e-4);
-  const z = (x, y) => z0 + high * (round ? 1 - (x * x + y * y) / (a * a) : (1 - (x / a) ** 2) * (1 - (y / b) ** 2));
+  const [a, b] = [0, 1].map((k) => Math.max(...line.map((p) => p[k]))), round = line.every(([x, y]) => Math.abs(Math.hypot(x / a, y / b) - 1) < 1e-3);
+  const z = (x, y) => z0 + high * (round ? 1 - (x / a) ** 2 - (y / b) ** 2 : (1 - (x / a) ** 2) * (1 - (y / b) ** 2));
   return surface(Array.from({ length: rings + 1 }, (_, k) => line.map(([x, y]) => { const t = Math.max(k / rings, 1e-4); return [x * t, y * t, z(x * t, y * t)]; })));
 }
 /** The same dome, cut in level bands. The list has the lowest and the highest line of each band, from -1 (bottom) to 1 (top). */
 function bands(o, high, cuts) {
   const [a, b] = o.r ? [o.r, o.r] : o.size.map((v) => v / 2), c = o.r ?? Math.min(o.corner ?? 0.012, a, b);
-  const half = (y) => a - c + Math.sqrt(Math.max(0, c * c - Math.max(0, Math.abs(y) - (b - c)) ** 2));
-  const z = (x, y) => high * (o.r ? 1 - (x * x + y * y) / (a * a) : (1 - (x / a) ** 2) * (1 - (y / b) ** 2));
+  const half = (y) => o.oval ? a * Math.sqrt(Math.max(0, 1 - (y / b) ** 2)) : a - c + Math.sqrt(Math.max(0, c * c - Math.max(0, Math.abs(y) - (b - c)) ** 2));
+  const z = (x, y) => high * (o.r || o.oval ? 1 - (x / a) ** 2 - (y / b) ** 2 : (1 - (x / a) ** 2) * (1 - (y / b) ** 2));
   return cuts.map(([from, to]) => {
     const rows = 14, steps = 16, pos = [], idx = [];
     for (let k = 0; k <= rows; k++) for (let i = 0; i <= steps; i++) { const y = b * Math.sin((Math.PI / 2) * (from + ((to - from) * k) / rows)), x = half(y) * Math.sin((Math.PI / 2) * ((2 * i) / steps - 1)); pos.push([x, y, z(x, y)]); }
