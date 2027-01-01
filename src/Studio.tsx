@@ -1,4 +1,4 @@
-import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
+import { Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { Environment, Lightformer, MeshReflectorMaterial, OrbitControls, useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
@@ -9,20 +9,22 @@ import { PlayCamera } from './play/PlayCamera';
 import type { Animation } from './play/animations';
 import { Night, wire } from './looks/Night';
 import { Street } from './looks/Street';
+import { pace } from './pace';
 import { room } from './room';
 
+const BEST = -0.35; // the angle of the car on the turntable that shows the most of it
 const ease = (t: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3);
 
-type Props = { car: CarData; paint: Paint; turning: boolean; instant: boolean; bare: boolean; details: boolean; look: Look; animation: Animation | null; onNext?: () => void; onArrive: (slug: string) => void; };
+type Props = { car: CarData; paint: Paint; turning: boolean; instant: boolean; bare: boolean; details: boolean; look: Look; animation: Animation | null; onNext?: () => void; onArrive: (slug: string) => void; onSet: (look: Look) => void; };
 
 const file = (slug: string) => `${import.meta.env.BASE_URL}models/${slug}.glb`;
 export const preload = (slug: string) => useGLTF.preload(file(slug));
 
-export function Studio({ car, paint, turning, instant, bare, details, look, animation, onNext, onArrive }: Props) {
+export function Studio({ car, paint, turning, instant, bare, details, look, animation, onNext, onArrive, onSet }: Props) {
   const { scene, camera } = useThree();
   const table = useRef<THREE.Group>(null!);
   const level = useRef(0); // 0 is a dark room, 1 is full light
-  const speed = useRef(0);
+  const speed = useRef(0), goal = useRef(0), orbit = useRef(0); // the turntable: its speed, the angle where it stops, and the speed of the camera in the street
   const light = useMemo(() => ({ value: 0 }), []);
   const key = useRef<THREE.SpotLight>(null);
   const fade = useMemo(() => rings([0.234, '#fff'], [0.579, '#bbb'], [1, '#000']), []);
@@ -31,21 +33,24 @@ export function Studio({ car, paint, turning, instant, bare, details, look, anim
   // A car change: the light goes down, the car changes in the dark, the light comes up.
   const [shown, setShown] = useState(car);
   const [set, setSet] = useState(look); // the look changes in the dark, in the same way
+  useLayoutEffect(() => onSet(set), [set, onSet]);
   const [size, setSize] = useState(() => new THREE.Vector3(1.8, 1.3, 4.4));
   const lens = useMemo(() => ({ focus: 10, aperture: 0 }), []), driven = useRef(false);
   const arrived = useRef(false);
   const held = useRef(paint); // the car that leaves keeps its paint
   if (car === shown) held.current = paint;
-  const arrive = useCallback((s: THREE.Vector3) => { arrived.current = true; setSize(s); onArrive(shown.slug); }, [onArrive, shown]);
+  const arrive = useCallback((s: THREE.Vector3) => { arrived.current = true; setSize(s); pace.fast(); onArrive(shown.slug); }, [onArrive, shown]);
   const still = animation !== null || set === 'sunny'; // the camera moves, not the car
   const rests = useRef(still); rests.current = still;
   useEffect(() => {
     const rest = instant || rests.current || room.flying;
-    table.current.rotation.y = rest ? -0.35 : -1.55;
+    table.current.rotation.y = rest ? BEST : BEST - 1.2;
     speed.current = rest ? 0 : 1.5;
   }, [shown, set, instant]);
 
-  useFrame((_, dt) => {
+  useEffect(() => pace.fast(), [car, paint, turning, bare, details, look, animation, shown, set, size]);
+
+  useFrame(({ controls }, dt) => {
     dt = Math.min(dt, 0.05);
     const quick = instant || room.flying;
     if (car !== shown || look !== set) {
@@ -57,9 +62,18 @@ export function Studio({ car, paint, turning, instant, bare, details, look, anim
     scene.environmentIntensity = set === 'sunny' ? 0.72 : set === 'night' ? 1 : 0.02 + l * 0.98;
     if (key.current) key.current.intensity = set === 'night' ? 2.5 : l * (set === 'film' ? 150 : 250);
     if (!driven.current) { lens.aperture = set === 'sunny' ? 9 : set === 'film' ? 8 : 0; lens.focus = Math.max(3, camera.position.length() - 1); }
-    speed.current += ((turning && !still ? 0.08 : 0) - speed.current) * (1 - Math.exp(-dt * 1.7));
+    // Without a touch, the car makes about one turn and then stops softly at its best angle. In the street, the camera moves, and it stops after the same time.
+    const y = table.current.rotation.y, half = y + Math.PI;
+    if (!pace.quiet || speed.current > 0.1) goal.current = half + THREE.MathUtils.euclideanModulo(BEST - half, Math.PI * 2);
+    const ahead = 1 - Math.exp(-dt * 1.7), left = goal.current - y;
+    speed.current += ((turning && !still && left > 0.01 ? Math.min(0.08, left * 0.6) : 0) - speed.current) * ahead;
     table.current.rotation.y += speed.current * dt;
-  });
+    orbit.current += ((turning && set === 'sunny' && !animation && pace.quiet < 80 ? -0.35 : 0) - orbit.current) * ahead;
+    if (controls) (controls as unknown as { autoRotateSpeed: number }).autoRotateSpeed = orbit.current * dt * 60; // the library thinks that there are 60 pictures per second
+    pace.quiet += dt;
+    pace.turns = speed.current > 0.0005 || orbit.current < -0.002;
+    if (animation) pace.fast(200);
+  }, -2); // before the camera control
 
   return (
     <>
@@ -88,7 +102,7 @@ export function Studio({ car, paint, turning, instant, bare, details, look, anim
       </Environment>}
       {animation && <PlayCamera animation={animation} slug={shown.slug} size={size} table={table} lens={lens} light={light} driven={driven} still={instant} onNext={onNext} />}
       {(animation || set !== 'studio') && <Post look={set} lens={lens} light={light} bare={bare} instant={instant} />}
-      <OrbitControls makeDefault enablePan={false} enableDamping minPolarAngle={1.18} maxPolarAngle={1.52} minDistance={set === 'sunny' ? 5 : 7} maxDistance={set === 'sunny' ? 12 : 24} autoRotate={set === 'sunny' && turning} autoRotateSpeed={-0.35} />
+      <OrbitControls makeDefault enablePan={false} enableDamping minPolarAngle={1.18} maxPolarAngle={1.52} minDistance={set === 'sunny' ? 5 : 7} maxDistance={set === 'sunny' ? 12 : 24} autoRotate={set === 'sunny' && turning} />
     </>
   );
 }
@@ -138,9 +152,9 @@ function Framing({ table, half: long, tall, bare, details, instant: calm, look, 
       return { x: ((p.x + 1) / 2) * width, y: ((1 - p.y) / 2) * height, meter: height / (2 * far * Math.tan(THREE.MathUtils.degToRad((cam as THREE.PerspectiveCamera).fov / 2))) };
     };
     room.copy = () => {
-      const { gl, advance, size: { width, height } } = get(), c = document.createElement('canvas'), k = Math.min(1.5, gl.getPixelRatio());
+      const { gl, size: { width, height } } = get(), c = document.createElement('canvas'), k = Math.min(1.5, gl.getPixelRatio());
       c.width = width * k; c.height = height * k;
-      advance(performance.now()); // the browser keeps the picture of the canvas only until the end of this task
+      pace.draw(); // the browser keeps the picture of the canvas only until the end of this task
       c.getContext('2d')!.drawImage(gl.domElement, 0, 0, c.width, c.height);
       return c;
     };

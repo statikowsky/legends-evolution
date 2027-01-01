@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { looks, type Look } from './looks/looks';
+import { pace } from './pace';
 
 /** For tests: add ?debug to the address. It shows the speed of the page, and the mean speed of each look, to compare the looks on a phone. The numbers stay on the device. */
 export default function Debug({ look, slug }: { look: Look; slug: string }) {
@@ -10,7 +11,8 @@ export default function Debug({ look, slug }: { look: Look; slug: string }) {
     const e = document.body.appendChild(Object.assign(document.createElement('pre'), { className: 'debug' }));
     box.current = e;
     gl.info.autoReset = false; // one picture needs many steps: count them all
-    return () => { e.remove(); gl.info.autoReset = true; };
+    const state = setInterval(() => { e.dataset.pace = pace.mode(); }, 250); // style.css shows it
+    return () => { clearInterval(state); e.remove(); gl.info.autoReset = true; };
   }, [gl]);
   useEffect(() => { now.current.since = performance.now(); }, [look, slug]);
 

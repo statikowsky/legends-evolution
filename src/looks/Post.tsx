@@ -3,6 +3,7 @@ import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { FullScreenQuad } from 'three/examples/jsm/postprocessing/Pass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
+import { pace } from '../pace';
 import type { Lens, Look } from './looks';
 
 type Style = { bloom: [strength: number, radius: number, threshold: number]; tint: string; rays: [degrees: number, length: number, gain: number][]; sparkle: number };
@@ -127,7 +128,7 @@ export function Post({ look, lens, light, bare, instant }: { look: Look; lens: L
 
   useFrame(({ scene, camera, clock }, dt) => {
     // On a slow device the picture gets smaller in steps, until the movement is smooth.
-    if (light.value > 0.99 && dt < 0.2) { kit.frames++; kit.time += dt; }
+    if (light.value > 0.99 && dt && dt < 0.2 && pace.mode() === 'fast') { kit.frames++; kit.time += dt; }
     if (kit.time > 0.8) { if (kit.frames / kit.time < 48) kit.quality = Math.max(0.55, kit.quality * 0.86); kit.frames = kit.time = 0; }
     // The 2004 look has 448 lines. The other looks have grain, so 2.4 million pixels are enough.
     const scale = look === 'tv' ? 448 / Math.min(size.height, size.width * 1.2) : Math.min(gl.getPixelRatio(), 1.5, Math.sqrt(2.4e6 / (size.width * size.height))) * kit.quality;

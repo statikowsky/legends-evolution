@@ -3,6 +3,8 @@ import { Canvas } from '@react-three/fiber';
 import * as THREE from 'three';
 import { cars } from './cars';
 import type { Paint } from './data/cars';
+import { Pace } from './pace';
+import { Update } from './Update';
 import { Studio, preload } from './Studio';
 import { Controls } from './Controls';
 import { AllCars, tours, type Tour } from './AllCars';
@@ -35,6 +37,7 @@ export function App() {
   const [details, setDetails] = useState(false); // phone only: on a large screen the details are always open
   const [bare, setBare] = useState(false); // only the car, without the interface
   const [look, setLook] = useState<Look>(looks.find((l) => l.id === asked)?.id ?? FIRST);
+  const [drawn, setDrawn] = useState(look), sharp = drawn === 'studio' || drawn === 'tv'; // the look that the room shows now. The other looks are soft and have grain, so 1.5 pixels for each point look the same as 2
   const [animation, setAnimation] = useState<Animation | null>(null), [last, setLast] = useState<Animation>('slow'), [tour, setTour] = useState(false);
   const [set, setSet] = useState(first.set), [touring, setTouring] = useState(false); // the collection that the room shows, and its tour
   const [page, setPage] = useState(first.page), [leaving, setLeaving] = useState(false); // each page has its own step in the history, so that the Back button of a phone closes it
@@ -131,13 +134,15 @@ export function App() {
       <div className={awake ? 'stage' : 'stage resting'} data-look={look} onPointerDown={(e) => { pressed.current = { x: e.clientX, y: e.clientY }; }}
         onPointerMove={(e) => { if (!bare && e.buttons && Math.hypot(e.clientX - pressed.current.x, e.clientY - pressed.current.y) > 10 && phone()) setBare(true); }}
         onClick={(e) => { if (Math.hypot(e.clientX - pressed.current.x, e.clientY - pressed.current.y) < 6) setBare((b) => animation !== null && !b); }}>
-        <Canvas frameloop={page && here && !leaving ? 'never' : 'always'} shadows="percentage" dpr={[1, 2]} camera={{ fov: 17, near: 0.5, far: 90, position: [7.6, 1.75, 13] }}
+        <Canvas frameloop="never" shadows="percentage" dpr={[1, sharp ? 2 : 1.5]} camera={{ fov: 17, near: 0.5, far: 90, position: [7.6, 1.75, 13] }}
           gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.05 }}>
           <color attach="background" args={['#0b0c0e']} />
-          <Studio car={car} paint={paint} turning={turning} instant={reduced} bare={bare} details={details} look={look} animation={animation} onNext={animation && (tour || touring) ? next : undefined} onArrive={setHere} />
+          <Studio car={car} paint={paint} turning={turning} instant={reduced} bare={bare} details={details} look={look} animation={animation} onNext={animation && (tour || touring) ? next : undefined} onArrive={setHere} onSet={setDrawn} />
+          <Pace page={!!page && !!here && !leaving} turning={turning} />
           {Debug && <Suspense fallback={null}><Debug look={look} slug={here} /></Suspense>}
         </Canvas>
       </div>
+      <Update />
 
       {page && <AllCars page={page} index={index} leaving={leaving} onSelect={enter} onPage={(t) => openPage(t, history.state?.up ? history.state.up + 1 : 0)} onBack={pageBack} onClose={closePage} onTour={(t) => { enter(t.cars[0], t, null); play(last, true); }} />}
 
