@@ -9,6 +9,7 @@ import { PlayCamera } from './play/PlayCamera';
 import type { Animation } from './play/animations';
 import { Night, wire } from './looks/Night';
 import { Street } from './looks/Street';
+import { room } from './room';
 
 const ease = (t: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3);
 
@@ -38,16 +39,18 @@ export function Studio({ car, paint, turning, instant, bare, details, look, anim
   const still = animation !== null || set === 'sunny'; // the camera moves, not the car
   const rests = useRef(still); rests.current = still;
   useEffect(() => {
-    table.current.rotation.y = instant || rests.current ? -0.35 : -1.55;
-    speed.current = instant || rests.current ? 0 : 1.5;
+    const rest = instant || rests.current || room.flying;
+    table.current.rotation.y = rest ? -0.35 : -1.55;
+    speed.current = rest ? 0 : 1.5;
   }, [shown, set, instant]);
 
   useFrame((_, dt) => {
     dt = Math.min(dt, 0.05);
+    const quick = instant || room.flying;
     if (car !== shown || look !== set) {
-      level.current = instant ? 0 : Math.max(0, level.current - dt / 0.45);
+      level.current = quick ? 0 : Math.max(0, level.current - dt / 0.45);
       if (level.current === 0) { if (car !== shown) { arrived.current = false; setShown(car); } setSet(look); }
-    } else if (arrived.current) level.current = instant ? 1 : Math.min(1, level.current + dt / (still ? 1.2 : 2.6));
+    } else if (arrived.current) level.current = quick ? 1 : Math.min(1, level.current + dt / (still ? 1.2 : 2.6));
     const l = ease(level.current);
     light.value = l;
     scene.environmentIntensity = set === 'sunny' ? 0.72 : set === 'night' ? 1 : 0.02 + l * 0.98;
@@ -101,7 +104,7 @@ function floorFade() {
 
 /** Keeps the whole car in view, and above the text, at any window shape. */
 const lerp2 = (now: [number, number] | null, x: number, y: number, k: number): [number, number] => now ? [now[0] + (x - now[0]) * k, now[1] + (y - now[1]) * k] : [x, y];
-function Framing({ table, half: long, tall, bare, details, instant, look, driven }: { table: RefObject<THREE.Group>; half: number; tall: number; bare: boolean; details: boolean; instant: boolean; look: Look; driven: RefObject<boolean> }) {
+function Framing({ table, half: long, tall, bare, details, instant: calm, look, driven }: { table: RefObject<THREE.Group>; half: number; tall: number; bare: boolean; details: boolean; instant: boolean; look: Look; driven: RefObject<boolean> }) {
   const { camera, size } = useThree();
   const controls = useThree((s) => s.controls) as unknown as { target: THREE.Vector3; update(): void } | null;
   // The same three layouts as in style.css: large screen, phone in landscape (short), phone in portrait.
@@ -122,10 +125,28 @@ function Framing({ table, half: long, tall, bare, details, instant, look, driven
     controls?.update();
   }, [camera, controls, a, wide, short, low, street]);
   useEffect(home, [home]);
+  const get = useThree((s) => s.get);
+  useEffect(() => {
+    room.home = home;
+    room.place = () => {
+      const { camera: cam, size: { width, height } } = get(), middle = new THREE.Vector3(0, 0.6, 0);
+      cam.updateMatrixWorld();
+      const far = cam.position.distanceTo(middle), p = middle.project(cam);
+      return { x: ((p.x + 1) / 2) * width, y: ((1 - p.y) / 2) * height, meter: height / (2 * far * Math.tan(THREE.MathUtils.degToRad((cam as THREE.PerspectiveCamera).fov / 2))) };
+    };
+    room.copy = () => {
+      const { gl, advance, size: { width, height } } = get(), c = document.createElement('canvas'), k = Math.min(1.5, gl.getPixelRatio());
+      c.width = width * k; c.height = height * k;
+      advance(performance.now()); // the browser keeps the picture of the canvas only until the end of this task
+      c.getContext('2d')!.drawImage(gl.domElement, 0, 0, c.width, c.height);
+      return c;
+    };
+  }, [home, get]);
   // Move the picture, not the camera, so that orbiting stays centred on the car. Without the interface, the car goes to the middle.
   const shift = useRef<[number, number] | null>(null);
   const lens = useRef(0), high = useRef(tall), near = useRef(0), drove = useRef(false); // near: 1 if the car is alone on a phone
   useFrame((_, dt) => {
+    const instant = calm || room.flying;
     const cam = camera as THREE.PerspectiveCamera;
     if (driven.current) { drove.current = true; return; }
     if (drove.current) { drove.current = false; home(); }

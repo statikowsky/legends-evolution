@@ -1,8 +1,8 @@
-// One position moves the pictures and the timeline together. It is a car index, and it can be between two cars.
+// One position moves the pictures and the timeline together. It is a place in the list of cars, and it can be between two cars.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { cars } from './cars';
 
-const last = cars.length - 1;
+export const everyone = cars.map((_, i) => i);
 /** The cars of each ten years. The short name is for small screens. It keeps all four numbers before 1900, because "80s" means the 1980s. */
 export const decades = [...new Set(cars.map((c) => Math.floor(c.year / 10)))].map((d) => {
   const own = cars.flatMap((c, i) => (Math.floor(c.year / 10) === d ? [i] : [])), from = own[0], to = own[own.length - 1];
@@ -15,11 +15,13 @@ const places = decades.flatMap(({ from, to }, k) => Array.from({ length: to - fr
 
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
-export function useFilm(index: number, onSelect: (index: number) => void, instant: boolean) {
-  const [near, setNear] = useState(index);
+/** The list has all cars, or the cars of one collection. */
+export function useFilm(list: number[], car: number, onSelect: (car: number) => void, instant: boolean) {
+  const index = Math.max(0, list.indexOf(car)), [near, setNear] = useState(index);
   const select = useRef(onSelect);
   select.current = onSelect;
   const film = useMemo(() => {
+    const last = list.length - 1, at = list === everyone ? places : list.map((_, i) => (i + 0.5) / list.length);
     const followers = new Set<() => void>();
     let pos = index, target = index, held = false, frame = 0, then = 0;
     const emit = () => { setNear(clamp(Math.round(pos), 0, last)); followers.forEach((f) => f()); };
@@ -35,20 +37,20 @@ export function useFilm(index: number, onSelect: (index: number) => void, instan
     return {
       get pos() { return pos; },
       /** The position on the timeline, from 0 to 1. */
-      get place() { const i = clamp(Math.floor(pos), 0, Math.max(0, last - 1)); return places[i] + ((places[i + 1] ?? places[i]) - places[i]) * clamp(pos - i, 0, 1); },
+      get place() { const i = clamp(Math.floor(pos), 0, Math.max(0, last - 1)); return at[i] + ((at[i + 1] ?? at[i]) - at[i]) * clamp(pos - i, 0, 1); },
       posAt(place: number) {
-        for (let i = 0; i < last; i++) if (place < places[i + 1]) return i + clamp((place - places[i]) / (places[i + 1] - places[i]), 0, 1);
+        for (let i = 0; i < last; i++) if (place < at[i + 1]) return i + clamp((place - at[i]) / (at[i + 1] - at[i]), 0, 1);
         return last;
       },
       /** Follow the pointer. After the first and the last car, the row resists. */
       hold(p: number) { held = true; cancelAnimationFrame(frame); frame = 0; pos = p < 0 ? p * 0.3 : p > last ? last + (p - last) * 0.3 : p; emit(); },
       /** Let go: move to the nearest car. A fast throw goes further. The car on the stage changes only now. */
-      release(speed = 0) { held = false; target = clamp(Math.round(pos + clamp(speed * 0.22, -6, 6)), 0, last); run(); select.current(target); },
+      release(speed = 0) { held = false; target = clamp(Math.round(pos + clamp(speed * 0.22, -6, 6)), 0, last); run(); select.current(list[target]); },
       goTo(i: number) { target = i; run(); },
       follow(f: () => void) { followers.add(f); f(); return () => { followers.delete(f); }; },
       emit,
     };
-  }, []); // eslint-disable-line
+  }, [list]); // eslint-disable-line
   useEffect(() => film.goTo(index), [film, index]);
   return { film, near };
 }

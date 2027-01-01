@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type FocusEvent, type KeyboardEvent, type PointerEvent } from 'react';
 import { cars } from './cars';
 import type { Paint } from './data/cars';
-import { decades, useFilm } from './film';
+import type { Tour } from './AllCars';
+import { decades, everyone, useFilm } from './film';
+import { small } from './flight';
 import { animations, type Animation } from './play/animations';
 
 const label = (i: number) => `${cars[i].year} ${cars[i].make} ${cars[i].model}`;
@@ -11,13 +13,13 @@ function Key({ name, icon, on, open, as, onClick }: { name: string; icon: string
 }
 
 type Props = {
-  index: number; paint: Paint; turning: boolean; instant: boolean;
-  onSelect: (index: number) => void; onPrevious: () => void; onNext: () => void; onAll: () => void; onPaint: (paint: Paint) => void; onTurn: () => void;
+  index: number; set: Tour | null; paint: Paint; turning: boolean; instant: boolean;
+  onSelect: (index: number) => void; onPrevious: () => void; onNext: () => void; onAll: () => void; onPage: () => void; onLeave: () => void; onPaint: (paint: Paint) => void; onTurn: () => void;
   animation: Animation | null; last: Animation; tour: boolean; onPlay: (animation: Animation) => void; onStop: () => void; onTour: (tour: boolean) => void;
 };
 
 /** Opens the list of animations. While one of them plays, the button stops it. */
-function PlayMenu({ animation, last, tour, onPlay, onStop, onTour }: Pick<Props, 'animation' | 'last' | 'tour' | 'onPlay' | 'onStop' | 'onTour'>) {
+function PlayMenu({ set, animation, last, tour, onPlay, onStop, onTour }: Pick<Props, 'set' | 'animation' | 'last' | 'tour' | 'onPlay' | 'onStop' | 'onTour'>) {
   const [open, setOpen] = useState(false), box = useRef<HTMLDivElement>(null!);
   useEffect(() => {
     if (!open) return;
@@ -38,7 +40,7 @@ function PlayMenu({ animation, last, tour, onPlay, onStop, onTour }: Pick<Props,
       {open && !animation && (
         <div className="menu" role="group" aria-label="Animations">
           {animations.map((a) => <button key={a.id} type="button" aria-current={a.id === last || undefined} onClick={() => { setOpen(false); onPlay(a.id); }}>{a.name}</button>)}
-          <label><input type="checkbox" role="switch" checked={tour} onChange={(e) => onTour(e.target.checked)} /><i />Tour of all cars</label>
+          <label><input type="checkbox" role="switch" checked={tour} onChange={(e) => onTour(e.target.checked)} /><i />{set ? 'Tour of the collection' : 'Tour of all cars'}</label>
         </div>
       )}
     </div>
@@ -46,8 +48,8 @@ function PlayMenu({ animation, last, tour, onPlay, onStop, onTour }: Pick<Props,
 }
 
 /** Paints, timeline and buttons. The row of car pictures opens above them when the pointer or the focus is on the timeline. */
-export function Controls({ index, paint, turning, instant, onSelect, onPrevious, onNext, onAll, onPaint, onTurn, animation, last, tour, onPlay, onStop, onTour }: Props) {
-  const { film, near } = useFilm(index, onSelect, instant);
+export function Controls({ index, set, paint, turning, instant, onSelect, onPrevious, onNext, onAll, onPage, onLeave, onPaint, onTurn, animation, last, tour, onPlay, onStop, onTour }: Props) {
+  const list = set?.cars ?? everyone, { film, near } = useFilm(list, index, onSelect, instant);
 
   // The row also opens for a short time after a car change or a touch, so that people find it.
   const [hover, setHover] = useState(false), [focus, setFocus] = useState(false), [brief, setBrief] = useState(true), [drag, setDrag] = useState(false);
@@ -102,7 +104,7 @@ export function Controls({ index, paint, turning, instant, onSelect, onPrevious,
     film.hold(film.posAt((e.clientX - b.x) / b.width));
   };
   // The left and right arrow keys work on the full page: see App.
-  const ends = (e: KeyboardEvent) => { if (e.key === 'Home') onSelect(0); if (e.key === 'End') onSelect(cars.length - 1); };
+  const ends = (e: KeyboardEvent) => { if (e.key === 'Home') onSelect(list[0]); if (e.key === 'End') onSelect(list[list.length - 1]); };
   const pressUp = () => { const p = press.current; if (p.on && p.moved) { film.release(); setDrag(false); wake(); } p.on = false; };
 
   return (
@@ -116,29 +118,37 @@ export function Controls({ index, paint, turning, instant, onSelect, onPrevious,
             </label>
           ))}
         </fieldset>
-        <div className="decades" role="group" aria-label="Years" {...opens} onKeyDown={ends}
+        <div className={set ? 'decades own' : 'decades'} role="group" aria-label={set?.name ?? 'Years'} {...opens} onKeyDown={ends}
           onPointerDown={(e) => { if (!e.button) press.current = { on: true, moved: false, x: e.clientX }; }} onPointerMove={pressMove} onPointerUp={pressUp} onPointerCancel={pressUp}>
-          {decades.map((d) => (
+          {set ? set.cars.map((i, k) => (
+            <button key={i} type="button" aria-label={label(i)} aria-current={k === near || undefined} onClick={(e) => { if (!(press.current.moved && e.detail)) { film.goTo(k); onSelect(i); } }} />
+          )) : decades.map((d) => (
             <button key={d.from} type="button" aria-label={d.name} aria-current={(near >= d.from && near <= d.to) || undefined}
               onClick={(e) => { if (!(press.current.moved && e.detail)) { film.goTo(d.from); onSelect(d.from); wake(); } }}><span><i>{d.name.slice(0, -d.short.length)}</i>{d.short}</span></button>
           ))}
           <div className="cap" ref={cap} />
+          {set && (
+            <span className="own-line" onPointerDown={(e) => e.stopPropagation()}>
+              <button type="button" onClick={onPage}>{set.name}</button><i>{near + 1} of {set.cars.length}</i>
+              <button type="button" className="out" onClick={onLeave} aria-label={`Leave the collection: ${set.name}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>Leave</button>
+            </span>
+          )}
         </div>
         <div className="keys">
           <Key as={cars[index].paints.length > 6 ? 'every slim' : 'every'} name="All cars" icon="M3.5 5.5h7v5.5h-7zM13.5 5.5h7v5.5h-7zM3.5 13.5h7V19h-7zM13.5 13.5h7V19h-7z" onClick={onAll} />
           <Key as="previous" name="Previous" icon="M15 5l-7 7 7 7" onClick={onPrevious} />
           <Key as="next" name="Next" icon="M9 5l7 7-7 7" onClick={onNext} />
           <Key as="turn" name="Turntable" icon="M20 12a8 8 0 1 1-2.6-5.9M20 3v5h-5" on={turning} onClick={onTurn} />
-          <PlayMenu {...{ animation, last, tour, onPlay, onStop, onTour }} />
+          <PlayMenu {...{ set, animation, last, tour, onPlay, onStop, onTour }} />
         </div>
       </div>
 
-      <nav className={`film${open ? ' open' : ''}${drag ? ' dragging' : ''}`} aria-label="Cars" {...opens} onPointerDown={rowDown} onPointerMove={rowMove} onPointerUp={rowUp} onPointerCancel={rowUp}>
+      <nav className={`film${set ? ' kept' : ''}${open ? ' open' : ''}${drag ? ' dragging' : ''}`} aria-label="Cars" {...opens} onPointerDown={rowDown} onPointerMove={rowMove} onPointerUp={rowUp} onPointerCancel={rowUp}>
         <div className="belt" ref={belt}>
-          {cars.map((c, i) => (
-            <button key={c.slug} type="button" tabIndex={open ? 0 : -1} className={i === near ? 'near' : undefined} aria-current={i === index || undefined}
-              onClick={(e) => { if (!(grab.current.moved && e.detail)) { film.goTo(i); onSelect(i); } }}>
-              <img src={`${import.meta.env.BASE_URL}previews/${c.slug}.webp`} alt="" draggable={false} /><span>{label(i)}</span>
+          {list.map((i, k) => (
+            <button key={cars[i].slug} type="button" tabIndex={open || set ? 0 : -1} className={k === near ? 'near' : undefined} aria-current={i === index || undefined}
+              onClick={(e) => { if (!(grab.current.moved && e.detail)) { film.goTo(k); onSelect(i); } }}>
+              <img src={small(cars[i].slug)} alt="" draggable={false} /><span>{label(i)}</span>
             </button>
           ))}
         </div>

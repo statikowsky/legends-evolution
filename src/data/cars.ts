@@ -381,7 +381,7 @@ export const all: Car[] = [
     sources: ['https://en.wikipedia.org/wiki/Peugeot_404'],
   },
   {
-    slug: 'volkswagen-type-2-bus', make: 'Volkswagen', model: 'Type 2 Samba', chassis: 'T1', country: 'Germany', year: 1962, interior: false,
+    slug: 'volkswagen-type-2-bus', make: 'Volkswagen', model: 'Type 2 Samba', chassis: 'T1', country: 'Germany', year: 1962, interior: false, height: 1.94,
     story: 'In the 1960s young Americans lived and traveled in old Volkswagen buses, and the bus became a symbol of the hippies. The Samba is the luxury version, with 23 windows, eight of them in the edge of the roof.',
     specs: [['Engine', '1.2', 'L flat four'], ['Power', '25', 'kW (34 PS)'], ['Torque', '82', 'Nm'], ['Length', '4,280', 'mm'], ['Drive', 'Rear wheels']],
     paints: [

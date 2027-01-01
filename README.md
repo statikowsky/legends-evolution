@@ -13,6 +13,7 @@ There are no ads, no sales and no tracking.
 ## What you can do
 
 - Select a car on a timeline that starts in 1886, or open the page with all cars: collections, years, makers, countries and a search.
+- Explore a collection, such as rally winners: read its page, or see only its cars in the showroom.
 - Turn the car, go closer, and change the paint. The colors are real colors of that car.
 - Read a short story and the specifications. Each number has a source.
 - Change the look of the room: Studio, Film, Sunny, Night or 2004.
