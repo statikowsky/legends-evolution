@@ -82,9 +82,9 @@ export function App() {
   }, []);
   const enter = useCallback((i: number, to: Tour | null, from: HTMLElement | null) => {
     if (to) history.pushState({ page: page !== 'all' }, '', place(i, to)); else history.replaceState(null, '', place(i, null)); // Back goes to the car before
-    toRoom(from, cars[i].slug, car.slug);
+    toRoom(from, cars[i].slug, here);
     setIndex(i); setSet(to); leave();
-  }, [page, car, leave]);
+  }, [page, here, leave]);
   useEffect(() => { if (here === car.slug) arrived(); }, [here, car]);
   useEffect(() => {
     if (!animation) return;
@@ -110,13 +110,13 @@ export function App() {
     const address = () => {
       const to = fromAddress();
       if (to.page) { if (!page) { stop(); leaveRoom(car.slug); } clearTimeout(gone.current); setLeaving(false); setPage(to.page); return; }
-      if (page) { toRoom(pictureOf(cars[to.index].slug), cars[to.index].slug, car.slug); leave(); }
+      if (page) { toRoom(pictureOf(cars[to.index].slug), cars[to.index].slug, here); leave(); }
       setIndex(to.index); setSet(to.set);
     };
     addEventListener('keydown', key);
     addEventListener('popstate', address); // also for a new name after # in the address
     return () => { removeEventListener('keydown', key); removeEventListener('popstate', address); };
-  }, [go, beside, look, see, animation, last, play, stop, page, car, leave, openAll]);
+  }, [go, beside, look, see, animation, last, play, stop, page, car, here, leave, openAll]);
 
   useEffect(() => {
     document.title = `${car.make} ${car.model}, Legends Evolution`;

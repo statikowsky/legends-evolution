@@ -68,10 +68,10 @@ export function toPage(box: HTMLElement): boolean {
   return true;
 }
 
-/** A car on a page flies into the room. The picture stays until the 3D car is ready. */
-export function toRoom(from: HTMLElement | null, slug: string, now: string) {
+/** A car on a page flies into the room. The picture stays until the 3D car is ready. `here` is the car that is in the room now. */
+export function toRoom(from: HTMLElement | null, slug: string, here: string) {
   if (still || !from) return;
-  const r = from.getBoundingClientRect(), same = slug === now && photo?.slug === slug && photo.w === innerWidth && photo.h === innerHeight, region = shows(from, r);
+  const r = from.getBoundingClientRect(), same = slug === here && photo?.slug === slug && photo.w === innerWidth && photo.h === innerHeight, region = shows(from, r);
   let x = 0, y = 0, w = innerWidth, h = innerHeight, picture: HTMLElement, start: Box;
   if (same) { picture = photo!.picture; picture.getAnimations().forEach((a) => a.cancel()); start = inPhoto(region, photo!.at); }
   else {
@@ -87,7 +87,7 @@ export function toRoom(from: HTMLElement | null, slug: string, now: string) {
   }
   const f = lift(picture, x, y, w, h);
   room.flying = !same;
-  const arrived = same ? Promise.resolve() : new Promise<void>((done) => { ready = done; });
+  const arrived = slug === here ? Promise.resolve() : new Promise<void>((done) => { ready = done; });
   const landed = picture.animate([pose(x, y, w, h, start, r), flat], { duration: 720, easing: ease, fill: 'forwards' }).finished.then(() => {
     if (flyer !== f) return;
     f.hidePopover(); f.removeAttribute('popover'); document.querySelector('.stage')!.append(f); // now the text and the buttons are above the picture
