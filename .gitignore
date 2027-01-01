@@ -1,0 +1,8 @@
+node_modules
+dist
+.env
+.env.*
+.DS_Store
+
+# The original models are large. CREDITS.md has a link to each one.
+cars/models/*/source.glb

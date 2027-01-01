@@ -1,0 +1,18 @@
+{
+  "lengthMm": 4242,
+  "rotateYDeg": 0,
+  "turnFaces": true,
+  "remove": ["Object_71"],
+  "parts": { "Object_33": "steering wheel" },
+  "split": [{ "from": "tail_light", "to": "parking lamp", "box": [[-1, 0, 1], [1, 1, 3]] }],
+  "looks": {
+    "Metallic": { "color": "#e2e4e6", "metalness": 1, "roughness": 0.2, "plain": true },
+    "car_logo_diffuse": { "color": "#8f1212", "roughness": 0.25, "plain": true },
+    "textureford": { "color": "#1a1a1b", "roughness": 0.4, "plain": true },
+    "mirror": { "color": "#dfe1e3", "metalness": 1, "roughness": 0.12 },
+    "tail_light": { "color": "#9c0c08", "roughness": 0.12, "opacity": 0.86 },
+    "parking lamp": { "color": "#dfe3e6", "roughness": 0.15, "opacity": 0.8 },
+    "headlight_glass": { "color": "#e4e9ec", "roughness": 0.06, "opacity": 0.45 }
+  },
+  "materials": { "material": "paint", "Glass": "glass" }
+}

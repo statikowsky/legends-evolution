@@ -1,0 +1,47 @@
+{
+  "lengthMm": 4444,
+  "rotateYDeg": 0,
+  "looks": {
+    "Silber": {
+      "color": "#dfe1e3",
+      "metalness": 1,
+      "roughness": 0.3
+    },
+    "Material.001": {
+      "color": "#dfe1e3",
+      "metalness": 1,
+      "roughness": 0.18
+    },
+    "Rckleuchte": {
+      "color": "#c4120d",
+      "opacity": 0.85,
+      "roughness": 0.12
+    },
+    "Blinker": {
+      "color": "#d9620d",
+      "opacity": 0.85,
+      "roughness": 0.12
+    },
+    "Material": {
+      "color": "#e9ebec",
+      "opacity": 0.7,
+      "roughness": 0.12
+    },
+    "Glas": {
+      "color": "#e8eef2",
+      "opacity": 0.14,
+      "roughness": 0.04
+    }
+  },
+  "materials": {
+    "Lack": "paint",
+    "Fenster": "glass",
+    "Glas": "lens",
+    "ReifenTex": "tyre"
+  },
+  "reduceMm": {
+    "*": 0.4,
+    "glass": 0,
+    "lens": 0
+  }
+}

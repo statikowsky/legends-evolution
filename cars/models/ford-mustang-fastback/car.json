@@ -1,0 +1,121 @@
+{
+  "lengthMm": 4663,
+  "rotateYDeg": 0,
+  "split": [
+    {
+      "from": "FordMustang_MTL",
+      "to": "headlamps",
+      "box": [
+        [
+          0.56,
+          0.6,
+          1.9
+        ],
+        [
+          0.86,
+          0.85,
+          2.4
+        ]
+      ]
+    },
+    {
+      "from": "FordMustang_MTL",
+      "to": "headlamps",
+      "box": [
+        [
+          -0.86,
+          0.6,
+          1.9
+        ],
+        [
+          -0.56,
+          0.85,
+          2.4
+        ]
+      ]
+    },
+    {
+      "from": "FordMustang_MTL",
+      "to": "rear-lamps",
+      "box": [
+        [
+          0.4,
+          0.55,
+          -2.4
+        ],
+        [
+          0.8,
+          0.85,
+          -2.15
+        ]
+      ]
+    },
+    {
+      "from": "FordMustang_MTL",
+      "to": "rear-lamps",
+      "box": [
+        [
+          -0.8,
+          0.55,
+          -2.4
+        ],
+        [
+          -0.4,
+          0.85,
+          -2.15
+        ]
+      ]
+    },
+    {
+      "from": "rear-lamps",
+      "to": "rear-lens",
+      "color": "#e00808",
+      "near": 75
+    },
+    {
+      "from": "FordMustang_MTL",
+      "to": "paint",
+      "color": "#060606",
+      "near": 10
+    },
+    {
+      "from": "headlamps",
+      "to": "paint",
+      "color": "#060606",
+      "near": 7
+    },
+    {
+      "from": "rear-lamps",
+      "to": "paint",
+      "color": "#060606",
+      "near": 7
+    }
+  ],
+  "looks": {
+    "headlamps": {
+      "metalness": 0.75,
+      "roughness": 0.22
+    },
+    "rear-lamps": {
+      "color": "#b0b0b0",
+      "metalness": 0.6,
+      "roughness": 0.3
+    },
+    "FordMustang_MTL": {
+      "metalness": 1,
+      "roughness": 1
+    },
+    "rear-lens": {
+      "color": "#c8c8c8",
+      "metalness": 0,
+      "roughness": 0.3
+    }
+  },
+  "materials": {
+    "FordMustangWindow_MTL": "glass"
+  },
+  "join": true,
+  "reduceMm": {
+    "FordMustangWheels_MTL": 0.8
+  }
+}

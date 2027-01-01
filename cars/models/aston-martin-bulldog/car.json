@@ -1,0 +1,12 @@
+{
+  "lengthMm": 4724,
+  "rotateYDeg": 0,
+  "remove": ["Scene", "Scene2", "SHADOW"],
+  "looks": {
+    "lampRed": { "color": "#c0100c", "opacity": 0.8, "roughness": 0.12 },
+    "lampOrange": { "color": "#d0560a", "opacity": 0.8, "roughness": 0.12 },
+    "lampWhite": { "color": "#e8ecee", "opacity": 0.3, "roughness": 0.12 },
+    "HeadlightLens": { "color": "#e8ecee", "opacity": 0.2, "roughness": 0.08 }
+  },
+  "materials": { "CarPaint1": "paint", "Windows": "glass" }
+}

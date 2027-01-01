@@ -1,0 +1,42 @@
+{
+  "lengthMm": 2355,
+  "rotateYDeg": 0,
+  "materials": {
+    "Lack": "paint",
+    "Glas": "glass"
+  },
+  "join": true,
+  "reduceMm": {
+    "*": 0.5,
+    "Gummi": 0.5,
+    "Chrome": 0.25,
+    "Unterboden": 2,
+    "Scheinwerferglas": 0.3,
+    "Innenlack": 0.3,
+    "Material": 0.5
+  },
+  "turnFaces": true,
+  "turnOut": [
+    "paint"
+  ],
+  "smooth": [
+    "Gummi",
+    "Chrome",
+    "Unterboden",
+    "Scheinwerferglas",
+    "Material",
+    "Innenlack"
+  ],
+  "lining": true,
+  "looks": {
+    "Kunststoffdach": {
+      "color": "#4d0a10",
+      "roughness": 0.75
+    },
+    "Chrome": {
+      "color": "#d5d7da",
+      "metalness": 1,
+      "roughness": 0.2
+    }
+  }
+}

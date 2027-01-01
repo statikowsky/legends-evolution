@@ -1,0 +1,47 @@
+{
+  "lengthMm": 4361,
+  "rotateYDeg": 0,
+  "reduceMm": {
+    "*": 0.6,
+    "paint": 0.1
+  },
+  "looks": {
+    "Ruecklicht_Rot": {
+      "color": "#c4120d",
+      "opacity": 0.78,
+      "roughness": 0.12
+    },
+    "Blinker": {
+      "color": "#d9620d",
+      "opacity": 0.75,
+      "roughness": 0.12
+    },
+    "material": {
+      "color": "#b9bcc0",
+      "metalness": 0.9,
+      "roughness": 0.4
+    }
+  },
+  "materials": {
+    "Lack": "paint",
+    "Glas": "glass"
+  },
+  "lining": true,
+  "flip": [
+    {
+      "node": "Object_23",
+      "box": [
+        [
+          -0.8,
+          0.5,
+          1.7
+        ],
+        [
+          0.8,
+          0.8,
+          2.1
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "lengthMm": 4178,
+  "rotateYDeg": 0,
+  "looks": {
+    "Lack": {
+      "plain": true
+    },
+    "Material": {
+      "color": "#a2a5a8",
+      "metalness": 1,
+      "roughness": 0.25
+    },
+    "lamp-cover": {
+      "color": "#0a0b0d",
+      "roughness": 0.06
+    }
+  },
+  "materials": {
+    "Lack": "paint",
+    "Glas": "glass"
+  },
+  "join": true,
+  "reduceMm": {
+    "*": 0.4,
+    "material": 1,
+    "Gummi": 0.5,
+    "Material": 0.3,
+    "Chrome": 0.25,
+    "glass": 0.5
+  },
+  "smooth": [
+    "material",
+    "Gummi",
+    "Chrome",
+    "Material",
+    "glass"
+  ],
+  "lining": true,
+  "mirror": [
+    {
+      "nodes": [
+        "Object_39"
+      ],
+      "keep": "left"
+    }
+  ],
+  "parts": {
+    "Object_41": "lamp-cover"
+  }
+}

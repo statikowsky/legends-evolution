@@ -1,0 +1,37 @@
+{
+  "lengthMm": 4450,
+  "rotateYDeg": 180,
+  "materials": {
+    "Lackierung": "paint",
+    "Glas": "glass"
+  },
+  "smooth": [
+    "Chrom",
+    "Silber",
+    "Silber2",
+    "Gummi",
+    "glass",
+    "matt_schwarz",
+    "Plastik_grau"
+  ],
+  "looks": {
+    "Chrom": {
+      "color": "#d5d7da",
+      "metalness": 1,
+      "roughness": 0.18
+    }
+  },
+  "join": true,
+  "lining": true,
+  "reduceMm": {
+    "*": 0.4,
+    "Chrom": 0.25,
+    "Silber": 0.3,
+    "Silber2": 0.5,
+    "matt_schwarz": 1,
+    "paint": 0.1
+  },
+  "turnOut": [
+    "paint"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "lengthMm": 3898,
+  "rotateYDeg": 0,
+  "remove": ["Red_Suns", "Legend", "Legion", "LightBump_rear"],
+  "looks": {
+    "Chrome_Detail": { "metalness": 0.35, "roughness": 0.35 },
+    "Light": { "opacity": 0.2, "roughness": 0.08 },
+    "LightBump": { "opacity": 0.35, "roughness": 0.3 },
+    "Light_Rear": { "roughness": 0.2 },
+    "material": { "metalness": 0.35, "roughness": 0.6 },
+    "rim_2": { "metalness": 0.35, "roughness": 0.6 },
+    "Tire": { "color": "#0b0b0c", "roughness": 0.85, "plain": true }
+  },
+  "materials": { "Paint": "paint", "glass": "glass", "Light_Rear": "colored-lens" }
+}

@@ -1,0 +1,12 @@
+{
+  "lengthMm": 4073,
+  "rotateYDeg": 0,
+  "remove": ["Registr", "Zhiguli"],
+  "looks": {
+    "Chrom": { "color": "#ffffff", "metalness": 1, "roughness": 0.25 },
+    "Bump": { "color": "#dfe1e3", "metalness": 1, "roughness": 0.2, "plain": true },
+    "Radiator": { "color": "#5a5d60", "metalness": 0.6, "roughness": 0.6, "plain": true },
+    "Number": { "color": "#0c0c0d", "roughness": 0.4, "plain": true }
+  },
+  "materials": { "Paint_body": "paint", "Windows_glass": "glass" }
+}

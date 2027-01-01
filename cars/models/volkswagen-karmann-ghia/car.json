@@ -1,0 +1,29 @@
+{
+  "lengthMm": 4140,
+  "rotateYDeg": 0,
+  "materials": {
+    "Lack": "paint",
+    "Material.001": "glass"
+  },
+  "smooth": [
+    "Chrom.001",
+    "Chrome.001",
+    "Chrome2",
+    "Gummi.001",
+    "Gummi.002",
+    "Reifen.001",
+    "Felge",
+    "Chrome",
+    "Chrom.002"
+  ],
+  "looks": {},
+  "join": true,
+  "lining": true,
+  "reduceMm": {
+    "*": 0.4,
+    "Chrom.001": 0.25,
+    "Felge": 0.3,
+    "Reifen.001": 0.5,
+    "Gummi.001": 0.5
+  }
+}

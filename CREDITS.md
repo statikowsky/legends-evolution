@@ -1,0 +1,311 @@
+# Credits
+
+Artists made these 3D models and share them with a Creative Commons license. Thank you! Each model keeps the license of its artist. We made all of them smaller for the web and gave them our paint colors. The text of each car tells the other changes.
+
+The font is [Barlow](https://github.com/jpt/barlow) by Jeremy Tribby, with the SIL Open Font License.
+
+## Cars in the open source code
+
+### Mercedes-Benz 300 SL (1954)
+
+"Mercedes-Benz 300 SL Gullwing" by [Lexyc16](https://sketchfab.com/3d-models/505241c829c540a4921533000736904e), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: dark glass, because the model has no complete interior.
+
+### Chevrolet Corvette (C1) (1954)
+
+"FREE 1950s American Sports Car (Corvette)" by [Libau Media](https://sketchfab.com/3d-models/27565d057e784120bb97d681f1135850), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: we removed the board with the Chevrolet logo that was next to the car. The round badges showed a lion, which is not the emblem of this car, so they are now plain red. The small clock in the dashboard came from a photo with an unknown source, so it is now plain. The chrome is clean and lighter, the tail lamps are a deeper red, and the front parking lamps have clear glass. The steering wheel stays red in each paint.
+
+### Citroën DS 19 (1955)
+
+"Citroën DS 19" by [Jitske Bauwens](https://sketchfab.com/3d-models/0f18d5dc34324abc9c1386cc30e961d7), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the original has no colors: all parts are gray, also in the original viewer. We gave each part a color and a material: chrome, rubber, amber and red lamps, brown seats, black number plates and a white roof. The artist named the roof material "white", and the DS had a roof in a second color. We removed the studio floor. We reduced 515,306 triangles to 230,945 with a limit of 0.3 mm, but not in the painted parts.
+
+### Porsche 550 Spyder (1955)
+
+"Porsche Spyder" by [PapaX007](https://sketchfab.com/3d-models/587f1072f5c94c18bcb3cc36c235e87b), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: fewer triangles (from 555,000). The body is one thin sheet, so it has a gray inner side now: before this, you could look through the wheel arches into the red interior. The chrome is a little less sharp.
+
+### BMW Isetta 250 (1955)
+
+"Isetta" by [PapaX007](https://sketchfab.com/3d-models/9cc125175db746c9b5187d04c6ad52d1), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: fewer triangles (from 1,364,000): the rubber and the chrome have new normals for this. Most of the body was inside out, and we turned it, because the page shows the paint from the outside only. The red roof is darker, because it looked pink in our light. We compressed the source file without loss, from 72 MB.
+
+### Volkswagen Type 2 Samba (1962)
+
+"VW Bus" by [PapaX007](https://sketchfab.com/3d-models/dd15ecf964bf46abb3b307bcf6674ad4), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: dark glass, because the model has no interior. Fewer triangles (from 668,000). The glass has new normals, because the reflections showed zigzag lines. Only the lower half changes color; the upper half stays white.
+
+### Alfa Romeo Giulia Sprint GT (1963)
+
+"Alfa Romeo Giulia - 1965" by [MMC Works](https://sketchfab.com/3d-models/ee5f8e442fc443b284d35c917671d144), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: we left out the engine, the exhaust, the springs and the front brake discs, which you cannot see or can almost not see. Small parts have fewer triangles, and the paint has all its triangles. One front seat was inside out in the file and looked gray, so we turned its faces. The headlamps do not glow. The chrome is smooth, without the brushed texture. The tyres have no texture, because it showed the name of a tyre brand.
+
+### Chevrolet Corvette Sting Ray (C2) (1963)
+
+"Corvette Stingray1962" by [PapaX007](https://sketchfab.com/3d-models/d7181476c32b4018bf897a26578f150d), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: fewer triangles (from 1,034,000). The chrome is a little less sharp. The back of the paint is black.
+
+### Volkswagen Beetle 1200 (1963)
+
+"VW Herbie" by [PapaX007](https://sketchfab.com/3d-models/5e66b2abef414facaee8e0cd807a228c), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the original is the car "Herbie" from the films. We removed the texture with the number 53 and the stripes, so this is a plain Beetle. The lenses of the headlights are silver, and the rear lamps have a clearer red. Fewer triangles (from 399,000).
+
+### Aston Martin DB5 (1963)
+
+"Aston Martin DB5 (007)" by [OggPhish3D](https://sketchfab.com/3d-models/ddaf22acac9a43e7831166609af26058), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the whole car was one material with one picture. The gray of the body is now the paint, and the chrome, the wheel hubs, the headlamps and the glass have materials of their own. The windows are dark, because there is no interior. In the viewer they are pale gray, and the lamps give light. The body has a black inner side. Fewer triangles (from 858,000). In the source file we removed five equal copies of the texture coordinates and compressed the rest without loss (61 to 17 MB).
+
+### Jaguar E-Type 4.2 (1964)
+
+"Jaguar E_TYPE" by [Nommoc](https://sketchfab.com/3d-models/32aa25ea6e1b40f395b2aff33ca0a279), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: dark glass, because the model has no interior. The covers of the front lamps had the same material as the windows, so they are now a clear material of their own. The chrome is less sharp, because it looked almost black in our room. The tyres are dark gray, not pure black, and the red and amber lamps are a little darker than in the original.
+
+### Marcos 1800 GT (1964)
+
+"Marcos GT" by [PapaX007](https://sketchfab.com/3d-models/176ab02ec4924bf4aaae45e3a8c0fd9f), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: far fewer triangles (from 2,300,000), because the wheels had more than a million. The chrome was almost black in our room, so it is lighter. The rear lamps have a darker red. We compressed the source file without loss, from 96 MB.
+
+### Fiat 500 F (1965)
+
+"Fiat Nuova 500F" by [freeReef](https://sketchfab.com/3d-models/0d1548037b7641f2b8fb32da8556018e), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: clear glass, because the model has an interior. The paint was a part of a shared texture, so this part is now a material of its own, and the dark lines of the air vents are a layer on top of it. The chrome is less sharp and the front lamps are brighter, because both looked almost black in our room. The number plate "LPN-3" is from the artist.
+
+### Porsche 911 (1966)
+
+"Porsche 911" by [PapaX007](https://sketchfab.com/3d-models/5eb2c59dd6f24b56af57d3e9fc29bf14), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the chrome and the wheels have our silver color, because they looked black in our room. The body is one thin sheet, so it has a black inner side. Fewer triangles (from 2.7 million). We compressed the source file without loss.
+
+### Austin Mini Cooper Mk II (1967)
+
+"Austin Mini - Mini Cooper - 1968" by [MMC Works](https://sketchfab.com/3d-models/34651008e7074c03ab3aa7e1795dbd00), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: we left out the springs, the shock absorbers and the brake discs, which you can almost not see. Small parts have fewer triangles, and the paint has all its triangles. The roof and the stripes are white paint, not metal. The rear lamps are a clearer red. The chrome is smooth, without the brushed texture, and the tyres have no texture.
+
+### Plymouth Barracuda (1967)
+
+"Barracuda 1967" by [PapaX007](https://sketchfab.com/3d-models/7d0733d05c4e43208e43045b7777ba3c), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: fewer triangles (from 891,000). The badges on the sides and the tail had an error ("Baracuda"), so we removed them. The hood was inside out, and we turned it. The red interior was visible through the grille and the gaps of the doors, so its outer side is black now.
+
+### Volkswagen Karmann Ghia 1500 (1967)
+
+"VW Karmann Ghia" by [PapaX007](https://sketchfab.com/3d-models/6d7b27726a7e4df49351f0ffc767febc), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: fewer triangles (from 532,000). The back of the paint is black, because the body is one thin sheet.
+
+### Ford Mustang Fastback (1967)
+
+"1967 Ford Mustang Fastback - 4096px²" by [Mark Peters](https://sketchfab.com/3d-models/02933292f4d64a52a9bec5923e24b0af), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the body, the grille and the chrome were one material with one picture. We made the black parts of the body the paint, so the color can change. The original is black. The lamps do not give light in the normal look, but they do in the viewer.
+
+### Ford GT40 Mk I (1968)
+
+"Ford GT40" by [PapaX007](https://sketchfab.com/3d-models/58ceb34b4b3f466cbee2acc0c1779497), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: we removed the texture of the body: it was a drawing with the start number and the names of sponsors, and it was not sharp. The paint is plain now. The right side of the front lid had an error in its shape, so it is a mirror image of the left side. The orange wheels are gray, because they belong to the racing colors. The windows are dark, because the model has no interior. Fewer triangles (from 611,000).
+
+### Dodge Charger R/T (1969)
+
+"Dodge Charger 1969" by [Ilya_1392](https://sketchfab.com/3d-models/5d0a26841d5145289b72b7198469d872), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the model has an open door and an open hood. We closed them and removed the engine, which is not visible then. The paint color was in the texture, so the body parts now have their own material, and the black roof stays black. The rear lamps looked pink in our light, so they have a dark red metal color.
+
+### Lancia Stratos Zero (1970)
+
+"Lancia Stratos Zero HF" by [Blue3D](https://sketchfab.com/3d-models/d5bdf66e08a747a29756421ae69c1830), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: dark glass, because the model has only a simple interior. The front lamps are lighter and the rear lamps are a clearer red. The tyres have no texture, because it showed the name of a tyre brand.
+
+### Lada 2101 (1970)
+
+"VAZ-2101 1970-1980" by [zhe_kan](https://sketchfab.com/3d-models/0118711b3925493a9ed2f07beb79b0f0), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the paint is clean, without the rust and scratches of the original texture. We removed a sticker with registration data and a badge that was a photo of a real badge. The number plates are black and the radiator is plain, because these textures were also photos.
+
+### Alpine A110 1600 S (1970)
+
+"Alpine110" by [PapaX007](https://sketchfab.com/3d-models/0372a673459d4db3bff213ddc57710a2), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the front cover was inside out, and we turned it. The wheels are a little darker, and the chrome is a little lighter.
+
+### Porsche 914/6 GT (1970)
+
+"PORSCHE 914/6GT" by [PapaX007](https://sketchfab.com/3d-models/67a3239621ec4d4091578d0b372e1aca), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the headlights, the rear lamps and the oil cooler in the nose are less metallic, because they were almost black in our room or gave light in the Night look. Fewer triangles in the small parts.
+
+### Dodge Challenger R/T (1970)
+
+"Dodge Challenger 1970" by [Artem P](https://sketchfab.com/3d-models/915d29c2e6af4ef8a48a93337835f3c8), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the number plates are black and empty, because the original had a photo of a real plate from California. The red and orange lenses have a stronger color, and the headlights are lighter, because they were almost black in our room. The exhaust pipes are dull. Fewer triangles (from 941,000).
+
+### Triumph Spitfire Mk IV (1972)
+
+"Triumph Spitfire MKIII" by [Yakpower](https://sketchfab.com/3d-models/9c5c1a73f65046459051f9d0bf1132a0), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: we removed the gauges and the lamp texture, because the page does not say where they come from. The headlamps now have a plain reflector and clear glass. The car stood on the rear wheels only, so it is now tilted by 0.45 degrees. Some triangles of the body were inside out.
+
+### Fiat 126 (1972)
+
+"Polski Fiat (Fiat 126p)" by [Martin Trafas](https://sketchfab.com/3d-models/edc1b9d866484e048b4c54d917cca900), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: we removed the floor. The lamps do not glow. The chrome of the bumpers is clean and lighter, and the wheels are a little lighter, because both looked almost black in our room. The interior of the model is only a black shape with seats and a steering wheel. The glass is clear, so you can see this shape, as in the original viewer.
+
+### Fiat X1/9 (1972)
+
+"Fiat-X19" by [PapaX007](https://sketchfab.com/3d-models/8cd1e4c9a309496a94b5306ce1a0b0f9), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: fewer triangles (from 811,000). The luggage cover at the back was inside out, and we turned it.
+
+### Ford Capri RS 2600 (1973)
+
+"Ford Capri RS" by [PapaX007](https://sketchfab.com/3d-models/fc06921de7cf4902aee9ba47df7b581c), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: fewer triangles (from 540,000). The front spoiler was inside out, and we turned it. The tires have no brand name. The chrome is a little less smooth, because the wheels gave light in the Night look.
+
+### Nissan Skyline GT-R (C110) (1973)
+
+"Nissan Skyline GT-R C110 Kenmeri '73" by [Martin Trafas](https://sketchfab.com/3d-models/1a950b81ee274a0eb8014bd84ba047f5), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: we removed the shadow plane. The colors in the lamps are brighter, because they were almost black in our room. Fewer triangles in the small parts. The back of the paint is black, so that no light comes through the gaps.
+
+### Porsche 911 Turbo (1975)
+
+"Porsche 911 (930) Turbo 1975" by [Lexyc16](https://sketchfab.com/3d-models/de1ffd344c41481892511f7fd332c136), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: dark glass, because the model has no complete interior.
+
+### Opel Manta B (1975)
+
+"Manta B" by [PapaX007](https://sketchfab.com/3d-models/eae008cab64348ea8517ce28b06b824b), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the red, orange and white lenses have a stronger color, because they were almost black in our room. Fewer triangles in the small parts.
+
+### BMW M1 (1978)
+
+"BMW M1" by [PapaX007](https://sketchfab.com/3d-models/a65d9f1c5fb64e289c8a0dfebd79ebc7), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: fewer triangles (from 914,000). The covers of the headlights were inside out, and we turned them. The back of the paint is black, because you could see through the gap of the doors. The red and orange lenses have a stronger color, and the wheels are a little darker.
+
+### Aston Martin Bulldog (1980)
+
+"Aston Martin Bulldog" by [Martin Trafas](https://sketchfab.com/3d-models/3342cc8231434f878aaa7fd49bd37987), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: we removed the floor and the walls of the scene. The lamps have a stronger color, because the lenses were almost clear in our room.
+
+### Renault 5 Turbo (1980)
+
+"R5 Turbo Akira Shading" by [quentin.cdt](https://sketchfab.com/3d-models/1138c0bb968949b6be3530a08cc39461), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the original has the red colors and the light of a film ("Akira shading"), so we made all materials new: paint, black plastic, chrome, red seats and lamps. The bumpers and the roof rails have the color of the body, as on the first version. The rear lamps are red (orange in the original). The modern number plate is black.
+
+### DeLorean DMC-12 (1981)
+
+"DeLorean DMC12 || Retro wave art" by [dark_igorek](https://sketchfab.com/3d-models/6b18d3a8859749379987380bf2ac34ab), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: we removed the scene (sun, mountains, sky, fog) and turned the car. The lamps do not give light all the time. The number plate is black and empty. The positions of the points are more exact than in other cars (`fine`), because short dark lines were visible on the hood.
+
+### Toyota Sprinter Trueno (AE86) (1983)
+
+"Toyota AE86 Sprinter Trueno Zenki" by [Martin Trafas](https://sketchfab.com/3d-models/a5737bf3cc9b4179a6e5ebe173ff70d9), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the tires have no brand name. The number plate is empty, because it was the plate of a car from a manga. Fewer triangles (from 706,000). The lamp bowls are lighter.
+
+### Ferrari Testarossa (1984)
+
+"Ferrari Testarossa 84 Low Poly" by [kekomag](https://sketchfab.com/3d-models/1786b089bfbb40ea9ecd9dc4f4e73127), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: we turned the cover of one pop-up lamp, because its faces were inside out. The lower rear slats are dull, because they reflected the floor and looked white. The rims, lamps and seats have new material values.
+
+### Range Rover (1985)
+
+"RANGE ROVER" by [Configcars](https://sketchfab.com/3d-models/028854cc34a44042afd6bad19a6c0db9), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the wheels were green, and they are silver now. The number plates are black and empty, because the original plate could be a real number. The sunroof glass is dark. The picture of the engine behind the grille is gone. Fewer triangles (from 708,000).
+
+### BMW M3 (1986)
+
+"BMW M3 E30" by [Martin Trafas](https://sketchfab.com/3d-models/ac3c7013434e403e8faff87948caf422), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: dark glass. The rear lights were white in the downloaded file but red in the original viewer, so the lenses have the material `colored-lens`.
+
+### Mazda MX-5 (1989)
+
+"Mazda Miata MX-5 NA" by [Lexyc16](https://sketchfab.com/3d-models/d51fcd44b74f4daf8012c41e0400c041), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: clear glass, because the model has an interior.
+
+### Honda NSX (1990)
+
+"Honda NSX 1990" by [Lexyc16](https://sketchfab.com/3d-models/1cc15628a00a4739a6b6c01128927c8d), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: dark glass, because the model has no complete interior.
+
+### Lancia Delta HF Integrale Evoluzione (1991)
+
+"FREE Lancia Delta HF Integrale evo 2" by [TARANTULA](https://sketchfab.com/3d-models/85614131e0dc4613a948472aaa935fc7), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: we removed three stickers and the writing on the wing ("Martini Racing"), and the tires have no brand name. The lenses at the back and the front turn signals use the colored lens of our page, because they were almost black. The lamp bowls and the wheels are lighter.
+
+### Toyota Supra Turbo (A80) (1993)
+
+"Toyota Supra MK IV (1994)" by [Martin Trafas](https://sketchfab.com/3d-models/eb9bb1eb41db431cb078088ae1ce45f8), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the lamps are less metallic, because they were gray in our room. Fewer triangles in the small parts. The back of the paint is black, so that no light comes through the gaps.
+
+### Nissan Skyline GT-R (1999)
+
+"Nissan Skyline R34 GT-R" by [Lexyc16](https://sketchfab.com/3d-models/ff8fb2251dfa4bb9979e7022c5a6666c), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: dark glass, because the model has no complete interior.
+
+### Mazda RX-7 Type RS (FD) (1999)
+
+"Mazda RX-7 FD" by [Lexyc16](https://sketchfab.com/3d-models/d35ff630df614771b82e7b2f59035b1e), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the tires have no brand name. The glass over the small front lamps and over the rear lamps is clearer, because the lamps were too dark in our room. The back of the paint is black.
+
+## Cars that are only on the website
+
+The licenses of these models do not allow all types of use, so their files are not in the open source code. They are in the `gh-pages` branch, which is the website. Each of our changed versions has the same license as its original.
+
+### Benz Patent-Motorwagen Nr. 1 (1886)
+
+"Erster Dreirad-Motorwagen von Carl Benz" by [Deutsches Museum | Digital](https://sketchfab.com/3d-models/47df0cb894a34d33a09361f3cb182070), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+What we changed: the size comes from the page of the museum for this car. The frame, the seat and the wood looked too dark in our room, so they have less metal in the material. Fewer triangles (from 219,000).
+
+### Lancia Fulvia Coupé Rallye 1.3 HF (1967)
+
+"Lancia Fulvia rallye" by [Floppy](https://sketchfab.com/3d-models/5f02ef9e0daf481aba8c8b51216c0a6b), [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+
+What we changed: we removed the floor, the shadow and two logos that stood beside the car. The blue of the body is now the paint. The chrome is brighter, and the tires have one plain color. Fewer triangles (from 1.05 million).
+
+### Alfa Romeo 33 Stradale (1967)
+
+"Alfa Romeo Stradale 1967" by [Ipatov Kirill](https://sketchfab.com/3d-models/fbb6adc7a6e84c3db6969e1debcd364b), [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+
+What we changed: we removed the floor. The chrome and the mirrors have our silver color. The file keeps its colors in an old form (specular and glossiness), and `prepare-car.mjs` now converts this. Fewer triangles (from 415,000).
+
+### Nissan Fairlady Z (1969)
+
+"Nissan Fairlady Z S30(240Z) 1978" by [Lexyc16](https://sketchfab.com/3d-models/0d9286ebb8cc426e993e1d398b874a34), [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+
+What we changed: none, only the size.

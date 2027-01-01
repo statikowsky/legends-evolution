@@ -1,0 +1,130 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Canvas } from '@react-three/fiber';
+import * as THREE from 'three';
+import { cars } from './cars';
+import type { Paint } from './data/cars';
+import { Studio, preload } from './Studio';
+import { Controls } from './Controls';
+import { FIRST, looks, type Look } from './looks/looks';
+import type { Animation } from './play/animations';
+import { open } from './opening';
+
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const asked = new URLSearchParams(location.search).get('look');
+const DEFAULT = 'porsche-911-turbo-930';
+const fromAddress = () => {
+  const i = cars.findIndex((c) => c.slug === location.hash.slice(1));
+  return i >= 0 ? i : cars.findIndex((c) => c.slug === DEFAULT);
+};
+
+export function App() {
+  const [index, setIndex] = useState(fromAddress);
+  const [chosen, setChosen] = useState<Record<string, Paint>>({}); // each car keeps its paint
+  const [turning, setTurning] = useState(!reduced);
+  const [details, setDetails] = useState(false); // phone only: on a large screen the details are always open
+  const [bare, setBare] = useState(false); // only the car, without the interface
+  const [look, setLook] = useState<Look>(looks.find((l) => l.id === asked)?.id ?? FIRST);
+  const [animation, setAnimation] = useState<Animation | null>(null), [last, setLast] = useState<Animation>('slow'), [tour, setTour] = useState(false);
+  const [news, setNews] = useState<Look | null>(null); // the name of a new look, for a moment, when the controls are hidden
+  useEffect(() => setNews(null), [bare]);
+  const [awake, setAwake] = useState(true); // while an animation plays, the button goes away when the pointer rests
+  const pressed = useRef({ x: 0, y: 0 });
+  const [here, setHere] = useState(''); // the car that is in the room
+  useEffect(() => { if (here) open(); }, [here]);
+  const car = cars[index], license = car.credit.license ?? 'CC BY';
+  const paint = chosen[car.slug] ?? car.paints[0];
+
+  const go = useCallback((i: number) => {
+    const next = (i + cars.length) % cars.length;
+    history.replaceState(null, '', `#${cars[next].slug}`);
+    setIndex(next);
+  }, []);
+
+  const see = useCallback((l: Look) => { setLook(l); setNews(l); history.replaceState(null, '', `${l === FIRST ? location.pathname : `?look=${l}`}${location.hash}`); }, []);
+  const play = useCallback((a: Animation) => { setLast(a); setAnimation(a); setBare(true); setDetails(false); }, []);
+  const stop = useCallback(() => { setAnimation(null); setBare(false); }, []);
+  const next = useCallback(() => go(index + 1), [go, index]);
+  useEffect(() => {
+    if (!animation) return;
+    let timer = 0, lock: WakeLockSentinel | undefined, over = false;
+    const wake = () => { setAwake(true); clearTimeout(timer); timer = window.setTimeout(() => setAwake(false), 2200); };
+    wake();
+    addEventListener('pointermove', wake); addEventListener('keydown', wake);
+    navigator.wakeLock?.request('screen').then((l) => { if (over) l.release(); else lock = l; }).catch(() => {}); // the screen must not go off during a tour
+    return () => { over = true; clearTimeout(timer); setAwake(true); lock?.release(); removeEventListener('pointermove', wake); removeEventListener('keydown', wake); };
+  }, [animation]);
+
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.target instanceof HTMLInputElement) return;
+      if (e.key === 'ArrowRight') go(index + 1);
+      if (e.key === 'ArrowLeft') go(index - 1);
+      if (e.key.toLowerCase() === 'h' && !e.repeat) setBare((b) => !b);
+      if (e.key === 'Escape') stop();
+      if (e.key.toLowerCase() === 'l' && !e.repeat) see(looks[(looks.findIndex((x) => x.id === look) + 1) % looks.length].id);
+      if (e.key.toLowerCase() === 'p' && !e.repeat) { if (animation) stop(); else play(last); }
+    };
+    const address = () => setIndex(fromAddress());
+    addEventListener('keydown', key);
+    addEventListener('hashchange', address);
+    return () => { removeEventListener('keydown', key); removeEventListener('hashchange', address); };
+  }, [go, index, look, see, animation, last, play, stop]);
+
+  useEffect(() => {
+    document.title = `${car.make} ${car.model}, Legends Evolution`;
+    if (here !== car.slug) return; // the car comes alone, then its neighbors
+    preload(cars[(index + 1) % cars.length].slug);
+    preload(cars[(index + cars.length - 1) % cars.length].slug);
+  }, [car, index, here]);
+
+  return (
+    <>
+      {/* A click on the stage brings the interface back. During an animation, a second click hides it again. A drag only turns the camera. */}
+      <div className={awake ? 'stage' : 'stage resting'} data-look={look} onPointerDown={(e) => { pressed.current = { x: e.clientX, y: e.clientY }; }}
+        onClick={(e) => { if (Math.hypot(e.clientX - pressed.current.x, e.clientY - pressed.current.y) < 6) setBare((b) => animation !== null && !b); }}>
+        <Canvas shadows="percentage" dpr={[1, 2]} camera={{ fov: 17, near: 0.5, far: 90, position: [7.6, 1.75, 13] }}
+          gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.05 }}>
+          <color attach="background" args={['#0b0c0e']} />
+          <Studio car={car} paint={paint} turning={turning} instant={reduced} bare={bare} details={details} look={look} animation={animation} onNext={animation && tour ? next : undefined} onArrive={setHere} />
+        </Canvas>
+      </div>
+
+      <div className={bare ? 'ui bare' : 'ui'} inert={bare}>
+        <header className="top">
+          <p className="mark"><img src={`${import.meta.env.BASE_URL}logo.webp`} alt="Legends Evolution" width="172" height="64" /></p>
+          <p className="credit">3D model: <a href={car.credit.url}><span>{car.credit.title} by </span>{car.credit.author}</a>, <a href={license === 'CC0' ? 'https://creativecommons.org/publicdomain/zero/1.0/' : `https://creativecommons.org/licenses/${license.slice(3).toLowerCase()}/4.0/`}>{license === 'CC0' ? 'CC0' : `${license} 4.0`}</a>, modified</p>
+        </header>
+
+        {here && here !== car.slug && <p className="loading" role="status" aria-label="The car is loading" />}
+
+        <main key={car.slug} className={details ? 'details' : undefined}>
+          <section className="title" aria-live="polite">
+            <p className="year">{car.year}</p>
+            <h1>{car.model}</h1>
+            <p className="sub">{[car.make, car.chassis].filter(Boolean).join(' ')}, {car.country}
+              <button type="button" className="more" aria-expanded={details} onClick={() => setDetails((d) => !d)}>{details ? 'Close' : 'Details'}</button></p>
+            <p className="story">{car.story}</p>
+          </section>
+          <dl className="specs">
+            {car.specs.map(([label, value, unit]) => (
+              <div key={label}><dt>{label}</dt><dd>{value}{unit && <small> {unit}</small>}</dd></div>
+            ))}
+          </dl>
+        </main>
+
+        <fieldset className="looks" aria-label="Look">
+          {looks.map((l) => <label key={l.id}><input type="radio" name="look" checked={l.id === look} onChange={() => see(l.id)} />{l.name}</label>)}
+        </fieldset>
+
+        <Controls index={index} paint={paint} turning={turning} instant={reduced} onSelect={go}
+          onPaint={(p) => setChosen((c) => ({ ...c, [car.slug]: p }))} onTurn={() => setTurning((t) => !t)}
+          animation={animation} last={last} tour={tour} onPlay={play} onStop={stop} onTour={setTour} />
+      </div>
+      {bare && <p className="caption" key={car.slug} role="status"><span>{car.year}</span>{car.make} {car.model}</p>}
+      {bare && news && <p className="look-name" key={news} role="status">{looks.find((l) => l.id === news)!.name}</p>}
+      <button type="button" className="key hide" aria-label={bare ? 'Show the controls' : 'Hide the controls'} aria-keyshortcuts="H" title={`${bare ? 'Show' : 'Hide'} the controls (H)`} onClick={() => setBare((b) => !b)}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d={`M2.5 12C5 7.5 8.3 5.5 12 5.5s7 2 9.5 6.5c-2.5 4.5-5.8 6.5-9.5 6.5S5 16.5 2.5 12zM9.2 12a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0-5.6 0${bare ? '' : 'M4 20L20 4'}`} /></svg><span className="tag">{bare ? 'Show' : 'Hide'}</span>
+      </button>
+    </>
+  );
+}

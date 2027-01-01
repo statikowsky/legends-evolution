@@ -1,0 +1,10 @@
+{
+  "lengthMm": 4345,
+  "rotateYDeg": 0,
+  "materials": {
+    "BMW_E30_M3_PAINT": "paint",
+    "BMW_E30_M3_WINDOWS": "glass",
+    "BMW_E30_M3_LENS": "colored-lens",
+    "BMW_E30_M3_TIRE": "tyre"
+  }
+}

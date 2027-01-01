@@ -1,0 +1,10 @@
+{
+  "lengthMm": 4520,
+  "rotateYDeg": 0,
+  "materials": {
+    "main_color": "paint",
+    "Material.004": "glass",
+    "Material": "lens",
+    "tire": "tyre"
+  }
+}

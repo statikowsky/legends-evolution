@@ -1,0 +1,43 @@
+{
+  "lengthMm": 4800,
+  "rotateYDeg": 90,
+  "remove": [
+    "Plane001_STUDIO_0"
+  ],
+  "parts": {
+    "lights_Front_Inside_Chrome_0": "lamp bowl",
+    "rim_lights_inside_Chrome_0": "lamp bowl"
+  },
+  "reduceMm": 0.3,
+  "looks": {
+    "lamp bowl": { "color": "#dfe3e6", "metalness": 0.3, "roughness": 0.35 },
+    "Chrome": { "color": "#e6e8ea", "metalness": 1, "roughness": 0.18 },
+    "whitee": { "color": "#cfcabb", "roughness": 0.35 },
+    "white": { "color": "#cfcabb", "roughness": 0.35 },
+    "back_lights": { "color": "#8a0b0b", "roughness": 0.12 },
+    "back_lights_small": { "color": "#8a0b0b", "roughness": 0.12 },
+    "rim_light": { "color": "#c8500a", "roughness": 0.12 },
+    "front_light_small": { "color": "#c8660f", "roughness": 0.12 },
+    "headlight": { "color": "#e8eef2", "roughness": 0.04, "opacity": 0.22 },
+    "bottom": { "color": "#0c0c0d", "roughness": 0.9 },
+    "insie_nose__0": { "color": "#0c0c0d", "roughness": 0.9 },
+    "Material_2": { "color": "#0c0c0d", "roughness": 0.6 },
+    "rubber_smooth": { "color": "#101011", "roughness": 0.7 },
+    "Rubber_tyres": { "color": "#131314", "roughness": 0.85 },
+    "tyre_back": { "color": "#131314", "roughness": 0.85 },
+    "tyre_front": { "color": "#131314", "roughness": 0.85 },
+    "license_plate_front": { "color": "#0c0c0d", "roughness": 0.4 },
+    "license_plate_back": { "color": "#0c0c0d", "roughness": 0.4 },
+    "seats": { "color": "#6b5443", "roughness": 0.9 },
+    "Material_22": { "color": "#a8a294", "roughness": 0.95 },
+    "Material_28": { "color": "#1a1a1b", "roughness": 0.5 },
+    "base_color_1": { "color": "#1a1a1b", "roughness": 0.5 }
+  },
+  "materials": {
+    "door": "paint",
+    "hood__trunk": "paint",
+    "base_color": "paint",
+    "base_color_0": "paint",
+    "windows": "glass"
+  }
+}

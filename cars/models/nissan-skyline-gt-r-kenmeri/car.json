@@ -1,0 +1,32 @@
+{
+  "lengthMm": 4460,
+  "rotateYDeg": 180,
+  "remove": [
+    "Shadow"
+  ],
+  "materials": {
+    "Paint": "paint",
+    "Windows": "glass",
+    "LampCover": "lens",
+    "Tire": "tyre"
+  },
+  "looks": {
+    "LampCover": {
+      "color": "#e8eef2",
+      "roughness": 0.04,
+      "opacity": 0.14
+    },
+    "Lights": {
+      "color": "#ffffff",
+      "metalness": 0.3,
+      "roughness": 0.5
+    }
+  },
+  "lining": true,
+  "reduceMm": {
+    "*": 0.3,
+    "lens": 0,
+    "Lights": 0,
+    "glass": 0
+  }
+}

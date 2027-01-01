@@ -1,0 +1,57 @@
+{
+  "lengthMm": 4070,
+  "rotateYDeg": 180,
+  "materials": {
+    "Lack": "paint",
+    "Lack2": "paint",
+    "Lack3": "paint",
+    "Material.001": "glass"
+  },
+  "looks": {
+    "Lack": {
+      "plain": true
+    },
+    "Lack2": {
+      "plain": true
+    },
+    "Lack3": {
+      "plain": true
+    },
+    "Chrome": {
+      "color": "#cdd0d2",
+      "metalness": 1,
+      "roughness": 0.18
+    },
+    "Bremslicht": {
+      "color": "#8c0303",
+      "metalness": 0.6,
+      "roughness": 0.35,
+      "plain": true
+    },
+    "BlinkerH": {
+      "color": "#8a3200",
+      "metalness": 1,
+      "roughness": 0.42,
+      "plain": true
+    },
+    "BlinkerV": {
+      "color": "#a04800",
+      "metalness": 1,
+      "roughness": 0.42,
+      "plain": true
+    },
+    "Material.007": {
+      "color": "#c9cfd2",
+      "metalness": 0.7,
+      "roughness": 0.25
+    }
+  },
+  "join": true,
+  "lining": true,
+  "reduceMm": {
+    "*": 0.3
+  },
+  "smooth": [
+    "Material.007"
+  ]
+}

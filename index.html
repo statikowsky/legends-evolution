@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#111316" />
+    <meta name="description" content="Iconic cars and their history, one at a time, in 3D. Free, without ads and without tracking." />
+    <title>Legends Evolution: the history of cars in 3D</title>
+    <link rel="canonical" href="https://statikowsky.github.io/legends-evolution/" />
+    <link rel="icon" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-title" content="Legends" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Legends Evolution: the history of cars in 3D" />
+    <meta property="og:description" content="Iconic cars and their history, one at a time, in 3D. Free, without ads and without tracking." />
+    <!-- These need the full address of the site. -->
+    <meta property="og:url" content="https://statikowsky.github.io/legends-evolution/" />
+    <meta property="og:image" content="https://statikowsky.github.io/legends-evolution/share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A Ford GT40 in a dark showroom, with the Legends Evolution logo" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>
+      /* The opening screen. It is here, and not in style.css, because it must show before the scripts load. */
+      #opening { position: fixed; inset: 0; z-index: 9; display: grid; place-content: center; justify-items: center; gap: 30px; padding: 24px; background: #111316; color: #e9ecef; font: 400 15px/1.5 Barlow, system-ui, sans-serif; text-align: center; }
+      #opening.gone { opacity: 0; visibility: hidden; transition: opacity 0.7s, visibility 0s 0.7s; }
+      #opening img { display: block; width: min(258px, 64vw); height: auto; }
+      #opening i { width: 180px; height: 1px; background: linear-gradient(90deg, #343c44 38%, #fff 50%, #343c44 62%) 100% / 300%; animation: light 1.8s linear infinite; }
+      @keyframes light { to { background-position: 0%; } }
+      @media (prefers-reduced-motion: reduce) { #opening.gone { transition: none; } #opening i { animation: none; background: #7d868f; } }
+    </style>
+  </head>
+  <body>
+    <div id="opening" role="status"><img src="/logo.webp" fetchpriority="high" alt="Legends Evolution" width="516" height="193" /><i></i></div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

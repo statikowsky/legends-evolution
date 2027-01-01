@@ -1,0 +1,13 @@
+{
+  "lengthMm": 4453,
+  "rotateYDeg": 90,
+  "split": [{ "from": "glass", "to": "lens", "box": [[-1, 0, 1.3], [1, 1.2, 3]] }],
+  "looks": {
+    "lens": { "color": "#e8eef2", "roughness": 0.03, "opacity": 0.16 },
+    "flame": { "color": "#e6e8ea", "metalness": 1, "roughness": 0.17 },
+    "black": { "color": "#131314", "roughness": 0.85 },
+    "yellow": { "color": "#d4560a", "roughness": 0.3 },
+    "material": { "color": "#a30d08", "roughness": 0.3 }
+  },
+  "materials": { "body": "paint", "glass": "glass" }
+}

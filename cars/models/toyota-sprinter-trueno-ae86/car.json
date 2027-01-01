@@ -1,0 +1,33 @@
+{
+  "lengthMm": 4205,
+  "rotateYDeg": 0,
+  "reduceMm": {
+    "*": 0.6,
+    "Trueno": 0,
+    "glass": 0,
+    "Trim1": 0.25
+  },
+  "looks": {
+    "Reflector": {
+      "color": "#ffffff",
+      "metalness": 0.35,
+      "roughness": 0.25
+    },
+    "TireMaterial": {
+      "color": "#0a0a0b",
+      "roughness": 0.85,
+      "plain": true
+    },
+    "LicensePlate": {
+      "color": "#cfd1cf",
+      "roughness": 0.6,
+      "plain": true
+    }
+  },
+  "materials": {
+    "Primary": "paint",
+    "Windows": "glass",
+    "LampCovers": "colored-lens",
+    "TireMaterial": "tyre"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "lengthMm": 3970,
+  "rotateYDeg": 0,
+  "materials": {
+    "Material.002": "paint",
+    "Material.010": "glass",
+    "Material.004": "glass",
+    "Material.014": "tyre",
+    "Material.015": "rim"
+  }
+}

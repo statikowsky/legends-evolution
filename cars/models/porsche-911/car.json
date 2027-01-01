@@ -1,0 +1,13 @@
+{
+  "lengthMm": 4163,
+  "rotateYDeg": 0,
+  "materials": { "Lack": "paint", "Glas": "glass" },
+  "looks": {
+    "Chrome": { "color": "#cdd0d2", "metalness": 1, "roughness": 0.18 },
+    "material": { "color": "#b9bcbe", "metalness": 1, "roughness": 0.28 }
+  },
+  "join": true,
+  "smooth": ["Chrome", "Gummi", "material"],
+  "lining": true,
+  "reduceMm": { "*": 0.3, "Gummi": 0.6, "Chrome": 0.4, "material": 0.5 }
+}

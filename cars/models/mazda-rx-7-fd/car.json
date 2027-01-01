@@ -1,0 +1,46 @@
+{
+  "lengthMm": 4285,
+  "rotateYDeg": 0,
+  "looks": {
+    "Material.017": {
+      "color": "#c4120d",
+      "roughness": 0.2
+    },
+    "Material.018": {
+      "color": "#d9620d",
+      "roughness": 0.2
+    },
+    "Material.002": {
+      "color": "#e8eef2",
+      "roughness": 0.04,
+      "opacity": 0.14,
+      "plain": true
+    },
+    "Material.008": {
+      "color": "#1a1c1e",
+      "roughness": 0.05,
+      "opacity": 0.2
+    },
+    "Material.016": {
+      "color": "#0b0c0d",
+      "roughness": 0.05,
+      "opacity": 0.15
+    },
+    "Material.014": {
+      "color": "#b9bcc0",
+      "metalness": 0.9,
+      "roughness": 0.35
+    },
+    "Material.011": {
+      "color": "#0a0a0b",
+      "roughness": 0.85,
+      "plain": true
+    }
+  },
+  "materials": {
+    "Material.007": "paint",
+    "Material.003": "glass",
+    "Material.011": "tyre"
+  },
+  "lining": true
+}

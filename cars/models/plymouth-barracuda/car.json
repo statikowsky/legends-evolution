@@ -1,0 +1,154 @@
+{
+  "lengthMm": 4897,
+  "rotateYDeg": 0,
+  "materials": {
+    "Lack": "paint",
+    "Glas": "glass"
+  },
+  "smooth": [
+    "Chrom.001",
+    "Chrom",
+    "Silber",
+    "Schwarz",
+    "Schwarz.001",
+    "Innenraum",
+    "Flanke"
+  ],
+  "looks": {
+    "Chrom.001": {
+      "color": "#d5d7da",
+      "metalness": 1,
+      "roughness": 0.18
+    },
+    "Chrom": {
+      "color": "#d5d7da",
+      "metalness": 1,
+      "roughness": 0.18
+    },
+    "firewall": {
+      "color": "#070707",
+      "roughness": 0.9
+    }
+  },
+  "join": true,
+  "lining": true,
+  "reduceMm": {
+    "*": 0.4,
+    "Chrom.001": 0.25,
+    "Innenraum": 0.7
+  },
+  "turnOut": [
+    "paint"
+  ],
+  "split": [
+    {
+      "from": "Chrom.001",
+      "box": [
+        [
+          0.855,
+          0.6,
+          1.85
+        ],
+        [
+          1,
+          0.95,
+          2.3
+        ]
+      ]
+    },
+    {
+      "from": "Chrom.001",
+      "box": [
+        [
+          -1,
+          0.6,
+          1.85
+        ],
+        [
+          -0.855,
+          0.95,
+          2.3
+        ]
+      ]
+    },
+    {
+      "from": "Chrom.001",
+      "box": [
+        [
+          -0.69,
+          0.765,
+          -2.36
+        ],
+        [
+          -0.44,
+          0.845,
+          -2.26
+        ]
+      ]
+    },
+    {
+      "from": "Innenraum",
+      "to": "firewall",
+      "box": [
+        [
+          -1,
+          0,
+          0.8
+        ],
+        [
+          1,
+          1.3,
+          1.4
+        ]
+      ]
+    },
+    {
+      "from": "Innenraum",
+      "to": "firewall",
+      "box": [
+        [
+          0.835,
+          0,
+          -2
+        ],
+        [
+          1,
+          1.3,
+          1.4
+        ]
+      ]
+    },
+    {
+      "from": "Innenraum",
+      "to": "firewall",
+      "box": [
+        [
+          -1,
+          0,
+          -2
+        ],
+        [
+          -0.835,
+          1.3,
+          1.4
+        ]
+      ]
+    },
+    {
+      "from": "Innenraum",
+      "to": "firewall",
+      "box": [
+        [
+          -1,
+          0,
+          -2
+        ],
+        [
+          1,
+          0.5,
+          1.4
+        ]
+      ]
+    }
+  ]
+}

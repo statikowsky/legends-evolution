@@ -1,0 +1,62 @@
+{
+  "lengthMm": 4267,
+  "rotateYDeg": 44.9,
+  "remove": [
+    "sphere",
+    "emis",
+    "material",
+    "mountains",
+    "emis_blue",
+    "material_8",
+    "terain_main"
+  ],
+  "parts": {
+    "Object_77": "plate",
+    "Object_49": "headlight",
+    "Object_51": "headlight",
+    "Object_97": "rearlamp"
+  },
+  "reduceMm": {
+    "*": 0.5,
+    "glass": 0,
+    "steel": 0,
+    "headlight": 0
+  },
+  "looks": {
+    "base": {
+      "color": "#ffffff",
+      "metalness": 1,
+      "roughness": 1
+    },
+    "details": {
+      "color": "#ffffff",
+      "metalness": 1,
+      "roughness": 1
+    },
+    "wheels": {
+      "color": "#ffffff",
+      "metalness": 1,
+      "roughness": 1
+    },
+    "plate": {
+      "color": "#0b0b0c",
+      "roughness": 0.5,
+      "plain": true
+    },
+    "headlight": {
+      "color": "#e6eaee",
+      "metalness": 0.55,
+      "roughness": 0.22,
+      "plain": true
+    },
+    "rearlamp": {
+      "color": "#ffffff",
+      "metalness": 0,
+      "roughness": 0.3
+    }
+  },
+  "materials": {
+    "base": "steel"
+  },
+  "fine": true
+}

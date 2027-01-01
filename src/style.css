@@ -1,0 +1,170 @@
+:root { --shade: 17 19 22; --text: #e9ecef; --dim: #aab1b9; --lamp: #ffb35c; --room: #111316; --panel: 116px; --pic: 176px; --edge: 40px; color-scheme: dark;
+  --left: calc(var(--edge) + env(safe-area-inset-left, 0px)); --right: calc(var(--edge) + env(safe-area-inset-right, 0px)); --floor: calc(var(--panel) + env(safe-area-inset-bottom, 0px)); }
+* { box-sizing: border-box; margin: 0; }
+html, body, #root { height: 100%; }
+body { background: var(--room); color: var(--text); font: 400 15px/1.5 Barlow, system-ui, sans-serif; overflow: hidden; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
+.tag { font-size: 12px; line-height: 1; color: var(--dim); white-space: nowrap; }
+
+.stage { position: fixed; inset: 0; cursor: grab; touch-action: none; }
+.stage:active { cursor: grabbing; }
+.stage::after { content: ''; position: absolute; inset: 0; pointer-events: none; transition: background-color 0.25s, opacity 0.35s; background:
+  linear-gradient(rgb(var(--shade) / 0.5), rgb(var(--shade) / 0) 14%),
+  radial-gradient(ellipse 56% 54% at 0% 80%, rgb(var(--shade) / 0.9) 34%, rgb(var(--shade) / 0)),
+  radial-gradient(ellipse 38% 44% at 100% 78%, rgb(var(--shade) / 0.9) 40%, rgb(var(--shade) / 0)),
+  linear-gradient(rgb(var(--shade) / 0) 52%, rgb(var(--shade) / 0.9) 88%); }
+.loading { position: fixed; z-index: 1; inset: 46% auto auto 50%; translate: -50%; width: 180px; height: 1px; opacity: 0; background: linear-gradient(90deg, #343c44 38%, #fff 50%, #343c44 62%) 100% / 300%; animation: light 1.8s linear infinite, show 0.3s 0.6s forwards; }
+@keyframes show { to { opacity: 1; } }
+
+/* ---- Hide the interface ---- */
+.ui { transition: opacity 0.35s, visibility 0s; }
+.ui.bare { opacity: 0; visibility: hidden; transition: opacity 0.35s, visibility 0s 0.35s; }
+body:has(.bare) .stage::after { opacity: 0; }
+
+/* ---- Text ---- */
+.top, main { position: fixed; z-index: 1; pointer-events: none; }
+.top { inset: 26px var(--right) auto var(--left); display: flex; justify-content: space-between; align-items: center; }
+.mark img { display: block; width: 172px; height: auto; margin: -10px 0 -24px -4px; }
+.credit { max-width: calc(50vw - var(--right) - 180px); font-size: 12px; text-align: right; text-wrap: balance; color: #d3d8dd; } /* it stays clear of the looks in the middle */
+.credit a { color: inherit; text-underline-offset: 3px; pointer-events: auto; }
+
+main { inset: auto var(--right) calc(var(--floor) + 30px) var(--left); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 48px; align-items: end; transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); animation: arrive 0.7s 0.25s both; }
+@keyframes arrive { from { opacity: 0; } }
+.year { color: var(--dim); font-size: 22px; line-height: 1; }
+h1 { font-size: clamp(36px, 4.4vw, 70px); font-weight: 500; line-height: 1; letter-spacing: -0.015em; margin: 4px 0 8px -0.03em; }
+.sub { font-size: 17px; }
+.story { max-width: 50ch; margin-top: 10px; color: #dadde0; }
+.specs { display: grid; gap: 2px; min-width: 268px; }
+.story, .specs { transition: opacity 0.25s; }
+.specs div { display: grid; grid-template-columns: 74px 1fr; align-items: baseline; }
+dt { color: var(--dim); }
+dd { margin: 0; font-size: 31px; font-weight: 300; line-height: 1.25; }
+small { font-size: 15px; font-weight: 400; color: #dadde0; }
+.more { display: none; margin: -12px 0 -12px 4px; padding: 12px 8px; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-decoration-color: var(--dim); text-underline-offset: 5px; cursor: pointer; pointer-events: auto; }
+
+/* ---- Row of car pictures ---- */
+.film { position: fixed; z-index: 2; inset: auto 0 var(--floor); height: 150px; overflow: hidden; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; transition: opacity 0.25s, transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  -webkit-mask: linear-gradient(90deg, #0000, #000 9%, #000 91%, #0000); mask: linear-gradient(90deg, #0000, #000 9%, #000 91%, #0000); }
+.film:not(.open) { opacity: 0; transform: translateY(40px); pointer-events: none; }
+body:has(.film.open) main { transform: translateY(-44px); }
+body:has(.film.open) :is(.story, .specs) { opacity: 0; }
+.belt { position: absolute; left: 50%; top: 12px; display: flex; gap: 14px; will-change: transform; }
+.belt button { flex: none; width: var(--pic); padding: 0; border: 0; background: none; color: var(--dim); font: inherit; font-size: 13px; line-height: 1.2; cursor: inherit; }
+.belt img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 3px; opacity: 0.55; transition: opacity 0.2s; pointer-events: none; }
+.belt span { display: block; margin-top: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.belt button:hover img, .belt .near img { opacity: 1; }
+.belt .near { color: var(--text); }
+.belt .near img { box-shadow: 0 0 0 1px var(--room), 0 0 0 2px var(--text); }
+.belt button:focus-visible { outline: none; } .belt button:focus-visible img { opacity: 1; outline: 2px solid var(--text); outline-offset: 3px; }
+.dragging, .dragging * { cursor: grabbing !important; }
+
+/* ---- Paints, timeline, buttons ---- */
+.console { position: fixed; z-index: 3; inset: auto 0 0; height: var(--floor); padding: 0 calc(var(--right) + 72px) 0 var(--left); display: grid; grid-template-columns: 268px 1fr auto; gap: 64px; }
+.paints { position: relative; border: 0; padding: 38px 0 0; display: flex; gap: 12px; }
+.paints legend { position: absolute; top: 80px; padding: 0; }
+.paints label { position: relative; width: 28px; height: 28px; }
+.paints label::before { content: ''; position: absolute; inset: 3px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px #ffffff2e; }
+.paints label:hover::before { box-shadow: 0 0 0 1px var(--text); }
+.paints label:has(:checked)::before { box-shadow: 0 0 0 3px var(--room), 0 0 0 4px var(--text); }
+.paints label:has(:focus-visible) { outline: 2px solid var(--text); outline-offset: 3px; border-radius: 50%; }
+.paints input { position: absolute; inset: -6px; width: 40px; height: 40px; margin: 0; opacity: 0; cursor: pointer; }
+.timeline { position: relative; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.timeline:focus-visible { outline: none; } .timeline:focus-visible .cap { outline: 2px solid var(--text); outline-offset: 4px; }
+.line { position: absolute; inset: 52px 17px auto; height: 1px; background: color-mix(in srgb, var(--dim) 55%, transparent); }
+.line i { position: absolute; top: -2px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--dim); }
+.cap { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--text); transition: scale 0.15s; }
+.timeline:hover .cap, .dragging .cap { scale: 1.25; }
+.years { position: absolute; inset: 80px 17px auto; } .years span { position: absolute; transform: translateX(-50%); font-variant-numeric: tabular-nums; }
+.keys { display: flex; gap: 14px; padding-top: 34px; }
+.key { width: 58px; height: 58px; padding: 0; border: 0; background: none; font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+.key svg { width: 18px; height: 36px; fill: none; stroke: var(--text); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.key:hover svg { stroke: #fff; } .key:hover .tag { color: var(--text); } .key[aria-pressed='true'] svg { stroke: var(--lamp); }
+.hide { position: fixed; z-index: 4; right: var(--right); bottom: calc(var(--floor) - 92px); transition: opacity 0.35s; }
+.hide::before { content: ''; position: absolute; z-index: -1; inset: -2px -2px -8px; border-radius: 10px; background: rgb(var(--shade) / 0.7); opacity: 0; transition: opacity 0.35s; }
+.ui.bare + .hide::before { opacity: 1; } .ui.bare + .hide .tag { color: var(--text); }
+
+/* ---- Play ---- */
+.player { position: relative; }
+.menu { position: absolute; z-index: 5; right: -8px; bottom: calc(100% + 10px); width: 208px; padding: 6px; border-radius: 10px; background: var(--room); box-shadow: 0 0 0 1px color-mix(in srgb, var(--dim) 32%, transparent), 0 14px 40px #0006; }
+.menu button, .menu label { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 42px; padding: 0 12px; border: 0; border-radius: 6px; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.menu :is(button, label):hover { background: color-mix(in srgb, var(--dim) 20%, transparent); }
+.menu :focus-visible { outline-offset: -2px; } .menu label:has(:focus-visible) { outline: 2px solid var(--text); outline-offset: -2px; }
+.menu label { position: relative; margin-top: 6px; } .menu label::before { content: ''; position: absolute; inset: -4px 12px auto; height: 1px; background: color-mix(in srgb, var(--dim) 32%, transparent); }
+.menu input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.menu i { flex: none; width: 32px; height: 18px; border-radius: 9px; background: color-mix(in srgb, var(--dim) 45%, transparent); transition: background-color 0.15s; }
+.menu i::after { content: ''; display: block; width: 14px; height: 14px; margin: 2px; border-radius: 50%; background: var(--text); transition: translate 0.15s; }
+.menu :checked + i { background: var(--lamp); } .menu :checked + i::after { translate: 14px; background: var(--room); }
+
+/* ---- Looks ---- */
+.looks { position: fixed; z-index: 2; top: calc(18px + env(safe-area-inset-top, 0px)); left: 50%; translate: -50%; display: flex; gap: 4px; padding: 0; border: 0; }
+.looks label { position: relative; padding: 9px 12px; color: var(--dim); cursor: pointer; }
+.looks label:hover, .looks label:has(:checked) { color: var(--text); }
+.looks label:has(:checked)::after { content: ''; position: absolute; inset: auto 12px 5px; height: 1px; background: currentColor; }
+.looks label:has(:focus-visible) { outline: 2px solid var(--text); border-radius: 4px; }
+.looks input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.caption { position: fixed; z-index: 2; left: var(--left); bottom: calc(13vh + env(safe-area-inset-bottom, 0px)); font-size: clamp(24px, 3vw, 40px); font-weight: 500; line-height: 1.1; pointer-events: none; color: #fff; text-shadow: 0 0 22px #000b; animation: name 5s 0.9s both; }
+.caption span { display: block; margin-bottom: 4px; font-size: 0.6em; font-weight: 400; }
+.stage.resting { cursor: none; } body:has(.resting) .hide:not(:focus-visible) { opacity: 0; }
+.look-name { position: fixed; z-index: 2; top: calc(13vh + env(safe-area-inset-top, 0px)); left: 0; right: 0; text-align: center; font-size: 22px; pointer-events: none; color: #fff; text-shadow: 0 0 18px #000a; animation: name 1.9s both; }
+@keyframes name { 0%, 100% { opacity: 0; } 22%, 60% { opacity: 1; } }
+/* The street is bright: dark text on a pale ground. */
+body:has([data-look='sunny']) { --text: #1b1816; --dim: #50473f; --lamp: #a63d10; --room: #e9dfd5; --shade: 233 223 213; color-scheme: light; }
+body:has([data-look='sunny']) :is(.story, .credit, small) { color: #332d28; }
+body:has([data-look='sunny']) .key:hover svg { stroke: #000; }
+
+@media (max-width: 1240px) { .console { gap: 34px; } .keys { gap: 2px; } .credit span { display: none; } }
+@media (max-width: 960px) { .looks label { padding: 9px 8px; } }
+@media (max-height: 800px) and (min-height: 561px) and (min-width: 861px) { :root { --pic: 150px; --panel: 104px; } .film { height: 134px; } .paints { padding-top: 32px; } .paints legend, .years { top: 74px; } .line { top: 46px; } .keys { padding-top: 28px; } .hide { bottom: 18px; }
+  .stage::after { background: linear-gradient(rgb(var(--shade) / 0.5), rgb(var(--shade) / 0) 14%), radial-gradient(ellipse 56% 62% at 0% 76%, rgb(var(--shade) / 0.9) 34%, rgb(var(--shade) / 0)), radial-gradient(ellipse 42% 66% at 100% 72%, rgb(var(--shade) / 0.9) 52%, rgb(var(--shade) / 0)), linear-gradient(rgb(var(--shade) / 0) 52%, rgb(var(--shade) / 0.9) 88%); } }
+@media (max-height: 700px) and (min-height: 561px) and (min-width: 861px) { .story { display: none; } }
+
+/* ---- Phone in portrait: name at the top, car in the middle, pictures always open ---- */
+@media (max-width: 860px) and (min-height: 561px), (max-aspect-ratio: 11/10) {
+  :root { --panel: 126px; --pic: 132px; --edge: 18px; --top: env(safe-area-inset-top, 0px); }
+  .stage::after { background: linear-gradient(rgb(var(--shade) / 0.85), rgb(var(--shade) / 0.65) 15%, rgb(var(--shade) / 0) 32%), linear-gradient(rgb(var(--shade) / 0) 56%, rgb(var(--shade) / 0.9) 72%); }
+  body:has(.details) .stage::after { background-color: rgb(var(--shade) / 0.85); }
+  .top { top: calc(10px + var(--top)); height: 44px; }
+  main, body:has(.film.open) main { inset: calc(64px + var(--top)) var(--right) auto var(--left); transform: none; grid-template-columns: 1fr; gap: 14px; }
+  .year { font-size: 18px; } h1 { font-size: clamp(36px, 7vw, 56px); margin: 2px 0 4px -0.03em; }
+  .more { display: inline; }
+  main:not(.details) :is(.story, .specs) { display: none; } body:has(.film.open) .details :is(.story, .specs) { opacity: 1; }
+  .specs { grid-template-columns: 1fr 1fr; gap: 6px 16px; min-width: 0; } .specs div { grid-template-columns: 1fr; }
+  dt { font-size: 13px; line-height: 1.2; } dd { font-size: 22px; } small { font-size: 14px; }
+  .mark img { width: 122px; margin: -9px 0 -12px -3px; }
+  .credit { display: none; max-width: none; text-align: left; } body:has(.details) .credit { display: block; position: fixed; left: var(--left); bottom: calc(var(--floor) + 120px); } .credit span { display: none; }
+  .film, .film:not(.open) { height: 112px; opacity: 1; transform: none; pointer-events: auto; } .belt { top: 8px; }
+  /* The paints are at the bottom: a drag on the timeline must not touch the swipe area of the phone. */
+  .console { padding: 0 var(--right) 0 var(--left); display: flex; flex-direction: column; gap: 0; }
+  .timeline { order: -1; flex: none; height: 62px; } .line { inset: 20px 17px auto; } .years { top: 40px; }
+  .paints { height: 64px; padding-top: 6px; gap: 10px; } .paints legend { top: 42px; }
+  .key { width: 44px; height: 44px; justify-content: center; } .key svg { width: 20px; } .key .tag { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden; }
+  .keys :is(.previous, .next) { display: none; } .keys :is(.turn, .play) { position: fixed; top: calc(10px + var(--top)); right: 54px; } .keys .play { right: 98px; }
+  .menu { position: fixed; top: calc(58px + var(--top)); right: 12px; bottom: auto; }
+  .hide { top: calc(10px + var(--top)); bottom: auto; right: 8px; } .hide::before { inset: 2px; }
+  .looks { top: auto; bottom: calc(var(--floor) + 116px); gap: 0; } .looks label { padding: 11px 10px; } body:has(.details) .looks { display: none; }
+}
+
+/* ---- Phone in landscape: the car fills the screen ---- */
+@media (max-height: 560px) and (min-aspect-ratio: 11/10) {
+  :root { --panel: 64px; --pic: 104px; --edge: 20px; }
+  .stage::after { background: radial-gradient(ellipse 46% 60% at 0% 0%, rgb(var(--shade) / 0.85) 30%, rgb(var(--shade) / 0)), linear-gradient(rgb(var(--shade) / 0) 62%, rgb(var(--shade) / 0.9) 86%); }
+  body:has(.details) .stage::after { background: linear-gradient(270deg, rgb(var(--shade) / 0.96) 290px, rgb(var(--shade) / 0) 500px), radial-gradient(ellipse 46% 60% at 0% 0%, rgb(var(--shade) / 0.85) 30%, rgb(var(--shade) / 0)), linear-gradient(rgb(var(--shade) / 0) 62%, rgb(var(--shade) / 0.9) 86%); }
+  .mark, .credit { display: none; } .credit { max-width: none; text-align: left; }
+  main, body:has(.film.open) main { inset: 16px auto auto var(--left); display: block; transform: none; }
+  .year { font-size: 15px; } h1 { font-size: 32px; margin: 2px 0; } .sub { font-size: 14px; }
+  .more { display: inline; } main:not(.details) :is(.story, .specs) { display: none; }
+  .story, .specs, .credit { position: fixed; right: var(--right); width: 290px; min-width: 0; margin: 0; }
+  .story { top: 54px; font-size: 13px; line-height: 1.4; }
+  .specs { bottom: calc(var(--floor) + 32px); gap: 0; } .specs div { grid-template-columns: 64px 1fr; } dt { font-size: 13px; } dd { font-size: 17px; font-weight: 400; line-height: 1.3; } small { font-size: 13px; }
+  body:has(.details) .credit { display: block; bottom: calc(var(--floor) + 8px); font-size: 11px; white-space: nowrap; } .credit span { display: none; } body:has(.film.open) .credit { opacity: 0; }
+  .film { height: 92px; } .belt { top: 6px; gap: 10px; } .belt button { font-size: 12px; } .belt span { margin-top: 5px; }
+  .console { padding: 0 var(--right) 0 var(--left); grid-template-columns: 244px 1fr 92px; gap: 22px; }
+  .paints { padding-top: 6px; gap: 8px; } .paints legend, .years { top: 42px; } .line { top: 20px; }
+  .keys { padding: 0; gap: 4px; } .key { width: 44px; height: 44px; justify-content: center; } .key .tag { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden; }
+  .keys .key svg { width: 20px; } .keys :is(.previous, .next) { position: fixed; top: calc(50% - 52px); width: 48px; height: 72px; } .keys :is(.previous, .next) svg { width: 26px; }
+  .keys .previous { left: calc(env(safe-area-inset-left, 0px) + 4px); } .keys .next { right: calc(env(safe-area-inset-right, 0px) + 4px); }
+  body:has(.details) .keys :is(.previous, .next) { display: none; }
+  .hide { top: 8px; bottom: auto; right: calc(var(--right) - 10px); } .hide::before { inset: 2px; }
+  .looks { top: 8px; left: auto; right: calc(var(--right) + 40px); translate: none; } .looks label { padding: 11px 9px; font-size: 14px; } body:has(.details) .looks { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { main { animation: none; } .loading { animation: none; opacity: 1; background: #7d868f; } main, .film, .stage::after, .story, .specs, .ui, .ui.bare, .hide { transition: none; } }

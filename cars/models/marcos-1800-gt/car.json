@@ -1,0 +1,54 @@
+{
+  "lengthMm": 4077,
+  "rotateYDeg": 180,
+  "materials": {
+    "Lack": "paint",
+    "Glas": "glass"
+  },
+  "parts": {
+    "Object_21": "headlamp-glass",
+    "Object_23": "headlamp-cover",
+    "Object_25": "badge-paint"
+  },
+  "looks": {
+    "Chrome": {
+      "color": "#c4c7ca",
+      "metalness": 1,
+      "roughness": 0.2
+    },
+    "material": {
+      "color": "#9a9da0",
+      "metalness": 1,
+      "roughness": 0.3
+    },
+    "Material.001": {
+      "color": "#6a0000",
+      "metalness": 1,
+      "roughness": 0.42,
+      "plain": true
+    },
+    "Blinker": {
+      "color": "#7a1c00",
+      "metalness": 1,
+      "roughness": 0.42,
+      "plain": true
+    }
+  },
+  "join": true,
+  "smooth": [
+    "material",
+    "Gummi",
+    "Chrome",
+    "bLACK_BACK",
+    "glass"
+  ],
+  "lining": true,
+  "reduceMm": {
+    "*": 0.4,
+    "material": 0.8,
+    "Gummi": 0.5,
+    "Chrome": 0.4,
+    "bLACK_BACK": 0.5,
+    "glass": 0.4
+  }
+}

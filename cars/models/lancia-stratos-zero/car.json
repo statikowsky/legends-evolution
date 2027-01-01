@@ -1,0 +1,12 @@
+{
+  "lengthMm": 3581,
+  "rotateYDeg": 0,
+  "looks": {
+    "headlights": { "color": "#dfe3e6", "metalness": 0.35, "roughness": 0.3 },
+    "rear_lights": { "color": "#a30d08", "roughness": 0.2 },
+    "logos": { "color": "#dfe1e3", "metalness": 0.9, "roughness": 0.35 },
+    "tyres": { "color": "#131314", "roughness": 0.85, "plain": true },
+    "black_panel": { "color": "#101011", "roughness": 0.6 }
+  },
+  "materials": { "body1": "paint", "glass": "glass" }
+}

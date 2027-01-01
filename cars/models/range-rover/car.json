@@ -1,0 +1,90 @@
+{
+  "lengthMm": 4470,
+  "remove": [
+    "image_moteur_Mat.9_0",
+    "Cube_14_2_Tires_0"
+  ],
+  "parts": {
+    "Boole_BASE_0": "wheel",
+    "Boole_2_BASE_0": "wheel",
+    "Boole_Mat.2_0": "bolts",
+    "Boole_2_Mat.2_0": "bolts",
+    "plaque_AV_Mat.19_0": "plate",
+    "plaque_AR_Mat.19_0": "plate",
+    "phares_2_chrome_0": "reflector"
+  },
+  "reduceMm": {
+    "*": 0.6,
+    "glass": 0,
+    "lens": 0,
+    "springs": 2,
+    "noir_0": 1.5,
+    "ECHAPP": 1.5,
+    "interieur": 1,
+    "Mat.2_2": 2
+  },
+  "looks": {
+    "wheel": {
+      "color": "#b4b7ba",
+      "metalness": 0.85,
+      "roughness": 0.4
+    },
+    "bolts": {
+      "color": "#55585b",
+      "metalness": 0.8,
+      "roughness": 0.45
+    },
+    "plate": {
+      "color": "#0b0b0c",
+      "roughness": 0.5,
+      "plain": true
+    },
+    "Tube_2__0": {
+      "color": "#0c0c0d",
+      "roughness": 0.8
+    },
+    "noir_2": {
+      "color": "#0e0e10",
+      "roughness": 0.55
+    },
+    "noir_3": {
+      "color": "#0e0e10",
+      "roughness": 0.6
+    },
+    "Mat.8": {
+      "color": "#eef1f2",
+      "roughness": 0.04,
+      "opacity": 0.14
+    },
+    "position": {
+      "color": "#d9620d",
+      "roughness": 0.2
+    },
+    "Mat.5": {
+      "color": "#a30d0a",
+      "roughness": 0.2
+    },
+    "verre_toit": {
+      "color": "#0a0c0c",
+      "roughness": 0.05,
+      "opacity": 0.7
+    },
+    "reflector": {
+      "color": "#dfe4e8",
+      "metalness": 0.7,
+      "roughness": 0.38
+    },
+    "Mat.15_0": {
+      "color": "#77797b",
+      "metalness": 0.6,
+      "roughness": 0.6
+    }
+  },
+  "materials": {
+    "BASE": "paint",
+    "Mat.12": "glass",
+    "Mat.8": "lens",
+    "Mat.13_0": "springs",
+    "material": "tyre"
+  }
+}

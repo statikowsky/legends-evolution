@@ -1,0 +1,293 @@
+// Usage: node scripts/prepare-car.mjs <slug>
+// Reads cars/models/<slug>/source.glb and car.json. Writes public/models/<slug>.glb:
+// real-world metres, centred, wheels on y = 0, front toward +Z, named materials, compressed.
+//
+// car.json:
+//   lengthMm, rotateYDeg   the real length, and the turn that puts the front toward +Z
+//   materials              { name in the file: name for the page }
+//   remove                 [name of a node or a material to leave out, such as a studio floor]
+//   pose                   [{ nodes: [name], rotation: [x, y, z, w], translation: [x, y, z] }] sets the own turn and place of nodes, to close an open door
+//   parts                  { name of a node: new material name } gives one part a material of its own, before `looks` and `materials`
+//   split                  [{ from, to, uv: [u0, v0, u1, v1], lines }] gives the part of a material in one area of its texture
+//                          a name of its own. `lines` keeps the dark lines of that area, such as air vents, on top of the paint.
+//                          [{ from, to, box: [[x0, y0, z0], [x1, y1, z1]] }] does this for one area of the finished car, in meters.
+//                          Without `to`, this area is left out, for example a badge with an error.
+//                          [{ from, to, color: '#rrggbb', near }] does this where the texture has this color. `near` is the largest difference (0 to 255).
+//   looks                  { name in the file: { color, metalness, roughness, opacity, plain, flat } } for a model without colors.
+//                          `plain` also takes the textures away. `flat` takes the normals away, for small parts with hard edges.
+//   tiltDeg                lowers the front (or the back, if negative), for a model that stands on two wheels only
+//   flip                   [{ node, box: [[x0, y0, z0], [x1, y1, z1]] }] turns the triangles and the normals of a part around, for a part
+//                          that is fully inside out. The box is the area of the finished car, in meters.
+//   turnFaces              true: turns the triangles that are inside out, as their normals show. Some mirrored parts need this.
+//   turnOut                [name for the page] turns each connected piece of this material whose surface points to the inside of the car.
+//                          The page shows the paint from the outside only, so such a piece is not visible.
+//   mirror                 [{ nodes, keep: 'left' or 'right' }] replaces the other half of these parts with a mirror image of the half to keep,
+//                          for a part with an error on one side only. Left is the side of the car (+X).
+//   smooth                 [name for the page] makes new normals: round, but sharp at edges above 35 degrees. `reduceMm` cannot make
+//                          a part smaller if each triangle has its own points, as the rubber in some files. This helps.
+//   lining                 true: makes the back of the paint black, if you can see through the gaps between the body parts, or if the body is one
+//                          thin sheet. { color, reduceMm } gives it a different color, for example for the inner side of an open car.
+//   join                   true: joins all parts of one material. Use it for a model with very many small parts.
+//   reduceMm               leaves out triangles where the shape moves less than this distance. The paint keeps all triangles,
+//                          because its reflections show each change. { '*': mm, name: mm } gives a distance for one material (name for the page) or one node.
+//                          With a distance for `paint`, it also keeps the direction of each surface.
+//   fine                   true: keeps the position of each point more exactly, if you see short dark lines between the triangles of a flat part.
+import { readFile, stat } from 'node:fs/promises';
+import { NodeIO, ColorUtils, getBounds } from '@gltf-transform/core';
+import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
+import { dedup, prune, weld, flatten, join, metalRough, transformMesh, meshopt, textureCompress, simplifyPrimitive, weldPrimitive } from '@gltf-transform/functions';
+import { MeshoptDecoder, MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
+import sharp from 'sharp';
+
+const slug = process.argv[2];
+if (!slug) throw new Error('Give the slug of the car.');
+const dir = `cars/models/${slug}`;
+const cfg = JSON.parse(await readFile(`${dir}/car.json`, 'utf8'));
+await MeshoptDecoder.ready; await MeshoptEncoder.ready;
+const io = new NodeIO().registerExtensions(ALL_EXTENSIONS)
+  .registerDependencies({ 'meshopt.decoder': MeshoptDecoder, 'meshopt.encoder': MeshoptEncoder });
+const doc = await io.read(`${dir}/source.glb`);
+const root = doc.getRoot();
+const scene = root.getDefaultScene() ?? root.listScenes()[0];
+
+for (const a of root.listAnimations()) a.dispose(); // animated nodes cannot be flattened
+for (const { nodes, rotation, translation } of cfg.pose ?? []) for (const name of nodes) {
+  const node = root.listNodes().find((n) => n.getName() === name);
+  if (!node) throw new Error(`car.json moves a node that the model does not have: ${name}`);
+  if (rotation) node.setRotation(rotation);
+  if (translation) node.setTranslation(translation);
+}
+for (const name of cfg.remove ?? []) {
+  const nodes = root.listNodes().filter((n) => n.getName() === name);
+  const parts = root.listMeshes().flatMap((m) => m.listPrimitives()).filter((p) => p.getMaterial()?.getName() === name);
+  if (!nodes.length && !parts.length) throw new Error(`car.json removes a part that the model does not have: ${name}`);
+  for (const part of [...nodes, ...parts]) part.dispose();
+}
+for (const m of root.listMeshes()) if (!m.listPrimitives().length) m.dispose();
+await doc.transform(metalRough()); // some old files keep their colors in another form (specular and glossiness)
+await doc.transform(flatten());
+const turn = ((cfg.rotateYDeg ?? 0) * Math.PI) / 360, tilt = ((cfg.tiltDeg ?? 0) * Math.PI) / 360;
+const wrap = doc.createNode('car').setRotation([Math.sin(tilt) * Math.cos(turn), Math.cos(tilt) * Math.sin(turn), Math.sin(tilt) * Math.sin(turn), Math.cos(tilt) * Math.cos(turn)]);
+for (const n of scene.listChildren()) wrap.addChild(n);
+scene.addChild(wrap);
+let b = getBounds(scene);
+const s = cfg.lengthMm / 1000 / (b.max[2] - b.min[2]);
+wrap.setScale([s, s, s]);
+b = getBounds(scene);
+wrap.setTranslation([-(b.min[0] + b.max[0]) / 2, -b.min[1], -(b.min[2] + b.max[2]) / 2]);
+// Bake the full transform into each mesh, so that the nodes need none.
+for (const n of wrap.listChildren()) {
+  const world = n.getWorldMatrix();
+  scene.addChild(n);
+  n.setMatrix([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
+  const mesh = n.getMesh();
+  if (!mesh) continue;
+  const shared = root.listNodes().filter((o) => o.getMesh() === mesh).length > 1; // for example, one wheel used four times
+  const own = shared ? mesh.clone() : mesh;
+  n.setMesh(own);
+  transformMesh(own, world);
+}
+wrap.dispose();
+b = getBounds(scene);
+if (Math.abs(b.min[1]) > 0.005 || Math.abs(b.min[2] + b.max[2]) > 0.01) throw new Error(`The car is not centred on the floor: ${JSON.stringify(b)}`);
+
+const named = (name) => {
+  const m = root.listMaterials().find((o) => o.getName() === name);
+  if (!m) throw new Error(`car.json names a material that the model does not have: ${name}`);
+  return m;
+};
+for (const { nodes, keep } of cfg.mirror ?? []) for (const name of nodes) {
+  const mesh = root.listNodes().find((n) => n.getName() === name)?.getMesh(), sign = keep === 'left' ? 1 : -1;
+  if (!mesh) throw new Error(`car.json mirrors a part that the model does not have: ${name}`);
+  for (const prim of mesh.listPrimitives()) {
+    const at = prim.getAttribute('POSITION').clone(), index = prim.getIndices().getArray(), half = [];
+    for (let i = 0; i < index.length; i += 3) {
+      const t = [...index.slice(i, i + 3)];
+      if (t.reduce((sum, v) => sum + at.getElement(v, [])[0] * sign, 0) > 0) half.push(...t);
+    }
+    for (let i = 0; i < at.getCount(); i++) { const [x, y, z] = at.getElement(i, []); at.setElement(i, [sign * Math.max(0, x * sign), y, z]); }
+    const indices = (list) => doc.createAccessor().setType('SCALAR').setArray(new Uint32Array(list)).setBuffer(root.listBuffers()[0]);
+    prim.setAttribute('POSITION', at).setIndices(indices(half));
+    const other = prim.clone().setIndices(indices(half.map((_, i) => half[i - (i % 3) + [0, 2, 1][i % 3]])));
+    for (const kind of ['POSITION', 'NORMAL']) {
+      const turned = prim.getAttribute(kind).clone();
+      for (let i = 0; i < turned.getCount(); i++) { const [x, y, z] = turned.getElement(i, []); turned.setElement(i, [-x, y, z]); }
+      other.setAttribute(kind, turned);
+    }
+    mesh.addPrimitive(other);
+  }
+}
+for (const [part, name] of Object.entries(cfg.parts ?? {})) {
+  const mesh = root.listNodes().find((n) => n.getName() === part)?.getMesh();
+  if (!mesh) throw new Error(`car.json names a part that the model does not have: ${part}`);
+  const own = root.listMaterials().find((m) => m.getName() === name) ?? mesh.listPrimitives()[0].getMaterial().clone().setName(name);
+  for (const p of mesh.listPrimitives()) p.setMaterial(own);
+}
+for (const { node, box: [lo, hi] } of cfg.flip ?? []) for (const prim of root.listNodes().find((n) => n.getName() === node).getMesh().listPrimitives()) {
+  const at = prim.getAttribute('POSITION'), normal = prim.getAttribute('NORMAL'), index = prim.getIndices().getArray(), turned = new Set();
+  for (let i = 0; i < index.length; i += 3) {
+    const t = [...index.slice(i, i + 3)];
+    if (!t.every((v) => at.getElement(v, []).every((q, k) => q >= lo[k] && q <= hi[k]))) continue;
+    [index[i + 1], index[i + 2]] = [t[2], t[1]];
+    for (const v of t) turned.add(v);
+  }
+  for (const v of turned) normal.setElement(v, normal.getElement(v, []).map((q) => -q));
+}
+for (const { from, to, uv, box, lines, color, near = 40 } of cfg.split ?? []) {
+  const old = named(from);
+  const hasColor = color && await colorTest(old.getBaseColorTexture(), color, near);
+  const part = !to ? null : root.listMaterials().find((m) => m.getName() === to) ?? (to === 'paint' ? doc.createMaterial(to) : old.clone().setName(to));
+  const overlay = lines && doc.createMaterial(`${to}-lines`).setBaseColorFactor([0.01, 0.01, 0.01, 1]).setRoughnessFactor(0.6).setMetallicFactor(0).setAlphaMode('BLEND').setBaseColorTexture(await darkLines(old.getBaseColorTexture(), uv));
+  for (const mesh of root.listMeshes()) for (const prim of mesh.listPrimitives()) {
+    if (prim.getMaterial() !== old) continue;
+    const at = prim.getAttribute(uv || color ? 'TEXCOORD_0' : 'POSITION'), index = prim.getIndices().getArray(), inside = [], outside = [];
+    const [lo, hi] = color ? [[0, 0]] : uv ? [uv.slice(0, 2), uv.slice(2)] : box;
+    for (let i = 0; i < index.length; i += 3) {
+      const t = [...index.slice(i, i + 3)], middle = lo.map((_, k) => t.reduce((sum, v) => sum + at.getElement(v, [])[k] / 3, 0));
+      ((color ? hasColor(middle, t.map((v) => at.getElement(v, []))) : middle.every((v, k) => v >= lo[k] && v <= hi[k])) ? inside : outside).push(...t);
+    }
+    if (!inside.length) continue;
+    const indices = (list) => doc.createAccessor().setType('SCALAR').setArray(new Uint32Array(list)).setBuffer(root.listBuffers()[0]);
+    if (part) mesh.addPrimitive(prim.clone().setIndices(indices(inside)).setMaterial(part));
+    if (overlay) mesh.addPrimitive(prim.clone().setIndices(indices(inside)).setMaterial(overlay));
+    if (outside.length) prim.setIndices(indices(outside)); else prim.dispose();
+  }
+}
+for (const [name, look] of Object.entries(cfg.looks ?? {})) {
+  const m = named(name);
+  m.setBaseColorFactor(ColorUtils.hexToFactor(parseInt((look.color ?? '#ffffff').slice(1), 16), [0, 0, 0, 1])).setMetallicFactor(look.metalness ?? 0).setRoughnessFactor(look.roughness ?? 0.5).setEmissiveFactor([0, 0, 0]);
+  if (look.plain) {
+    m.setBaseColorTexture(null).setMetallicRoughnessTexture(null).setNormalTexture(null).setOcclusionTexture(null).setEmissiveTexture(null);
+    for (const p of root.listMeshes().flatMap((o) => o.listPrimitives()).filter((o) => o.getMaterial() === m)) {
+      for (const kind of p.listSemantics()) if (/^(TEXCOORD|TANGENT)/.test(kind)) p.setAttribute(kind, null);
+    }
+  }
+  if (look.flat) for (const p of root.listMeshes().flatMap((o) => o.listPrimitives())) if (p.getMaterial() === m) p.setAttribute('NORMAL', null);
+  m.setAlpha(look.opacity ?? 1).setAlphaMode(look.opacity ? 'BLEND' : 'OPAQUE');
+}
+/** Says if most of a triangle has one color in the texture. */
+async function colorTest(texture, color, near) {
+  const { data, info } = await sharp(Buffer.from(texture.getImage())).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const want = [1, 3, 5].map((i) => parseInt(color.slice(i, i + 2), 16)), wrap = (v) => v - Math.floor(v);
+  const same = ([u, v]) => { const i = (Math.floor(wrap(v) * info.height) * info.width + Math.floor(wrap(u) * info.width)) * info.channels; return want.every((c, k) => Math.abs(data[i + k] - c) <= near); };
+  return (middle, corners) => [middle, ...corners.map((c) => c.map((v, k) => v * 0.6 + middle[k] * 0.4))].filter(same).length > 2;
+}
+/** Makes a texture that is black where one area of the old texture is darker than its main color, and clear in all other places. */
+async function darkLines(texture, [u0, v0, u1, v1]) {
+  const { data, info } = await sharp(Buffer.from(texture.getImage())).removeAlpha().greyscale().raw().toBuffer({ resolveWithObject: true });
+  const inside = (x, y) => x >= u0 * info.width && x < u1 * info.width && y >= v0 * info.height && y < v1 * info.height, count = new Array(256).fill(0);
+  const each = (f) => { for (let y = 0; y < info.height; y++) for (let x = 0; x < info.width; x++) f(x, y, (y * info.width + x)); };
+  each((x, y, i) => { if (inside(x, y)) count[data[i * info.channels]]++; });
+  const main = count.indexOf(Math.max(...count)), out = Buffer.alloc(info.width * info.height * 4);
+  each((x, y, i) => { if (inside(x, y)) out[i * 4 + 3] = Math.max(0, Math.min(255, Math.round(560 * (0.96 - data[i * info.channels] / main)))); });
+  return doc.createTexture('lines').setMimeType('image/png').setImage(await sharp(out, { raw: { width: info.width, height: info.height, channels: 4 } }).png().toBuffer());
+}
+for (const name of Object.keys(cfg.materials ?? {})) {
+  if (!root.listMaterials().some((m) => m.getName() === name)) throw new Error(`car.json names a material that the model does not have: ${name}`);
+}
+for (const m of root.listMaterials()) {
+  const to = cfg.materials?.[m.getName()];
+  if (to) m.setName(to);
+  m.setExtension('KHR_materials_transmission', null); // costs a full extra render pass
+}
+await doc.transform(dedup({ keepUniqueNames: true }), weld());
+if (cfg.turnFaces) for (const mesh of root.listMeshes()) for (const prim of mesh.listPrimitives()) {
+  const at = prim.getAttribute('POSITION'), normal = prim.getAttribute('NORMAL'), index = prim.getIndices().getArray().slice();
+  if (!normal) continue;
+  for (let i = 0; i < index.length; i += 3) {
+    const [a, b, c] = [0, 1, 2].map((k) => at.getElement(index[i + k], [])), [e, f] = [b, c].map((p) => p.map((v, k) => v - a[k]));
+    const face = [e[1] * f[2] - e[2] * f[1], e[2] * f[0] - e[0] * f[2], e[0] * f[1] - e[1] * f[0]];
+    const side = [0, 1, 2].reduce((sum, k) => sum + normal.getElement(index[i + k], []).reduce((t, v, j) => t + v * face[j], 0), 0);
+    if (side < 0) [index[i + 1], index[i + 2]] = [index[i + 2], index[i + 1]];
+  }
+  prim.setIndices(prim.getIndices().clone().setArray(index));
+}
+const smooth = root.listMeshes().flatMap((m) => m.listPrimitives()).filter((p) => cfg.smooth?.includes(p.getMaterial()?.getName()));
+for (const prim of smooth) { prim.setAttribute('NORMAL', null); weldPrimitive(prim); }
+for (const name of cfg.turnOut ?? []) {
+  const prims = root.listMeshes().flatMap((m) => m.listPrimitives()).filter((p) => p.getMaterial()?.getName() === name);
+  const up = new Map(), find = (k) => { while (up.get(k) !== k) k = up.get(k); return k; };
+  const key = (p) => p.map((v) => Math.round(v * 2e4)).join();
+  const faces = prims.map((prim) => {
+    const at = prim.getAttribute('POSITION'), index = prim.getIndices().getArray();
+    return Array.from({ length: index.length / 3 }, (_, t) => {
+      const p = [0, 1, 2].map((k) => at.getElement(index[t * 3 + k], [])), keys = p.map(key);
+      for (const k of keys) if (!up.has(k)) up.set(k, k);
+      for (const k of keys.slice(1)) up.set(find(k), find(keys[0]));
+      const [a, b, c] = p.map(([x, y, z]) => [x, y - 0.6, z]); // from the middle of the car
+      return { key: keys[0], volume: a[0] * (b[1] * c[2] - b[2] * c[1]) + a[1] * (b[2] * c[0] - b[0] * c[2]) + a[2] * (b[0] * c[1] - b[1] * c[0]) };
+    });
+  });
+  const total = new Map();
+  for (const f of faces.flat()) total.set(find(f.key), (total.get(find(f.key)) ?? 0) + f.volume);
+  prims.forEach((prim, n) => {
+    const index = prim.getIndices().getArray().slice(), normal = prim.getAttribute('NORMAL').clone(), turned = new Set();
+    faces[n].forEach((f, t) => {
+      if (total.get(find(f.key)) >= 0) return;
+      for (const k of [0, 1, 2]) turned.add(index[t * 3 + k]);
+      [index[t * 3 + 1], index[t * 3 + 2]] = [index[t * 3 + 2], index[t * 3 + 1]];
+    });
+    for (const i of turned) normal.setElement(i, normal.getElement(i, []).map((v) => -v));
+    prim.setIndices(prim.getIndices().clone().setArray(index)).setAttribute('NORMAL', normal);
+    console.log(`${name}: ${turned.size} points turned to the outside`);
+  });
+}
+if (cfg.lining) {
+  await MeshoptSimplifier.ready;
+  const { color, reduceMm = 1 } = cfg.lining;
+  const back = doc.createMaterial('lining').setBaseColorFactor(color ? ColorUtils.hexToFactor(parseInt(color.slice(1), 16), [0, 0, 0, 1]) : [0.004, 0.004, 0.004, 1]).setRoughnessFactor(1).setMetallicFactor(0);
+  for (const mesh of root.listMeshes()) for (const prim of mesh.listPrimitives()) {
+    if (prim.getMaterial()?.getName() !== 'paint') continue;
+    const at = prim.getAttribute('POSITION'), lo = at.getMin([]), hi = at.getMax([]);
+    const layer = doc.createPrimitive().setAttribute('POSITION', at.clone()).setIndices(prim.getIndices().clone().setArray(prim.getIndices().getArray().slice().reverse())).setMaterial(back);
+    if (color) layer.setAttribute('NORMAL', prim.getAttribute('NORMAL').clone().setArray(prim.getAttribute('NORMAL').getArray().map((v) => -v)));
+    simplifyPrimitive(layer, { simplifier: MeshoptSimplifier, ratio: 0, error: reduceMm / 1000 / Math.max(...hi.map((v, i) => v - lo[i])) });
+    mesh.addPrimitive(layer);
+  }
+}
+if (cfg.reduceMm) {
+  await MeshoptSimplifier.ready;
+  for (const mesh of root.listMeshes()) for (const prim of mesh.listPrimitives()) {
+    const name = prim.getMaterial()?.getName(), own = typeof cfg.reduceMm === 'number' ? { '*': cfg.reduceMm } : cfg.reduceMm;
+    const mm = own[root.listNodes().find((n) => n.getMesh() === mesh)?.getName()] ?? own[name] ?? (name === 'paint' ? 0 : own['*']);
+    if (!mm) continue;
+    const a = prim.getAttribute('POSITION'), lo = a.getMin([]), hi = a.getMax([]), size = Math.max(...hi.map((v, i) => v - lo[i]));
+    if (name === 'paint') { // also keeps the normals, to a tenth of a degree, because the reflections show them
+      const float = (o) => new Float32Array(o.getArray()), w = (mm / 1000 / size) / 0.002;
+      const [less] = MeshoptSimplifier.simplifyWithAttributes(new Uint32Array(prim.getIndices().getArray()), float(a), 3, float(prim.getAttribute('NORMAL')), 3, [w, w, w], null, 0, mm / 1000 / size);
+      prim.setIndices(prim.getIndices().clone().setArray(less));
+      continue;
+    }
+    simplifyPrimitive(prim, { simplifier: MeshoptSimplifier, ratio: 0, error: mm / 1000 / size });
+  }
+}
+for (const prim of smooth) {
+  const at = prim.getAttribute('POSITION'), index = prim.getIndices().getArray(), around = new Map(), faces = [], points = [], normals = [], corners = [], made = new Map();
+  for (let t = 0; t < index.length; t += 3) {
+    const [a, b, c] = [0, 1, 2].map((k) => at.getElement(index[t + k], [])), [e, f] = [b, c].map((p) => p.map((v, k) => v - a[k]));
+    const face = [e[1] * f[2] - e[2] * f[1], e[2] * f[0] - e[0] * f[2], e[0] * f[1] - e[1] * f[0]];
+    faces.push({ face, size: Math.hypot(...face) || 1e-12 });
+    for (const k of [0, 1, 2]) around.set(index[t + k], [...(around.get(index[t + k]) ?? []), t / 3]);
+  }
+  index.forEach((i, n) => {
+    const own = faces[Math.floor(n / 3)], sum = [0, 0, 0];
+    for (const o of around.get(i)) if (own.face.reduce((d, v, k) => d + v * faces[o].face[k], 0) >= 0.82 * own.size * faces[o].size) faces[o].face.forEach((v, k) => { sum[k] += v; });
+    const size = Math.hypot(...sum) || 1, normal = sum.map((v) => v / size), id = `${i} ${normal.map((v) => v.toFixed(2))}`;
+    if (!made.has(id)) { made.set(id, points.length / 3); points.push(...at.getElement(i, [])); normals.push(...normal); }
+    corners.push(made.get(id));
+  });
+  for (const kind of prim.listSemantics()) prim.setAttribute(kind, null);
+  const accessor = (type, array) => doc.createAccessor().setType(type).setArray(array).setBuffer(root.listBuffers()[0]);
+  prim.setAttribute('POSITION', accessor('VEC3', new Float32Array(points))).setAttribute('NORMAL', accessor('VEC3', new Float32Array(normals))).setIndices(accessor('SCALAR', new Uint32Array(corners)));
+}
+await doc.transform(prune(), ...(cfg.join ? [join()] : []),
+  textureCompress({ encoder: sharp, targetFormat: 'webp', resize: [1024, 1024] }),
+  meshopt({ encoder: MeshoptEncoder, level: 'medium', ...(cfg.fine && { quantizePosition: 16, quantizeNormal: 12 }) }));
+await io.write(`public/models/${slug}.glb`, doc);
+
+b = getBounds(scene);
+const tris = root.listMeshes().flatMap((m) => m.listPrimitives()).reduce((t, p) => t + (p.getIndices()?.getCount() ?? p.getAttribute('POSITION').getCount()) / 3, 0);
+const kb = async (f) => Math.round((await stat(f)).size / 1024);
+console.log(`${slug}: ${tris} triangles, ${await kb(`${dir}/source.glb`)} KB -> ${await kb(`public/models/${slug}.glb`)} KB`);
+console.log('size (m)', b.max.map((v, i) => +(v - b.min[i]).toFixed(2)), 'lowest point', +b.min[1].toFixed(3));
+console.log('materials', root.listMaterials().map((m) => m.getName()).join(', '));

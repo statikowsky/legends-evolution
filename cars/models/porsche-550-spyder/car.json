@@ -1,0 +1,33 @@
+{
+  "lengthMm": 3600,
+  "rotateYDeg": 0,
+  "parts": {
+    "Object_45": "paint"
+  },
+  "materials": {
+    "Material.006": "glass"
+  },
+  "join": true,
+  "reduceMm": {
+    "*": 0.4,
+    "Gummi": 0.5,
+    "Material.001": 0.25,
+    "Material.010": 0.2
+  },
+  "smooth": [
+    "Gummi",
+    "Material.001",
+    "Material.010"
+  ],
+  "lining": {
+    "color": "#3c4043",
+    "reduceMm": 1
+  },
+  "looks": {
+    "Material.005": {
+      "color": "#c9cccf",
+      "metalness": 1,
+      "roughness": 0.16
+    }
+  }
+}

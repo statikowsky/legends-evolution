@@ -1,0 +1,17 @@
+{
+  "lengthMm": 3054,
+  "rotateYDeg": 0,
+  "remove": ["Scene"],
+  "looks": {
+    "Fiat_126P_Brake_Lights": { "color": "#ffffff", "roughness": 0.12, "opacity": 0.9 },
+    "Fiat_126P_Headlight_Glass": { "color": "#e8eef2", "roughness": 0.04, "opacity": 0.14 },
+    "Fiat_126P_Turnsignal_Glass": { "color": "#d4560a", "roughness": 0.15, "opacity": 0.8 },
+    "Fiat_126P_Reflector_Headlight": { "color": "#ffffff", "metalness": 0.35, "roughness": 1 },
+    "Fiat_126P_Reflector_Turnsignal_Left": { "color": "#ffffff", "metalness": 0.35, "roughness": 1 },
+    "Fiat_126P_Reflector_Turnsignal_Right": { "color": "#ffffff", "metalness": 0.35, "roughness": 1 },
+    "Fiat_126P_Reflector_Brake": { "color": "#ffffff", "metalness": 0.35, "roughness": 1 },
+    "Fiat_126P_Rim": { "color": "#ffffff", "metalness": 0.55, "roughness": 1 },
+    "Fiat_126P_Metal": { "color": "#dfe1e3", "metalness": 1, "roughness": 0.2, "plain": true }
+  },
+  "materials": { "Fiat_126P_Car_paint": "paint", "Fiat_126P_Windows": "glass", "Fiat_126P_Tire": "tyre" }
+}

@@ -1,0 +1,42 @@
+{
+  "lengthMm": 4520,
+  "rotateYDeg": 0,
+  "materials": {
+    "TOYOTA_SUPRA_CAR_PAINT": "paint",
+    "TOYOTA_SUPRA_WINDOWS.002": "glass",
+    "TOYOTA_SUPRA_LIGHT_GLASS": "colored-lens",
+    "TOYOTA_SUPRA_TIRE": "tyre"
+  },
+  "looks": {
+    "TOYOTA_SUPRA_MAIN_LIGHT": {
+      "color": "#ffffff",
+      "metalness": 0.3,
+      "roughness": 0.45
+    },
+    "TOYOTA_SUPRA_TURNSIGNAL_RIGHT": {
+      "color": "#ffffff",
+      "metalness": 0.3,
+      "roughness": 0.45
+    },
+    "TOYOTA_SUPRA_TURNSIGNAL_LEFT": {
+      "color": "#ffffff",
+      "metalness": 0.3,
+      "roughness": 0.45
+    },
+    "TOYOTA_SUPRA_REVERSE_LIGHT": {
+      "color": "#ffffff",
+      "metalness": 0.3,
+      "roughness": 0.45
+    },
+    "TOYOTA_SUPRA_MIRROR.002": {
+      "color": "#55585c",
+      "metalness": 0.9,
+      "roughness": 0.25
+    }
+  },
+  "lining": true,
+  "reduceMm": {
+    "*": 0.3,
+    "glass": 0
+  }
+}

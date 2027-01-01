@@ -1,0 +1,89 @@
+{
+  "lengthMm": 4859,
+  "remove": [],
+  "reduceMm": {
+    "*": 0.8,
+    "glass": 0,
+    "lens": 0,
+    "tyre": 0.3,
+    "GrillMetal": 0.8,
+    "paint": 0.3,
+    "material_7": 1,
+    "material": 1,
+    "RearLights": 0.5,
+    "BlackMetal": 1,
+    "vinyl": 0
+  },
+  "looks": {
+    "Chrome": {
+      "color": "#dfe1e3",
+      "metalness": 1,
+      "roughness": 0.2
+    },
+    "FrontLight": {
+      "color": "#f4f2e4",
+      "metalness": 0.3,
+      "roughness": 0.45
+    },
+    "Lens": {
+      "color": "#eef1f2",
+      "roughness": 0.04,
+      "opacity": 0.14,
+      "plain": true
+    },
+    "RearLights": {
+      "color": "#a30d0a",
+      "roughness": 0.12,
+      "opacity": 0.9
+    },
+    "OrangeGlass": {
+      "color": "#d9620d",
+      "roughness": 0.15,
+      "opacity": 0.95
+    },
+    "WhitePlastic": {
+      "color": "#c9ccce",
+      "roughness": 0.25
+    },
+    "GrillMetal": {
+      "color": "#101113",
+      "metalness": 0.5,
+      "roughness": 0.4
+    },
+    "BlackMetal": {
+      "color": "#0c0c0d",
+      "metalness": 0.4,
+      "roughness": 0.45
+    },
+    "tire": {
+      "color": "#0b0b0c",
+      "roughness": 0.85
+    },
+    "plate": {
+      "color": "#0b0b0c",
+      "roughness": 0.5,
+      "plain": true
+    },
+    "Leather": {
+      "color": "#101012",
+      "roughness": 0.75
+    },
+    "exhaust": {
+      "color": "#8d9093",
+      "metalness": 0.7,
+      "roughness": 0.55
+    }
+  },
+  "materials": {
+    "Body": "paint",
+    "Glass": "glass",
+    "Lens": "lens",
+    "tire": "tyre",
+    "Leather": "vinyl"
+  },
+  "parts": {
+    "LicenseBack_1": "plate",
+    "LicenseFront_1": "plate",
+    "Exhaust_0": "exhaust"
+  }
+}

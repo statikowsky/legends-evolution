@@ -1,0 +1,26 @@
+{
+  "lengthMm": 4080,
+  "rotateYDeg": 0,
+  "turnFaces": true,
+  "remove": ["Object_83", "Object_84", "Object_86", "Object_88", "Object_90", "Object_92", "Object_94", "Object_96", "Object_98", "Object_174", "Object_176", "Object_178", "Object_180", "Object_192", "Object_194", "Object_196", "Object_198", "Brake_Disc"],
+  "parts": {
+    "Object_216": "wheel", "Object_218": "wheel", "Object_206": "brake", "Object_200": "brake",
+    "Object_51": "grille", "Object_52": "grille", "Object_53": "grille", "Object_54": "grille",
+    "Object_56": "grille", "Object_57": "grille", "Object_58": "grille"
+  },
+  "reduceMm": { "*": 0.5, "wheel": 0.18, "grille": 0.9, "brake": 1.5, "Object_164": 0.1 },
+  "looks": {
+    "MetalStainlessSteelBrushedElongated005_2K": { "color": "#dfe1e3", "metalness": 1, "roughness": 0.24, "plain": true },
+    "MetalStainlessSteelBrushedElongated005_2K.001": { "color": "#dfe1e3", "metalness": 1, "roughness": 0.3, "plain": true },
+    "wheel": { "color": "#c9cccf", "metalness": 1, "roughness": 0.3, "plain": true },
+    "grille": { "color": "#d4d7da", "metalness": 1, "roughness": 0.28, "plain": true },
+    "brake": { "color": "#2a2a2b", "metalness": 0.6, "roughness": 0.6, "plain": true },
+    "Metal_-_Chrome": { "color": "#e6e8ea", "metalness": 1, "roughness": 0.26 },
+    "Lamp_chrome": { "color": "#dfe3e6", "metalness": 0.55, "roughness": 0.28 },
+    "Headlamp_bulb": { "color": "#f2f4f6", "roughness": 0.2 },
+    "Glass_-_Clear_-_Ridged_-_UV": { "color": "#e8eef2", "roughness": 0.05, "opacity": 0.2 },
+    "Glass_-Crystal_-_Bump": { "color": "#b9bcbd", "roughness": 0.15 },
+    "tire-low-texture": { "color": "#131314", "roughness": 0.85, "plain": true }
+  },
+  "materials": { "Car_Paint_-_All_Colors": "paint", "Glass_ext": "glass" }
+}

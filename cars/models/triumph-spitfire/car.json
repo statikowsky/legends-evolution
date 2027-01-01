@@ -1,0 +1,12 @@
+{
+  "lengthMm": 3785,
+  "rotateYDeg": 0,
+  "tiltDeg": 0.45,
+  "turnFaces": true,
+  "remove": ["28_int_gauges"],
+  "looks": {
+    "headlight_light": { "color": "#e9ebec", "metalness": 0.75, "roughness": 0.34, "plain": true },
+    "headglass": { "color": "#e9eef1", "roughness": 0.08, "opacity": 0.3, "plain": true }
+  },
+  "materials": { "carbody": "paint", "TRIUMPH_SPITFIRE_WINDOWS": "glass" }
+}

@@ -1,0 +1,52 @@
+{
+  "lengthMm": 4288,
+  "rotateYDeg": 180,
+  "reduceMm": {
+    "*": 0.5,
+    "paint": 0.1,
+    "Object_38": 0
+  },
+  "flip": [
+    {
+      "node": "Object_38",
+      "box": [
+        [
+          -1,
+          0,
+          1.5
+        ],
+        [
+          1,
+          0.6,
+          2.3
+        ]
+      ]
+    }
+  ],
+  "looks": {
+    "Material.003": {
+      "color": "#0b0b0c",
+      "roughness": 0.85,
+      "plain": true
+    },
+    "Material.005": {
+      "color": "#0b0b0c",
+      "roughness": 0.85,
+      "plain": true
+    },
+    "Chrome": {
+      "color": "#dfe1e3",
+      "metalness": 1,
+      "roughness": 0.24
+    },
+    "Silver": {
+      "color": "#c9ccd0",
+      "metalness": 0.9,
+      "roughness": 0.36
+    }
+  },
+  "materials": {
+    "Lack": "paint",
+    "Glas": "glass"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "lengthMm": 3985,
+  "rotateYDeg": 0,
+  "materials": {
+    "Lack": "paint",
+    "Glas": "glass",
+    "Gummi": "tyre"
+  },
+  "looks": {
+    "Scheinwerfer": {
+      "color": "#ffffff",
+      "metalness": 0.1,
+      "roughness": 0.3,
+      "opacity": 0.95
+    },
+    "Ruecklicht": {
+      "color": "#ffffff",
+      "metalness": 0,
+      "roughness": 0.3
+    },
+    "Silber": {
+      "color": "#7c7f82",
+      "metalness": 0.2,
+      "roughness": 0.6
+    }
+  },
+  "reduceMm": {
+    "*": 0.4,
+    "glass": 0
+  }
+}
