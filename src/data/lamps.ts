@@ -12,7 +12,6 @@ export const lamps: Record<string, { front: Lamp; rear: Lamp }> = {
   'hudson-hornet': { front: [0.736, 0.778, 0.1, 0.1, 0.85], rear: [0.653, 0.669, 0.04, 0.095, 0.88] },
   'mercedes-benz-300sl-gullwing': { front: [0.68, 0.57, 0.14, 0.14], rear: [0.55, 0.33, 0.13, 0.055] },
   'chevrolet-corvette-c1': { front: [0.66, 0.68, 0.11, 0.11, 0.85], rear: [0.7, 0.7, 0.075, 0.075, 0.8] },
-  'mercedes-benz-w196': { front: [0, -30, 0.01, 0.01, 1], rear: [0, -30, 0.01, 0.01, 1] }, // a race car without lamps: the lights are far below the floor
   'citroen-ds': { front: [0.65, 0.76, 0.13, 0.13, 0.68], rear: [0.58, 0.58, 0.25, 0.075] },
   'porsche-550-spyder': { front: [0.606, 0.62, 0.11, 0.11, 0.86], rear: [0.573, 0.515, 0.045, 0.045, 0.95] },
   'bmw-isetta': { front: [0.603, 0.562, 0.077, 0.077, 0.74], rear: [0.367, 0.524, 0.036, 0.036, 0.97] },

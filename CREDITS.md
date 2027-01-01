@@ -66,12 +66,6 @@ What we changed: dark glass, because the model has no complete interior.
 
 What we changed: we removed the board with the Chevrolet logo that was next to the car. The round badges showed a lion, which is not the emblem of this car, so they are now plain red. The small clock in the dashboard came from a photo with an unknown source, so it is now plain. The chrome is clean and lighter, the tail lamps are a deeper red, and the front parking lamps have clear glass. The steering wheel stays red in each paint.
 
-### Mercedes-Benz W196 (1954)
-
-"Mercedes-Benz W196" by [The_Nuke_Remolacha](https://sketchfab.com/3d-models/bc9f149fce8d449a988e5039f4da97cd), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-
-What we changed: most textures had only one color, so we replaced them with plain colors. The body, the mirrors and the small wings are now our silver paint. The windshield is a little darker, so that it is visible. We kept the textures of the seat, the exhaust pipes and the steering wheel. Fewer triangles (from 377,000).
-
 ### Citroën DS 19 (1955)
 
 "Citroën DS 19" by [Jitske Bauwens](https://sketchfab.com/3d-models/0f18d5dc34324abc9c1386cc30e961d7), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

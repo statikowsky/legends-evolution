@@ -161,16 +161,6 @@ export const all: Car[] = [
     sources: ['https://corvetteactioncenter.com/specs/c1/1954/54specs.html', 'https://over-drive-magazine.com/2022/08/25/1954-corvette-fact-sheet', 'https://en.wikipedia.org/wiki/Chevrolet_Corvette_(C1)'],
   },
   {
-    slug: 'mercedes-benz-w196', make: 'Mercedes-Benz', model: 'W196', country: 'Germany', year: 1954, interior: true,
-    story: 'This Silver Arrow won nine of its twelve Grand Prix races, and Juan Manuel Fangio became world champion with it in 1954 and 1955. Its engine had no valve springs: cams opened the valves and also closed them.',
-    specs: [['Engine', '2.5', 'L inline eight'], ['Power', '192', 'kW (257 hp)'], ['Torque', '247', 'Nm'], ['Weight', '700', 'kg, dry'], ['Drive', 'Rear wheels']],
-    paints: [
-      { name: 'Silver', color: '#8f9396', metalness: 0.7 },
-    ],
-    credit: { title: 'Mercedes-Benz W196', author: 'The_Nuke_Remolacha', url: `${sketchfab}bc9f149fce8d449a988e5039f4da97cd` },
-    sources: ['https://en.wikipedia.org/wiki/Mercedes-Benz_W196', 'https://www.supercars.net/blog/mercedes-w196/', 'https://www.autosport.com/f1/news/how-the-first-f1-mercedes-laid-the-path-of-greatness-5114354/5114354/'],
-  },
-  {
     slug: 'citroen-ds', make: 'Citroën', model: 'DS 19', country: 'France', year: 1955, interior: true,
     story: 'It looked like a car from the future, and Citroën took 12,000 orders on the first day at the Paris motor show of 1955. Gas and oil under pressure replace the steel springs, and the driver can select the height.',
     specs: [['Engine', '1.9', 'L straight four'], ['Power', '55', 'kW (75 PS)'], ['Torque', '137', 'Nm'], ['Weight', '1,170', 'kg'], ['Drive', 'Front wheels']],
