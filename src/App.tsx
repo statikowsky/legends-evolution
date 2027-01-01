@@ -8,6 +8,8 @@ import { Update } from './Update';
 import { Studio, preload } from './Studio';
 import { Controls } from './Controls';
 import { AllCars, tours, type Tour } from './AllCars';
+import { Credit, license } from './Credit';
+import { Search } from './Search';
 import { arrived, leaveRoom, pictureOf, toRoom } from './flight';
 import { FIRST, looks, type Look } from './looks/looks';
 import type { Animation } from './play/animations';
@@ -47,7 +49,7 @@ export function App() {
   const pressed = useRef({ x: 0, y: 0 });
   const [here, setHere] = useState(''); // the car that is in the room
   useEffect(() => { if (here || page) open(); }); // the logo goes away
-  const car = cars[index], license = car.credit.license ?? 'CC BY';
+  const car = cars[index], terms = license(car);
   const paint = chosen[car.slug] ?? car.paints[0];
 
   const go = useCallback((i: number) => {
@@ -67,13 +69,18 @@ export function App() {
   const next = useCallback(() => go(beside(1)), [go, beside]);
 
   /* The pages above the room. In the history, `up` is the number of pages above the room, and `page` is true if the room came from the page of its collection. */
-  const gone = useRef(0);
+  const gone = useRef(0), [ask, setAsk] = useState<string | null>(null); // the words for the search of the page "All cars"
   const openPage = useCallback((to: NonNullable<Page>, up: number) => {
     if (!page) leaveRoom(car.slug);
     history.pushState({ up }, '', `#${typeof to === 'string' ? to : to.slug}`);
-    clearTimeout(gone.current); setLeaving(false); setPage(to);
+    clearTimeout(gone.current); setLeaving(false); setPage(to); setAsk(null);
   }, [page, car]);
-  const openAll = useCallback(() => openPage('all', 1), [openPage]);
+  const openAll = useCallback((text: string | null = null) => { openPage('all', 1); setAsk(text); }, [openPage]);
+  /** A car from the search. If it is not in the collection of the room, the room leaves the collection. */
+  const choose = useCallback((i: number) => {
+    if (!set || set.cars.includes(i)) return go(i);
+    history.replaceState(null, '', place(i, null)); setSet(null); setIndex(i);
+  }, [go, set]);
   const leave = useCallback(() => { setLeaving(true); clearTimeout(gone.current); gone.current = window.setTimeout(() => { setPage(null); setLeaving(false); }, reduced ? 0 : 360); }, []);
   const closePage = useCallback(() => {
     if (history.state?.up) return history.go(-history.state.up);
@@ -104,7 +111,7 @@ export function App() {
       if (e.altKey || e.ctrlKey || e.metaKey || e.target instanceof HTMLInputElement || page) return;
       if (e.key === 'ArrowRight') go(beside(1));
       if (e.key === 'ArrowLeft') go(beside(-1));
-      if (e.key === '/' && !e.repeat) { e.preventDefault(); openAll(); }
+      if (e.key === '/' && !e.repeat) { e.preventDefault(); openAll(''); } // on a large screen, Search takes this key
       if (e.key.toLowerCase() === 'h' && !e.repeat) setBare((b) => !b);
       if (e.key === 'Escape') stop();
       if (e.key.toLowerCase() === 'l' && !e.repeat) see(looks[(looks.findIndex((x) => x.id === look) + 1) % looks.length].id);
@@ -149,13 +156,15 @@ export function App() {
       </div>
       <Update />
 
-      {page && <AllCars page={page} index={index} leaving={leaving} onSelect={enter} onPage={(t) => openPage(t, history.state?.up ? history.state.up + 1 : 0)} onBack={pageBack} onClose={closePage} onTour={(t) => { enter(t.cars[0], t, null); play(last, true); }} />}
+      {page && <AllCars page={page} index={index} leaving={leaving} ask={ask} onSelect={enter} onPage={(t) => openPage(t, history.state?.up ? history.state.up + 1 : 0)} onBack={pageBack} onClose={closePage} onTour={(t) => { enter(t.cars[0], t, null); play(last, true); }} />}
 
       <div className={`ui${set ? ' in' : ''}${bare ? ' bare' : ''}`} inert={bare}>
         <header className="top">
           <button type="button" className="mark" title="About Legends Evolution" onClick={() => openPage('about', 1)}><img src={`${import.meta.env.BASE_URL}logo.webp`} alt="About Legends Evolution" width="172" height="64" /></button>
-          <p className="credit">3D model: <a href={car.credit.url} target="_blank" rel="noopener"><span>{car.credit.title} by </span>{car.credit.author}</a>, <a href={license === 'CC0' ? 'https://creativecommons.org/publicdomain/zero/1.0/' : `https://creativecommons.org/licenses/${license.slice(3).toLowerCase()}/4.0/`} target="_blank" rel="noopener">{license === 'CC0' ? 'CC0' : `${license} 4.0`}</a>, modified</p>
+          {/* On phones, in the details. On a large screen, Credit shows this next to the name of the car. */}
+          <p className="credit">3D model: <a href={car.credit.url} target="_blank" rel="noopener">{car.credit.author}</a>, <a href={terms.url} target="_blank" rel="noopener">{terms.name}</a>, modified</p>
         </header>
+        <Search hidden={bare || !!page} onSelect={choose} onAll={openAll} />
 
         {here && here !== car.slug && <p className="loading" role="status" aria-label="The car is loading" />}
 
@@ -164,7 +173,7 @@ export function App() {
             <p className="year">{car.year}</p>
             <h1>{car.model}</h1>
             <p className="sub">{[car.make, car.chassis].filter(Boolean).join(' ')}, {car.country}
-              <button type="button" className="more" aria-expanded={details} onClick={() => setDetails((d) => !d)}>{details ? 'Close' : 'Details'}</button></p>
+              <button type="button" className="more" aria-expanded={details} onClick={() => setDetails((d) => !d)}>{details ? 'Close' : 'Details'}</button><Credit car={car} /></p>
             <p className="story">{car.story}</p>
           </section>
           <dl className="specs">
@@ -178,7 +187,7 @@ export function App() {
           {looks.map((l) => <label key={l.id}><input type="radio" name="look" checked={l.id === look} onChange={() => see(l.id)} />{l.name}</label>)}
         </fieldset>
 
-        <Controls index={index} set={set} paint={paint} turning={turning} instant={reduced} onSelect={go} onPrevious={() => go(beside(-1))} onNext={next} onAll={openAll}
+        <Controls index={index} set={set} paint={paint} turning={turning} instant={reduced} onSelect={go} onPrevious={() => go(beside(-1))} onNext={next} onAll={() => openAll()} onSearch={() => openAll('')}
           onPage={() => { if (history.state?.page) history.back(); else if (set) openPage(set, 1); }} onLeave={() => { history.replaceState(null, '', place(index, null)); setSet(null); }}
           onPaint={(p) => setChosen((c) => ({ ...c, [car.slug]: p }))} onTurn={() => setTurning((t) => !t)}
           animation={animation} last={last} tour={tour} onPlay={play} onStop={stop} onTour={setTour} />

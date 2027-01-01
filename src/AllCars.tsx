@@ -4,6 +4,7 @@ import { cars } from './cars';
 import { collections } from './data/collections';
 import { About } from './About';
 import { CollectionPage } from './CollectionPage';
+import { decade, find } from './find';
 import { large, small, toPage } from './flight';
 
 const at = new Map(cars.map((c, i) => [c.slug, i]));
@@ -11,7 +12,6 @@ const at = new Map(cars.map((c, i) => [c.slug, i]));
 export const tours = collections.map((c) => ({ ...c, cars: c.cars.flatMap((slug) => at.get(slug) ?? []) })).filter((c) => c.cars.length > 2);
 export type Tour = (typeof tours)[number];
 
-const decade = (year: number) => (year < 1900 ? `${year}` : `${Math.floor(year / 10)}0s`);
 const ways = { sets: 'Collections', years: 'Years', makers: 'Makers', countries: 'Countries' };
 type Way = keyof typeof ways;
 type Group = { name: string; cars: number[] };
@@ -30,30 +30,24 @@ const groups: Record<Exclude<Way, 'sets'>, Group[]> = {
   countries: group(everyone, (c) => c.country).sort((a, b) => b.cars.length - a.cars.length),
 };
 
-/* The search looks at the start of each word, without accents. If no name agrees, it looks in the stories: "bond" finds the DB5. */
-const words = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z0-9½]+/).filter(Boolean);
-const names = cars.map((c) => words(`${c.make} ${c.model} ${c.chassis ?? ''} ${c.year} ${decade(c.year)} ${c.country}`)), stories = cars.map((c) => words(c.story));
-const also: Record<string, string> = { vw: 'volkswagen', chevy: 'chevrolet', usa: 'states', us: 'states', america: 'states', uk: 'kingdom', britain: 'kingdom', england: 'kingdom', datsun: 'fairlady', jeep: 'willys' };
-const search = (text: string): Group[] => {
-  const asked = words(text), find = (of: string[][]) => everyone.filter((i) => asked.every((a) => of[i].some((w) => w.startsWith(a) || (also[a] && w === also[a]))));
-  const byName = find(names), found = byName.length ? byName : find(stories);
-  return found.length ? [{ name: byName.length ? 'Found' : 'Found in the descriptions', cars: found }] : [];
-};
+const search = (text: string): Group[] => { const { found, told } = find(text); return found.length ? [{ name: told ? 'Found in the descriptions' : 'Found', cars: found }] : []; };
 const count = (n: number) => `${n} ${n === 1 ? 'car' : 'cars'}`;
 /** Short names for the narrow list on phones: "60s", "B", "Fr", "UK". */
 const short = (way: Way, name: string) => (way === 'years' ? (name.length > 4 ? name.slice(2) : name) : way === 'makers' ? name[0] : name.includes(' ') ? name.split(' ').map((w) => w[0]).join('') : name.slice(0, 2));
 
 type Props = {
   page: 'all' | 'about' | Tour; index: number; leaving: boolean;
+  /** The words from the search in the room. An empty text only puts the cursor in the search. */
+  ask: string | null;
   /** A car goes to the room. In a collection, the room shows only that collection. */
   onSelect: (index: number, set: Tour | null, from: HTMLElement | null) => void;
   onPage: (to: 'about' | Tour) => void; onBack: () => void; onTour: (set: Tour) => void; onClose: () => void;
 };
 
-export function AllCars({ page, index, leaving, onSelect, onPage, onBack, onTour, onClose }: Props) {
-  const [way, setWay] = useState(kept), [text, setText] = useState(''), [now, setNow] = useState(0);
+export function AllCars({ page, index, leaving, ask, onSelect, onPage, onBack, onTour, onClose }: Props) {
+  const [way, setWay] = useState(kept), [text, setText] = useState(ask ?? ''), [now, setNow] = useState(0);
   const box = useRef<HTMLDialogElement>(null!), input = useRef<HTMLInputElement>(null!), list = useRef<HTMLDivElement>(null);
-  useLayoutEffect(() => { const d = box.current; d.querySelector('h2')!.setAttribute('autofocus', ''); d.showModal(); return () => d.close(); }, []);
+  useLayoutEffect(() => { const d = box.current; (ask === null ? d.querySelector('h2')! : input.current).setAttribute('autofocus', ''); d.showModal(); return () => d.close(); }, []);
 
   const wide = page !== 'all', spot = page === 'all' ? 'sets' : page === 'about' ? page : page.slug;
   const asked = text.trim() !== '', shown = useMemo(() => (asked ? search(text) : way === 'sets' ? [] : groups[way]), [asked, text, way]);

@@ -31,7 +31,7 @@ body:has(.bare) .stage::after { opacity: 0; }
 .top, main { position: fixed; z-index: 1; pointer-events: none; }
 .top { inset: 26px var(--right) auto var(--left); display: flex; justify-content: space-between; align-items: center; }
 .mark { padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; } .mark img { display: block; width: 172px; height: auto; margin: -10px 0 -24px -4px; }
-.credit { max-width: calc(50vw - var(--right) - 180px); font-size: 12px; text-align: right; text-wrap: balance; color: #d3d8dd; } /* it stays clear of the looks in the middle */
+.credit { display: none; font-size: 12px; color: #d3d8dd; } /* phones show it in the details */
 .credit a { color: inherit; text-underline-offset: 3px; pointer-events: auto; }
 
 main { inset: auto var(--right) calc(var(--floor) + 30px) var(--left); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 48px; align-items: end; transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); animation: arrive 0.7s 0.25s both; }
@@ -178,8 +178,30 @@ body:has(> .flyer) :is(.ui, .hide, .stage canvas) { opacity: 0; transition: none
   body:has(.ui.in:not(.bare)) .stage::after { background: linear-gradient(rgb(var(--shade) / 0.5), rgb(var(--shade) / 0) 14%), radial-gradient(ellipse 54% 54% at 0% 66%, rgb(var(--shade) / 0.9) 34%, rgb(var(--shade) / 0)), radial-gradient(ellipse 38% 46% at 100% 64%, rgb(var(--shade) / 0.9) 40%, rgb(var(--shade) / 0)), linear-gradient(rgb(var(--shade) / 0) 50%, rgb(var(--shade) / 0.92) 78%); }
 }
 
+/* ---- Search, and the information about the 3D model ---- */
+.find { position: fixed; z-index: 5; top: calc(18px + env(safe-area-inset-top, 0px)); left: 50%; translate: -50%; width: clamp(200px, calc(100vw - 680px), 300px); font-size: 16px; }
+.find label { display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 12px; border-bottom: 1px solid color-mix(in srgb, var(--dim) 50%, transparent); color: var(--dim); cursor: text; transition: border-color 0.2s, color 0.2s; }
+.find label:is(:hover, :focus-within) { border-color: var(--text); color: var(--text); }
+.find svg, .by svg { flex: none; width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.find input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: none; color: var(--text); font: inherit; } .find input::placeholder { color: var(--dim); opacity: 1; }
+.find kbd { padding: 0 7px; border: 1px solid; border-radius: 4px; font: inherit; font-size: 13px; line-height: 20px; opacity: 0.7; } .find:focus-within kbd { visibility: hidden; }
+.panel { position: absolute; z-index: 5; border-radius: 10px; background: var(--room); box-shadow: 0 0 0 1px color-mix(in srgb, var(--dim) 32%, transparent), 0 14px 40px #0006; pointer-events: auto; animation: arrive 0.15s; }
+.find .panel { top: 52px; left: 50%; translate: -50%; width: 380px; padding: 6px; font-size: 15px; } .find p { margin: 0; padding: 9px 10px; color: var(--dim); font-size: 14px; }
+.find .panel button { border: 0; border-radius: 6px; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.found-list button { display: flex; align-items: center; gap: 14px; width: 100%; padding: 5px 7px; } .found-list [aria-selected='true'] { background: color-mix(in srgb, var(--dim) 20%, transparent) !important; }
+.found-list img { flex: none; width: 84px; height: 47px; object-fit: cover; border-radius: 4px; } .found-list span { min-width: 0; line-height: 1.35; } .found-list small { display: block; color: var(--dim); font-size: 14px; } .find .panel .rest { min-height: 42px; padding: 0 10px; color: var(--lamp); }
+.find .tries { padding-bottom: 10px; } .find .tries button { margin: 0 0 0 7px; padding: 6px 12px; border: 1px solid color-mix(in srgb, var(--dim) 45%, transparent); border-radius: 18px; } .find .tries button:hover { border-color: var(--text); }
+.title { position: relative; }
+.by { white-space: nowrap; } .by > button { display: inline-flex; align-items: center; gap: 7px; margin: -8px 0 -8px 12px; padding: 8px 0 8px 13px; border: 0; background: linear-gradient(var(--dim), var(--dim)) 0 50% / 1px 14px no-repeat; color: inherit; font: inherit; font-size: 15px; cursor: pointer; pointer-events: auto; }
+.by > button span { max-width: min(36ch, 30vw); overflow: hidden; text-overflow: ellipsis; text-decoration: underline; text-decoration-color: var(--dim); text-underline-offset: 4px; } .by > button:hover span { text-decoration-color: currentColor; } .by > button svg { width: 17px; height: 17px; }
+.model { left: 0; bottom: calc(100% + 14px); display: flex; flex-direction: column; align-items: flex-start; gap: 8px; width: 350px; max-height: calc(100vh - var(--floor) - 290px); overflow: auto; padding: 17px 20px 18px; font-size: 15px; white-space: normal; }
+.model b { margin-bottom: -7px; font-size: 19px; font-weight: 500; line-height: 1.3; } .model .quiet { color: var(--dim); font-size: 14px; } .model a { color: inherit; text-underline-offset: 3px; text-decoration-color: var(--dim); } .model a:hover { text-decoration-color: currentColor; }
+.model .go { display: inline-flex; align-items: center; gap: 4px; color: var(--lamp); text-decoration: none; } .model .go:hover { text-decoration: underline; } .model .go svg { width: 16px; height: 16px; }
+.facts { display: flex; flex-wrap: wrap; gap: 3px 16px; width: 100%; margin-top: 4px; padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--dim) 32%, transparent); } .facts .quiet { flex-basis: 100%; }
+.look-up { display: none; }
+
 /* ---- Looks ---- */
-.looks { position: fixed; z-index: 2; top: calc(18px + env(safe-area-inset-top, 0px)); left: 50%; translate: -50%; display: flex; gap: 4px; padding: 0; border: 0; }
+.looks { position: fixed; z-index: 2; top: calc(18px + env(safe-area-inset-top, 0px)); right: calc(var(--right) - 12px); display: flex; gap: 4px; padding: 0; border: 0; }
 .looks label { position: relative; padding: 9px 12px; color: var(--dim); cursor: pointer; }
 .looks label:hover, .looks label:has(:checked) { color: var(--text); }
 .looks label:has(:checked)::after { content: ''; position: absolute; inset: auto 12px 5px; height: 1px; background: currentColor; }
@@ -191,6 +213,7 @@ body:has(> .flyer) :is(.ui, .hide, .stage canvas) { opacity: 0; transition: none
 .stage.resting { cursor: none; } body:has(.resting) .hide:not(:focus-visible) { opacity: 0; }
 .look-name { position: fixed; z-index: 2; top: calc(13vh + env(safe-area-inset-top, 0px)); left: 0; right: 0; text-align: center; font-size: 22px; pointer-events: none; color: #fff; text-shadow: 0 0 18px #000a; animation: name 1.9s both; }
 .update p { position: fixed; z-index: 4; top: calc(70px + env(safe-area-inset-top, 0px)); left: 50%; translate: -50%; display: flex; align-items: center; gap: 4px; width: max-content; margin: 0; padding: 0 4px 0 18px; border: 1px solid #fff3; border-radius: 23px; background: #111316e6; color: #e9ecef; animation: name-in 0.5s both; }
+body:has(.find .panel) .update { visibility: hidden; } /* it must not cover the list of the search */
 .update button { height: 44px; padding: 0 12px; border: 0; background: none; color: #ffb35c; font: inherit; cursor: pointer; } .update button:hover { color: #fff; } .update .later { display: grid; place-items: center; width: 40px; padding: 0; color: #aab1b9; } .update svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; }
 @keyframes name-in { from { opacity: 0; } }
 @keyframes name { 0%, 100% { opacity: 0; } 22%, 60% { opacity: 1; } }
@@ -199,12 +222,12 @@ body:has([data-look='sunny']) { --text: #1b1816; --dim: #50473f; --lamp: #a63d10
 body:has([data-look='sunny']) :is(.story, .credit, small) { color: #332d28; }
 body:has([data-look='sunny']) .key:hover svg { stroke: #000; }
 
-@media (max-width: 1240px) { .console { gap: 34px; } .keys { gap: 2px; } .credit span { display: none; }
+@media (max-width: 1240px) { .console { gap: 34px; } .keys { gap: 2px; }
   .every { width: 58px; height: 58px; margin: 0; padding: 0; flex-direction: column; border: 0; } .every .tag { font-size: 12px; color: var(--dim); }
   .all header { gap: 20px; } .search { flex-basis: 280px; } .all fieldset { gap: 16px; } }
 @media (max-width: 1040px) and (min-width: 861px) and (min-height: 561px) { .console { grid-template-columns: 232px 1fr auto; gap: 24px; } .keys :is(.previous, .next), .all-mark { display: none; } }
 @media (max-width: 1100px) { .decades > button i { display: none; } }
-@media (max-width: 960px) { .looks label { padding: 9px 8px; } }
+@media (max-width: 1040px) { .looks label { padding: 9px 8px; } }
 @media (max-height: 800px) and (min-height: 561px) and (min-width: 861px) { :root { --pic: 150px; --panel: 104px; } .film { height: 134px; } .paints { padding-top: 32px; } .paints legend { top: 74px; } .decades { --bar: 46px; --name: 73px; } .keys { padding-top: 28px; } .hide { bottom: 18px; }
   .stage::after { background: linear-gradient(rgb(var(--shade) / 0.5), rgb(var(--shade) / 0) 14%), radial-gradient(ellipse 56% 62% at 0% 76%, rgb(var(--shade) / 0.9) 34%, rgb(var(--shade) / 0)), radial-gradient(ellipse 42% 66% at 100% 72%, rgb(var(--shade) / 0.9) 52%, rgb(var(--shade) / 0)), linear-gradient(rgb(var(--shade) / 0) 52%, rgb(var(--shade) / 0.9) 88%); } }
 @media (max-height: 700px) and (min-height: 561px) and (min-width: 861px) { .story { display: none; } }
@@ -221,7 +244,7 @@ body:has([data-look='sunny']) .key:hover svg { stroke: #000; }
   main:not(.details) :is(.story, .specs) { display: none; } body:has(.film.open) .details :is(.story, .specs) { opacity: 1; }
   .specs { grid-template-columns: 1fr 1fr; gap: 6px 16px; min-width: 0; } .specs div { grid-template-columns: 1fr; }
   dt { font-size: 13px; line-height: 1.2; } dd { font-size: 22px; } small { font-size: 14px; }
-  .credit { display: none; max-width: none; text-align: left; } body:has(.details) .credit { display: block; position: fixed; left: var(--left); bottom: calc(var(--floor) + 120px); } .credit span { display: none; }
+  .find, .by { display: none; } .keys .look-up { display: flex; position: fixed; top: calc(10px + var(--top)); right: 96px; } body:has(.details) .credit { display: block; position: fixed; left: var(--left); bottom: calc(var(--floor) + 120px); }
   .film, .film:not(.open) { height: 112px; opacity: 1; transform: none; pointer-events: auto; } .belt { top: 8px; }
   /* The paints are at the bottom: a drag on the timeline must not touch the swipe area of the phone. */
   .console { padding: 0 var(--right) 0 var(--left); display: flex; flex-direction: column; gap: 0; }
@@ -240,7 +263,7 @@ body:has([data-look='sunny']) .key:hover svg { stroke: #000; }
   :root:has(.decades.own) { --panel: 120px; } .decades.own { height: 56px; } .decades.own > button { padding-bottom: 26px; }
   .own-line { inset: 17px 4px auto; } .own-line .out { display: none; } .own-line .go { display: inline; width: 13px; height: 13px; margin-left: 5px; vertical-align: -1px; } .own-line i { margin-left: auto; }
   .keys:has(.leave) .every { top: 57px; } .keys:has(.leave) .every:not(.leave) { display: none; } .keys .leave { display: flex; }
-  .looks { top: auto; bottom: calc(var(--floor) + 116px); gap: 0; } .looks label { padding: 11px 10px; } body:has(.details) .looks { display: none; }
+  .looks { top: auto; right: auto; left: 50%; translate: -50%; bottom: calc(var(--floor) + 116px); gap: 0; } .looks label { padding: 11px 10px; } body:has(.details) .looks { display: none; }
 }
 
 /* ---- Phone in landscape: the car fills the screen ---- */
@@ -248,14 +271,14 @@ body:has([data-look='sunny']) .key:hover svg { stroke: #000; }
   :root { --panel: 64px; --pic: 104px; --edge: 20px; }
   .stage::after { background: radial-gradient(ellipse 46% 60% at 0% 0%, rgb(var(--shade) / 0.85) 30%, rgb(var(--shade) / 0)), linear-gradient(rgb(var(--shade) / 0) 62%, rgb(var(--shade) / 0.9) 86%); }
   body:has(.details) .stage::after { background: linear-gradient(270deg, rgb(var(--shade) / 0.96) 290px, rgb(var(--shade) / 0) 500px), radial-gradient(ellipse 46% 60% at 0% 0%, rgb(var(--shade) / 0.85) 30%, rgb(var(--shade) / 0)), linear-gradient(rgb(var(--shade) / 0) 62%, rgb(var(--shade) / 0.9) 86%); }
-  .mark, .credit { display: none; } .credit { max-width: none; text-align: left; }
+  .mark, .find, .by { display: none; }
   main, body:has(.film.open) main { inset: 16px auto auto var(--left); display: block; transform: none; }
   .year { font-size: 15px; } h1 { font-size: 32px; margin: 2px 0; } .sub { font-size: 14px; }
   .more { display: inline; } main:not(.details) :is(.story, .specs) { display: none; }
   .story, .specs, .credit { position: fixed; right: var(--right); width: 290px; min-width: 0; margin: 0; }
   .story { top: 16px; font-size: 13px; line-height: 1.4; }
   .specs { bottom: calc(var(--floor) + 32px); gap: 0; } .specs div { grid-template-columns: 70px 1fr; } dt { font-size: 13px; } dd { font-size: 17px; font-weight: 400; line-height: 1.3; } small { font-size: 13px; }
-  body:has(.details) .credit { display: block; bottom: calc(var(--floor) + 8px); font-size: 11px; white-space: nowrap; } .credit span { display: none; } body:has(.film.open) .credit { opacity: 0; }
+  body:has(.details) .credit { display: block; bottom: calc(var(--floor) + 8px); font-size: 11px; white-space: nowrap; } body:has(.film.open) .credit { opacity: 0; }
   .film { height: 92px; } .belt { top: 6px; gap: 10px; } .belt button { font-size: 12px; } .belt span { margin-top: 5px; }
   .console { padding: 0 var(--right) 0 var(--left); grid-template-columns: 232px 1fr 140px; gap: 18px; } .keys .every { border: 0; margin: 0; }
   .decades { --bar: 13px; --name: 22px; height: 52px; } .decades > button { font-size: 15px; } .decades > button i { display: none; }
@@ -268,7 +291,7 @@ body:has([data-look='sunny']) .key:hover svg { stroke: #000; }
   .tell section { padding: 28px 0 32px; } .tell h3 { font-size: 24px; } .tell p, .rules li { font-size: 15px; } .all header .to-about { padding-left: 16px; margin-left: -2px; }
   .hero { height: 100svh; min-height: 0; } .hero > div { bottom: 14px; } .hero h2 { font-size: 40px; } .hero p { margin: 6px 0 12px; font-size: 16px; } .over button { margin-top: 8px; } .items li, .items li:nth-child(even) { gap: 28px; padding: 14px 0; } .items h3 { font-size: 24px; margin-bottom: 4px; } .items p { font-size: 14px; }
   .own-line { inset: 14px 2px auto; }
-  .looks { top: 8px; left: auto; right: calc(var(--right) - 9px); translate: none; } .looks label { padding: 11px 9px; font-size: 14px; } body:has(.details) .looks { display: none; }
+  .looks { top: 8px; right: calc(var(--right) - 9px); } .looks label { padding: 11px 9px; font-size: 14px; } body:has(.details) .looks { display: none; }
 }
 
 /* ---- All phones: the controls go away when you turn the car. The line of decades moves to the edge, with the name of the car above it. Touch it, and the controls come back ---- */

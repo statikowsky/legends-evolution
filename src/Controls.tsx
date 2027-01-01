@@ -14,7 +14,7 @@ function Key({ name, icon, on, open, as, onClick }: { name: string; icon: string
 
 type Props = {
   index: number; set: Tour | null; paint: Paint; turning: boolean; instant: boolean;
-  onSelect: (index: number) => void; onPrevious: () => void; onNext: () => void; onAll: () => void; onPage: () => void; onLeave: () => void; onPaint: (paint: Paint) => void; onTurn: () => void;
+  onSelect: (index: number) => void; onPrevious: () => void; onNext: () => void; onAll: () => void; onSearch: () => void; onPage: () => void; onLeave: () => void; onPaint: (paint: Paint) => void; onTurn: () => void;
   animation: Animation | null; last: Animation; tour: boolean; onPlay: (animation: Animation) => void; onStop: () => void; onTour: (tour: boolean) => void;
 };
 
@@ -48,7 +48,7 @@ function PlayMenu({ set, animation, last, tour, onPlay, onStop, onTour }: Pick<P
 }
 
 /** Paints, timeline and buttons. The row of car pictures opens above them when the pointer or the focus is on the timeline. */
-export function Controls({ index, set, paint, turning, instant, onSelect, onPrevious, onNext, onAll, onPage, onLeave, onPaint, onTurn, animation, last, tour, onPlay, onStop, onTour }: Props) {
+export function Controls({ index, set, paint, turning, instant, onSelect, onPrevious, onNext, onAll, onSearch, onPage, onLeave, onPaint, onTurn, animation, last, tour, onPlay, onStop, onTour }: Props) {
   const list = set?.cars ?? everyone, { film, near } = useFilm(list, index, onSelect, instant);
 
   // The row also opens for a short time after a car change or a touch, so that people find it.
@@ -136,6 +136,7 @@ export function Controls({ index, set, paint, turning, instant, onSelect, onPrev
         </div>
         <div className="keys">
           <Key as={cars[index].paints.length > 6 ? 'every slim' : 'every'} name="All cars" icon="M3.5 5.5h7v5.5h-7zM13.5 5.5h7v5.5h-7zM3.5 13.5h7V19h-7zM13.5 13.5h7V19h-7z" onClick={onAll} />
+          <Key as="look-up" name="Search" icon="M4 10.5a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0-13 0M15.3 15.3L20.5 20.5" onClick={onSearch} />
           {/* On a phone in portrait, this button takes the place of "All cars" and of the "Leave" above: two buttons for almost the same thing were too near to each other. */}
           {set && <Key as={cars[index].paints.length > 6 ? 'every slim leave' : 'every leave'} name="Leave" icon="M5 5l14 14M19 5L5 19" onClick={onLeave} />}
           <Key as="previous" name="Previous" icon="M15 5l-7 7 7 7" onClick={onPrevious} />
