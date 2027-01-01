@@ -226,7 +226,7 @@ What we changed: the original shows an old car with rust and moss. The body of t
 
 "FIAT500" by [Nommoc](https://sketchfab.com/3d-models/c6d45b66aba142878446802e50e83148), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-What we changed: both doors were inside out, and we turned them. The windows are dark, because the model has no interior. The number plate is black and empty; the original has a British number. The lamps have new colors and clear glass, and there is a dark plate behind the air slots of the engine lid. The chrome, the hubcaps and the wheels are lighter, because they looked almost black in our room. Fewer triangles (from 332,776).
+What we changed: both doors were inside out, and we turned them. The windows are dark, because the model has no interior. The number plate is black and empty; the original has a British number. The lamps have new colors and clear glass, and there is a dark plate behind the air slots of the engine lid. The model has no floor, so a dark plate behind each headlamp stops its light from below the car. The chrome, the hubcaps and the wheels are lighter, because they looked almost black in our room. Fewer triangles (from 332,776).
 
 ### Bizzarrini 5300 GT (1965)
 
