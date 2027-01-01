@@ -1,6 +1,6 @@
 // The artist of the 3D model, next to the name of the car. A click shows the model, its license and the sources of the facts.
 import { useEffect, useRef, useState } from 'react';
-import type { Car } from './data/cars';
+import { terms, type Car } from './data/cars';
 
 /** "ultimatecarpage.com", or for Wikipedia the name of the article: one car can have two of them. */
 const source = (url: string) => {
@@ -8,14 +8,9 @@ const source = (url: string) => {
   return hostname.endsWith('wikipedia.org') ? `Wikipedia: ${decodeURIComponent(pathname.split('/').pop()!).replaceAll('_', ' ')}` : hostname.replace(/^www\./, '');
 };
 
-export function license({ credit }: Car) {
-  const name = credit.license ?? 'CC BY';
-  return name === 'CC0' ? { name, url: 'https://creativecommons.org/publicdomain/zero/1.0/' } : { name: `${name} 4.0`, url: `https://creativecommons.org/licenses/${name.slice(3).toLowerCase()}/4.0/` };
-}
-
 export function Credit({ car }: { car: Car }) {
   const [open, setOpen] = useState(false), box = useRef<HTMLSpanElement>(null!), button = useRef<HTMLButtonElement>(null!);
-  const { credit, sources } = car, { name, url } = license(car);
+  const { credit, sources } = car, { name, url } = terms(car.credit.license);
   useEffect(() => setOpen(false), [car]);
   useEffect(() => {
     if (!open) return;

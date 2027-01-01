@@ -4,7 +4,7 @@
 //
 // car.json:
 //   lengthMm, rotateYDeg   the real length, and the turn that puts the front toward +Z
-//   materials              { name in the file: name for the page }
+//   materials              { name in the file: name for the page }. `paint` is the paint that changes. `paint-2` is a second paint that stays.
 //   remove                 [name of a node or a material to leave out, such as a studio floor]
 //   pose                   [{ nodes: [name], rotation: [x, y, z, w], translation: [x, y, z] }] sets the own turn and place of nodes, to close an open door
 //   parts                  { name of a node: new material name } gives one part a material of its own, before `looks` and `materials`
@@ -15,13 +15,15 @@
 //                          Without `to`, this area is left out, for example a badge with an error.
 //                          `round: true` takes only the round middle of the area, seen from the front: the closed plate inside the ring of a lamp.
 //                          `whole: true` takes only connected pieces that are fully in the area, such as the flat plate in a lamp. `both: true`
-//                          also takes the same area on the other side of the car.
+//                          also takes the same area on the other side of the car. `facing: [x, y, z]` takes only the triangles that look in this
+//                          direction, for example the inner side of a wheel arch.
 //                          [{ from, to, color: '#rrggbb', near }] does this where the texture has this color. `near` is the largest difference (0 to 255).
 //                          `copy: true` makes a second layer and keeps the first, such as a glass behind the printed black frame of a windshield.
 //                          `full: true` takes only triangles that have this color everywhere. Put `lines: 'light'` after it for the edge of a second paint.
 //   own                    [{ part, at, ... }] adds our own simple parts, such as a headlamp with a reflector and a clear glass.
 //                          `scripts/own-parts.mjs` describes them. The places are meters on the finished car.
 //   looks                  { name in the file: { color, metalness, roughness, opacity, plain, flat } } for a model without colors.
+//                          `clearcoat: true` adds the same clear layer that our paint has, for a second paint that does not change.
 //                          `gray` takes the color out of the texture, if colors from outside a part show at its edges.
 //                          `plain` also takes the textures away. `flat` takes the normals away, for small parts with hard edges.
 //   tiltDeg                lowers the front (or the back, if negative), for a model that stands on two wheels only
@@ -41,6 +43,8 @@
 //   reduceMm               leaves out triangles where the shape moves less than this distance. The paint keeps all triangles,
 //                          because its reflections show each change. { '*': mm, name: mm } gives a distance for one material (name for the page) or one node.
 //                          With a distance for `paint`, it also keeps the direction of each surface.
+//   keepEdges              true: with a distance for `paint`, no point on an open edge moves. Use it if you see short dark lines in the reduced paint:
+//                          a body in many separate pieces opens there.
 //   centerX                the middle of the car from side to side, in units of the file, if a part stands out on one side only, such as
 //                          exhaust pipes. Without this, the middle of the box around the car is used.
 //   texture                the largest size of a picture in pixels. Without this, 1024. Use 2048 only if small letters on the body are not sharp.
@@ -48,7 +52,7 @@
 //   fine                   true: keeps the position of each point more exactly, if you see short dark lines between the triangles of a flat part.
 import { readFile, stat } from 'node:fs/promises';
 import { NodeIO, ColorUtils, getBounds } from '@gltf-transform/core';
-import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
+import { ALL_EXTENSIONS, KHRMaterialsClearcoat } from '@gltf-transform/extensions';
 import { dedup, dequantize, prune, weld, flatten, join, metalRough, transformMesh, meshopt, textureCompress, simplifyPrimitive, weldPrimitive } from '@gltf-transform/functions';
 import { MeshoptDecoder, MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
 import sharp from 'sharp';
@@ -158,7 +162,7 @@ for (const { node, box: [lo, hi], facing } of cfg.flip ?? []) for (const prim of
   }
   for (const v of turned) normal.setElement(v, normal.getElement(v, []).map((q) => -q));
 }
-for (const { from, to, uv, box, lines, color, near = 40, full, whole, round, copy } of (cfg.split ?? []).flatMap((o) => (o.both ? [o, { ...o, box: [[-o.box[1][0], ...o.box[0].slice(1)], [-o.box[0][0], ...o.box[1].slice(1)]] }] : [o]))) {
+for (const { from, to, uv, box, lines, color, near = 40, full, whole, round, copy, facing } of (cfg.split ?? []).flatMap((o) => (o.both ? [o, { ...o, box: [[-o.box[1][0], ...o.box[0].slice(1)], [-o.box[0][0], ...o.box[1].slice(1)]] }] : [o]))) {
   const old = named(from);
   const hasColor = color && await colorTest(old.getBaseColorTexture(), color, near, full ? 4 : 3);
   const part = !to ? null : root.listMaterials().find((m) => m.getName() === to) ?? (to === 'paint' ? doc.createMaterial(to) : old.clone().setName(to));
@@ -167,9 +171,11 @@ for (const { from, to, uv, box, lines, color, near = 40, full, whole, round, cop
     if (prim.getMaterial() !== old) continue;
     const at = prim.getAttribute(uv || color ? 'TEXCOORD_0' : 'POSITION'), index = prim.getIndices().getArray(), inside = [], outside = [];
     const [lo, hi] = color ? [[0, 0]] : uv ? [uv.slice(0, 2), uv.slice(2)] : box;
-    const piece = whole && piecesInside(at, index, lo, hi);
+    const piece = whole && piecesInside(at, index, lo, hi), place = prim.getAttribute('POSITION');
     for (let i = 0; i < index.length; i += 3) {
-      const t = [...index.slice(i, i + 3)], middle = lo.map((_, k) => t.reduce((sum, v) => sum + at.getElement(v, [])[k] / 3, 0));
+      const t = [...index.slice(i, i + 3)];
+      if (facing && !faces(t.map((v) => place.getElement(v, [])), facing)) { outside.push(...t); continue; }
+      const middle = lo.map((_, k) => t.reduce((sum, v) => sum + at.getElement(v, [])[k] / 3, 0));
       ((piece ? piece(t[0]) : color ? hasColor(middle, t.map((v) => at.getElement(v, []))) : middle.every((v, k) => v >= lo[k] && v <= hi[k]) && (!round || Math.hypot(...[0, 1].map((k) => (2 * middle[k] - lo[k] - hi[k]) / (hi[k] - lo[k]))) <= 1)) ? inside : outside).push(...t);
     }
     if (copy) outside.push(...inside);
@@ -180,7 +186,7 @@ for (const { from, to, uv, box, lines, color, near = 40, full, whole, round, cop
     if (outside.length) prim.setIndices(indices(outside)); else prim.dispose();
   }
 }
-if (cfg.own) addOwnParts(doc, scene, cfg.own, () => root.listMeshes().flatMap((m) => m.listPrimitives()).filter((p) => [p.getMaterial()?.getName()].some((n) => n === 'paint' || cfg.materials?.[n] === 'paint')).flatMap((p) => {
+if (cfg.own) addOwnParts(doc, scene, cfg.own, (name) => root.listMeshes().flatMap((m) => m.listPrimitives()).filter((p) => [p.getMaterial()?.getName()].some((n) => (name ? n === name : /^paint(-2)?$/.test(cfg.materials?.[n] ?? n)))).flatMap((p) => {
   const at = p.getAttribute('POSITION'), index = p.getIndices().getArray();
   return Array.from({ length: index.length / 3 }, (_, t) => [0, 1, 2].map((k) => at.getElement(index[t * 3 + k], [])));
 }));
@@ -198,6 +204,7 @@ for (const [name, look] of Object.entries(cfg.looks ?? {})) {
     m.setBaseColorTexture(doc.createTexture(`${name}-gray`).setMimeType('image/png').setImage(await sharp(Buffer.from(old.getImage())).greyscale().png().toBuffer()));
   }
   if (look.flat) for (const p of root.listMeshes().flatMap((o) => o.listPrimitives())) if (p.getMaterial() === m) p.setAttribute('NORMAL', null);
+  if (look.clearcoat) m.setExtension('KHR_materials_clearcoat', doc.createExtension(KHRMaterialsClearcoat).createClearcoat().setClearcoatFactor(1).setClearcoatRoughnessFactor(0.03));
   m.setAlpha(look.opacity ?? 1).setAlphaMode(look.opacity ? 'BLEND' : 'OPAQUE');
 }
 /** Finds the connected pieces of a part that are fully in a box. Gives a function that says if a point is in such a piece. */
@@ -302,7 +309,7 @@ if (cfg.reduceMm) {
     const a = prim.getAttribute('POSITION'), lo = a.getMin([]), hi = a.getMax([]), size = Math.max(...hi.map((v, i) => v - lo[i]));
     if (name === 'paint') { // also keeps the normals, to a tenth of a degree, because the reflections show them
       const float = (o) => new Float32Array(o.getArray()), w = (mm / 1000 / size) / 0.002;
-      const [less] = MeshoptSimplifier.simplifyWithAttributes(new Uint32Array(prim.getIndices().getArray()), float(a), 3, float(prim.getAttribute('NORMAL')), 3, [w, w, w], null, 0, mm / 1000 / size);
+      const [less] = MeshoptSimplifier.simplifyWithAttributes(new Uint32Array(prim.getIndices().getArray()), float(a), 3, float(prim.getAttribute('NORMAL')), 3, [w, w, w], null, 0, mm / 1000 / size, cfg.keepEdges ? ['LockBorder'] : []);
       prim.setIndices(prim.getIndices().clone().setArray(less));
       continue;
     }

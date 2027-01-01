@@ -1,5 +1,12 @@
 /** The license of a 3D model. Only CC BY and CC0 models go into the open source release; the others are "site only" (see CREDITS.md). */
-export type License = 'CC0' | 'CC BY' | 'CC BY-SA' | 'CC BY-NC' | 'CC BY-NC-SA';
+export type License = 'CC0' | 'CC BY' | 'CC BY-SA' | 'CC BY-NC' | 'CC BY-NC-SA' | 'CC BY 3.0 fan art';
+/** The full name and the text of a license. `open` is true if the model goes into the open source release. */
+export function terms(license: License = 'CC BY') {
+  if (license === 'CC0') return { name: 'CC0', url: 'https://creativecommons.org/publicdomain/zero/1.0/', open: true };
+  // Blend Swap adds "fan art: not for commercial use" to the CC BY license of these files.
+  if (license === 'CC BY 3.0 fan art') return { name: 'CC BY 3.0, fan art, not for commercial use', url: 'https://creativecommons.org/licenses/by/3.0/', open: false };
+  return { name: `${license} 4.0`, url: `https://creativecommons.org/licenses/${license.slice(3).toLowerCase()}/4.0/`, open: license === 'CC BY' };
+}
 /** Paint colors on screen are approximate. `code` is given only when a source confirms it. */
 export type Paint = { name: string; code?: string; color: string; metalness: number };
 export type Car = {
@@ -631,8 +638,8 @@ export const all: Car[] = [
     sources: ['https://en.wikipedia.org/wiki/Porsche_356', 'https://www.kfz-tech.de/Engl/Buchprojekte/Porsche/Porsche356C1963.htm', 'https://supercarnostalgia.com/blog/porsche-356-c', 'https://derwhites356literature.com/Porsche356Colors.html'],
   },
   {
-    slug: 'fiat-500', make: 'Fiat', model: '500 F', country: 'Italy', year: 1965, interior: false,
-    story: 'After the war, Italy needed a cheap small car, and this one became a symbol of the country. The Museum of Modern Art in New York has a 500 F, the same version as this one, in its collection.',
+    slug: 'fiat-500', make: 'Fiat', model: '500 F', country: 'Italy', year: 1965, interior: true,
+    story: 'After the war, Italy needed a cheap small car, and this one became a symbol of the country: the Museum of Modern Art in New York has a 500 F. The black part of the roof is fabric, and it folds to the back.',
     specs: [['Engine', '0.5', 'L straight two'], ['Power', '13', 'kW (18 PS)'], ['Torque', '31', 'Nm'], ['Weight', '520', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
       { name: 'Aquamarine Blue', code: '433', color: '#8fb4bd', metalness: 0 },
@@ -642,8 +649,8 @@ export const all: Car[] = [
       { name: 'Medium Grey', code: '653', color: '#7c8280', metalness: 0 },
       { name: 'Deep Blue', code: '456', color: '#172640', metalness: 0 },
     ],
-    credit: { title: 'FIAT500', author: 'Nommoc', url: `${sketchfab}c6d45b66aba142878446802e50e83148` },
-    sources: ['https://zeperfs.com/en/fiche12759-fiat-500-f.htm', 'https://en.wikipedia.org/wiki/Fiat_500', 'https://webshop.fiat500126.com/en/sites/274'],
+    credit: { title: 'Fiat 500 | Personal Work', author: 'mk2design', url: `${sketchfab}148e5d74c60345aa81f26a119819ef4b` },
+    sources: ['https://zeperfs.com/en/fiche12759-fiat-500-f.htm', 'https://en.wikipedia.org/wiki/Fiat_500', 'https://it.wikipedia.org/wiki/Fiat_Nuova_500', 'https://www.moma.org/collection/works/220647', 'https://webshop.fiat500126.com/en/sites/274'],
   },
   {
     slug: 'bizzarrini-5300-gt', make: 'Bizzarrini', model: '5300 GT', country: 'Italy', year: 1965, interior: false,
@@ -799,8 +806,8 @@ export const all: Car[] = [
     story: 'The gray star car of the film Gone in 60 Seconds from 2000 shows a GT500, the Mustang that Carroll Shelby built with a 7.0 L V8. The nose is fiberglass, and the wide rear lamps come from the Mercury Cougar.',
     specs: [['Engine', '7.0', 'L V8'], ['Power', '265', 'kW (355 hp)'], ['Torque', '569', 'Nm'], ['Weight', '1,470', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
-      { name: 'Candy Apple Red', code: '9', color: '#a0161b', metalness: 0 },
       { name: 'Medium Gray', code: '6', color: '#5c6064', metalness: 0.6 },
+      { name: 'Candy Apple Red', code: '9', color: '#a0161b', metalness: 0 },
       { name: 'Dark Moss Green', code: '5', color: '#2c3b2b', metalness: 0.4 },
       { name: 'Acapulco Blue', code: '0', color: '#1f4f78', metalness: 0.5 },
       { name: 'Lime Gold', code: '7', color: '#7d7f45', metalness: 0.5 },
@@ -1536,7 +1543,7 @@ export const all: Car[] = [
       { name: 'Prugna Metallizzato', code: 'FER 306/C', color: '#3f1724', metalness: 0.6 },
       { name: 'Nero', code: 'FER 1240', color: '#0b0b0c', metalness: 0 },
     ],
-    credit: { title: 'Ferrari Testarossa 84 Low Poly', author: 'kekomag', url: `${sketchfab}1786b089bfbb40ea9ecd9dc4f4e73127` },
+    credit: { title: 'ferrari testarossa', author: 'AngryBearr', url: `${sketchfab}c5137292947d4ba58a09245a1797dad4` },
     sources: ['https://insurance.goodwood.com/buyers-guide/ferrari-testarossa/', 'https://en.wikipedia.org/wiki/Ferrari_Testarossa', 'https://red-headed.com/testarossa_colours.html', 'https://red-headed.com/testarossa_versions.html'],
   },
   {
@@ -1826,6 +1833,19 @@ export const all: Car[] = [
     ],
     credit: { title: 'Ford GT 2006', author: 'Pooya_dh', url: `${sketchfab}ee5db1918a2b4c8cbe0388b67dee4b17`, license: 'CC BY-NC' },
     sources: ['https://en.wikipedia.org/wiki/Ford_GT', 'https://www.supercars.net/blog/2005-ford-gt/', 'https://www.motorious.com/articles/news/2005-ford-gt-design/', 'https://www.autopadre.com/colors/ford-gt'],
+  },
+  {
+    slug: 'bugatti-veyron', make: 'Bugatti', model: 'Veyron 16.4', country: 'France', year: 2005, interior: false,
+    story: 'It was the first series production car with more than 1,000 PS and a top speed above 400 km/h. The paint in two colors is a Bugatti tradition from the 1920s and 1930s, and car number 1 was red and black.',
+    specs: [['Engine', '8.0', 'L W16, 4 turbochargers'], ['Power', '736', 'kW (1,001 PS)'], ['Torque', '1,250', 'Nm'], ['Weight', '1,888', 'kg'], ['Drive', 'All wheels']],
+    paints: [
+      { name: 'Red and Black', color: '#85070e', metalness: 0.3 },
+      { name: 'Blue and Black', color: '#14307e', metalness: 0.4 },
+      { name: 'Silver and Black', color: '#a5aaae', metalness: 0.6 },
+      { name: 'Black Uni', color: '#08080a', metalness: 0 },
+    ],
+    credit: { title: 'Bugatti Veyron', author: 'attix84work', url: `${sketchfab}2d6b0584741b414692b71601b09cccb9`, license: 'CC BY-NC' },
+    sources: ['https://newsroom.bugatti.com/press-releases/15-years-of-bugatti-veyron-how-it-all-began', 'https://newsroom.bugatti.com/press-releases/407-kmh-a-milestone-in-automotive-history', 'https://newsroom.bugatti.com/press-releases/geneva-international-motor-show-2015', 'https://cars.bonhams.com/auction/28312/lot/159/2006-bugatti-veyron-164-chassis-no-vf9sa15b96m795021/', 'https://rmsothebys.com/en/auctions/MO15/Monterey/lots/r161-2006-bugatti-veyron-164-001/180554', 'https://supercarnostalgia.com/blog/bugatti-164-veyron', 'https://rmsothebys.com/auctions/dd24/lots/r0017-2008-bugatti-veyron-164/', 'https://en.wikipedia.org/wiki/Bugatti_Veyron'],
   },
   {
     slug: 'koenigsegg-ccx', make: 'Koenigsegg', model: 'CCX', country: 'Sweden', year: 2006, interior: true,

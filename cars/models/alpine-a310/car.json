@@ -67,6 +67,12 @@
     "Phares": {
       "metalness": 0,
       "roughness": 0.25
+    },
+    "arch": {
+      "color": "#0a0a0b",
+      "metalness": 1,
+      "roughness": 0.9,
+      "plain": true
     }
   },
   "lining": true,
@@ -81,5 +87,9 @@
     "Joint": 2,
     "Pneus": 3.5,
     "Tabord": 3
-  }
+  },
+  "split": [
+    { "from": "Blanc", "to": "arch", "box": [[0.6, 0.3, -0.97], [0.78, 0.72, -0.45]], "facing": [1, 0, 0] },
+    { "from": "Blanc", "to": "arch", "box": [[-0.78, 0.3, -0.97], [-0.6, 0.72, -0.45]], "facing": [-1, 0, 0] }
+  ]
 }

@@ -15,7 +15,7 @@ function models(): Plugin {
     configureServer(server) {
       const changed = (file: string) => {
         const list = server.moduleGraph.getModuleById(id);
-        if (!list || !file.endsWith('.glb')) return;
+        if (!list || !file.startsWith(folder) || !file.endsWith('.glb')) return;
         server.moduleGraph.invalidateModule(list);
         server.ws.send({ type: 'full-reload' });
       };

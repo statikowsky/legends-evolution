@@ -19,7 +19,13 @@ export function wire(m: THREE.Material) {
       if (uLampOn > 0.0) {
         float lum = dot(diffuseColor.rgb, vec3(0.3, 0.6, 0.1));
         totalEmissiveRadiance += uLampOn * (vLamp.z > uLampZ * uLampStart ? vec3(1.0, 0.93, 0.82) * (0.5 + 3.6 * lum) * inLamp(uLampFront) : vLamp.z < -uLampZ * uLampBack ? vec3(1.0, 0.035, 0.015) * (0.5 + 3.0 * diffuseColor.r) * inLamp(uLampRear) : vec3(0.0));
-      }`);
+      }`)
+      // The red lights on the floor are the only point lights. Without a limit, a polished bumper shows them as sharp bright spots.
+      .replace('#include <lights_fragment_begin>', THREE.ShaderChunk.lights_fragment_begin.replace('#if ( NUM_SPOT_LIGHTS > 0 )', `reflectedLight.directSpecular = min(reflectedLight.directSpecular, vec3(0.25));
+      #ifdef USE_CLEARCOAT
+        clearcoatSpecularDirect = min(clearcoatSpecularDirect, vec3(0.25));
+      #endif
+      #if ( NUM_SPOT_LIGHTS > 0 )`));
   };
   m.customProgramCacheKey = () => 'lamps';
   m.needsUpdate = true;

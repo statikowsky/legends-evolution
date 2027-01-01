@@ -1,13 +1,34 @@
 {
   "lengthMm": 4453,
   "rotateYDeg": 90,
-  "split": [{ "from": "glass", "to": "lens", "box": [[-1, 0, 1.3], [1, 1.2, 3]] }],
+  "split": [
+    { "from": "glass", "to": "lens", "box": [[-1, 0, 1.3], [1, 1.2, 3]] },
+    { "from": "black", "box": [[0.55, -0.01, 0.9], [0.83, 0.7, 1.62]], "both": true },
+    { "from": "black", "box": [[0.55, -0.01, -1.5], [0.83, 0.7, -0.79]], "both": true },
+    { "from": "body", "to": "arch", "box": [[0.1, 0.2, 0.8], [0.86, 0.8, 1.1]], "facing": [0, 0, 1], "both": true },
+    { "from": "body", "to": "arch", "box": [[0.1, 0.2, 1.4], [0.86, 0.8, 1.69]], "facing": [0, 0, -1], "both": true },
+    { "from": "body", "to": "arch", "box": [[0.1, 0.5, 0.85], [0.84, 0.8, 1.69]], "facing": [0, -1, 0], "both": true },
+    { "from": "body", "to": "arch", "box": [[0.1, 0.2, 0.85], [0.56, 0.8, 1.69]], "facing": [1, 0, 0], "both": true },
+    { "from": "body", "to": "arch", "box": [[0.1, 0.2, -0.95], [0.86, 0.8, -0.6]], "facing": [0, 0, -1], "both": true },
+    { "from": "body", "to": "arch", "box": [[0.1, 0.2, -1.7], [0.86, 0.8, -1.3]], "facing": [0, 0, 1], "both": true },
+    { "from": "body", "to": "arch", "box": [[0.1, 0.5, -1.6], [0.84, 0.8, -0.65]], "facing": [0, -1, 0], "both": true },
+    { "from": "body", "to": "arch", "box": [[0.1, 0.2, -1.6], [0.56, 0.8, -0.65]], "facing": [1, 0, 0], "both": true }
+  ],
   "looks": {
     "lens": { "color": "#e8eef2", "roughness": 0.03, "opacity": 0.16 },
     "flame": { "color": "#e6e8ea", "metalness": 1, "roughness": 0.17 },
     "black": { "color": "#131314", "roughness": 0.85 },
     "yellow": { "color": "#d4560a", "roughness": 0.3 },
-    "material": { "color": "#a30d08", "roughness": 0.3 }
+    "material": { "color": "#a30d08", "roughness": 0.3 },
+    "arch": { "color": "#101012", "metalness": 0, "roughness": 0.9 }
   },
-  "materials": { "body": "paint", "glass": "glass" }
+  "materials": { "body": "paint", "glass": "glass" },
+  "own": [
+    { "part": "tire", "r": 0.3457, "rim": 0.2335, "width": 0.205, "grooves": 4, "at": [0.7034, 0.3457, 1.265] },
+    { "part": "tire", "r": 0.3457, "rim": 0.2335, "width": 0.205, "grooves": 4, "at": [0.6871, 0.3457, -1.1439] },
+    { "part": "wiper", "at": [0.46, 0.912], "blade": [[0.43000000000000005, 0.93], [0.13, 0.945]], "on": "glass", "color": "chrome" },
+    { "part": "wiper", "at": [0.13, 0.912], "blade": [[0.1, 0.93], [-0.2, 0.945]], "on": "glass", "color": "chrome" },
+    { "part": "wiper", "at": [-0.2, 0.912], "blade": [[-0.23, 0.93], [-0.53, 0.945]], "on": "glass", "color": "chrome" }
+  ],
+  "lining": true
 }

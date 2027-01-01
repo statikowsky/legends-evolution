@@ -9,5 +9,18 @@
   "join": true,
   "smooth": ["Chrome", "Gummi", "material"],
   "lining": true,
-  "reduceMm": { "*": 0.3, "Gummi": 0.6, "Chrome": 0.4, "material": 0.5 }
+  "reduceMm": { "*": 0.3, "Gummi": 0.6, "Chrome": 0.4, "material": 0.5 },
+  "split": [
+    { "from": "Material.006", "box": [[-1, -0.1, -2], [1, 0.8, 2]] },
+    { "from": "Gummi", "box": [[0.55, -0.05, 0.8767], [0.75, 0.67, 1.5367]], "whole": true },
+    { "from": "Gummi", "box": [[0.55, -0.05, -1.3645], [0.75, 0.67, -0.7045]], "whole": true },
+    { "from": "Gummi", "box": [[-0.8, -0.05, 0.8767], [-0.6, 0.67, 1.5367]], "whole": true },
+    { "from": "Gummi", "box": [[-0.8, -0.05, -1.3645], [-0.6, 0.67, -0.7045]], "whole": true }
+  ],
+  "own": [
+    { "part": "tire", "r": 0.3255, "rim": 0.2115, "width": 0.168, "grooves": 4, "both": false, "at": [0.65, 0.3255, 1.2067] },
+    { "part": "tire", "r": 0.3255, "rim": 0.2115, "width": 0.168, "grooves": 4, "both": false, "at": [-0.6976, 0.3255, 1.2067] },
+    { "part": "tire", "r": 0.3255, "rim": 0.2115, "width": 0.168, "grooves": 4, "both": false, "at": [0.65, 0.3255, -1.0345] },
+    { "part": "tire", "r": 0.3255, "rim": 0.2115, "width": 0.168, "grooves": 4, "both": false, "at": [-0.6976, 0.3255, -1.0345] }
+  ]
 }

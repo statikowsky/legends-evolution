@@ -2,13 +2,13 @@ import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { Canvas } from '@react-three/fiber';
 import * as THREE from 'three';
 import { cars } from './cars';
-import type { Paint } from './data/cars';
+import { terms, type Paint } from './data/cars';
 import { Pace } from './pace';
 import { Update } from './Update';
 import { Studio, preload } from './Studio';
 import { Controls } from './Controls';
 import { AllCars, tours, type Tour } from './AllCars';
-import { Credit, license } from './Credit';
+import { Credit } from './Credit';
 import { Search } from './Search';
 import { canFull, toggleFull, useFull } from './full';
 import { arrived, leaveRoom, pictureOf, toRoom } from './flight';
@@ -50,7 +50,7 @@ export function App() {
   const pressed = useRef({ x: 0, y: 0 });
   const [here, setHere] = useState(''); // the car that is in the room
   useEffect(() => { if (here || page) open(); }); // the logo goes away
-  const car = cars[index], terms = license(car);
+  const car = cars[index], license = terms(car.credit.license);
   const paint = chosen[car.slug] ?? car.paints[0];
 
   const go = useCallback((i: number) => {
@@ -164,7 +164,7 @@ export function App() {
         <header className="top">
           <button type="button" className="mark" title="About Legends Evolution" onClick={() => openPage('about', 1)}><img src={`${import.meta.env.BASE_URL}logo.webp`} alt="About Legends Evolution" width="172" height="64" /></button>
           {/* On phones, in the details. On a large screen, Credit shows this next to the name of the car. */}
-          <p className="credit">3D model: <a href={car.credit.url} target="_blank" rel="noopener">{car.credit.author}</a>, <a href={terms.url} target="_blank" rel="noopener">{terms.name}</a>, modified</p>
+          <p className="credit">3D model: <a href={car.credit.url} target="_blank" rel="noopener">{car.credit.author}</a>, <a href={license.url} target="_blank" rel="noopener">{license.name}</a>, modified</p>
         </header>
         <Search hidden={bare || !!page} onSelect={choose} onAll={openAll} />
 

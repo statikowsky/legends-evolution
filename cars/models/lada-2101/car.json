@@ -6,7 +6,13 @@
     "Chrom": { "color": "#ffffff", "metalness": 1, "roughness": 0.25 },
     "Bump": { "color": "#dfe1e3", "metalness": 1, "roughness": 0.2, "plain": true },
     "Radiator": { "color": "#5a5d60", "metalness": 0.6, "roughness": 0.6, "plain": true },
-    "Number": { "color": "#0c0c0d", "roughness": 0.4, "plain": true }
+    "Number": { "color": "#0c0c0d", "roughness": 0.4, "plain": true },
+    "material": { "color": "#b4b7ba", "metalness": 0.7, "roughness": 0.4, "plain": true }
   },
-  "materials": { "Paint_body": "paint", "Windows_glass": "glass" }
+  "materials": { "Paint_body": "paint", "Windows_glass": "glass" },
+  "split": [{ "from": "Tire", "box": [[-1, -0.1, -2], [1, 1, 2]] }],
+  "own": [
+    { "part": "tire", "r": 0.287, "rim": 0.19, "width": 0.16, "grooves": 4, "at": [0.6675, 0.287, 1.441] },
+    { "part": "tire", "r": 0.287, "rim": 0.19, "width": 0.16, "grooves": 4, "at": [0.6675, 0.287, -0.989] }
+  ]
 }

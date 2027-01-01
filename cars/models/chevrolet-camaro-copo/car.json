@@ -34,8 +34,37 @@
       "metalness": 0,
       "roughness": 0.05,
       "opacity": 0.25
+    },
+    "parking-bowl": {
+      "color": "#dfe3e6",
+      "metalness": 0.15,
+      "roughness": 0.3
+    },
+    "parking-lens": {
+      "color": "#eef2f4",
+      "metalness": 0,
+      "roughness": 0.12,
+      "opacity": 0.3
+    },
+    "parking-shell": {
+      "color": "#e4e6e8",
+      "metalness": 1,
+      "roughness": 0.15
+    },
+    "badge-blue": {
+      "color": "#1b3a78",
+      "metalness": 0.5,
+      "roughness": 0.3
     }
   },
   "join": true,
-  "lining": true
+  "lining": true,
+  "split": [
+    { "from": "Headlight_glass", "to": "parking-bowl", "box": [[0.293, 0.348, 2.14], [0.393, 0.449, 2.28]], "whole": true, "both": true },
+    { "from": "Headlight_glass", "to": "parking-lens", "box": [[0.28, 0.335, 2.2], [0.41, 0.46, 2.3]], "facing": [0, 0, 1], "both": true },
+    { "from": "Headlight_glass", "to": "parking-shell", "box": [[0.28, 0.335, 2.12], [0.41, 0.46, 2.3]], "both": true },
+    { "from": "CP-BritishRacingGreen_0", "to": "badge-blue", "box": [[-0.09, 0.59, 2.2], [0.09, 0.67, 2.3]] },
+    { "from": "CP-BritishRacingGreen_0", "to": "badge-blue", "box": [[-0.09, 0.71, -2.32], [0.09, 0.79, -2.27]] }
+  ],
+  "own": [{ "part": "ring", "at": [0.3431, 0.3985, 2.262], "r": 0.0475, "ring": 0.0105, "high": 0.006, "tilt": -27 }]
 }

@@ -9,36 +9,11 @@
     "SM_Headlightbulb_L"
   ],
   "split": [
-    {
-      "from": "Lights",
-      "to": "pod",
-      "color": "#3b3837",
-      "near": 30
-    },
-    {
-      "from": "Lights",
-      "to": "rear-lens",
-      "color": "#6b2526",
-      "near": 40
-    },
-    {
-      "from": "Car_Base",
-      "to": "base-chrome",
-      "color": "#a9bcc2",
-      "near": 60
-    },
-    {
-      "from": "Trim_Chrome",
-      "to": "plate-dark",
-      "color": "#353231",
-      "near": 45
-    },
-    {
-      "from": "Wheels",
-      "to": "tire",
-      "color": "#0e0e0e",
-      "near": 40
-    }
+    { "from": "Lights", "to": "pod", "color": "#3b3837", "near": 30 },
+    { "from": "Lights", "to": "rear-lens", "color": "#6b2526", "near": 40 },
+    { "from": "Car_Base", "to": "base-chrome", "color": "#a9bcc2", "near": 60 },
+    { "from": "Trim_Chrome", "to": "plate-dark", "color": "#353231", "near": 45 },
+    { "from": "Wheels", "to": "tire", "color": "#0e0e0e", "near": 40 }
   ],
   "materials": {
     "Car_Base": "paint",
@@ -57,9 +32,9 @@
       "plain": true
     },
     "rear-lens": {
-      "color": "#a0100a",
-      "metalness": 0,
-      "roughness": 0.8,
+      "color": "#5c0806",
+      "metalness": 1,
+      "roughness": 0.5,
       "plain": true
     },
     "Glass": {
@@ -142,33 +117,7 @@
     "SM_Logo_L": "badge"
   },
   "own": [
-    {
-      "part": "headlamp",
-      "at": [
-        0.4712,
-        1.046,
-        2.519
-      ],
-      "r": 0.113,
-      "depth": 0.075,
-      "ring": 0.008,
-      "bulb": 0.014,
-      "dome": 0.022,
-      "both": false
-    },
-    {
-      "part": "headlamp",
-      "at": [
-        -0.4858,
-        1.046,
-        2.519
-      ],
-      "r": 0.113,
-      "depth": 0.075,
-      "ring": 0.008,
-      "bulb": 0.014,
-      "dome": 0.022,
-      "both": false
-    }
+    { "part": "headlamp", "at": [0.4712, 1.046, 2.519], "r": 0.113, "depth": 0.075, "ring": 0.008, "bulb": 0.014, "dome": 0.022, "both": false },
+    { "part": "headlamp", "at": [-0.4858, 1.046, 2.519], "r": 0.113, "depth": 0.075, "ring": 0.008, "bulb": 0.014, "dome": 0.022, "both": false }
   ]
 }

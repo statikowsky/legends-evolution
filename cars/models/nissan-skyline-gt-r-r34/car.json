@@ -1,1 +1,31 @@
-{ "lengthMm": 4600, "rotateYDeg": 0, "materials": { "Material.001": "paint", "Material.006": "glass", "Material": "lens", "Material.010": "tyre", "Material.012": "rim" } }
+{
+  "lengthMm": 4600,
+  "rotateYDeg": 0,
+  "materials": { "Material.001": "paint", "Material.006": "glass", "Material": "lens", "Material.012": "rim" },
+  "split": [
+    { "from": "Material.009", "box": [[-1, 0.6, -2.3], [1, 1, -2.0]] },
+    { "from": "Material.010", "box": [[-1, -0.1, -3], [1, 1, 3]] }
+  ],
+  "own": [
+    { "part": "lens", "at": [0.6223, 0.8379, -2.1373], "r": 0.0905, "dome": 0.007, "color": "#d01813", "ring": 0, "tilt": 8.5, "turn": 12.8, "back": true },
+    { "part": "ring", "at": [0.6224, 0.838, -2.1378], "r": 0.0905, "ring": 0.007, "high": 0.005, "color": "black", "tilt": 8.5, "turn": 12.8, "back": true },
+    { "part": "lens", "at": [0.6234, 0.8387, -2.1423], "r": 0.0452, "dome": 0.006, "color": "#96120d", "ring": 0, "tilt": 8.5, "turn": 12.8, "back": true },
+    { "part": "ring", "at": [0.6237, 0.8388, -2.1433], "r": 0.0452, "ring": 0.0035, "high": 0.003, "color": "black", "tilt": 8.5, "turn": 12.8, "back": true },
+    { "part": "lens", "at": [0.4315, 0.8118, -2.1745], "r": 0.0715, "dome": 0.007, "color": "#d01813", "ring": 0, "tilt": 10, "turn": 7, "back": true },
+    { "part": "ring", "at": [0.4315, 0.8118, -2.175], "r": 0.0715, "ring": 0.007, "high": 0.005, "color": "black", "tilt": 10, "turn": 7, "back": true },
+    { "part": "lens", "at": [0.4321, 0.8126, -2.1795], "r": 0.0357, "dome": 0.006, "color": "#96120d", "ring": 0, "tilt": 10, "turn": 7, "back": true },
+    { "part": "ring", "at": [0.4322, 0.8128, -2.1805], "r": 0.0357, "ring": 0.0035, "high": 0.003, "color": "black", "tilt": 10, "turn": 7, "back": true },
+    { "part": "tire", "r": 0.3237, "rim": 0.2585, "width": 0.27, "grooves": 4, "square": 0.9, "deep": 0.0035, "both": false, "at": [0.7405, 0.3237, 1.3762] },
+    { "part": "wheel", "both": false, "color": "black", "profile": [[0.005, 0.256], [-0.03, 0.256], [-0.03, 0.0001]], "at": [0.7405, 0.3237, 1.3762] },
+    { "part": "tire", "r": 0.3237, "rim": 0.2585, "width": 0.27, "grooves": 4, "square": 0.9, "deep": 0.0035, "both": false, "at": [-0.7544, 0.3237, 1.3762] },
+    { "part": "wheel", "both": false, "color": "black", "profile": [[0.005, 0.256], [-0.03, 0.256], [-0.03, 0.0001]], "at": [-0.7544, 0.3237, 1.3762] },
+    { "part": "tire", "r": 0.3237, "rim": 0.2585, "width": 0.27, "grooves": 4, "square": 0.9, "deep": 0.0035, "both": false, "at": [0.7405, 0.3237, -1.2838] },
+    { "part": "wheel", "both": false, "color": "black", "profile": [[0.005, 0.256], [-0.03, 0.256], [-0.03, 0.0001]], "at": [0.7405, 0.3237, -1.2838] },
+    { "part": "tire", "r": 0.3237, "rim": 0.2585, "width": 0.27, "grooves": 4, "square": 0.9, "deep": 0.0035, "both": false, "at": [-0.7544, 0.3237, -1.2838] },
+    { "part": "wheel", "both": false, "color": "black", "profile": [[0.005, 0.256], [-0.03, 0.256], [-0.03, 0.0001]], "at": [-0.7544, 0.3237, -1.2838] },
+    { "part": "wheel", "both": false, "color": "black", "profile": [[-0.09, 0.0001], [-0.09, 0.256]], "at": [0.7405, 0.3237, 1.3762] },
+    { "part": "wheel", "both": false, "color": "black", "profile": [[-0.09, 0.0001], [-0.09, 0.256]], "at": [-0.7544, 0.3237, 1.3762] },
+    { "part": "wheel", "both": false, "color": "black", "profile": [[-0.09, 0.0001], [-0.09, 0.256]], "at": [0.7405, 0.3237, -1.2838] },
+    { "part": "wheel", "both": false, "color": "black", "profile": [[-0.09, 0.0001], [-0.09, 0.256]], "at": [-0.7544, 0.3237, -1.2838] }
+  ]
+}

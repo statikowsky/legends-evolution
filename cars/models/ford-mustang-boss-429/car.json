@@ -19,5 +19,6 @@
     }
   },
   "join": true,
-  "lining": true
+  "lining": true,
+  "split": [{ "from": "CP-BritishRacingGreen", "box": [[-0.84, 0.15, 1.7], [0.84, 0.36, 2.1]], "whole": true }]
 }

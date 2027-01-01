@@ -1,131 +1,673 @@
 {
   "lengthMm": 2970,
-  "rotateYDeg": 90,
-  "parts": {
-    "Object_100": "lamp-glass",
-    "Object_103": "lamp-glass",
-    "Object_106": "lamp-glass",
-    "Object_114": "lamp-glass",
-    "Object_39": "mirror",
-    "Object_42": "mirror"
-  },
-  "flip": [
+  "rotateYDeg": 180,
+  "remove": [
+    "11_-_Default"
+  ],
+  "split": [
     {
-      "node": "Object_54",
+      "from": "07_-_Default",
       "box": [
         [
-          -0.8,
-          0.2,
-          -0.4
+          0.57,
+          0.11,
+          0.843
         ],
         [
-          0.8,
-          1.1,
-          0.8
+          0.64,
+          0.386,
+          1.123
+        ]
+      ],
+      "whole": true,
+      "both": true
+    },
+    {
+      "from": "07_-_Default",
+      "box": [
+        [
+          0.57,
+          0.11,
+          -0.9975
+        ],
+        [
+          0.64,
+          0.386,
+          -0.7175
+        ]
+      ],
+      "whole": true,
+      "both": true
+    },
+    {
+      "from": "body_chrome",
+      "to": "badge-letters",
+      "box": [
+        [
+          -0.0155,
+          0.52,
+          1.4
+        ],
+        [
+          0.0155,
+          0.58,
+          1.42
+        ]
+      ],
+      "whole": true
+    },
+    {
+      "from": "body_chrome",
+      "box": [
+        [
+          -0.025,
+          0.51,
+          1.4
+        ],
+        [
+          0.025,
+          0.59,
+          1.42
+        ]
+      ],
+      "whole": true
+    },
+    {
+      "from": "material",
+      "to": "seats",
+      "box": [
+        [
+          -0.5,
+          0.41,
+          -0.88
+        ],
+        [
+          0.5,
+          0.92,
+          -0.18
+        ]
+      ],
+      "whole": true
+    },
+    {
+      "from": "material",
+      "to": "seats",
+      "box": [
+        [
+          0.07,
+          0.38,
+          -0.3
+        ],
+        [
+          0.5,
+          0.95,
+          0.37
+        ]
+      ],
+      "whole": true,
+      "both": true
+    },
+    {
+      "from": "material",
+      "to": "seat-rails",
+      "box": [
+        [
+          0.09,
+          0.29,
+          -0.15
+        ],
+        [
+          0.48,
+          0.44,
+          0.35
+        ]
+      ],
+      "whole": true,
+      "both": true
+    },
+    {
+      "from": "material",
+      "to": "wheel-and-pod",
+      "box": [
+        [
+          0.1,
+          0.68,
+          0.32
+        ],
+        [
+          0.47,
+          1.02,
+          0.61
+        ]
+      ],
+      "whole": true
+    },
+    {
+      "from": "material",
+      "to": "paint",
+      "box": [
+        [
+          -0.52,
+          0.65,
+          0.5
+        ],
+        [
+          0.52,
+          0.93,
+          0.69
+        ]
+      ],
+      "whole": true
+    }
+  ],
+  "own": [
+    {
+      "part": "turned",
+      "at": [
+        0.598,
+        0.248,
+        0.983
+      ],
+      "turn": 90,
+      "color": "#c4c7c9",
+      "profile": [
+        [
+          0.134,
+          -0.03
+        ],
+        [
+          0.131,
+          -0.012
+        ],
+        [
+          0.127,
+          -0.006
+        ],
+        [
+          0.12,
+          -0.003
+        ],
+        [
+          0.1,
+          -0.002
         ]
       ]
+    },
+    {
+      "part": "turned",
+      "at": [
+        0.598,
+        0.248,
+        0.983
+      ],
+      "turn": 90,
+      "profile": [
+        [
+          0.106,
+          -0.004
+        ],
+        [
+          0.1065,
+          0.001
+        ],
+        [
+          0.105,
+          0.0035
+        ],
+        [
+          0.1,
+          0.0045
+        ],
+        [
+          0.096,
+          0.0035
+        ],
+        [
+          0.0935,
+          0.004
+        ],
+        [
+          0.09,
+          0.006
+        ],
+        [
+          0.075,
+          0.0135
+        ],
+        [
+          0.055,
+          0.0215
+        ],
+        [
+          0.035,
+          0.0285
+        ],
+        [
+          0.024,
+          0.032
+        ],
+        [
+          0.0215,
+          0.034
+        ],
+        [
+          0.0205,
+          0.037
+        ],
+        [
+          0.0185,
+          0.0385
+        ],
+        [
+          0.0155,
+          0.0385
+        ],
+        [
+          0.013,
+          0.037
+        ],
+        [
+          0.0115,
+          0.0345
+        ],
+        [
+          0.0105,
+          0.034
+        ],
+        [
+          0,
+          0.034
+        ]
+      ]
+    },
+    {
+      "part": "turned",
+      "at": [
+        0.598,
+        0.248,
+        -0.8575
+      ],
+      "turn": 90,
+      "color": "#c4c7c9",
+      "profile": [
+        [
+          0.134,
+          -0.03
+        ],
+        [
+          0.131,
+          -0.012
+        ],
+        [
+          0.127,
+          -0.006
+        ],
+        [
+          0.12,
+          -0.003
+        ],
+        [
+          0.1,
+          -0.002
+        ]
+      ]
+    },
+    {
+      "part": "turned",
+      "at": [
+        0.598,
+        0.248,
+        -0.8575
+      ],
+      "turn": 90,
+      "profile": [
+        [
+          0.106,
+          -0.004
+        ],
+        [
+          0.1065,
+          0.001
+        ],
+        [
+          0.105,
+          0.0035
+        ],
+        [
+          0.1,
+          0.0045
+        ],
+        [
+          0.096,
+          0.0035
+        ],
+        [
+          0.0935,
+          0.004
+        ],
+        [
+          0.09,
+          0.006
+        ],
+        [
+          0.075,
+          0.0135
+        ],
+        [
+          0.055,
+          0.0215
+        ],
+        [
+          0.035,
+          0.0285
+        ],
+        [
+          0.024,
+          0.032
+        ],
+        [
+          0.0215,
+          0.034
+        ],
+        [
+          0.0205,
+          0.037
+        ],
+        [
+          0.0185,
+          0.0385
+        ],
+        [
+          0.0155,
+          0.0385
+        ],
+        [
+          0.013,
+          0.037
+        ],
+        [
+          0.0115,
+          0.0345
+        ],
+        [
+          0.0105,
+          0.034
+        ],
+        [
+          0,
+          0.034
+        ]
+      ]
+    },
+    {
+      "part": "lens",
+      "at": [
+        0,
+        0.55,
+        1.4095
+      ],
+      "size": [
+        0.086,
+        0.096
+      ],
+      "corner": 0.022,
+      "dome": 0.0004,
+      "tilt": 4,
+      "color": "#26282a"
+    },
+    {
+      "part": "lens",
+      "at": [
+        0,
+        0.5155000000000001,
+        1.4123
+      ],
+      "size": [
+        0.07200000000000001,
+        0.004
+      ],
+      "corner": 0.002,
+      "dome": 0.001,
+      "tilt": 4,
+      "color": "#cdd0d2"
+    },
+    {
+      "part": "lens",
+      "at": [
+        0,
+        0.527,
+        1.4115
+      ],
+      "size": [
+        0.084,
+        0.004
+      ],
+      "corner": 0.002,
+      "dome": 0.001,
+      "tilt": 4,
+      "color": "#cdd0d2"
+    },
+    {
+      "part": "lens",
+      "at": [
+        0,
+        0.5385000000000001,
+        1.4107
+      ],
+      "size": [
+        0.084,
+        0.004
+      ],
+      "corner": 0.002,
+      "dome": 0.001,
+      "tilt": 4,
+      "color": "#cdd0d2"
+    },
+    {
+      "part": "lens",
+      "at": [
+        0,
+        0.55,
+        1.4099
+      ],
+      "size": [
+        0.084,
+        0.004
+      ],
+      "corner": 0.002,
+      "dome": 0.001,
+      "tilt": 4,
+      "color": "#cdd0d2"
+    },
+    {
+      "part": "lens",
+      "at": [
+        0,
+        0.5615,
+        1.4091
+      ],
+      "size": [
+        0.084,
+        0.004
+      ],
+      "corner": 0.002,
+      "dome": 0.001,
+      "tilt": 4,
+      "color": "#cdd0d2"
+    },
+    {
+      "part": "lens",
+      "at": [
+        0,
+        0.5730000000000001,
+        1.4083
+      ],
+      "size": [
+        0.084,
+        0.004
+      ],
+      "corner": 0.002,
+      "dome": 0.001,
+      "tilt": 4,
+      "color": "#cdd0d2"
+    },
+    {
+      "part": "lens",
+      "at": [
+        0,
+        0.5845,
+        1.4075
+      ],
+      "size": [
+        0.07200000000000001,
+        0.004
+      ],
+      "corner": 0.002,
+      "dome": 0.001,
+      "tilt": 4,
+      "color": "#cdd0d2"
+    },
+    {
+      "part": "ring",
+      "at": [
+        0,
+        0.55,
+        1.4095
+      ],
+      "size": [
+        0.086,
+        0.096
+      ],
+      "corner": 0.022,
+      "ring": 0.006,
+      "high": 0.005,
+      "tilt": 4
+    },
+    {
+      "part": "lens",
+      "at": [
+        0.116,
+        0.55,
+        1.4052
+      ],
+      "size": [
+        0.165,
+        0.012
+      ],
+      "oval": true,
+      "dome": 0.006,
+      "turn": 2.6,
+      "tilt": 4,
+      "color": "#cdd0d2"
     }
   ],
   "looks": {
-    "silver": {
+    "body_chrome": {
       "color": "#cdd0d2",
       "metalness": 1,
-      "roughness": 0.17,
-      "plain": true
+      "roughness": 0.15
     },
-    "silver.002": {
-      "color": "#c9ccce",
-      "metalness": 0.3,
-      "roughness": 0.35
-    },
-    "silver.001": {
-      "color": "#d5d8da",
+    "badge-letters": {
+      "color": "#cdd0d2",
       "metalness": 1,
-      "roughness": 0.14
+      "roughness": 0.15
     },
-    "lamp-glass": {
-      "color": "#eef2f4",
-      "metalness": 0,
-      "roughness": 0.05,
-      "opacity": 0.2
+    "own-#cdd0d2": {
+      "color": "#cdd0d2",
+      "metalness": 1,
+      "roughness": 0.15
+    },
+    "07_-_Default": {
+      "color": "#c4c7c9",
+      "metalness": 0.35,
+      "roughness": 0.32
+    },
+    "own-#c4c7c9": {
+      "color": "#c4c7c9",
+      "metalness": 0.35,
+      "roughness": 0.32
     },
     "mirror": {
       "color": "#dfe3e6",
       "metalness": 1,
-      "roughness": 0.05,
-      "opacity": 1
+      "roughness": 0.04
     },
-    "material": {
-      "color": "#b5170f",
-      "metalness": 0,
-      "roughness": 0.16
+    "body_plastic": {
+      "color": "#0b0b0c",
+      "roughness": 0.5
     },
-    "yello": {
-      "color": "#c86a1c",
-      "metalness": 0,
-      "roughness": 0.16
+    "body_bottom": {
+      "color": "#090909",
+      "roughness": 0.9
     },
-    "black": {
-      "color": "#0c0c0d",
-      "metalness": 0,
-      "roughness": 0.6
+    "body_cloth": {
+      "color": "#121213",
+      "roughness": 0.72
     },
-    "glay": {
-      "color": "#0c0c0d",
-      "metalness": 0,
-      "roughness": 0.7
+    "tire": {
+      "color": "#131314",
+      "roughness": 0.82
+    },
+    "body_logo_red": {
+      "color": "#9c1510",
+      "roughness": 0.25
+    },
+    "body_red_glass": {
+      "color": "#b3120d",
+      "roughness": 0.12,
+      "opacity": 0.86
+    },
+    "body_orange_glass": {
+      "color": "#d8680f",
+      "roughness": 0.12,
+      "opacity": 0.84
+    },
+    "body_lights_inside": {
+      "color": "#d5d8da",
+      "metalness": 1,
+      "roughness": 0.2
     },
     "plate": {
       "color": "#0c0c0d",
-      "metalness": 0,
-      "roughness": 0.5,
-      "plain": true
+      "roughness": 0.4
+    },
+    "material": {
+      "color": "#3a3733",
+      "roughness": 0.85
+    },
+    "seats": {
+      "color": "#6a1d17",
+      "roughness": 0.5
+    },
+    "seat-rails": {
+      "color": "#101011",
+      "roughness": 0.5
+    },
+    "wheel-and-pod": {
+      "color": "#cfc6ab",
+      "roughness": 0.35
     }
   },
   "materials": {
-    "Material": "paint",
-    "Glass": "glass"
+    "body_paint": "paint",
+    "body_glass": "glass",
+    "tire": "tyre"
   },
-  "lining": true,
   "reduceMm": {
-    "yello": 0.15,
+    "*": 0.05,
+    "paint": 0.02,
+    "tyre": 0.3,
     "material": 0.15,
-    "silver": 0.15,
-    "silver.001": 0.15,
-    "silver.002": 0.2
+    "seats": 0.15,
+    "wheel-and-pod": 0.1,
+    "seat-rails": 0.3,
+    "body_plastic": 0.1,
+    "body_lights_inside": 0.1,
+    "body_chrome": 0,
+    "07_-_Default": 0.02,
+    "wipers_body_chrome_0": 0.05,
+    "rear_lights_body_chrome_0": 0.05
   },
-  "own": [
-    {
-      "part": "lens",
-      "at": [
-        0.23,
-        0.755,
-        -1.16
-      ],
-      "size": [
-        0.27,
-        0.15
-      ],
-      "corner": 0.01,
-      "dome": 0.001,
-      "tilt": 28,
-      "back": true,
-      "color": "#060607"
-    },
-    {
-      "part": "lens",
-      "at": [
-        0.422,
-        0.59,
-        1.24
-      ],
-      "r": 0.108,
-      "dome": 0.001,
-      "back": true,
-      "color": "#060607"
-    }
-  ],
-  "smooth": [
-    "plate"
-  ]
+  "keepEdges": true,
+  "fine": true
 }
