@@ -107,9 +107,10 @@ body:has(.film.open) :is(.story, .specs) { opacity: 0; }
 .all button { border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .all h2:focus { outline: none; }
 .all header { flex: none; display: flex; align-items: center; gap: 28px; padding: 20px var(--right) 8px var(--left); }
 .all-mark { width: 150px; height: auto; margin: -4px 0 -4px -4px; } .all h2 { font-size: 20px; font-weight: 500; margin-right: auto; white-space: nowrap; }
-.all [type='search'] { width: 250px; min-width: 0; height: 44px; padding: 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; color: inherit; font: inherit; font-size: 16px; }
-.all ::-webkit-search-cancel-button { opacity: 0.65; }
-.all [type='search']::placeholder { color: var(--dim); opacity: 1; } .all [type='search']:focus { outline: none; border-color: var(--text); }
+.search { position: relative; flex: 0 1 310px; min-width: 0; height: 42px; border: 1px solid var(--line); border-radius: 21px; background: color-mix(in srgb, var(--dim) 15%, transparent); } .search:is(:hover, :focus-within) { border-color: var(--text); } .search:focus-within { box-shadow: 0 0 0 1px var(--text); }
+.all .search svg { position: absolute; left: 14px; top: 10px; pointer-events: none; }
+.search input { width: 100%; height: 100%; padding: 0 14px 0 43px; border: 0; background: none; color: inherit; font: inherit; font-size: 16px; text-overflow: ellipsis; } .search input:focus { outline: none; }
+.search ::-webkit-search-cancel-button { opacity: 0.65; } .search ::placeholder { color: var(--dim); opacity: 1; }
 .all fieldset { display: flex; gap: 22px; padding: 0; border: 0; } .all fieldset label { position: relative; padding: 11px 0; color: var(--dim); cursor: pointer; white-space: nowrap; }
 .all fieldset label:hover, .all fieldset label:has(:checked) { color: var(--text); } .all fieldset label:has(:checked)::after { content: ''; position: absolute; inset: auto 0 7px; height: 1px; background: currentColor; }
 .all fieldset label:has(:focus-visible) { outline: 2px solid var(--text); outline-offset: 3px; border-radius: 4px; } .all fieldset input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
@@ -150,7 +151,7 @@ body:has([data-look='sunny']) .key:hover svg { stroke: #000; }
 
 @media (max-width: 1240px) { .console { gap: 34px; } .keys { gap: 2px; } .credit span { display: none; }
   .every { width: 58px; height: 58px; margin: 0; padding: 0; flex-direction: column; border: 0; } .every .tag { font-size: 12px; color: var(--dim); }
-  .all header { gap: 20px; } .all [type='search'] { width: 220px; } .all fieldset { gap: 16px; } }
+  .all header { gap: 20px; } .search { flex-basis: 280px; } .all fieldset { gap: 16px; } }
 @media (max-width: 1040px) and (min-width: 861px) and (min-height: 561px) { .console { grid-template-columns: 232px 1fr auto; gap: 24px; } .keys :is(.previous, .next), .all-mark { display: none; } }
 @media (max-width: 1100px) { .decades i { display: none; } }
 @media (max-width: 960px) { .looks label { padding: 9px 8px; } }
@@ -181,7 +182,7 @@ body:has([data-look='sunny']) .key:hover svg { stroke: #000; }
   .menu { position: fixed; top: calc(58px + var(--top)); right: 12px; bottom: auto; }
   .keys .every { position: absolute; top: 51px; right: var(--right); width: auto; height: 36px; margin: 0; padding: 0 14px 0 11px; flex-direction: row; gap: 8px; border: 1px solid color-mix(in srgb, var(--dim) 65%, transparent); } .every svg { width: 18px; }
   .keys .every .tag { position: static; clip-path: none; width: auto; font-size: 14px; color: var(--text); } .keys .every.slim { width: 44px; padding: 0; } .keys .every.slim .tag { display: none; }
-  .all header { flex-wrap: wrap; gap: 0 18px; padding-top: 8px; padding-bottom: 4px; } .all-mark { display: none; } .all [type='search'] { order: 1; width: 100%; } .all fieldset { order: 2; width: 100%; }
+  .all header { flex-wrap: wrap; gap: 0 18px; padding-top: 8px; padding-bottom: 4px; } .all-mark { display: none; } .search { order: 1; flex: 0 0 100%; margin: 2px 0 3px; } .all fieldset { order: 2; width: 100%; }
   .about { flex-wrap: wrap; gap: 0 12px; } .about h3 { font-size: 18px; } .about p { order: 1; width: 100%; margin: -6px 0 6px; font-size: 14px; } .about button span { display: none; } .row { gap: 12px; } .row .pick { width: 172px; }
   .looks { top: auto; bottom: calc(var(--floor) + 116px); gap: 0; } .looks label { padding: 11px 10px; } body:has(.details) .looks { display: none; }
 }
@@ -207,7 +208,7 @@ body:has([data-look='sunny']) .key:hover svg { stroke: #000; }
   .keys .key svg { width: 20px; } .keys :is(.previous, .next) { position: fixed; top: calc(50% - 52px); width: 48px; height: 72px; } .keys :is(.previous, .next) svg { width: 26px; }
   .keys .previous { left: calc(env(safe-area-inset-left, 0px) + 4px); } .keys .next { right: calc(env(safe-area-inset-right, 0px) + 4px); }
   body:has(.details) .keys :is(.previous, .next) { display: none; }
-  .all header { gap: 18px; padding-top: 6px; padding-bottom: 2px; } .all-mark { display: none; } .all h2 { font-size: 17px; } .all [type='search'] { width: 180px; flex-shrink: 1; } .all fieldset { gap: 15px; font-size: 14px; } .sets section { margin-top: 4px; } .row .pick { width: 168px; } .wall nav { width: 122px; } .grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .all header { gap: 18px; padding-top: 6px; padding-bottom: 2px; } .all-mark { display: none; } .all h2 { font-size: 17px; } .search { flex-basis: 210px; height: 38px; } .all .search svg { top: 8px; } .all fieldset { gap: 15px; font-size: 14px; } .sets section { margin-top: 4px; } .row .pick { width: 168px; } .wall nav { width: 122px; } .grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
   .looks { top: 8px; left: auto; right: calc(var(--right) - 9px); translate: none; } .looks label { padding: 11px 9px; font-size: 14px; } body:has(.details) .looks { display: none; }
 }
 

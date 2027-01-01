@@ -71,8 +71,8 @@ export function AllCars({ index, onSelect, onTour, onClose }: Props) {
       <header>
         <img className="all-mark" src={`${import.meta.env.BASE_URL}logo.webp`} alt="" width="150" height="56" />
         <h2 id="all" tabIndex={-1}>All {cars.length} cars</h2>
-        <input ref={input} type="search" value={text} onChange={(e) => setText(e.target.value)} placeholder="Name, year or country" aria-label="Find a car" autoComplete="off" spellCheck={false} enterKeyHint="search"
-          onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); if (shown[0]?.cars.length === 1) onSelect(shown[0].cars[0]); else list.current?.querySelector<HTMLElement>('.pick')?.focus(); } }} />
+        <label className="search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0-13 0M15.3 15.3L20.5 20.5" /></svg><input ref={input} type="search" value={text} onChange={(e) => setText(e.target.value)} placeholder="Search by name, year or country" aria-label="Find a car" autoComplete="off" spellCheck={false} enterKeyHint="search"
+          onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); if (shown[0]?.cars.length === 1) onSelect(shown[0].cars[0]); else list.current?.querySelector<HTMLElement>('.pick')?.focus(); } }} /></label>
         <fieldset aria-label="Order">
           {(Object.keys(ways) as Way[]).map((w) => <label key={w}><input type="radio" name="way" checked={!asked && w === way} onChange={() => { setText(''); setWay((kept = w)); }} />{ways[w]}</label>)}
         </fieldset>
