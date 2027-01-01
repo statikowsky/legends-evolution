@@ -1,0 +1,85 @@
+{
+  "lengthMm": 3670,
+  "rotateYDeg": 90,
+  "materials": {
+    "Carros": "paint",
+    "Vitre": "glass",
+    "Pneu": "tyre"
+  },
+  "parts": {
+    "Pare-chocs": "Tissu-1",
+    "MOD-0": "Badge"
+  },
+  "looks": {
+    "Chrome": {
+      "color": "#e3e5e6",
+      "metalness": 1,
+      "roughness": 0.18
+    },
+    "Alu": {
+      "color": "#a4a7a9",
+      "metalness": 0.6,
+      "roughness": 0.4
+    },
+    "Noir": {
+      "color": "#0c0c0d",
+      "metalness": 0,
+      "roughness": 0.5
+    },
+    "Pneu": {
+      "color": "#101011",
+      "metalness": 0,
+      "roughness": 0.8
+    },
+    "Caout": {
+      "color": "#0c0c0d",
+      "metalness": 0,
+      "roughness": 0.6
+    },
+    "Caoutchouc": {
+      "color": "#101011",
+      "metalness": 0,
+      "roughness": 0.6
+    },
+    "Tissu-1": {
+      "color": "#4b4d50",
+      "metalness": 0,
+      "roughness": 0.6
+    },
+    "Cligoran": {
+      "color": "#d9620d",
+      "metalness": 0,
+      "roughness": 0.25
+    },
+    "Cligno": {
+      "color": "#d9620d",
+      "metalness": 0,
+      "roughness": 0.25,
+      "plain": true
+    },
+    "Rouge": {
+      "color": "#a30d0a",
+      "metalness": 0,
+      "roughness": 0.25
+    },
+    "Phare avt": {
+      "metalness": 0,
+      "roughness": 0.25
+    },
+    "Badge": {
+      "color": "#d4d6d7",
+      "metalness": 0,
+      "roughness": 0.4
+    }
+  },
+  "lining": true,
+  "reduceMm": {
+    "*": 1,
+    "tyre": 1.5,
+    "paint": 0.3,
+    "glass": 0.3,
+    "Chrome": 0.4,
+    "Noir": 1.5,
+    "Alu": 0.5
+  }
+}

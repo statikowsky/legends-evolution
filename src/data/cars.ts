@@ -98,6 +98,19 @@ export const all: Car[] = [
     sources: ['https://www.bmwgroup-classic.com/en/models/bmw-classics/product-description-page.ad-222-1.bmw-isetta-250-standard.html', 'https://www.auto-data.net/en/bmw-isetta-250-12hp-44635', 'https://en.wikipedia.org/wiki/Isetta'],
   },
   {
+    slug: 'renault-dauphine', make: 'Renault', model: 'Dauphine', country: 'France', year: 1956, interior: true,
+    story: 'The car has two horns, a soft one for the town and a loud one for the country. The textile artist Paule Marrot chose the bright paint colors, and Renault made more than two million cars until 1967.',
+    specs: [['Engine', '0.8', 'L inline 4'], ['Power', '20', 'kW (27 hp)'], ['Torque', '66', 'Nm'], ['Weight', '650', 'kg'], ['Drive', 'Rear wheels']],
+    paints: [
+      { name: 'Rouge Montijo', color: '#a8322a', metalness: 0 },
+      { name: 'Jaune Bahamas', color: '#ead58c', metalness: 0 },
+      { name: 'Bleu Hoggar', color: '#4a7391', metalness: 0 },
+      { name: 'Blanc Réja', color: '#dfdacb', metalness: 0 },
+    ],
+    credit: { title: 'Renault Dauphine', author: 'boitaloran', url: `${sketchfab}2676f92953b647b29b490883b103a5eb` },
+    sources: ['https://en.wikipedia.org/wiki/Renault_Dauphine'],
+  },
+  {
     slug: 'ferrari-250-gt-california', make: 'Ferrari', model: '250 GT California Spyder', country: 'Italy', year: 1959, interior: true,
     story: 'Ferrari made 50 of these open cars with the long wheelbase from 1957 to 1960. In 1959 Bob Grossman and Fernand Tavano drove one to fifth place in the 24 Hours of Le Mans.',
     specs: [['Engine', '3.0', 'L V12'], ['Power', '179', 'kW (240 hp)'], ['Torque', '264', 'Nm'], ['Weight', '1,100', 'kg'], ['Drive', 'Rear wheels']],
@@ -611,6 +624,22 @@ export const all: Car[] = [
     ],
     credit: { title: 'BMW M1', author: 'PapaX007', url: `${sketchfab}a65d9f1c5fb64e289c8a0dfebd79ebc7` },
     sources: ['https://en.wikipedia.org/wiki/BMW_M1', 'https://supercarnostalgia.com/blog/bmw-e26-m1', 'https://www.classicdriver.com/en/car/bmw/m1/1979/1124981'],
+  },
+  {
+    slug: 'renault-4-gtl', make: 'Renault', model: '4 GTL', country: 'France', year: 1978, interior: true,
+    story: 'The right wheelbase is 45 mm longer than the left one, because the rear wheels are not directly opposite each other. Renault made more than eight million cars of the Renault 4 from 1961, and this GTL with a larger engine and gray bumpers came in 1978.',
+    specs: [['Engine', '1.1', 'L inline 4'], ['Power', '25', 'kW (34 hp)'], ['Torque', '74', 'Nm'], ['Weight', '720', 'kg'], ['Drive', 'Front wheels']],
+    paints: [
+      { name: 'Jaune Tournesol', code: '308', color: '#e0a526', metalness: 0 },
+      { name: 'Arctic White', code: '355', color: '#dfded8', metalness: 0 },
+      { name: 'Danube Blue', code: '453', color: '#5b869c', metalness: 0 },
+      { name: 'Bleu Océan', code: '430', color: '#1f4f86', metalness: 0 },
+      { name: 'Moss Green', code: '919', color: '#55643f', metalness: 0.5 },
+      { name: 'Red', code: '727', color: '#8e1419', metalness: 0 },
+      { name: 'Sable', code: '155', color: '#b39c74', metalness: 0 },
+    ],
+    credit: { title: 'Renault 4 GTL', author: 'boitaloran', url: `${sketchfab}ad9eb4be145d45889bb6e79c51336c70` },
+    sources: ['https://en.wikipedia.org/wiki/Renault_4', 'https://www.auto-motor-und-sport.de/oldtimer/renault-4-gtl-dauerbrenner-unter-den-ultrakompakten/technische-daten/', 'https://auto-data.net/en/renault-4-1.1-34hp-10654', 'https://r4club.nl/files/media/kleurcodes.pdf'],
   },
   {
     slug: 'aston-martin-bulldog', make: 'Aston Martin', model: 'Bulldog', country: 'United Kingdom', year: 1980, interior: false,

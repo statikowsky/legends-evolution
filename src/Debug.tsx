@@ -14,7 +14,7 @@ export default function Debug({ look, slug }: { look: Look; slug: string }) {
   }, [gl]);
   useEffect(() => { now.current.since = performance.now(); }, [look, slug]);
 
-  useFrame(() => {
+  useFrame(({ scene }) => {
     const n = now.current, t = performance.now(), ms = t - n.last, { calls, triangles } = gl.info.render;
     gl.info.reset();
     n.last = t;
@@ -25,7 +25,7 @@ export default function Debug({ look, slug }: { look: Look; slug: string }) {
     const fps = (x: { frames: number; time: number }) => Math.round((x.frames * 1000) / x.time);
     box.current.textContent = [
       `${fps({ frames: n.frames, time: t - n.start })} fps, slowest ${Math.round(n.slowest)} ms`,
-      `${gl.domElement.width} x ${gl.domElement.height}, scale ${gl.getPixelRatio()} of ${devicePixelRatio}`,
+      `${gl.domElement.width} x ${gl.domElement.height}, drawn ${scene.userData.size}`,
       `${Math.round(triangles / 1000)}k triangles, ${calls} calls`,
       ...looks.map((l) => `${l.id === look ? '>' : ' '} ${l.name.padEnd(7)}${mean.current[l.id] ? `${fps(mean.current[l.id]!)} fps` : '-'}`),
     ].join('\n');

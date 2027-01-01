@@ -18,35 +18,44 @@ const vertexShader = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec
 const shader = (uniforms: Record<string, THREE.IUniform>, fragmentShader: string, defines = {}) =>
   new THREE.ShaderMaterial({ uniforms, vertexShader, fragmentShader: `varying vec2 vUv;\n${fragmentShader}`, defines, depthTest: false, depthWrite: false, toneMapped: false });
 
-/** Blur by distance, as from a real lens. With aperture 0 it only copies the picture. */
-const lensShader = `uniform sampler2D tColor, tDepth; uniform vec2 uPx; uniform float uNear, uFar, uFocus, uAperture, uMax;
+const distance = `uniform sampler2D tColor, tDepth; uniform vec2 uPx; uniform float uNear, uFar, uFocus, uAperture, uReach, uTaps;
   float far(vec2 p){ float z = texture2D(tDepth, p).r * 2.0 - 1.0; return 2.0 * uNear * uFar / (uFar + uNear - z * (uFar - uNear)); }
-  float blur(float d){ return min(uMax, uAperture * abs(d - uFocus) / d); }
+  float blur(float d){ return min(uReach, uAperture * abs(d - uFocus) / d); }`;
+/** Blur by distance, as from a real lens. It is slow on a phone, so it has half the size, and mixShader keeps the sharp parts. The alpha tells how much of the blur comes from things in front. */
+const lensShader = `${distance}
   void main(){
     vec3 sum = texture2D(tColor, vUv).rgb;
-    if (uAperture > 0.0) {
-      float d0 = far(vUv), c0 = blur(d0), n = 1.0 / (1.0 + max(sum.r, max(sum.g, sum.b)) * 0.6), a = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) * 6.2832;
-      sum *= n;
-      for (int i = 0; i < 40; i++) {
-        float r = sqrt((float(i) + 0.5) / 40.0) * uMax; a += 2.39996;
-        vec2 p = vUv + vec2(cos(a), sin(a)) * r * uPx; float d = far(p), c = blur(d);
-        if (d > d0) c = min(c, c0 * 1.5);
-        vec3 s = min(texture2D(tColor, p).rgb, 14.0);
-        float w = smoothstep(r - 1.5, r + 1.5, c) / (1.0 + max(s.r, max(s.g, s.b)) * 0.6); // very bright points must not make noise
-        sum += s * w; n += w;
-      }
-      sum /= n;
+    float d0 = far(vUv), c0 = blur(d0), n = 1.0 / (1.0 + max(sum.r, max(sum.g, sum.b)) * 0.6), front = 0.0, a = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) * 6.2832;
+    sum *= n;
+    for (int i = 0; i < 44; i++) {
+      if (float(i) >= uTaps) break;
+      float r = sqrt((float(i) + 0.5) / uTaps) * uReach; a += 2.39996;
+      vec2 p = vUv + vec2(cos(a), sin(a)) * r * uPx; float d = far(p), c = blur(d);
+      if (d > d0) c = min(c, c0 * 1.5);
+      vec3 s = min(texture2D(tColor, p).rgb, 14.0);
+      float w = smoothstep(r - 1.5, r + 1.5, c) / (1.0 + max(s.r, max(s.g, s.b)) * 0.6); // very bright points must not make noise
+      sum += s * w; n += w; if (d < d0 - 0.25 && c > 1.0) front += w;
     }
-    gl_FragColor = vec4(min(sum, 60.0), 1.0);
+    gl_FragColor = vec4(min(sum / n, 60.0), min(1.0, 2.0 * front / n));
+  }`;
+/** The sharp picture, and the soft picture where the lens is not sharp. With aperture 0 it only copies the picture. */
+const mixShader = `uniform sampler2D tSoft; ${distance}
+  void main(){
+    vec3 c = texture2D(tColor, vUv).rgb;
+    if (uAperture > 0.0) { vec4 s = texture2D(tSoft, vUv); c = mix(c, s.rgb, max(smoothstep(0.6, 2.0, blur(far(vUv))), s.a)); }
+    gl_FragColor = vec4(min(c, 60.0), 1.0);
   }`;
 const brightShader = 'uniform sampler2D tColor; uniform float uCut; void main(){ vec3 c = min(texture2D(tColor, vUv).rgb, 26.0); float l = max(c.r, max(c.g, c.b)); gl_FragColor = vec4(c * smoothstep(uCut, uCut * 1.8, l), 1.0); }';
 /** One step of a light ray: three steps, each four times longer, make one long thin ray. */
 const rayShader = `uniform sampler2D tColor; uniform vec2 uStep; uniform float uGain, uFade;
   void main(){ vec3 c = vec3(0.0); float n = 0.0; for (int i = -4; i <= 4; i++) { float w = pow(uFade, abs(float(i))); c += texture2D(tColor, vUv + uStep * float(i)).rgb * w; n += w; } gl_FragColor = vec4(c / n * uGain, 1.0); }`;
-const finalShader = `uniform sampler2D tColor, tRays; uniform vec2 uSize, uLow; uniform float uTime, uLight, uRays, uBars;
+/** Random points for the grain. To read them from a picture is faster than to calculate them for each pixel. */
+const points = new THREE.DataTexture(Uint8Array.from({ length: 256 * 256 * 4 }, () => Math.random() * 256), 256, 256);
+points.wrapS = points.wrapT = THREE.RepeatWrapping; points.minFilter = points.magFilter = THREE.LinearFilter; points.needsUpdate = true;
+const finalShader = `uniform sampler2D tColor, tRays, tPoints; uniform vec2 uSize, uLow; uniform float uTime, uLight, uRays, uBars;
   float hash(vec2 p){ vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
-  float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + 1.0), f.x), f.y); }
-  vec3 grain(float size){ vec2 p = gl_FragCoord.xy * 1000.0 / (uSize.y * size) + vec2(hash(vec2(uTime, 1.7)), hash(vec2(uTime, 9.1))) * 700.0; return vec3(noise(p), noise(p + 91.7), noise(p + 213.1)) + 0.6 * vec3(noise(p * 2.1), noise(p * 2.1 + 51.0), noise(p * 2.1 + 17.0)) - 0.8; }
+  vec3 noise(vec2 p){ vec2 i = floor(p), f = fract(p); return texture2D(tPoints, (i + f * f * (3.0 - 2.0 * f) + 0.5) / 256.0).rgb; }
+  vec3 grain(float size){ vec2 p = gl_FragCoord.xy * 1000.0 / (uSize.y * size) + vec2(hash(vec2(uTime, 1.7)), hash(vec2(uTime, 9.1))) * 700.0; return noise(p) + 0.6 * noise(p * 2.1 + 51.0) - 0.8; }
   vec3 aces(vec3 v){ v *= 1.05 / 0.6; v = mat3(0.59719, 0.07600, 0.02840, 0.35458, 0.90834, 0.13383, 0.04823, 0.01566, 0.83777) * v; v = (v * (v + 0.0245786) - 0.000090537) / (v * (0.983729 * v + 0.4329510) + 0.238081); return clamp(mat3(1.60475, -0.10208, -0.00327, -0.53108, 1.10813, -0.07276, -0.07367, -0.00605, 1.07602) * v, 0.0, 1.0); }
   vec3 srgb(vec3 c){ return mix(c * 12.92, 1.055 * pow(max(c, 0.0), vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c)); }
   float luma(vec3 c){ return dot(c, vec3(0.299, 0.587, 0.114)); }
@@ -99,18 +108,19 @@ export function Post({ look, lens, light, bare, instant }: { look: Look; lens: L
     const bloom = new UnrealBloomPass(new THREE.Vector2(4, 4), ...style.bloom);
     const tint = new THREE.Color(style.tint), one = new THREE.Vector3(1, 1, 1), warm = new THREE.Vector3(tint.r, tint.g, tint.b);
     (bloom.compositeMaterial.uniforms as Record<string, THREE.IUniform>).bloomTintColors.value = [0, 0.3, 0.7, 1, 1].map((t) => one.clone().lerp(warm, t));
+    const optics = { tColor: { value: null }, tDepth: { value: null }, tSoft: { value: null }, uPx: { value: new THREE.Vector2() }, uNear: { value: 0 }, uFar: { value: 0 }, uFocus: { value: 0 }, uAperture: { value: 0 }, uReach: { value: 0 }, uTaps: { value: 0 } }; // the two steps of the lens share these
     return {
-      style, scene, bloom, quad: new FullScreenQuad(), full: new THREE.WebGLRenderTarget(4, 4, half), a: new THREE.WebGLRenderTarget(4, 4, half), b: new THREE.WebGLRenderTarget(4, 4, half), bright: new THREE.WebGLRenderTarget(4, 4, half), rays: new THREE.WebGLRenderTarget(4, 4, half),
-      lens: shader({ tColor: { value: null }, tDepth: { value: null }, uPx: { value: new THREE.Vector2() }, uNear: { value: 0 }, uFar: { value: 0 }, uFocus: { value: 0 }, uAperture: { value: 0 }, uMax: { value: 0 } }, lensShader),
+      style, scene, bloom, soft: new THREE.WebGLRenderTarget(4, 4, half), quad: new FullScreenQuad(), full: new THREE.WebGLRenderTarget(4, 4, half), a: new THREE.WebGLRenderTarget(4, 4, half), b: new THREE.WebGLRenderTarget(4, 4, half), bright: new THREE.WebGLRenderTarget(4, 4, half), rays: new THREE.WebGLRenderTarget(4, 4, half),
+      lens: shader(optics, lensShader), mix: shader(optics, mixShader),
       cut: shader({ tColor: { value: null }, uCut: { value: style.sparkle } }, brightShader),
       ray: shader({ tColor: { value: null }, uStep: { value: new THREE.Vector2() }, uGain: { value: 1 }, uFade: { value: 0.9 } }, rayShader),
-      final: shader({ tColor: { value: null }, tRays: { value: null }, uSize: { value: new THREE.Vector2() }, uLow: { value: new THREE.Vector2() }, uTime: { value: 0 }, uLight: { value: 0 }, uRays: { value: 9 }, uBars: { value: bare ? 1 : 0 } }, finalShader, { LOOK: { studio: 0, film: 1, sunny: 2, night: 3, tv: 4 }[look] }),
+      final: shader({ tColor: { value: null }, tRays: { value: null }, tPoints: { value: points }, uSize: { value: new THREE.Vector2() }, uLow: { value: new THREE.Vector2() }, uTime: { value: 0 }, uLight: { value: 0 }, uRays: { value: 9 }, uBars: { value: bare ? 1 : 0 } }, finalShader, { LOOK: { studio: 0, film: 1, sunny: 2, night: 3, tv: 4 }[look] }),
       width: 0, height: 0, quality: 1, frames: 0, time: 0,
     };
   }, [look]); // eslint-disable-line
   useEffect(() => () => {
-    for (const t of [kit.scene, kit.full, kit.a, kit.b, kit.bright, kit.rays]) t.dispose();
-    for (const m of [kit.lens, kit.cut, kit.ray, kit.final]) m.dispose();
+    for (const t of [kit.scene, kit.soft, kit.full, kit.a, kit.b, kit.bright, kit.rays]) t.dispose();
+    for (const m of [kit.lens, kit.mix, kit.cut, kit.ray, kit.final]) m.dispose();
     kit.scene.depthTexture?.dispose(); kit.bloom.dispose(); kit.quad.dispose();
   }, [kit]);
 
@@ -122,16 +132,18 @@ export function Post({ look, lens, light, bare, instant }: { look: Look; lens: L
     const scale = look === 'tv' ? 448 / Math.min(size.height, size.width * 1.2) : Math.min(gl.getPixelRatio(), 1.5, Math.sqrt(2.4e6 / (size.width * size.height))) * kit.quality;
     const w = Math.round(size.width * scale), h = Math.round(size.height * scale), cam = camera as THREE.PerspectiveCamera;
     if (w !== kit.width || h !== kit.height) {
-      kit.width = w; kit.height = h;
+      kit.width = w; kit.height = h; scene.userData.size = `${w} x ${h}`;
       kit.scene.setSize(w, h); kit.full.setSize(w, h); kit.bloom.setSize(w, h);
-      for (const t of [kit.a, kit.b, kit.bright, kit.rays]) t.setSize(Math.ceil(w / 2), Math.ceil(h / 2));
+      for (const t of [kit.soft, kit.a, kit.b, kit.bright, kit.rays]) t.setSize(Math.ceil(w / 2), Math.ceil(h / 2));
       kit.scene.texture.minFilter = kit.scene.texture.magFilter = THREE.LinearFilter;
     }
     const draw = (m: THREE.ShaderMaterial, to: THREE.WebGLRenderTarget | null, from: THREE.WebGLRenderTarget) => { m.uniforms.tColor.value = from.texture; kit.quad.material = m; gl.setRenderTarget(to); kit.quad.render(gl); };
     gl.setRenderTarget(kit.scene); gl.render(scene, cam);
     const l = kit.lens.uniforms, px = h / 1000;
-    l.tDepth.value = kit.scene.depthTexture; l.uPx.value.set(1 / w, 1 / h); l.uNear.value = cam.near; l.uFar.value = cam.far; l.uFocus.value = lens.focus; l.uAperture.value = lens.aperture * px; l.uMax.value = 20 * px;
-    draw(kit.lens, kit.full, kit.scene);
+    l.tDepth.value = kit.scene.depthTexture; l.uPx.value.set(1 / w, 1 / h); l.uNear.value = cam.near; l.uFar.value = cam.far; l.uFocus.value = lens.focus; l.uAperture.value = lens.aperture * px; l.uReach.value = Math.min(20, lens.aperture) * px; l.uTaps.value = THREE.MathUtils.clamp(Math.round(l.uReach.value ** 2 / 4), 12, 44); l.tSoft.value = null;
+    if (lens.aperture > 0) draw(kit.lens, kit.soft, kit.scene);
+    l.tSoft.value = kit.soft.texture;
+    draw(kit.mix, kit.full, kit.scene);
     if (kit.style.rays.length) {
       draw(kit.cut, kit.bright, kit.full);
       const auto = gl.autoClear; gl.setRenderTarget(kit.rays); gl.clear();

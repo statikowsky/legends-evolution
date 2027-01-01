@@ -124,14 +124,13 @@ body:has([data-look='sunny']) .key:hover svg { stroke: #000; }
   :root { --panel: 126px; --pic: 132px; --edge: 18px; --top: env(safe-area-inset-top, 0px); }
   .stage::after { background: linear-gradient(rgb(var(--shade) / 0.85), rgb(var(--shade) / 0.65) 15%, rgb(var(--shade) / 0) 32%), linear-gradient(rgb(var(--shade) / 0) 56%, rgb(var(--shade) / 0.9) 72%); }
   body:has(.details) .stage::after { background-color: rgb(var(--shade) / 0.85); }
-  .top { top: calc(10px + var(--top)); height: 44px; }
-  main, body:has(.film.open) main { inset: calc(64px + var(--top)) var(--right) auto var(--left); transform: none; grid-template-columns: 1fr; gap: 14px; }
+  .mark { display: none; }
+  main, body:has(.film.open) main { inset: calc(18px + var(--top)) var(--right) auto var(--left); transform: none; grid-template-columns: 1fr; gap: 14px; }
   .year { font-size: 18px; } h1 { font-size: clamp(36px, 7vw, 56px); margin: 2px 0 4px -0.03em; }
   .more { display: inline; }
   main:not(.details) :is(.story, .specs) { display: none; } body:has(.film.open) .details :is(.story, .specs) { opacity: 1; }
   .specs { grid-template-columns: 1fr 1fr; gap: 6px 16px; min-width: 0; } .specs div { grid-template-columns: 1fr; }
   dt { font-size: 13px; line-height: 1.2; } dd { font-size: 22px; } small { font-size: 14px; }
-  .mark img { width: 122px; margin: -9px 0 -12px -3px; }
   .credit { display: none; max-width: none; text-align: left; } body:has(.details) .credit { display: block; position: fixed; left: var(--left); bottom: calc(var(--floor) + 120px); } .credit span { display: none; }
   .film, .film:not(.open) { height: 112px; opacity: 1; transform: none; pointer-events: auto; } .belt { top: 8px; }
   /* The paints are at the bottom: a drag on the timeline must not touch the swipe area of the phone. */
@@ -174,5 +173,5 @@ body:has([data-look='sunny']) .key:hover svg { stroke: #000; }
 
 /* ?debug */
 .debug { position: fixed; z-index: 8; top: 118px; left: var(--left); margin: 0; padding: 8px 10px; border-radius: 6px; background: #000b; color: #fff; font: 11px/1.45 ui-monospace, Menlo, monospace; pointer-events: none; }
-@media (max-width: 860px) and (min-height: 561px), (max-aspect-ratio: 11/10) { .debug { top: calc(170px + env(safe-area-inset-top, 0px)); } }
+@media (max-width: 860px) and (min-height: 561px), (max-aspect-ratio: 11/10) { .debug { top: calc(124px + env(safe-area-inset-top, 0px)); } }
 @media (max-height: 560px) and (min-aspect-ratio: 11/10) { .debug { top: 8px; left: 25%; } }

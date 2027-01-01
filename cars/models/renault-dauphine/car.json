@@ -1,0 +1,79 @@
+{
+  "lengthMm": 3945,
+  "rotateYDeg": 90,
+  "materials": {
+    "Carross": "paint",
+    "Vitres": "glass",
+    "Pneu": "tyre"
+  },
+  "looks": {
+    "Chrome": {
+      "color": "#e3e5e6",
+      "metalness": 1,
+      "roughness": 0.18
+    },
+    "Argent": {
+      "color": "#a7aaac",
+      "metalness": 0.6,
+      "roughness": 0.4
+    },
+    "Gris": {
+      "color": "#7d8083",
+      "metalness": 0.3,
+      "roughness": 0.45
+    },
+    "Noir": {
+      "color": "#0c0c0d",
+      "metalness": 0,
+      "roughness": 0.55
+    },
+    "Pneu": {
+      "color": "#0b0b0c",
+      "roughness": 0.85
+    },
+    "Brun": {
+      "color": "#2a1a12",
+      "metalness": 0,
+      "roughness": 0.6
+    },
+    "Cuir": {
+      "color": "#7a3a1c",
+      "metalness": 0,
+      "roughness": 0.45
+    },
+    "Plancher": {
+      "color": "#1a1a1b",
+      "metalness": 0,
+      "roughness": 0.9
+    },
+    "PO-GO": {
+      "color": "#1c1c1e",
+      "metalness": 0.3,
+      "roughness": 0.5
+    },
+    "Feu-Arr": {
+      "metalness": 0,
+      "roughness": 0.3
+    },
+    "Phare avt": {
+      "metalness": 0,
+      "roughness": 0.25
+    },
+    "Cligno-avt": {
+      "color": "#d8d8d8",
+      "metalness": 0,
+      "roughness": 0.25,
+      "opacity": 1
+    }
+  },
+  "reduceMm": {
+    "*": 1,
+    "tyre": 1.5,
+    "paint": 0.3,
+    "glass": 0.3,
+    "Chrome": 0.3,
+    "Noir": 1.5,
+    "Gris": 1
+  },
+  "lining": true
+}

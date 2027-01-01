@@ -36,6 +36,12 @@ What we changed: fewer triangles (from 555,000). The body is one thin sheet, so 
 
 What we changed: fewer triangles (from 1,364,000): the rubber and the chrome have new normals for this. Most of the body was inside out, and we turned it, because the page shows the paint from the outside only. The red roof is darker, because it looked pink in our light. We compressed the source file without loss, from 72 MB.
 
+### Renault Dauphine (1956)
+
+"Renault Dauphine" by [boitaloran](https://sketchfab.com/3d-models/2676f92953b647b29b490883b103a5eb), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: fewer triangles (from 2.2 million). The lamps, the chrome and the dark parts have new material values, the back of the body is black, so that you cannot look through the wheel arches, and the carpet and the radio have a plain color.
+
 ### Ferrari 250 GT California Spyder (1959)
 
 "1959 Ferrari 250GT California Spyder Competition" by [Kryox Shade](https://sketchfab.com/3d-models/0c930de8760a42b19c9f55ba3411c6dc), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -227,6 +233,12 @@ What we changed: the red, orange and white lenses have a stronger color, because
 "BMW M1" by [PapaX007](https://sketchfab.com/3d-models/a65d9f1c5fb64e289c8a0dfebd79ebc7), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 What we changed: fewer triangles (from 914,000). The covers of the headlights were inside out, and we turned them. The back of the paint is black, because you could see through the gap of the doors. The red and orange lenses have a stronger color, and the wheels are a little darker.
+
+### Renault 4 GTL (1978)
+
+"Renault 4 GTL" by [boitaloran](https://sketchfab.com/3d-models/ad9eb4be145d45889bb6e79c51336c70), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: fewer triangles (from 2.9 million). The bumpers and the plastic parts are gray, as on the real GTL; they are chrome and red in the original. The number plates are removed, the front turn signals have a plain color instead of a photo, and the lamps and the metal parts have new material values.
 
 ### Aston Martin Bulldog (1980)
 
