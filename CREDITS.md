@@ -588,6 +588,12 @@ What we changed: dark glass, because the model has no complete interior.
 
 What we changed: we removed three stickers and the writing on the wing ("Martini Racing"), and the tires have no brand name. The lenses at the back and the front turn signals use the colored lens of our page, because they were almost black. The lamp bowls and the wheels are lighter.
 
+### Toyota MR2 Turbo (SW20) (1992)
+
+"Toyota MR2 SW20 Rev 2 (1993)" by [Nominous](https://sketchfab.com/3d-models/2f371671ca984abea31e0f851e62918b), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: fewer triangles (from 2.3 million). The wheels are silver instead of black. The text on the rear number plate is removed. The lamps, the glass and the plastic parts have new material values, and the back of the paint is black.
+
 ### Toyota Supra Turbo (A80) (1993)
 
 "Toyota Supra MK IV (1994)" by [Martin Trafas](https://sketchfab.com/3d-models/eb9bb1eb41db431cb078088ae1ce45f8), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -639,3 +645,9 @@ What we changed: we removed the floor. The chrome and the mirrors have our silve
 "Nissan Fairlady Z S30(240Z) 1978" by [Lexyc16](https://sketchfab.com/3d-models/0d9286ebb8cc426e993e1d398b874a34), [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
 
 What we changed: none, only the size.
+
+### Porsche 959 (1987)
+
+"Porsche 959" by [Yakpower](https://sketchfab.com/3d-models/0530aa8fa4b74427a71c961a5bdd7087), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+What we changed: the lamps, the tires, the rims and the brake calipers have plain colors instead of pictures, because the origin of these pictures was not clear. The headlamps have a plain reflector and clear glass. The red strip between the rear lamps has no text. The back of the paint is black.

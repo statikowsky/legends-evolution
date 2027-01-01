@@ -1,0 +1,76 @@
+{
+  "lengthMm": 4170,
+  "rotateYDeg": 0,
+  "remove": [
+    "LicensePlateText1_PlasticDarkBlue_0",
+    "LicensePlateText2_PlasticRed_0",
+    "LicensePlateText3_PlasticDarkGray_0"
+  ],
+  "parts": {
+    "HeadlightsGlass_Glass_0": "lamp glass",
+    "FogLightsGlass_Glass_0": "lamp glass",
+    "TurnSignalsLens1_Glass_0": "lamp glass",
+    "TurnSignalsLens2_Glass_0": "lamp glass",
+    "KoukiGarnishLightHousing_Glass_0": "lamp glass",
+    "InstrumentClusterGlass_Glass_0": "lamp glass",
+    "DomelightGlass_Glass_0": "lamp glass"
+  },
+  "materials": {
+    "CarPaintMatteRed": "paint",
+    "Glass": "glass",
+    "lamp glass": "lens",
+    "TiresRear": "tyre",
+    "TiresFront": "tyre"
+  },
+  "looks": {
+    "lamp glass": {
+      "color": "#e8eef2",
+      "roughness": 0.05,
+      "opacity": 0.2
+    },
+    "PlasticDarkGray": {
+      "color": "#161617",
+      "metalness": 0,
+      "roughness": 0.5
+    },
+    "MetalBlack": {
+      "color": "#a9adb1",
+      "metalness": 0.5,
+      "roughness": 0.38
+    },
+    "TiresRear": {
+      "color": "#101011",
+      "metalness": 0,
+      "roughness": 0.8
+    },
+    "TiresFront": {
+      "color": "#101011",
+      "metalness": 0,
+      "roughness": 0.8
+    },
+    "GlassRed": {
+      "color": "#a30d0a",
+      "metalness": 0,
+      "roughness": 0.2,
+      "opacity": 0.85
+    },
+    "GlassOrange": {
+      "color": "#d9620d",
+      "metalness": 0,
+      "roughness": 0.2,
+      "opacity": 0.85
+    }
+  },
+  "lining": true,
+  "reduceMm": {
+    "*": 0.8,
+    "paint": 0.05,
+    "tyre": 1.6,
+    "glass": 0.1,
+    "lens": 0.8,
+    "Metal": 0.5,
+    "PlasticDarkGray": 1.0,
+    "GlassRed": 0.6,
+    "GlassOrange": 0.6
+  }
+}

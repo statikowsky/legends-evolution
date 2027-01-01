@@ -1390,6 +1390,20 @@ export const all: Car[] = [
     sources: ['https://en.wikipedia.org/wiki/Citroën_CX', 'https://www.autotitre.com/fiche-technique/Citro%C3%ABn/CX/25_Prestige_Turbo_2'],
   },
   {
+    slug: 'porsche-959', make: 'Porsche', model: '959', country: 'Germany', year: 1987, interior: true,
+    story: 'It was the fastest road car in the world when it arrived, and it showed other makers that four driven wheels suit a supercar. In 1986 it finished first and second in the Paris-Dakar Rally through the desert.',
+    specs: [['Engine', '2.8', 'L flat 6, 2 turbos'], ['Power', '331', 'kW (450 PS)'], ['Torque', '500', 'Nm'], ['Weight', '1,450', 'kg'], ['Drive', 'All wheels']],
+    paints: [
+      { name: 'Guards Red', color: '#b3121a', metalness: 0 },
+      { name: 'Silver Metallic', color: '#a3a8ab', metalness: 0.6 },
+      { name: 'Grand Prix White', color: '#e4e3dc', metalness: 0 },
+      { name: 'Black', color: '#0c0c0d', metalness: 0 },
+      { name: 'Graphite Metallic', color: '#3b3f43', metalness: 0.55 },
+    ],
+    credit: { title: 'Porsche 959', author: 'Yakpower', url: `${sketchfab}0530aa8fa4b74427a71c961a5bdd7087`, license: 'CC BY-SA' },
+    sources: ['https://en.wikipedia.org/wiki/Porsche_959', 'https://www.evo.co.uk/porsche/959/11376/porsche-959-1987-1988-review-the-ferrari-f40s-high-tech-nemesis', 'https://www.gearpatrol.com/cars/a133992/porsche-959-icon/', 'https://newsroom.porsche.com/en_US/2023/products/porsche-959-paris-dakar-recommissioning-restoration-fair-retro-classics-31133.html'],
+  },
+  {
     slug: 'mazda-mx-5-miata-na', make: 'Mazda', model: 'MX-5', chassis: 'NA', country: 'Japan', year: 1989, interior: true,
     story: 'Small, simple open sports cars were almost gone when Mazda brought them back with this one. More than a million MX-5s were sold, and no other open sports car with two seats reached that number.',
     specs: [['Engine', '1.6', 'L straight four'], ['Power', '85', 'kW (115 PS)'], ['Torque', '135', 'Nm'], ['Weight', '955', 'kg'], ['Drive', 'Rear wheels']],
@@ -1442,6 +1456,20 @@ export const all: Car[] = [
     ],
     credit: { title: 'FREE Lancia Delta HF Integrale evo 2', author: 'TARANTULA', url: `${sketchfab}85614131e0dc4613a948472aaa935fc7` },
     sources: ['https://en.wikipedia.org/wiki/Lancia_Delta', 'https://supercarnostalgia.com/blog/lancia-delta-hf-integrale-evoluzione'],
+  },
+  {
+    slug: 'toyota-mr2', make: 'Toyota', model: 'MR2 Turbo', country: 'Japan', year: 1992, interior: true,
+    story: 'It gave many people the layout of a Ferrari at the price of a Toyota: two seats, with the engine behind them. Its lines are so close to those of the Ferrari 348 that fans still call it the "baby Ferrari".',
+    specs: [['Engine', '2.0', 'L inline 4'], ['Power', '149', 'kW (200 hp)'], ['Torque', '271', 'Nm'], ['Weight', '1,250', 'kg'], ['Drive', 'Rear wheels']],
+    paints: [
+      { name: 'Super Red', color: '#a80f12', metalness: 0 },
+      { name: 'Super White', color: '#e2e2de', metalness: 0 },
+      { name: 'Black', color: '#0c0c0d', metalness: 0 },
+      { name: 'Blue', color: '#123a78', metalness: 0.4 },
+      { name: 'Silver', color: '#9fa4a8', metalness: 0.6 },
+    ],
+    credit: { title: 'Toyota MR2 SW20 Rev 2 (1993)', author: 'Nominous', url: `${sketchfab}2f371671ca984abea31e0f851e62918b` },
+    sources: ['https://en.wikipedia.org/wiki/Toyota_MR2'],
   },
   {
     slug: 'toyota-supra-a80', make: 'Toyota', model: 'Supra Turbo', chassis: 'A80', country: 'Japan', year: 1993, interior: true,
