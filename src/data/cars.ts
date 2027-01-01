@@ -431,6 +431,20 @@ export const all: Car[] = [
     sources: ['https://en.wikipedia.org/wiki/Renault_Estafette', 'https://theoriginals.renault.com/en/estafette'],
   },
   {
+    slug: 'ferrari-250-gto', make: 'Ferrari', model: '250 GTO', country: 'Italy', year: 1962, interior: true,
+    story: 'Ferrari made only 36 of them, and they won the championship for GT cars of more than two liters three times, from 1962 to 1964. You know the car by the three small openings in the nose and the tail that turns up.',
+    specs: [['Engine', '3.0', 'L V12'], ['Power', '221', 'kW (300 PS)'], ['Torque', '294', 'Nm'], ['Weight', '880', 'kg'], ['Drive', 'Rear wheels']],
+    paints: [
+      { name: 'Rosso Cina', color: '#a3161a', metalness: 0 },
+      { name: 'Silver', color: '#a4a8ab', metalness: 0.6 },
+      { name: 'Pale Green', color: '#a9bd9a', metalness: 0 },
+      { name: 'Blue', color: '#1f3f78', metalness: 0.35 },
+      { name: 'Bianco', color: '#e6e4dc', metalness: 0 },
+    ],
+    credit: { title: 'Ferrari 250 GTO', author: 'thomasvansteelandt', url: `${sketchfab}aaedcd7c994d4c2c81f1a1d1b22ae00d` },
+    sources: ['https://en.wikipedia.org/wiki/Ferrari_250_GTO'],
+  },
+  {
     slug: 'alfa-romeo-giulia-sprint-gt', make: 'Alfa Romeo', model: 'Giulia Sprint GT', chassis: '105.02', country: 'Italy', year: 1963, interior: true,
     story: 'The light race version of this coupe, the GTA, won the European championship for touring cars several times in the 1960s. Giorgetto Giugiaro, then a young designer at Bertone, drew the body.',
     specs: [['Engine', '1.6', 'L twin-cam four'], ['Power', '78', 'kW (106 PS)'], ['Torque', '140', 'Nm'], ['Weight', '950', 'kg'], ['Drive', 'Rear wheels']],
@@ -535,6 +549,22 @@ export const all: Car[] = [
     ],
     credit: { title: 'Trabant', author: 'haricsiko', url: `${sketchfab}c39a112a1d8242e5a913141f703f2687` },
     sources: ['https://en.wikipedia.org/wiki/Trabant_601', 'https://www.auto-motor-und-sport.de/oldtimer/sachsenring-trabant-p50-p-601/', 'https://www.deutsche-digitale-bibliothek.de/item/TFOAY7QLFNOMXRZSW7UNGK5PKJNUW6BQ'],
+  },
+  {
+    slug: 'porsche-356', make: 'Porsche', model: '356 C', country: 'Germany', year: 1964, interior: true,
+    story: 'This was the first car that Porsche made in series, and it built 76,313 of them from 1948 to 1965. The engine is at the back, below the lid with the two grilles, and the 911 kept that idea.',
+    specs: [['Engine', '1.6', 'L flat four'], ['Power', '55', 'kW (75 PS)'], ['Torque', '122', 'Nm'], ['Weight', '935', 'kg'], ['Drive', 'Rear wheels']],
+    paints: [
+      { name: 'Slate Grey', code: '6401', color: '#5d6263', metalness: 0 },
+      { name: 'Ruby Red', code: '6402', color: '#7a1620', metalness: 0 },
+      { name: 'Light Ivory', code: '6404', color: '#ddd3b8', metalness: 0 },
+      { name: 'Irish Green', code: '6406', color: '#1f5a3c', metalness: 0 },
+      { name: 'Sky Blue', code: '6403', color: '#86a7b6', metalness: 0 },
+      { name: 'Signal Red', code: '6407', color: '#a81b1b', metalness: 0 },
+      { name: 'Black', code: '6413', color: '#0b0b0c', metalness: 0 },
+    ],
+    credit: { title: 'Porsche 356 (high poly)', author: 'Sergey Egelsky', url: `${sketchfab}6048744a250e44c9bc3081ca1825a907` },
+    sources: ['https://en.wikipedia.org/wiki/Porsche_356', 'https://www.kfz-tech.de/Engl/Buchprojekte/Porsche/Porsche356C1963.htm', 'https://supercarnostalgia.com/blog/porsche-356-c', 'https://derwhites356literature.com/Porsche356Colors.html'],
   },
   {
     slug: 'fiat-500', make: 'Fiat', model: '500 F', country: 'Italy', year: 1965, interior: false,

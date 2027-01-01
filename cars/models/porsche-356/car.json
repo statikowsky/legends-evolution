@@ -1,0 +1,85 @@
+{
+  "lengthMm": 4010,
+  "rotateYDeg": 0,
+  "parts": {
+    "356C_Porsche356_0": "body",
+    "glass_Porsche356_0": "rear-lens"
+  },
+  "split": [
+    {
+      "from": "rear-lens",
+      "to": "signal",
+      "box": [
+        [
+          -1,
+          0.4,
+          1
+        ],
+        [
+          1,
+          0.7,
+          2.1
+        ]
+      ]
+    },
+    {
+      "from": "glass",
+      "to": "lamp-glass",
+      "box": [
+        [
+          -1,
+          0.55,
+          1.5
+        ],
+        [
+          1,
+          0.85,
+          2
+        ]
+      ]
+    }
+  ],
+  "looks": {
+    "body": {
+      "plain": true
+    },
+    "rear-lens": {
+      "metalness": 0,
+      "roughness": 0.15
+    },
+    "signal": {
+      "color": "#c86a1c",
+      "metalness": 0,
+      "roughness": 0.16,
+      "plain": true
+    },
+    "lamp-glass": {
+      "color": "#eef2f4",
+      "metalness": 0,
+      "roughness": 0.05,
+      "opacity": 0.2,
+      "plain": true
+    }
+  },
+  "materials": {
+    "body": "paint"
+  },
+  "lining": true,
+  "texture": 2048,
+  "own": [
+    {
+      "part": "headlamp",
+      "at": [
+        0.614,
+        0.699,
+        1.65
+      ],
+      "r": 0.093,
+      "tilt": 24,
+      "depth": 0.036,
+      "ring": 0,
+      "bulb": 0.012,
+      "glass": false
+    }
+  ]
+}

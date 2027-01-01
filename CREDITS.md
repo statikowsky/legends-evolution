@@ -180,6 +180,12 @@ What we changed: the wire wheels, the tires and the reflectors of the headlamps 
 
 What we changed: fewer triangles (from 2.1 million). The open front door on the left side is replaced by a mirrored copy of the closed door on the right side. Many faces of the body were turned to the outside. The number plates are blank. The roof, the grille, the side line and the wheels are cream instead of red. The lamps, the metal and the plastic parts have new material values.
 
+### Ferrari 250 GTO (1962)
+
+"Ferrari 250 GTO" by [thomasvansteelandt](https://sketchfab.com/3d-models/aaedcd7c994d4c2c81f1a1d1b22ae00d), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the left door was open. We closed it with a mirror image of the right door. In the file, the body is a transparent material, so the nose and the tail looked open in our first pictures, but no part is missing: the body is now solid paint. We left out the start number 20, the yellow shields and the small flag. The headlamps, and the lines of the hood and the trunk lid, are our own shapes at the place of the original ones. The lamps, the glass and the metal have new materials, and the body has a black inner side.
+
 ### Alfa Romeo Giulia Sprint GT (1963)
 
 "Alfa Romeo Giulia - 1965" by [MMC Works](https://sketchfab.com/3d-models/ee5f8e442fc443b284d35c917671d144), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -221,6 +227,12 @@ What we changed: far fewer triangles (from 2,300,000), because the wheels had mo
 "Trabant" by [haricsiko](https://sketchfab.com/3d-models/c39a112a1d8242e5a913141f703f2687), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 What we changed: the original shows an old car with rust and moss. The body of the real car is plastic and cannot rust, so our version shows a new car: all materials are new, and the shape is from the artist. The tires, the reflectors and the bulbs are our own shapes. We removed the number plates.
+
+### Porsche 356 C (1964)
+
+"Porsche 356 (high poly)" by [Sergey Egelsky](https://sketchfab.com/3d-models/6048744a250e44c9bc3081ca1825a907), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the body is now a paint material of its own. The reflectors and the bulbs of the headlamps are our own shapes, because the original shows a picture of a lamp there. The glass of the headlamps is clearer, the front turn signals are orange and not red, and the body has a black inner side.
 
 ### Fiat 500 F (1965)
 
