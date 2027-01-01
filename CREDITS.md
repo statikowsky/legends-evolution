@@ -30,6 +30,18 @@ What we changed: the wire wheels, the tires, the steering wheel, the shift lever
 
 What we changed: the wheels, the tires, the spare tire, the hub caps, the steering wheel and the wipers are our own shapes, because the origin of the original parts was not clear. The spare wheel has no cover; in the original it has one. The hub caps have no emblem. The glass is a little clearer. Fewer triangles (from 3,040,000).
 
+### Ford F-1 (1948)
+
+"Ford F1 1948" by [Kryox Shade](https://sketchfab.com/3d-models/b66d5c893b754e4bb56bc89c77aab2f0), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the wheels, the tires, the headlamps, the bench seat, the steering wheel and the door handles are our own shapes, because the origin of the original parts was not clear. The original is a modified truck with large chrome wheels and a low body. We use black steel wheels of the size of 1948, so the body is 6 cm higher. There are no wipers, no inner mirror and no Ford letters on the tailgate. The three plates in the tailgate were inside out, and we corrected them. Fewer triangles (from 1,694,000).
+
+### Frazer Nash Le Mans Replica (1949)
+
+"Frazer Nash Le Mans" by [Kryox Shade](https://sketchfab.com/3d-models/a81d1784a67745369718faf177dd26f7), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the wheels, the tires, the steering wheel and the bowls of the headlamps are our own shapes, because the origin of the original parts was not clear. The white stripes and the start number 26 are not there; on the right side of the original the number is a mirror image. The front wheels are straight. Fewer triangles (from 1,111,000).
+
 ### Mercedes-Benz 300 SL (1954)
 
 "Mercedes-Benz 300 SL Gullwing" by [Lexyc16](https://sketchfab.com/3d-models/505241c829c540a4921533000736904e), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -162,6 +174,12 @@ What we changed: far fewer triangles (from 2,300,000), because the wheels had mo
 
 What we changed: clear glass, because the model has an interior. The paint was a part of a shared texture, so this part is now a material of its own, and the dark lines of the air vents are a layer on top of it. The chrome is less sharp and the front lamps are brighter, because both looked almost black in our room. The number plate "LPN-3" is from the artist.
 
+### Bizzarrini 5300 GT (1965)
+
+"Bizzarrini 5300 GT Corsa" by [Kryox Shade](https://sketchfab.com/3d-models/74a00c36d3d2416794aef7039c455ac1), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the tires, the mufflers and the bowls of the headlamps are our own shapes. The start number 3 is not there; on the right side of the original it is a mirror image. The windows are dark, because we removed the seats and the steering wheel. The gold of the wheels is less bright. Fewer triangles (from 2,329,000).
+
 ### Porsche 911 (1966)
 
 "Porsche 911" by [PapaX007](https://sketchfab.com/3d-models/5eb2c59dd6f24b56af57d3e9fc29bf14), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -258,6 +276,12 @@ What we changed: the number plates are black and empty, because the original had
 
 What we changed: the tires are our own shapes, because the origin of the original tires was not clear. The windows are dark, because we removed the seats and the steering wheel for the same reason. The chrome does not have the gold tone of the original. Fewer triangles (from 1,777,000).
 
+### Fiat 127 (1971)
+
+"Fiat 127" by [boitaloran](https://sketchfab.com/3d-models/5aa6f7a81c6249018b4fe3bc7e01822a), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: fewer triangles (from 2.7 million). The number plates are blank. The front turn signals have a plain orange color and the roof lining has a plain gray color instead of pictures. The lamps, the metal and the plastic parts have new material values.
+
 ### Triumph Spitfire Mk IV (1972)
 
 "Triumph Spitfire MKIII" by [Yakpower](https://sketchfab.com/3d-models/9c5c1a73f65046459051f9d0bf1132a0), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -306,6 +330,12 @@ What we changed: dark glass, because the model has no complete interior.
 
 What we changed: the red, orange and white lenses have a stronger color, because they were almost black in our room. Fewer triangles in the small parts.
 
+### Citroën Dyane 6 (1975)
+
+"Citroën Dyane" by [boitaloran](https://sketchfab.com/3d-models/e8daa9cbf8e44dacbdb071cec7b26277), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: fewer triangles (from 1.6 million). The tailgate is closed (it is open in the original), and the gas spring is removed. The faces of the doors and of the side panels were inside out, and we turned them. We also repaired folded faces in the front doors. The seats, the wheels and the chrome have new material values.
+
 ### Renault 5 GTL (1976)
 
 "Renault 5" by [boitaloran](https://sketchfab.com/3d-models/6a984d7ebad3463d82312882fb4e6f1f), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -335,6 +365,12 @@ What we changed: fewer triangles (from 914,000). The covers of the headlights we
 "Renault 4 GTL" by [boitaloran](https://sketchfab.com/3d-models/ad9eb4be145d45889bb6e79c51336c70), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 What we changed: fewer triangles (from 2.9 million). The bumpers and the plastic parts are gray, as on the real GTL; they are chrome and red in the original. The number plates are removed, the front turn signals have a plain color instead of a photo, and the lamps and the metal parts have new material values.
+
+### Citroën GSA Pallas (1979)
+
+"Citroen GSA Pallas" by [boitaloran](https://sketchfab.com/3d-models/9bc2a8379ae849088a89cbb984e08a48), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: fewer triangles (from 2.8 million). The faces of the tailgate were inside out, and we turned them. The cloth of the seats has a plain blue color instead of a picture. The bumpers are opaque, and the metal and plastic parts have new material values.
 
 ### Aston Martin Bulldog (1980)
 
@@ -389,6 +425,12 @@ What we changed: fewer triangles (from 4.7 million). The number plates are blank
 "Mazda Miata MX-5 NA" by [Lexyc16](https://sketchfab.com/3d-models/d51fcd44b74f4daf8012c41e0400c041), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 What we changed: clear glass, because the model has an interior.
+
+### Fiat Uno Turbo i.e. (1989)
+
+"Fiat Uno Turbo I.E Mk2" by [boitaloran](https://sketchfab.com/3d-models/56df35ff788e4c2a8ca59fcec5fe7158), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: fewer triangles (from 4.1 million). The number plates are blank. Two boxes with a cigarette brand on the center console are removed, and the steering wheel has no brand logo. The roof lining has a plain color. The lamps, the metal and the plastic parts have new material values.
 
 ### Honda NSX (1990)
 

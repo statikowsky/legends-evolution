@@ -1,0 +1,119 @@
+{
+  "lengthMm": 3690,
+  "rotateYDeg": 90,
+  "materials": {
+    "Carrosserie": "paint",
+    "Vitre": "glass"
+  },
+  "looks": {
+    "Chrome": {
+      "color": "#dfe1e2",
+      "metalness": 1,
+      "roughness": 0.2
+    },
+    "Argent": {
+      "color": "#b9bcbe",
+      "metalness": 0.55,
+      "roughness": 0.35
+    },
+    "Noir": {
+      "color": "#131314",
+      "metalness": 0,
+      "roughness": 0.55
+    },
+    "Noir brillant": {
+      "color": "#0c0c0d",
+      "metalness": 0,
+      "roughness": 0.35
+    },
+    "pNEU": {
+      "color": "#101011",
+      "metalness": 0,
+      "roughness": 0.78
+    },
+    "Blanc": {
+      "color": "#d8d8d5",
+      "metalness": 0,
+      "roughness": 0.4
+    },
+    "Cuir": {
+      "metalness": 0,
+      "roughness": 0.65
+    },
+    "Cuir perf": {
+      "metalness": 0,
+      "roughness": 0.7
+    },
+    "Centre-V": {
+      "color": "#a9acae",
+      "metalness": 0.5,
+      "roughness": 0.4,
+      "plain": true
+    },
+    "Ciel": {
+      "color": "#b9bab8",
+      "metalness": 0,
+      "roughness": 0.9,
+      "plain": true
+    },
+    "Plak": {
+      "color": "#dcdcd8",
+      "metalness": 0,
+      "roughness": 0.45,
+      "plain": true
+    },
+    "Phare": {
+      "metalness": 0,
+      "roughness": 0.2
+    },
+    "Cligno": {
+      "metalness": 0,
+      "roughness": 0.2
+    },
+    "Clignolat": {
+      "color": "#c9d2cd",
+      "metalness": 0,
+      "roughness": 0.3
+    },
+    "Antibr": {
+      "metalness": 0,
+      "roughness": 0.25
+    },
+    "Feu Arr": {
+      "metalness": 0,
+      "roughness": 0.25
+    },
+    "Compteur": {
+      "metalness": 0,
+      "roughness": 0.4
+    },
+    "Ceinture1": {
+      "metalness": 0,
+      "roughness": 0.7
+    },
+    "Ceinture2": {
+      "metalness": 0,
+      "roughness": 0.8
+    },
+    "Tissu-si\u00e8ge": {
+      "metalness": 0,
+      "roughness": 0.9
+    },
+    "Brun": {
+      "metalness": 0,
+      "roughness": 0.5
+    }
+  },
+  "lining": true,
+  "reduceMm": {
+    "*": 0.5,
+    "paint": 0.2,
+    "Noir": 1.5,
+    "pNEU": 1.2,
+    "Tissu-si\u00e8ge": 1.5,
+    "Noir brillant": 1,
+    "Argent": 0.5,
+    "Ceinture2": 2,
+    "Cuir": 1.2
+  }
+}

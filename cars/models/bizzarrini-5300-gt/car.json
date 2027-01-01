@@ -1,0 +1,51 @@
+{
+  "lengthMm": 4370,
+  "rotateYDeg": -90,
+  "materials": {
+    "CP-Ferrari_Red": "paint",
+    "Material.010": "glass"
+  },
+  "looks": {
+    "Material.004": {
+      "color": "#b01210",
+      "metalness": 0,
+      "roughness": 0.15,
+      "opacity": 0.95
+    },
+    "Material.003": {
+      "color": "#c86a1c",
+      "metalness": 0,
+      "roughness": 0.15,
+      "opacity": 0.95
+    },
+    "Material.008": {
+      "color": "#c86a1c",
+      "metalness": 0,
+      "roughness": 0.15,
+      "opacity": 0.95
+    },
+    "Material.007": {
+      "color": "#eef2f4",
+      "metalness": 0,
+      "roughness": 0.12,
+      "opacity": 0.3
+    },
+    "Material.009": {
+      "color": "#eef2f4",
+      "metalness": 0,
+      "roughness": 0.12,
+      "opacity": 0.3
+    },
+    "Material.005": {
+      "color": "#a98238",
+      "metalness": 0.75,
+      "roughness": 0.38
+    },
+    "Material": {
+      "color": "#cdd0d2",
+      "metalness": 1,
+      "roughness": 0.16
+    }
+  },
+  "join": true
+}

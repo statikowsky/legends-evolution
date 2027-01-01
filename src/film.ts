@@ -6,8 +6,8 @@ const last = cars.length - 1;
 /** The cars of each ten years. The short name is for small screens. It keeps all four numbers before 1900, because "80s" means the 1980s. */
 export const decades = [...new Set(cars.map((c) => Math.floor(c.year / 10)))].map((d) => {
   const own = cars.flatMap((c, i) => (Math.floor(c.year / 10) === d ? [i] : [])), from = own[0], to = own[own.length - 1];
-  const name = cars[from].year === cars[to].year ? `${cars[from].year}` : `${d}0s`;
-  return { name, short: d < 190 ? name : `${d % 10}0s`, from, to };
+  const old = d < 190, name = old && cars[from].year === cars[to].year ? `${cars[from].year}` : `${d}0s`;
+  return { name, short: old ? name : name.slice(2), from, to };
 });
 
 /** The place of each car on the timeline, from 0 to 1. Each ten years get the same width, so that they are easy to touch. */

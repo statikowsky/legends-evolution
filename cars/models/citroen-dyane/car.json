@@ -1,0 +1,69 @@
+{
+  "lengthMm": 3899,
+  "rotateYDeg": 180,
+  "materials": {
+    "Material": "paint",
+    "Verre": "glass"
+  },
+  "looks": {
+    "cHROME": {
+      "color": "#e0e2e3",
+      "metalness": 1,
+      "roughness": 0.2
+    },
+    "Noir": {
+      "color": "#131314",
+      "metalness": 0,
+      "roughness": 0.55
+    },
+    "Pneu": {
+      "color": "#121213",
+      "metalness": 0,
+      "roughness": 0.75
+    },
+    "Blanc Nacr\u00e9": {
+      "color": "#a9adab",
+      "metalness": 0.3,
+      "roughness": 0.45
+    },
+    "Siege": {
+      "color": "#4a2a1e",
+      "metalness": 0,
+      "roughness": 0.6
+    },
+    "Solint": {
+      "color": "#101011",
+      "metalness": 0,
+      "roughness": 0.8,
+      "plain": true
+    },
+    "Cligno": {
+      "metalness": 0,
+      "roughness": 0.3
+    },
+    "Feu arr": {
+      "metalness": 0,
+      "roughness": 0.25
+    },
+    "Phare avt": {
+      "metalness": 0,
+      "roughness": 0.25
+    },
+    "jaune": {
+      "color": "#d8b61c",
+      "metalness": 0,
+      "roughness": 0.4
+    }
+  },
+  "lining": true,
+  "reduceMm": {
+    "*": 0.7,
+    "paint": 0.2,
+    "Noir": 1,
+    "Pneu": 1.5,
+    "Siege": 1.2,
+    "cHROME": 0.5,
+    "Plan.029": 0.15,
+    "Plan.010": 0.15
+  }
+}

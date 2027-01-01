@@ -1,0 +1,17 @@
+{
+  "lengthMm": 3565,
+  "rotateYDeg": -90,
+  "materials": {
+    "CP-BritishRacingGreen": "paint",
+    "paint-wheel": "paint"
+  },
+  "looks": {
+    "Headlight_glass": {
+      "color": "#eef2f4",
+      "metalness": 0,
+      "roughness": 0.12,
+      "opacity": 0.3
+    }
+  },
+  "join": true
+}
