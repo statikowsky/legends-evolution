@@ -20,6 +20,24 @@
           2.17
         ]
       ]
+    },
+    {
+      "from": "Material.001",
+      "to": "sill",
+      "whole": true,
+      "both": true,
+      "box": [
+        [
+          0.49,
+          0.18,
+          -0.86
+        ],
+        [
+          0.88,
+          0.31,
+          0.82
+        ]
+      ]
     }
   ],
   "looks": {
@@ -39,6 +57,11 @@
       "metalness": 0,
       "roughness": 0.05,
       "opacity": 0.25
+    },
+    "sill": {
+      "color": "#a9adb1",
+      "metalness": 1,
+      "roughness": 0.42
     }
   },
   "join": true,

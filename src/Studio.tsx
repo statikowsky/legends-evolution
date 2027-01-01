@@ -25,7 +25,8 @@ export function Studio({ car, paint, turning, instant, bare, details, look, anim
   const speed = useRef(0);
   const light = useMemo(() => ({ value: 0 }), []);
   const key = useRef<THREE.SpotLight>(null);
-  const fade = useMemo(floorFade, []);
+  const fade = useMemo(() => rings([0.234, '#fff'], [0.579, '#bbb'], [1, '#000']), []);
+  const lit = useMemo(() => rings([0.05, '#000'], [0.11, '#6a6a6a'], [0.22, '#a0a0a0'], [0.36, '#fff'], [0.6, '#b4b4b4'], [0.82, '#5a5a5a'], [1, '#000']), []);
 
   // A car change: the light goes down, the car changes in the dark, the light comes up.
   const [shown, setShown] = useState(car);
@@ -82,6 +83,8 @@ export function Studio({ car, paint, turning, instant, bare, details, look, anim
         <Lightformer form="rect" intensity={2.4} color="#eef1f5" position={[-9, 2.9, 2]} rotation-y={Math.PI / 2} scale={[16, 1.2, 1]} />
         <Lightformer form="rect" intensity={2.4} color="#f7f4ee" position={[2, 3.1, 10]} rotation-y={Math.PI} scale={[16, 1.1, 1]} />
         <Lightformer form="rect" intensity={2.2} color="#c4d9ee" position={[9, 2.4, 0]} rotation-y={-Math.PI / 2} scale={[14, 1, 1]} />
+        {/* The light floor, seen from the height of a bumper: dark below the car, light around it. Vertical chrome reflects what is a little below the horizon, so without this floor it is black. */}
+        <Lightformer form="circle" intensity={0.6} color="#d3d9e0" map={lit} position={[0, -0.5, 0]} rotation-x={-Math.PI / 2} scale={22} />
       </Environment>}
       {animation && <PlayCamera animation={animation} slug={shown.slug} size={size} table={table} lens={lens} light={light} driven={driven} still={instant} onNext={onNext} />}
       {(animation || set !== 'studio') && <Post look={set} lens={lens} light={light} bare={bare} instant={instant} />}
@@ -90,13 +93,13 @@ export function Studio({ car, paint, turning, instant, bare, details, look, anim
   );
 }
 
-/** The floor has no edge: it fades into the haze. */
-function floorFade() {
+/** A round picture with a soft change of light from the middle (0) to the edge (1), for the floor: it has no edge and fades into the haze. */
+function rings(...stops: [number, string][]) {
   const c = document.createElement('canvas');
   c.width = c.height = 512;
   const x = c.getContext('2d')!;
-  const g = x.createRadialGradient(256, 256, 60, 256, 256, 256);
-  g.addColorStop(0, '#fff'); g.addColorStop(0.45, '#bbb'); g.addColorStop(1, '#000');
+  const g = x.createRadialGradient(256, 256, 0, 256, 256, 256);
+  for (const [at, color] of stops) g.addColorStop(at, color);
   x.fillStyle = g;
   x.fillRect(0, 0, 512, 512);
   return new THREE.CanvasTexture(c);

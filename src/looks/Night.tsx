@@ -45,9 +45,10 @@ export function Night({ table, slug, size, instant }: { table: RefObject<THREE.G
       <Environment resolution={512} frames={1}>
         <color attach="background" args={['#030405']} />
         <Lightformer form="rect" intensity={0.09} color="#aebfd6" position={[0, 6, 0]} rotation-x={Math.PI / 2} scale={[9, 14, 1]} />
-        {/* after the turn, this soft light is above the camera: it keeps the color of the paint visible */}
-        <Lightformer form="rect" intensity={0.2} color="#c9d6ea" position={[0, -0.4, 6]} rotation-y={Math.PI} scale={[16, 7, 1]} />
-        <Lightformer form="rect" intensity={13} color="#eaf2ff" position={[0, 3.2, 0]} rotation-x={Math.PI / 2} scale={[16, 0.42, 1]} />
+        {/* after the turn, this soft light is above the camera: it keeps the color of the paint visible. A car without lamps, such as the Benz of 1886, needs more of it. */}
+        <Lightformer form="rect" intensity={set ? 0.2 : 2.4} color="#c9d6ea" position={[0, -0.4, 6]} rotation-y={Math.PI} scale={[16, 7, 1]} />
+        {/* the light behind the car. If it is stronger, its glow on light cars is stronger than the lamps. */}
+        <Lightformer form="rect" intensity={7} color="#eaf2ff" position={[0, 3.2, 0]} rotation-x={Math.PI / 2} scale={[16, 0.42, 1]} />
         <Lightformer form="rect" intensity={4.5} color="#7fa6d6" position={[-10, 2.2, -6]} rotation-y={Math.PI / 3} scale={[12, 0.3, 1]} />
       </Environment>
       {set && <NightLamps table={table} x={set.front[0]} y={set.front[1]} z={size.z / 2} rear={[set.rear[0], set.rear[1]]} />}

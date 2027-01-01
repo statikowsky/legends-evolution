@@ -25,7 +25,32 @@
       "color": "#c3c6c8",
       "metalness": 1,
       "roughness": 0.28
+    },
+    "bracket": {
+      "color": "#17181a",
+      "metalness": 0,
+      "roughness": 0.6
     }
   },
-  "join": true
+  "join": true,
+  "split": [
+    {
+      "from": "Material.003",
+      "to": "bracket",
+      "whole": true,
+      "both": true,
+      "box": [
+        [
+          0.08,
+          0.2,
+          1.68
+        ],
+        [
+          0.16,
+          0.4,
+          1.92
+        ]
+      ]
+    }
+  ]
 }
