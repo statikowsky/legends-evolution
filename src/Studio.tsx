@@ -59,7 +59,7 @@ export function Studio({ car, paint, turning, instant, bare, details, look, anim
 
   return (
     <>
-      <Framing table={table} half={Math.max(2.05, size.z / 2 - 0.25)} bare={bare} details={details} instant={instant} look={set} driven={driven} />
+      <Framing table={table} half={Math.max(2.05, size.z / 2 - 0.25)} tall={Math.max(1, (car.height ?? 0) / 2)} bare={bare} details={details} instant={instant} look={set} driven={driven} />
       {set === 'sunny' ? <Street slug={shown.slug} /> : <>
       <Haze light={light} dark={set === 'night' ? 0.13 : 1} />
       <spotLight ref={key} position={[0, 7.6, 0]} angle={0.8} penumbra={1} decay={2} color="#f5f8fc" />
@@ -101,7 +101,7 @@ function floorFade() {
 
 /** Keeps the whole car in view, and above the text, at any window shape. */
 const lerp2 = (now: [number, number] | null, x: number, y: number, k: number): [number, number] => now ? [now[0] + (x - now[0]) * k, now[1] + (y - now[1]) * k] : [x, y];
-function Framing({ table, half: long, bare, details, instant, look, driven }: { table: RefObject<THREE.Group>; half: number; bare: boolean; details: boolean; instant: boolean; look: Look; driven: RefObject<boolean> }) {
+function Framing({ table, half: long, tall, bare, details, instant, look, driven }: { table: RefObject<THREE.Group>; half: number; tall: number; bare: boolean; details: boolean; instant: boolean; look: Look; driven: RefObject<boolean> }) {
   const { camera, size } = useThree();
   const controls = useThree((s) => s.controls) as unknown as { target: THREE.Vector3; update(): void } | null;
   // The same three layouts as in style.css: large screen, phone in landscape (short), phone in portrait.
@@ -124,13 +124,17 @@ function Framing({ table, half: long, bare, details, instant, look, driven }: { 
   useEffect(home, [home]);
   // Move the picture, not the camera, so that orbiting stays centred on the car. Without the interface, the car goes to the middle.
   const shift = useRef<[number, number] | null>(null);
-  const lens = useRef(0), drove = useRef(false);
+  const lens = useRef(0), high = useRef(tall), drove = useRef(false);
   useFrame((_, dt) => {
     const cam = camera as THREE.PerspectiveCamera;
     if (driven.current) { drove.current = true; return; }
     if (drove.current) { drove.current = false; home(); }
     if (street) cam.fov = wide ? 30 : Math.min(58, 2 * THREE.MathUtils.radToDeg(Math.atan((long + 0.4) / (10.5 * a))));
-    else if (wide) cam.fov = 17;
+    else if (wide) {
+      const room = short ? 1 + (tall - 1) * 2.6 : tall;
+      high.current += (room - high.current) * (instant ? 1 : 1 - Math.exp(-Math.min(dt, 0.05) * 3)); // a high van stays below the menu
+      cam.fov = 17 * high.current;
+    }
     else {
       // Phone in portrait: the car always fills the width. The lens goes closer when you see the front or the rear, and wider when you see the side.
       const turn = Math.atan2(cam.position.x, cam.position.z) - table.current.rotation.y, side = Math.abs(Math.sin(turn)), front = Math.abs(Math.cos(turn));

@@ -2,12 +2,26 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { cars } from './cars';
 
-const FIRST = 1886, LAST = 2015, last = cars.length - 1;
-/** The place of a year on the timeline, from 0 to 1. */
-export const part = (year: number) => (year - FIRST) / (LAST - FIRST);
-/** The place of each car. Cars of the same year get a small gap. */
-export const places = cars.map((c) => part(c.year));
-for (let i = 1; i <= last; i++) places[i] = Math.max(places[i], places[i - 1] + 0.004);
+const last = cars.length - 1;
+/** The place of each car on the timeline, from 0 to 1. The line gives its space to the cars, and not to empty years: more years between two cars make a wider gap, but only up to a limit. */
+export const places = cars.map(() => 0);
+for (let i = 1; i <= last; i++) places[i] = places[i - 1] + 1 + Math.min(4, 0.6 * (cars[i].year - cars[i - 1].year));
+const end = places[last] || 1;
+places.forEach((p, i) => { places[i] = p / end; });
+
+/** The pieces of the line. A piece without cars for more than ten years is a jump. */
+export const pieces = places.slice(1).map((to, i) => ({ from: places[i], to, jump: cars[i + 1].year - cars[i].year > 10 }));
+
+/** The names below the line: one for each ten years, in the middle of its cars. If two names are too near, the one with more cars stays. A small screen has space for fewer names. */
+export const decades = (() => {
+  const all = [...new Set(cars.map((c) => Math.floor(c.year / 10)))].map((d) => {
+    const own = cars.flatMap((c, i) => (Math.floor(c.year / 10) === d ? [i] : [])), one = own.every((i) => cars[i].year === cars[own[0]].year);
+    return { name: one ? `${cars[own[0]].year}` : `${d}0s`, place: (places[own[0]] + places[own[own.length - 1]]) / 2, count: own[0] === 0 ? Infinity : own.length };
+  });
+  const fit = (space: number) => { const kept: typeof all = []; for (const d of [...all].sort((a, b) => b.count - a.count)) if (kept.every((k) => Math.abs(k.place - d.place) >= space)) kept.push(d); return kept; };
+  const small = fit(0.115);
+  return fit(0.085).map((d) => ({ ...d, small: small.includes(d) }));
+})();
 
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 

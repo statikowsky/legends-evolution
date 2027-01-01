@@ -1,0 +1,67 @@
+{
+  "lengthMm": 4260,
+  "rotateYDeg": -90,
+  "materials": {
+    "Carros": "paint",
+    "vITRE": "glass",
+    "Pneu": "tyre"
+  },
+  "looks": {
+    "Pneu": {
+      "color": "#0b0b0c",
+      "roughness": 0.85
+    },
+    "NOIR": {
+      "color": "#0c0c0d",
+      "roughness": 0.55
+    },
+    "aRGENT": {
+      "color": "#a7aaac",
+      "metalness": 0.6,
+      "roughness": 0.42
+    },
+    "jANTES": {
+      "color": "#d3d3cf",
+      "metalness": 0,
+      "roughness": 0.45
+    },
+    "CHROME": {
+      "color": "#e3e5e6",
+      "metalness": 1,
+      "roughness": 0.18
+    },
+    "Rouge": {
+      "color": "#a30d0a",
+      "metalness": 0,
+      "roughness": 0.25
+    },
+    "oRANGE": {
+      "color": "#d9620d",
+      "metalness": 0,
+      "roughness": 0.25
+    },
+    "Siege": {
+      "color": "#4a2013",
+      "metalness": 0,
+      "roughness": 0.5
+    },
+    "PHARE": {
+      "metalness": 0,
+      "roughness": 0.2
+    }
+  },
+  "reduceMm": {
+    "*": 1.2,
+    "tyre": 2,
+    "paint": 0.6,
+    "glass": 0.5,
+    "jANTES": 0.2,
+    "NOIR": 2,
+    "aRGENT": 2,
+    "Tubulure": 3,
+    "Vert": 3,
+    "Noir brillant": 2,
+    "rOUGE VIF": 3
+  },
+  "previewScale": 1.2
+}

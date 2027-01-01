@@ -1,0 +1,21 @@
+{
+  "lengthMm": 4267,
+  "rotateYDeg": -90,
+  "parts": {
+    "Object_99": "glass",
+    "Object_101": "glass",
+    "Object_103": "glass",
+    "Object_105": "glass"
+  },
+  "materials": {
+    "CP-Ferrari_Red": "paint"
+  },
+  "looks": {
+    "Material.002": {
+      "color": "#cdd0d2",
+      "metalness": 1,
+      "roughness": 0.17
+    }
+  },
+  "join": true
+}

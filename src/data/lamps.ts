@@ -9,6 +9,7 @@ export const lamps: Record<string, { front: Lamp; rear: Lamp }> = {
   'bmw-isetta': { front: [0.603, 0.562, 0.077, 0.077, 0.74], rear: [0.367, 0.524, 0.036, 0.036, 0.97] },
   'ferrari-250-gt-california': { front: [0.637, 0.614, 0.09, 0.09, 0.95], rear: [0.64, 0.741, 0.044, 0.099, 0.92] },
   'chevrolet-impala-1960': { front: [0.648, 0.734, 0.205, 0.088, 0.9], rear: [0.719, 0.646, 0.24, 0.046, 0.92] },
+  'aston-martin-db4-gt-zagato': { front: [0.65, 0.645, 0.1, 0.1, 0.92], rear: [0.66, 0.535, 0.035, 0.037, 0.95] },
   'volkswagen-type-2-bus': { front: [0.49, 0.81, 0.095, 0.095, 0.86], rear: [0.593, 0.675, 0.055, 0.08, 0.95] },
   'alfa-romeo-giulia-sprint-gt': { front: [0.49, 0.49, 0.14, 0.14], rear: [0.54, 0.48, 0.13, 0.09] },
   'chevrolet-corvette-sting-ray': { front: [0.703, 0.386, 0.03, 0.03, 0.9], rear: [0.625, 0.615, 0.105, 0.05, 0.93] },
@@ -27,6 +28,7 @@ export const lamps: Record<string, { front: Lamp; rear: Lamp }> = {
   'ford-gt40': { front: [0.64, 0.49, 0.11, 0.07, 0.78], rear: [0.608, 0.53, 0.065, 0.065, 0.93] },
   'dodge-charger': { front: [0.62, 0.43, 0.06, 0.05, 0.85], rear: [0.45, 0.785, 0.34, 0.045, 0.85] }, // the headlamps are behind closed doors, so the parking lamps give the light
   'nissan-fairlady-z': { front: [0.659, 0.534, 0.095, 0.095, 0.66], rear: [0.505, 0.572, 0.18, 0.095, 0.95] },
+  'citroen-type-hy': { front: [0.59, 1.189, 0.09, 0.09, 0.9], rear: [0.81, 0.825, 0.045, 0.045, 0.94] },
   'lancia-stratos-zero': { front: [0.35, 0.27, 0.36, 0.035, 0.93], rear: [0.43, 0.42, 0.43, 0.045, 0.92] },
   'lada-2101': { front: [0.59, 0.61, 0.12, 0.12, 0.85], rear: [0.49, 0.6, 0.15, 0.06, 0.9] },
   'alpine-a110': { front: [0.584, 0.57, 0.105, 0.101, 0.7], rear: [0.457, 0.54, 0.113, 0.041, 0.9] },

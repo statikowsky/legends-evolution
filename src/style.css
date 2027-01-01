@@ -70,7 +70,8 @@ body:has(.film.open) :is(.story, .specs) { opacity: 0; }
 .paints input { position: absolute; inset: -6px; width: 40px; height: 40px; margin: 0; opacity: 0; cursor: pointer; }
 .timeline { position: relative; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
 .timeline:focus-visible { outline: none; } .timeline:focus-visible .cap { outline: 2px solid var(--text); outline-offset: 4px; }
-.line { position: absolute; inset: 52px 17px auto; height: 1px; background: color-mix(in srgb, var(--dim) 55%, transparent); }
+.line { position: absolute; inset: 52px 17px auto; height: 1px; }
+.line s { position: absolute; height: 1px; background: color-mix(in srgb, var(--dim) 55%, transparent); } .line .jump { background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--dim) 60%, transparent) 0 3px, transparent 3px 7px); }
 .line i { position: absolute; top: -2px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--dim); }
 .cap { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--text); transition: scale 0.15s; }
 .timeline:hover .cap, .dragging .cap { scale: 1.25; }
@@ -78,7 +79,7 @@ body:has(.film.open) :is(.story, .specs) { opacity: 0; }
 .keys { display: flex; gap: 14px; padding-top: 34px; }
 .key { width: 58px; height: 58px; padding: 0; border: 0; background: none; font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
 .key svg { width: 18px; height: 36px; fill: none; stroke: var(--text); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.key:hover svg { stroke: #fff; } .key:hover .tag { color: var(--text); } .key[aria-pressed='true'] svg { stroke: var(--lamp); }
+.key:hover svg { stroke: #fff; } .key:hover .tag { color: var(--text); } .key[aria-pressed='false'] svg { stroke: color-mix(in srgb, var(--dim) 70%, transparent); } /* off */
 .hide { position: fixed; z-index: 4; right: var(--right); bottom: calc(var(--floor) - 92px); transition: opacity 0.35s; }
 .hide::before { content: ''; position: absolute; z-index: -1; inset: -2px -2px -8px; border-radius: 10px; background: rgb(var(--shade) / 0.7); opacity: 0; transition: opacity 0.35s; }
 .ui.bare + .hide::before { opacity: 1; } .ui.bare + .hide .tag { color: var(--text); }
@@ -135,6 +136,7 @@ body:has([data-look='sunny']) .key:hover svg { stroke: #000; }
   .film, .film:not(.open) { height: 112px; opacity: 1; transform: none; pointer-events: auto; } .belt { top: 8px; }
   /* The paints are at the bottom: a drag on the timeline must not touch the swipe area of the phone. */
   .console { padding: 0 var(--right) 0 var(--left); display: flex; flex-direction: column; gap: 0; }
+  .wide { display: none; }
   .timeline { order: -1; flex: none; height: 62px; } .line { inset: 20px 17px auto; } .years { top: 40px; }
   .paints { height: 64px; padding-top: 6px; gap: 10px; } .paints legend { top: 42px; }
   .key { width: 44px; height: 44px; justify-content: center; } .key svg { width: 20px; } .key .tag { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden; }
@@ -159,6 +161,7 @@ body:has([data-look='sunny']) .key:hover svg { stroke: #000; }
   body:has(.details) .credit { display: block; bottom: calc(var(--floor) + 8px); font-size: 11px; white-space: nowrap; } .credit span { display: none; } body:has(.film.open) .credit { opacity: 0; }
   .film { height: 92px; } .belt { top: 6px; gap: 10px; } .belt button { font-size: 12px; } .belt span { margin-top: 5px; }
   .console { padding: 0 var(--right) 0 var(--left); grid-template-columns: 244px 1fr 92px; gap: 22px; }
+  .wide { display: none; }
   .paints { padding-top: 6px; gap: 8px; } .paints legend, .years { top: 42px; } .line { top: 20px; }
   .keys { padding: 0; gap: 4px; } .key { width: 44px; height: 44px; justify-content: center; } .key .tag { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden; }
   .keys .key svg { width: 20px; } .keys :is(.previous, .next) { position: fixed; top: calc(50% - 52px); width: 48px; height: 72px; } .keys :is(.previous, .next) svg { width: 26px; }

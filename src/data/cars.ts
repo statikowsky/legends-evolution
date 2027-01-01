@@ -6,6 +6,8 @@ export type Car = {
   slug: string; make: string; model: string; chassis?: string; country: string; year: number;
   /** True only if the model has a complete interior. If not, the glass is dark. */
   interior: boolean;
+  /** In meters. Only for a vehicle higher than 2 m: the camera then shows more, so that the roof stays below the menu. */
+  height?: number;
   story: string; specs: [label: string, value: string, unit?: string][]; paints: Paint[];
   /** `license` is CC BY if it is not given. */
   credit: { title: string; author: string; url: string; license?: License };
@@ -124,6 +126,20 @@ export const all: Car[] = [
     ],
     credit: { title: 'Chevrolet Impala 4 portes 1960', author: 'boitaloran', url: `${sketchfab}6580cf03be4c4b5ba47878e1637eb90b` },
     sources: ['https://over-drive-magazine.com/2023/03/27/1960-chevrolet-full-size-cars-fact-sheet/', 'https://www.oldride.com/library/1960_chevrolet_impala.html', 'https://en.wikipedia.org/wiki/Chevrolet_Impala_(third_generation)'],
+  },
+  {
+    slug: 'aston-martin-db4-gt-zagato', make: 'Aston Martin', model: 'DB4 GT Zagato', country: 'United Kingdom', year: 1960, interior: false,
+    story: 'Zagato in Milan made the light body for this car, a drawing of the young designer Ercole Spada. Aston Martin planned 25 cars, but only 19 were finished from 1960 to 1963.',
+    specs: [['Engine', '3.7', 'L inline six'], ['Power', '234', 'kW (314 hp)'], ['Torque', '377', 'Nm'], ['Weight', '1,225', 'kg'], ['Drive', 'Rear wheels']],
+    paints: [
+      { name: 'Aston Racing Green', color: '#1d3a2c', metalness: 0.3 },
+      { name: 'Italian Red', color: '#8d1216', metalness: 0 },
+      { name: 'California Sage', color: '#8a957f', metalness: 0.5 },
+      { name: 'Silver', color: '#a5a9ab', metalness: 0.6 },
+      { name: 'Dark Blue', color: '#18263c', metalness: 0.3 },
+    ],
+    credit: { title: 'Aston Martin DB4 GT Zagato', author: 'Kryox Shade', url: `${sketchfab}6ecfbf37b4284589a1fc5e771f9b7ea7` },
+    sources: ['https://en.wikipedia.org/wiki/Aston_Martin_DB4_GT_Zagato', 'https://astonmartins.com/?p=1406'],
   },
   {
     slug: 'volkswagen-type-2-bus', make: 'Volkswagen', model: 'Type 2 Samba', chassis: 'T1', country: 'Germany', year: 1962, interior: false,
@@ -400,6 +416,20 @@ export const all: Car[] = [
     ],
     credit: { title: 'Nissan Fairlady Z S30(240Z) 1978', author: 'Lexyc16', url: `${sketchfab}0d9286ebb8cc426e993e1d398b874a34`, license: 'CC BY-NC' },
     sources: ['https://www.nissan-global.com/EN/HERITAGE_COLLECTION/FairladyZ_L_S30.html'],
+  },
+  {
+    slug: 'citroen-type-hy', make: 'Citroën', model: 'Type HY', country: 'France', year: 1969, interior: true, height: 2.4,
+    story: 'The waves in the thin steel panels make them stiff, an idea from the Junkers airplanes. Citroën made more than 470,000 of these vans from 1947 to 1981, and the front wheels drive it, so the floor at the back is very low.',
+    specs: [['Engine', '1.9', 'L inline 4'], ['Power', '43', 'kW (58 hp)'], ['Torque', '137', 'Nm'], ['Weight', '1,400', 'kg'], ['Drive', 'Front wheels']],
+    paints: [
+      { name: 'Grey', color: '#a3a7a6', metalness: 0 },
+      { name: 'White', color: '#d8d7d0', metalness: 0 },
+      { name: 'Blue', color: '#2c5b8c', metalness: 0 },
+      { name: 'Red', color: '#951815', metalness: 0 },
+      { name: 'Yellow', color: '#e3ad0c', metalness: 0 },
+    ],
+    credit: { title: 'Citroën TYPE Hy', author: 'boitaloran', url: `${sketchfab}0f1ff04b11b64098bf62f1b4300c0bd9` },
+    sources: ['https://en.wikipedia.org/wiki/Citro%C3%ABn_H_Van', 'https://citroenhyonline.co.uk/hy-technical.php', 'https://citroenet.org.uk/utilities/h-van/hvan1.htm', 'https://www.techno-science.net/fr/definitions/citroen-type-h'],
   },
   {
     slug: 'lancia-stratos-zero', make: 'Lancia', model: 'Stratos Zero', country: 'Italy', year: 1970, interior: false,

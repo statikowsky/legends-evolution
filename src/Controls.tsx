@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type FocusEvent, type KeyboardEvent, type PointerEvent } from 'react';
 import { cars } from './cars';
 import type { Paint } from './data/cars';
-import { part, places, useFilm } from './film';
+import { decades, pieces, places, useFilm } from './film';
 import { animations, type Animation } from './play/animations';
 
-const YEARS = [1886, 1910, 1930, 1950, 1970, 1990, 2010];
 const label = (i: number) => `${cars[i].year} ${cars[i].make} ${cars[i].model}`;
 
 function Key({ name, icon, on, open, as, onClick }: { name: string; icon: string; on?: boolean; open?: boolean; as: string; onClick: () => void }) {
@@ -115,10 +114,11 @@ export function Controls({ index, paint, turning, instant, onSelect, onPaint, on
         <div className="timeline" role="slider" tabIndex={0} aria-label="Car, by year" aria-valuemin={0} aria-valuemax={cars.length - 1} aria-valuenow={near} aria-valuetext={label(near)}
           {...opens} onKeyDown={slideKey} onPointerDown={slideDown} onPointerMove={(e) => sliding.current && slide(e)} onPointerUp={slideUp} onPointerCancel={slideUp}>
           <div className="line" ref={line}>
+            {pieces.map((p) => <s key={p.from} className={p.jump ? 'jump' : undefined} style={{ left: `${p.from * 100}%`, width: `${(p.to - p.from) * 100}%` }} />)}
             {places.map((p, i) => <i key={cars[i].slug} style={{ left: `${p * 100}%` }} />)}
             <div className="cap" ref={cap} />
           </div>
-          <div className="years">{YEARS.map((y) => <span key={y} className="tag" style={{ left: `${part(y) * 100}%` }}>{y}</span>)}</div>
+          <div className="years">{decades.map((d) => <span key={d.name} className={d.small ? 'tag' : 'tag wide'} style={{ left: `${d.place * 100}%` }}>{d.name}</span>)}</div>
         </div>
         <div className="keys">
           <Key as="previous" name="Previous" icon="M15 5l-7 7 7 7" onClick={() => onSelect(index - 1)} />

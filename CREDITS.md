@@ -48,6 +48,12 @@ What we changed: the wire wheels, the tires, the seats, the tunnel, the door pan
 
 What we changed: fewer triangles (from 7.8 million), because the tires had 5.5 million. The chrome, the seats and the lamps have new material values, and the parts under the floor are dark.
 
+### Aston Martin DB4 GT Zagato (1960)
+
+"Aston Martin DB4 GT Zagato" by [Kryox Shade](https://sketchfab.com/3d-models/6ecfbf37b4284589a1fc5e771f9b7ea7), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the wire wheels, the tires, the fuel caps and the bowls of the headlamps are our own shapes, because the origin of the original parts was not clear. The windows are dark, because we removed the seats and the steering wheel for the same reason. The chrome is a little less sharp. Fewer triangles (from 2,030,000).
+
 ### Volkswagen Type 2 Samba (1962)
 
 "VW Bus" by [PapaX007](https://sketchfab.com/3d-models/dd15ecf964bf46abb3b307bcf6674ad4), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -137,6 +143,12 @@ What we changed: we removed the texture of the body: it was a drawing with the s
 "Dodge Charger 1969" by [Ilya_1392](https://sketchfab.com/3d-models/5d0a26841d5145289b72b7198469d872), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 What we changed: the model has an open door and an open hood. We closed them and removed the engine, which is not visible then. The paint color was in the texture, so the body parts now have their own material, and the black roof stays black. The rear lamps looked pink in our light, so they have a dark red metal color.
+
+### Citroën Type HY (1969)
+
+"Citroën TYPE Hy" by [boitaloran](https://sketchfab.com/3d-models/0f1ff04b11b64098bf62f1b4300c0bd9), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: fewer triangles (from 8.2 million). The wheels, the lamps and the metal parts have new material values, because some of them looked black in our room.
 
 ### Lancia Stratos Zero (1970)
 
