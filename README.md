@@ -6,7 +6,7 @@ The history of cars in 3D. Legends Evolution is a free web page where you look a
 
 **Open it here: [statikowsky.github.io/legends-evolution](https://statikowsky.github.io/legends-evolution/)**
 
-There are no ads, no sales and no tracking.
+There are no ads and no sales, and we do not track you. The music on the radio comes from SoundCloud, which can follow you, so nothing loads from there before you say yes. After a yes, it also loads on your next visits, until you turn it off.
 
 ![A Porsche 911 Turbo on the page](brand/page.jpg)
 
@@ -18,6 +18,7 @@ There are no ads, no sales and no tracking.
 - Read a short story and the specifications. Each number has a source.
 - Change the look of the room: Studio, Film, Sunny, Night or 2004.
 - Play a camera animation, a tour of all cars, or a tour of a collection, such as rally winners.
+- Turn on the radio: long DJ mixes from SoundCloud. You can add your own mixes, and only you see them.
 
 It works on a computer and on a phone.
 
@@ -39,6 +40,7 @@ Then open the address that the command shows.
 | Left, Right | Previous or next car |
 | L | Next look |
 | P | Play or stop the animation |
+| M | Music on or off |
 | H | Hide or show the controls |
 | Esc | Stop the animation, show the controls |
 

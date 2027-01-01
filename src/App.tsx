@@ -5,6 +5,7 @@ import { cars } from './cars';
 import { terms, type Paint } from './data/cars';
 import { Pace } from './pace';
 import { Update } from './Update';
+import { Radio } from './Radio';
 import { Studio, preload } from './Studio';
 import { Controls } from './Controls';
 import { AllCars, tours, type Tour } from './AllCars';
@@ -205,6 +206,7 @@ export function App() {
         {/* On phones, this is at the edge, above the line of decades. */}
         <span className="edge"><i>{car.year}</i><b>{car.make} {car.model}</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7" /></svg></span>
       </button>
+      <Radio bare={bare} page={page && (page === 'all' ? page : 'other')} ready={!!here || !!page} phone={phone} />
     </>
   );
 }

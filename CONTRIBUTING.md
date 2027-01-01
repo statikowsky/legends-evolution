@@ -1,6 +1,6 @@
 # Help with Legends Evolution
 
-Legends Evolution is free and non-commercial: no ads, no sales, no paid features and no tracking. Do not add code from other servers that can follow visitors.
+Legends Evolution is free and non-commercial: no ads, no sales, no paid features and no tracking. Do not add code from other servers that can follow visitors. The one exception is the SoundCloud player of the radio, and it loads only after the visitor says yes.
 
 You can report an error, correct a number, or add a car. For a large change, open an issue first.
 
@@ -29,6 +29,10 @@ Our own name, logo, interface and sounds must not copy a game or a car brand.
 To see the speed of the page, add `?debug` to the address. It shows the frames per second, and the mean of each look.
 
 The scripts that take pictures need Google Chrome. Set `CHROME` to its path if it is not in the usual folder of a Mac. Set `SITE` if the page has a different address than `http://localhost:5183`.
+
+## Add a mix to the radio
+
+The list is in `src/data/mixes.ts`. The address must be on the official account of the DJ, the label or the podcast series on SoundCloud. Music comes only from the SoundCloud player: do not add audio files or other scripts from SoundCloud.
 
 ## Write
 

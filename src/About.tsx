@@ -43,7 +43,8 @@ export function About({ onBack, onClose }: { onBack: () => void; onClose: () => 
           <div>
             <p>In old car games, the showroom was the cozy place. You could look at the cars for a whole evening and not drive at all. We missed that feeling, so we made this room.</p>
             <p>It is also a place for history. Most of these cars stand in museums and private garages. Here everybody can walk around them, at any time, on a phone or a computer.</p>
-            <p>There are no ads, there is nothing to buy, and nobody tracks you. The <a href={code} target="_blank" rel="noopener">code is open</a>.</p>
+            <p>There are no ads, there is nothing to buy, and we do not track you. The <a href={code} target="_blank" rel="noopener">code is open</a>.</p>
+            <p>Only the music on the radio comes from a different place. It is from SoundCloud, and SoundCloud can follow you, so nothing loads from there before you say yes. After a yes, it also loads on your next visits, until you turn it off in the radio.</p>
           </div>
         </section>
         <section>

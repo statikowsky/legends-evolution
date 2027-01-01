@@ -6,6 +6,7 @@ import { About } from './About';
 import { CollectionPage } from './CollectionPage';
 import { decade, find } from './find';
 import { large, small, toPage } from './flight';
+import { StopMix } from './Radio';
 
 const at = new Map(cars.map((c, i) => [c.slug, i]));
 /** The collections with the numbers of their cars. The open source code does not have each car. */
@@ -121,6 +122,7 @@ export function AllCars({ page, index, leaving, ask, onSelect, onPage, onBack, o
         </div>
       )}
       </>}
+      <StopMix />
     </dialog>
   );
 }

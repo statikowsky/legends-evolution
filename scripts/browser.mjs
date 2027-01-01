@@ -37,7 +37,7 @@ export async function withShowroom(work, density = 1) {
         await sleep(5000);
         const { result } = await send('Runtime.evaluate', { expression: 'location.hash' });
         if (result.value !== `#${slug}`) throw new Error(`The page does not show this car: ${slug}`);
-        await send('Runtime.evaluate', { expression: `document.head.insertAdjacentHTML('beforeend', '<style>.ui,.hide,.stage::after{display:none!important}</style>')` });
+        await send('Runtime.evaluate', { expression: `document.head.insertAdjacentHTML('beforeend', '<style>.ui,.hide,.radio,.offer,.mix-bar,.stage::after{display:none!important}</style>')` });
         await sleep(300);
       },
       /** Runs code in the page. */

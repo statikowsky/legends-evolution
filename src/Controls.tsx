@@ -6,11 +6,19 @@ import { decades, everyone, useFilm } from './film';
 import { canFull, toggleFull, useFull } from './full';
 import { small } from './flight';
 import { animations, type Animation } from './play/animations';
+import { radio, useRadio } from './mixes';
 
 const label = (i: number) => `${cars[i].year} ${cars[i].make} ${cars[i].model}`;
 
-function Key({ name, icon, on, open, as, onClick }: { name: string; icon: string; on?: boolean; open?: boolean; as: string; onClick: () => void }) {
-  return <button type="button" className={`key ${as}`} aria-pressed={on} aria-expanded={open} onClick={onClick}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon} /></svg><span className="tag">{name}</span></button>;
+/** `lit` is a second part of the icon, which can have the color of a lamp. */
+function Key({ name, icon, lit, on, open, as, onClick }: { name: string; icon: string; lit?: string; on?: boolean; open?: boolean; as: string; onClick: () => void }) {
+  return <button type="button" className={`key ${as}`} aria-pressed={on} aria-expanded={open} onClick={onClick}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon} />{lit && <path className="lit" d={lit} />}</svg><span className="tag">{name}</span></button>;
+}
+
+/** Opens the panel of the radio (src/Radio.tsx). The needle has light while music plays. If the player does not answer, the needle has light while the player is there. */
+function RadioKey() {
+  const { open, playing, loaded, talks, list } = useRadio();
+  return list.length ? <Key as={playing || (loaded && talks === false) ? 'tune playing' : 'tune'} name="Radio" icon="M3.5 9h17v9.5h-17zM6.5 13.75h11M7.5 9L16 4.5" lit="M14.5 11.3v4.9" open={open} onClick={() => radio.show(!open)} /> : null;
 }
 
 type Props = {
@@ -145,6 +153,7 @@ export function Controls({ index, set, paint, turning, instant, onSelect, onPrev
           <Key as="next" name="Next" icon="M9 5l7 7-7 7" onClick={onNext} />
           <Key as="turn" name="Turntable" icon="M20 12a8 8 0 1 1-2.6-5.9M20 3v5h-5" on={turning} onClick={onTurn} />
           <PlayMenu {...{ set, animation, last, tour, onPlay, onStop, onTour }} />
+          <RadioKey />
         </div>
       </div>
 
