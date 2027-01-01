@@ -136,7 +136,7 @@ What we changed: the tires, the front seats and the wipers are our own shapes, b
 
 "1956 Chevy Bel Air" by [Antonio Sagistiano](https://sketchfab.com/3d-models/3dc889a38337472cbd412b39a5b2752d), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-What we changed: the windows are clear, so you can see the interior; in the original they are dark. The interior is gray and ivory, because the original has the turquoise of the body and we show more than one paint. The lower paint can change, and the upper paint is always India Ivory, as in the two-tone codes of the factory. The headlamps are our own shapes, because the original has a white plate there. The chrome is neutral and not blue. Some parts of the roof were inside out, and we turned them.
+What we changed: the windows are clear, so you can see the interior; in the original they are dark. The interior is gray and ivory, because the original has the turquoise of the body and we show more than one paint. The lower paint can change, and the upper paint is always India Ivory, as in the two-tone codes of the factory. The headlamps are our own shapes, because the original has a white plate there. The chrome is neutral and not blue. All four tires are black rubber with a white wall. Some parts of the roof were inside out, and we turned them.
 
 ### Lotus Seven (1957)
 

@@ -135,10 +135,12 @@ for (const { nodes, keep } of cfg.mirror ?? []) for (const name of nodes) {
   }
 }
 for (const [part, name] of Object.entries(cfg.parts ?? {})) {
-  const mesh = root.listNodes().find((n) => n.getName() === part)?.getMesh();
-  if (!mesh) throw new Error(`car.json names a part that the model does not have: ${part}`);
-  const own = root.listMaterials().find((m) => m.getName() === name) ?? mesh.listPrimitives()[0].getMaterial().clone().setName(name);
-  for (const p of mesh.listPrimitives()) p.setMaterial(own);
+  const meshes = root.listNodes().filter((n) => n.getName() === part).map((n) => n.getMesh()).filter(Boolean);
+  if (!meshes.length) throw new Error(`car.json names a part that the model does not have: ${part}`);
+  // More than one part can have the same name, for example three tires. They change together if they also have the same material.
+  const old = meshes[0].listPrimitives()[0].getMaterial(), same = meshes.filter((m) => m.listPrimitives()[0].getMaterial() === old);
+  const own = root.listMaterials().find((m) => m.getName() === name) ?? old.clone().setName(name);
+  for (const m of same) for (const p of m.listPrimitives()) p.setMaterial(own);
 }
 /** Does the triangle a, b, c look in this direction (less than about 70 degrees away)? */
 const faces = ([a, b, c], d) => {
