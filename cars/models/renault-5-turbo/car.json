@@ -156,6 +156,40 @@
   },
   "split": [
     {
+      "from": "phare_avant",
+      "box": [
+        [
+          0.34,
+          0.55,
+          1.5
+        ],
+        [
+          0.61,
+          0.73,
+          1.66
+        ]
+      ],
+      "both": true,
+      "whole": true
+    },
+    {
+      "from": "peinture_principal",
+      "box": [
+        [
+          0.34,
+          0.55,
+          1.5
+        ],
+        [
+          0.61,
+          0.73,
+          1.66
+        ]
+      ],
+      "both": true,
+      "whole": true
+    },
+    {
       "from": "peinture_secondaire",
       "to": "paint",
       "box": [
@@ -250,6 +284,27 @@
           1.8
         ]
       ]
+    }
+  ],
+  "own": [
+    {
+      "part": "headlamp",
+      "at": [
+        0.478,
+        0.639,
+        1.592
+      ],
+      "size": [
+        0.232,
+        0.16
+      ],
+      "corner": 0.014,
+      "tilt": 21,
+      "turn": 6.3,
+      "depth": 0.045,
+      "dome": 0.006,
+      "ring": 0,
+      "bulb": 0.011
     }
   ]
 }

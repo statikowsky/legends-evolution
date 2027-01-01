@@ -1,11 +1,119 @@
 {
   "lengthMm": 2970,
-  "rotateYDeg": 0,
-  "split": [{ "from": "acmat_1", "to": "paint", "uv": [0.5, 0.625, 1, 0.885], "lines": true }],
-  "looks": {
-    "acmat_0": { "color": "#e6e8ea", "metalness": 1, "roughness": 0.24 },
-    "acmat_8": { "color": "#ffffff", "metalness": 0, "roughness": 0.2 },
-    "acmat_10": { "color": "#d4d8dc", "metalness": 0.5, "roughness": 0.08, "opacity": 0.72 }
+  "rotateYDeg": 90,
+  "parts": {
+    "Object_100": "lamp-glass",
+    "Object_103": "lamp-glass",
+    "Object_106": "lamp-glass",
+    "Object_114": "lamp-glass",
+    "Object_39": "mirror",
+    "Object_42": "mirror"
   },
-  "materials": { "acmat_17": "glass" }
+  "flip": [
+    {
+      "node": "Object_54",
+      "box": [
+        [
+          -0.8,
+          0.2,
+          -0.4
+        ],
+        [
+          0.8,
+          1.1,
+          0.8
+        ]
+      ]
+    }
+  ],
+  "looks": {
+    "silver": {
+      "color": "#cdd0d2",
+      "metalness": 1,
+      "roughness": 0.17,
+      "plain": true
+    },
+    "silver.002": {
+      "color": "#c9ccce",
+      "metalness": 0.3,
+      "roughness": 0.35
+    },
+    "silver.001": {
+      "color": "#d5d8da",
+      "metalness": 1,
+      "roughness": 0.14
+    },
+    "lamp-glass": {
+      "color": "#eef2f4",
+      "metalness": 0,
+      "roughness": 0.05,
+      "opacity": 0.2
+    },
+    "mirror": {
+      "color": "#dfe3e6",
+      "metalness": 1,
+      "roughness": 0.05,
+      "opacity": 1
+    },
+    "material": {
+      "color": "#b5170f",
+      "metalness": 0,
+      "roughness": 0.16
+    },
+    "yello": {
+      "color": "#c86a1c",
+      "metalness": 0,
+      "roughness": 0.16
+    },
+    "black": {
+      "color": "#0c0c0d",
+      "metalness": 0,
+      "roughness": 0.6
+    },
+    "glay": {
+      "color": "#0c0c0d",
+      "metalness": 0,
+      "roughness": 0.7
+    },
+    "plate": {
+      "color": "#0c0c0d",
+      "metalness": 0,
+      "roughness": 0.5,
+      "plain": true
+    }
+  },
+  "materials": {
+    "Material": "paint",
+    "Glass": "glass"
+  },
+  "lining": true,
+  "reduceMm": {
+    "yello": 0.15,
+    "material": 0.15,
+    "silver": 0.15,
+    "silver.001": 0.15,
+    "silver.002": 0.2
+  },
+  "own": [
+    {
+      "part": "lens",
+      "at": [
+        0.23,
+        0.755,
+        -1.16
+      ],
+      "size": [
+        0.27,
+        0.15
+      ],
+      "corner": 0.01,
+      "dome": 0.001,
+      "tilt": 28,
+      "back": true,
+      "color": "#060607"
+    }
+  ],
+  "smooth": [
+    "plate"
+  ]
 }

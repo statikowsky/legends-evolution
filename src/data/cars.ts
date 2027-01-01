@@ -83,6 +83,16 @@ export const all: Car[] = [
     sources: ['https://en.wikipedia.org/wiki/Fiat_500_%22Topolino%22', 'https://auto.ru/catalog/cars/fiat/500/specifications/harakteristiki-dvigatelya/', 'https://www.conceptcarz.com/s33780/fiat-500-topolino.aspx'],
   },
   {
+    slug: 'auto-union-type-c', make: 'Auto Union', model: 'Type C', country: 'Germany', year: 1936, interior: true,
+    story: 'It won six of its twelve races in 1936 with the engine behind the driver, as in the Grand Prix cars of today, so the seat is far forward in the long body. Money from the Nazi government paid a part of the team.',
+    specs: [['Engine', '6.0', 'L V16, supercharged'], ['Power', '382', 'kW (520 PS)'], ['Torque', '853', 'Nm'], ['Weight', '824', 'kg'], ['Drive', 'Rear wheels']],
+    paints: [
+      { name: 'Silver', color: '#a9acae', metalness: 0.6 },
+    ],
+    credit: { title: 'Auto Union Type C', author: 'Edmund 3D', url: `${sketchfab}9d8a1e856251435f9596c031005520bd` },
+    sources: ['https://www.audi.com/en/press-releases/how-the-silver-arrow-legend-was-born-1166', 'https://www.supercars.net/blog/auto-union-type-c', 'https://en.wikipedia.org/wiki/Auto_Union_racing_car'],
+  },
+  {
     slug: 'willys-mb', make: 'Willys', model: 'MB', country: 'United States', year: 1941, interior: true,
     story: 'Eisenhower counted this small car among the vehicles that won the Second World War, and the civilian Jeep of 1945 came from it. The shovel and the axe on its side show the hard work that it did.',
     specs: [['Engine', '2.2', 'L inline four'], ['Power', '45', 'kW (60 hp)'], ['Torque', '142', 'Nm'], ['Weight', '1,113', 'kg'], ['Drive', 'All wheels']],
@@ -527,7 +537,7 @@ export const all: Car[] = [
     sources: ['https://en.wikipedia.org/wiki/Trabant_601', 'https://www.auto-motor-und-sport.de/oldtimer/sachsenring-trabant-p50-p-601/', 'https://www.deutsche-digitale-bibliothek.de/item/TFOAY7QLFNOMXRZSW7UNGK5PKJNUW6BQ'],
   },
   {
-    slug: 'fiat-500', make: 'Fiat', model: '500 F', country: 'Italy', year: 1965, interior: true,
+    slug: 'fiat-500', make: 'Fiat', model: '500 F', country: 'Italy', year: 1965, interior: false,
     story: 'After the war, Italy needed a cheap small car, and this one became a symbol of the country. The Museum of Modern Art in New York has a 500 F, the same version as this one, in its collection.',
     specs: [['Engine', '0.5', 'L straight two'], ['Power', '13', 'kW (18 PS)'], ['Torque', '31', 'Nm'], ['Weight', '520', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
@@ -538,7 +548,7 @@ export const all: Car[] = [
       { name: 'Medium Grey', code: '653', color: '#7c8280', metalness: 0 },
       { name: 'Deep Blue', code: '456', color: '#172640', metalness: 0 },
     ],
-    credit: { title: 'Fiat Nuova 500F', author: 'freeReef', url: `${sketchfab}0d1548037b7641f2b8fb32da8556018e` },
+    credit: { title: 'FIAT500', author: 'Nommoc', url: `${sketchfab}c6d45b66aba142878446802e50e83148` },
     sources: ['https://zeperfs.com/en/fiche12759-fiat-500-f.htm', 'https://en.wikipedia.org/wiki/Fiat_500', 'https://webshop.fiat500126.com/en/sites/274'],
   },
   {
@@ -719,6 +729,20 @@ export const all: Car[] = [
     ],
     credit: { title: 'Peugeot 504 Berline', author: 'boitaloran', url: `${sketchfab}fea634bddc204f018f8465b057da18e7` },
     sources: ['https://en.wikipedia.org/wiki/Peugeot_504', 'https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/peugeot/504/1generation/350232/'],
+  },
+  {
+    slug: 'chevrolet-camaro-z28', make: 'Chevrolet', model: 'Camaro Z/28', country: 'United States', year: 1968, interior: true,
+    story: 'Chevrolet made the Z/28 to race in the Trans-Am series, and Mark Donohue won 10 of the 13 races with it in 1968. The two wide stripes on the hood and the trunk lid are the sign of this Camaro.',
+    specs: [['Engine', '4.9', 'L V8'], ['Power', '216', 'kW (290 hp)'], ['Torque', '393', 'Nm'], ['Length', '4,691', 'mm'], ['Drive', 'Rear wheels']],
+    paints: [
+      { name: 'LeMans Blue', code: 'U', color: '#1d4478', metalness: 0.35 },
+      { name: 'Matador Red', code: 'R', color: '#8f1519', metalness: 0 },
+      { name: 'Rallye Green', code: 'J', color: '#1c5a3a', metalness: 0.35 },
+      { name: 'Corvette Bronze', code: 'O', color: '#7a4a22', metalness: 0.35 },
+      { name: 'Tuxedo Black', code: 'A', color: '#0b0b0c', metalness: 0 },
+    ],
+    credit: { title: '1968 Camaro Z28', author: 'badams', url: `${sketchfab}25e2b9207f2a481ba657b0c33db218cc` },
+    sources: ['https://en.wikipedia.org/wiki/Chevrolet_Camaro_(first_generation)', 'https://en.wikipedia.org/wiki/1968_Trans-American_Championship', 'https://www.buildpriceoption.com/1968-chevrolet-camaro/', 'https://www.supercars.net/blog/1968-chevrolet-camaro-z28/', 'https://camaros.org/exterior.shtml'],
   },
   {
     slug: 'dodge-charger', make: 'Dodge', model: 'Charger R/T', country: 'United States', year: 1969, interior: true,
@@ -1258,6 +1282,20 @@ export const all: Car[] = [
     sources: ['https://en.wikipedia.org/wiki/Renault_Fuego', 'https://www.ultimatespecs.com/car-specs/Renault/128/Renault-Fuego-GTS.html', 'https://theoriginals.renault.com/en/fuego-turbo'],
   },
   {
+    slug: 'audi-quattro', make: 'Audi', model: 'quattro', country: 'Germany', year: 1980, interior: true,
+    story: 'Its wins from 1981 showed that a fast rally car needs power on all four wheels, and one of them made Michèle Mouton the first woman to win a world championship rally. This car has the four extra lamps for stages at night.',
+    specs: [['Engine', '2.1', 'L inline-5, turbo'], ['Power', '147', 'kW (200 PS)'], ['Torque', '285', 'Nm'], ['Weight', '1,290', 'kg'], ['Drive', 'All wheels']],
+    paints: [
+      { name: 'Alpine White', color: '#e4e4df', metalness: 0, code: 'L90E' },
+      { name: 'Red', color: '#a3130f', metalness: 0 },
+      { name: 'Blue Metallic', color: '#1f3d6b', metalness: 0.5 },
+      { name: 'Silver', color: '#a9adb0', metalness: 0.6 },
+      { name: 'Black', color: '#0d0d0e', metalness: 0 },
+    ],
+    credit: { title: '1980 Audi Ur Quattro', author: 'Robert Doman', url: `${sketchfab}b9ccdd8ddc154ee99ab153794042fd07` },
+    sources: ['https://en.wikipedia.org/wiki/Audi_Quattro', 'https://www.wrc.com/en/misc/audi-quattro', 'https://silodrome.com/audi-quattro-group-4/', 'https://www.audi-mediacenter.com/en/25-years-of-audi-quattro-2831/the-first-ever-quattro-2865', 'https://www.automotivetouchup.com/touch-up-paint/audi/1980/quattro/'],
+  },
+  {
     slug: 'delorean-dmc-12', make: 'DeLorean', model: 'DMC-12', country: 'United Kingdom', year: 1981, interior: false,
     story: 'Most people know it as the time machine in the film Back to the Future. The real car was no success: after about 9,000 cars, with bodies of stainless steel without paint, the company had no more money.',
     specs: [['Engine', '2.8', 'L V6'], ['Power', '97', 'kW (130 hp)'], ['Torque', '207', 'Nm'], ['Weight', '1,233', 'kg'], ['Drive', 'Rear wheels']],
@@ -1349,6 +1387,19 @@ export const all: Car[] = [
     ],
     credit: { title: 'RANGE ROVER', author: 'Configcars', url: `${sketchfab}028854cc34a44042afd6bad19a6c0db9` },
     sources: ['https://insurance.goodwood.com/buyers-guide/range-rover-classic/', 'https://en.wikipedia.org/wiki/Range_Rover_Classic', 'https://rimmerbros.com/ItemList--Range-Rover-Classic-Auto-Paint--m-12684', 'https://paintman.co.uk/?p=8325'],
+  },
+  {
+    slug: 'lamborghini-countach', make: 'Lamborghini', model: 'Countach LP5000 QV', country: 'Italy', year: 1985, interior: true,
+    story: 'Low, sharp and shaped like a wedge, it was the car on the bedroom wall: fans of the British Motor Show voted it their favorite poster car. The hump over the engine holds the carburetors and hides most of the view to the back.',
+    specs: [['Engine', '5.2', 'L V12'], ['Power', '335', 'kW (455 PS)'], ['Torque', '500', 'Nm'], ['Weight', '1,490', 'kg'], ['Drive', 'Rear wheels']],
+    paints: [
+      { name: 'Bianco Polo Park', color: '#e6e5e0', metalness: 0 },
+      { name: 'Rosso Siviglia', color: '#a8120e', metalness: 0 },
+      { name: 'Nero Tenebre', color: '#0b0b0c', metalness: 0 },
+      { name: 'Giallo Fly', color: '#e6b70c', metalness: 0 },
+    ],
+    credit: { title: 'Lamborghini Countach 1985 | Free download', author: 'Denko', url: `${sketchfab}999a8229d4ef43db9003377be41732b9` },
+    sources: ['https://en.wikipedia.org/wiki/Lamborghini_Countach', 'https://www.wheelworldreviews.co.uk/?p=18643', 'https://www.ferrarichat.com/forum/posts/136063083', 'https://www.carscoops.com/2023/05/gorgeous-lamborghini-countach-5000-qv-proves-yellow-and-brown-can-work-together/'],
   },
   {
     slug: 'bmw-m3-e30', make: 'BMW', model: 'M3', chassis: 'E30', country: 'Germany', year: 1986, interior: false,
@@ -1505,5 +1556,35 @@ export const all: Car[] = [
     ],
     credit: { title: 'Mazda RX-7 FD', author: 'Lexyc16', url: `${sketchfab}d35ff630df614771b82e7b2f59035b1e` },
     sources: ['https://en.wikipedia.org/wiki/Mazda_RX-7', 'https://j-garage.com/mazda/rx7fdspec50.html', 'https://ant-llc.co.jp/car/color_code/mazda/rx7/'],
+  },
+  {
+    slug: 'koenigsegg-ccx', make: 'Koenigsegg', model: 'CCX', country: 'Sweden', year: 2006, interior: true,
+    story: 'Top Gear made this small Swedish maker famous: its test driver crashed the car, and then a CCX with a rear wing set the fastest lap of the show. The carbon roof is off here: it fits in the luggage space at the front.',
+    specs: [['Engine', '4.7', 'L V8, 2 superchargers'], ['Power', '593', 'kW (806 PS)'], ['Torque', '920', 'Nm'], ['Weight', '1,456', 'kg'], ['Drive', 'Rear wheels']],
+    paints: [
+      { name: 'Silver', color: '#a4a9ad', metalness: 0.6 },
+      { name: 'Lava Orange', color: '#d9560e', metalness: 0.2 },
+      { name: 'Candy Apple Red', color: '#9c1016', metalness: 0.3 },
+      { name: 'Storm Black', color: '#0c0c0d', metalness: 0.2 },
+      { name: 'White', color: '#e6e6e2', metalness: 0 },
+      { name: 'Sapphire Blue Metallic', color: '#123a6e', metalness: 0.5 },
+    ],
+    credit: { title: '2007 Koenigsegg CCX (No Roof)', author: '_sho_10491', url: `${sketchfab}423b64e085974b97b5cfd5a87d9dcce3` },
+    sources: ['https://en.wikipedia.org/wiki/Koenigsegg_CCX', 'https://en.wikipedia.org/wiki/Top_Gear_test_track', 'https://www.topgear.com/car-news/stig/ten-fastest-cars-around-tg-track', 'https://www.pistonheads.com/news/road-tests/koenigsegg-ccx/14806'],
+  },
+  {
+    slug: 'lamborghini-gallardo', make: 'Lamborghini', model: 'Gallardo LP 560-4', country: 'Italy', year: 2008, interior: true,
+    story: 'It made Lamborghini a much larger company: when production ended in 2013, almost half of all Lamborghinis since 1963 were Gallardos. This version of 2008 has a new nose, with triangles around the large air openings.',
+    specs: [['Engine', '5.2', 'L V10'], ['Power', '412', 'kW (560 PS)'], ['Torque', '540', 'Nm'], ['Weight', '1,501', 'kg'], ['Drive', 'All wheels']],
+    paints: [
+      { name: 'Arancio Borealis', color: '#d8560a', metalness: 0.3 },
+      { name: 'Giallo Midas', color: '#e3b505', metalness: 0.2 },
+      { name: 'Bianco Monocerus', color: '#e6e6e2', metalness: 0 },
+      { name: 'Grigio Telesto', color: '#5d6165', metalness: 0.2 },
+      { name: 'Blu Caelum', color: '#1f63a0', metalness: 0.5 },
+      { name: 'Nero Noctis', color: '#0c0c0d', metalness: 0 },
+    ],
+    credit: { title: 'Lamborghini Gallardo 2010', author: 'Artem P (brakes by Velstyde)', url: `${sketchfab}ff0eb2242d0e42eb8b7034b4db639e56` },
+    sources: ['https://en.wikipedia.org/wiki/Lamborghini_Gallardo', 'https://jalopnik.com/end-of-production-for-the-lamborghini-gallardo-1471225154', 'https://www.lamborghini.com/en-en/history/gallardo-lp-560-4-coupe', 'https://www.topgear.com/car-reviews/lamborghini/lp-560-4-2dr/spec', 'https://lambocars.com/gallardo-lp560-4-bicolore/'],
   },
 ];

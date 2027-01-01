@@ -3,7 +3,6 @@
   "rotateYDeg": 0,
   "parts": {
     "Object_7": "lamp-cover",
-    "Object_21": "headlamp",
     "Object_23": "rear-lamp",
     "Object_15": "glass",
     "Object_25": "glass",
@@ -31,12 +30,6 @@
       "metalness": 0,
       "roughness": 0.05,
       "opacity": 0.14,
-      "plain": true
-    },
-    "headlamp": {
-      "color": "#c9ccce",
-      "metalness": 0.85,
-      "roughness": 0.2,
       "plain": true
     },
     "rear-lamp": {
@@ -67,5 +60,23 @@
     "*": 0.3,
     "chrome": 0.6
   },
-  "lining": true
+  "lining": true,
+  "remove": [
+    "Object_21"
+  ],
+  "own": [
+    {
+      "part": "headlamp",
+      "at": [
+        0.714,
+        0.721,
+        2.028
+      ],
+      "r": 0.086,
+      "depth": 0.027,
+      "dome": 0.005,
+      "ring": 0.005,
+      "bulb": 0.012
+    }
+  ]
 }

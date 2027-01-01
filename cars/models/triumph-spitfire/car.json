@@ -3,10 +3,46 @@
   "rotateYDeg": 0,
   "tiltDeg": 0.45,
   "turnFaces": true,
-  "remove": ["28_int_gauges"],
+  "remove": [
+    "28_int_gauges",
+    "headlight_light"
+  ],
   "looks": {
-    "headlight_light": { "color": "#e9ebec", "metalness": 0.75, "roughness": 0.34, "plain": true },
-    "headglass": { "color": "#e9eef1", "roughness": 0.08, "opacity": 0.3, "plain": true }
+    "headglass": {
+      "color": "#e9eef1",
+      "roughness": 0.08,
+      "opacity": 0.2,
+      "plain": true
+    }
   },
-  "materials": { "carbody": "paint", "TRIUMPH_SPITFIRE_WINDOWS": "glass" }
+  "materials": {
+    "carbody": "paint",
+    "TRIUMPH_SPITFIRE_WINDOWS": "glass"
+  },
+  "own": [
+    {
+      "part": "headlamp",
+      "at": [
+        0.5385,
+        0.615,
+        1.694
+      ],
+      "r": 0.0835,
+      "depth": 0.05,
+      "ring": 0,
+      "bulb": 0.012,
+      "glass": false
+    },
+    {
+      "part": "ring",
+      "at": [
+        0.5385,
+        0.615,
+        1.702
+      ],
+      "r": 0.081,
+      "ring": 0.008,
+      "high": 0.007
+    }
+  ]
 }

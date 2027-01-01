@@ -5,20 +5,12 @@
     "CP-Ferrari_Red": "paint",
     "Car_Windshield": "glass"
   },
-  "parts": {
-    "Object_14": "badge"
-  },
   "looks": {
-    "badge": {
-      "color": "#8b8f92",
-      "metalness": 0.6,
-      "roughness": 0.6
-    },
     "Headlight_glass": {
-      "color": "#ffffff",
+      "color": "#eef2f4",
       "metalness": 0,
       "roughness": 0.05,
-      "opacity": 0.2
+      "opacity": 0.1
     },
     "Clean_silverShiny_Metal.002": {
       "color": "#cdd0d2",
@@ -26,5 +18,73 @@
       "roughness": 0.17
     }
   },
-  "join": true
+  "join": true,
+  "remove": [
+    "reflector",
+    "bulb",
+    "Object_14"
+  ],
+  "lining": true,
+  "own": [
+    {
+      "part": "headlamp",
+      "at": [
+        0.5425,
+        0.6115,
+        1.628
+      ],
+      "r": 0.079,
+      "depth": 0.045,
+      "ring": 0,
+      "bulb": 0.012,
+      "glass": false
+    },
+    {
+      "part": "lens",
+      "at": [
+        0.0025,
+        0.532,
+        1.886
+      ],
+      "both": false,
+      "r": 0.04,
+      "tilt": 38,
+      "dome": 0.004,
+      "color": "#1d3566",
+      "ring": 0.005
+    },
+    {
+      "part": "lens",
+      "at": [
+        0.0025,
+        0.5345,
+        1.8891
+      ],
+      "both": false,
+      "r": 0.026,
+      "tilt": 38,
+      "dome": 0.003,
+      "color": "#d8d2c2",
+      "ring": 0.003
+    }
+  ],
+  "split": [
+    {
+      "from": "Material",
+      "box": [
+        [
+          0.4675,
+          0.5365,
+          1.59
+        ],
+        [
+          0.6175,
+          0.6865,
+          1.628
+        ]
+      ],
+      "both": true,
+      "round": true
+    }
+  ]
 }

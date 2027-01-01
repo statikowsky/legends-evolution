@@ -7,5 +7,33 @@
     "Material.004": "glass",
     "Material.014": "tyre",
     "Material.015": "rim"
-  }
+  },
+  "own": [
+    {
+      "part": "pipe",
+      "at": [
+        -0.52,
+        0.246,
+        -1.925
+      ],
+      "r": 0.027,
+      "long": 0.45,
+      "back": true,
+      "both": false
+    },
+    {
+      "part": "plate",
+      "at": [
+        0,
+        0.645,
+        -1.869
+      ],
+      "size": [
+        0.33,
+        0.158
+      ],
+      "tilt": -5,
+      "back": true
+    }
+  ]
 }

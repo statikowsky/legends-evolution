@@ -3,6 +3,7 @@ export const scales: Record<string, number> = {
   'aston-martin-bulldog': 1.027,
   'cadillac-v16': 1.202,
   'chevrolet-camaro-copo': 1.027,
+  'chevrolet-camaro-z28': 1.02,
   'chevrolet-corvette-stingray': 1.008,
   'chevrolet-el-camino': 1.165,
   'chevrolet-impala-1960': 1.164,

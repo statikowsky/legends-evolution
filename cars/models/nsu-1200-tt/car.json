@@ -15,10 +15,100 @@
     "Material.001": {
       "color": "#eef2f4",
       "metalness": 0,
-      "roughness": 0.12,
-      "opacity": 0.3
+      "roughness": 0.06,
+      "opacity": 0.16
+    },
+    "lamp-back": {
+      "color": "#0b0b0c",
+      "metalness": 0,
+      "roughness": 0.6,
+      "plain": true
     }
   },
   "lining": true,
-  "join": true
+  "join": true,
+  "own": [
+    {
+      "part": "headlamp",
+      "at": [
+        0.6,
+        0.6255,
+        1.855
+      ],
+      "r": 0.061,
+      "turn": 6,
+      "depth": 0.034,
+      "ring": 0,
+      "bulb": 0.009,
+      "glass": false
+    },
+    {
+      "part": "headlamp",
+      "at": [
+        0.448,
+        0.6255,
+        1.872
+      ],
+      "r": 0.06,
+      "turn": 5,
+      "depth": 0.034,
+      "ring": 0,
+      "bulb": 0.009,
+      "glass": false
+    }
+  ],
+  "split": [
+    {
+      "from": "Material",
+      "box": [
+        [
+          0.54,
+          0.5655,
+          1.83
+        ],
+        [
+          0.66,
+          0.6855,
+          1.851
+        ]
+      ],
+      "both": true,
+      "round": true
+    },
+    {
+      "from": "Material",
+      "box": [
+        [
+          0.389,
+          0.5665,
+          1.85
+        ],
+        [
+          0.507,
+          0.6845,
+          1.868
+        ]
+      ],
+      "both": true,
+      "round": true
+    },
+    {
+      "from": "CP-Ferrari_Red",
+      "to": "lamp-back",
+      "box": [
+        [
+          0.365,
+          0.535,
+          1.77
+        ],
+        [
+          0.68,
+          0.713,
+          1.84
+        ]
+      ],
+      "both": true,
+      "round": true
+    }
+  ]
 }

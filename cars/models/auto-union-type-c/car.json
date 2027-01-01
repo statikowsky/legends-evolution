@@ -1,0 +1,44 @@
+{
+  "lengthMm": 3865,
+  "rotateYDeg": 90,
+  "split": [
+    {
+      "from": "TypeCBody",
+      "to": "paint",
+      "uv": [
+        0.19,
+        0.2,
+        0.31,
+        0.3
+      ],
+      "lines": true
+    },
+    {
+      "from": "TypeCBody",
+      "to": "paint",
+      "color": "#a3a3a3",
+      "near": 14
+    },
+    {
+      "from": "TypeCBody",
+      "to": "steel",
+      "color": "#ffffff",
+      "near": 20
+    }
+  ],
+  "looks": {
+    "paint": {},
+    "steel": {
+      "color": "#8f9396",
+      "metalness": 1,
+      "roughness": 0.34,
+      "plain": true
+    },
+    "TypeCTire": {
+      "metalness": 1,
+      "roughness": 1,
+      "gray": true
+    }
+  },
+  "tiltDeg": -0.77
+}

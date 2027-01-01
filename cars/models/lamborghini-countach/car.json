@@ -1,0 +1,11 @@
+{
+  "lengthMm": 4140,
+  "rotateYDeg": 0,
+  "split": [
+    { "from": "glass_texture", "to": "window", "box": [[-1, 0.7, -0.62], [1, 1.2, 1.2]] },
+    { "from": "glass_texture", "to": "headlamp", "box": [[-1, 0.58, 1.6], [1, 0.75, 1.7]] }
+  ],
+  "looks": { "headlamp": { "metalness": 0.1, "roughness": 0.12, "opacity": 1 } },
+  "materials": { "carcase_texture": "paint", "window": "glass", "glass_texture": "lens" },
+  "lining": true
+}

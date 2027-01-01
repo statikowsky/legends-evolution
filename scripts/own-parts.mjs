@@ -5,20 +5,22 @@
 //                          `size: [width, height]` with `corner` (radius) in place of `r` makes a rectangular lamp, and with `oval: true` an oval lamp.
 //                          depth: how deep the reflector is. dome: how far the glass stands out. ring: width of the chrome ring, 0 for none.
 //                          bulb: size of the bulb, 0 for none. glass: false for a lamp that is behind a cover.
-//   { part: 'lens', at, r or size, corner, dome, color: 'red', 'orange' or 'clear', ring }   a colored glass, for a rear lamp or a turn signal.
+//   { part: 'lens', at, r or size, corner, dome, color: 'red', 'orange', 'clear' or '#rrggbb', ring }   a colored glass, for a rear lamp, a turn signal or a plain badge.
 //                          top: { color, share } gives the upper part a different color. share: 0.35 is 35 % of the height.
 //   { part: 'ring', at, r or size, corner, ring, high }   a chrome ring only. `high` is how far it stands out.
+//   { part: 'pipe', at, r, long, wall }   the end of an exhaust pipe. `at` is the middle of the open end.
+//   { part: 'plate', at, size: [width, height], corner, thick }   a number plate without letters. `at` is the middle of the front.
 //   { part: 'line', path: [[x, y, z], ...], from: 'back' | 'front' | 'top' | 'side', width }   a thin dark gap on the paint. The path is put
 //                          on the surface of the paint, as you see it from that side.
 //
 //   tilt: turns the part up. turn: turns the part to the outside of the car. back: true for a part that looks to the rear of the car.
 //   Each part is made on the left side and on the right side, unless x is 0 or `both` is false.
-// The parts use the materials own-reflector, own-bulb, own-glass, own-chrome, own-red, own-orange and own-dark. `looks` can change them.
+// The parts use the materials own-reflector, own-bulb, own-glass, own-chrome, own-red, own-orange, own-dark, own-pipe and own-plate. `looks` can change them.
 import { ColorUtils } from '@gltf-transform/core';
 
 const LOOKS = {
   'own-reflector': ['#d5d8da', 1, 0.14], 'own-bulb': ['#f3efe2', 0, 0.2], 'own-glass': ['#eef2f4', 0, 0.06, 0.24], 'own-chrome': ['#cdd0d2', 1, 0.17],
-  'own-red': ['#a01412', 0, 0.16], 'own-orange': ['#c86a1c', 0, 0.18], 'own-dark': ['#060607', 1, 0.9],
+  'own-red': ['#a01412', 0, 0.16], 'own-orange': ['#c86a1c', 0, 0.18], 'own-dark': ['#060607', 1, 0.9], 'own-pipe': ['#a9adb0', 1, 0.3], 'own-plate': ['#d6d6d1', 0, 0.45],
 };
 
 /** The edge of a lamp: points around a circle or a rectangle with round corners. */
@@ -111,6 +113,14 @@ const SHAPES = {
     return [...glass, ...(ring ? [['own-chrome', tube(line, ring, o.high)]] : [])];
   },
   ring: (o) => [['own-chrome', tube(edge(o), o.ring ?? 0.008, o.high)]],
+  pipe({ r, long = 0.2, wall = 0.004 }) {
+    const at = (radius, z) => edge({ r: radius }, 32).map(([x, y]) => [x, y, z]);
+    return [['own-pipe', surface([at(r, -long), at(r, -wall / 2), at(r - wall / 2, 0), at(r - wall, -wall / 2), at(r - wall, -long * 0.4)], true)], ['own-dark', dome(edge({ r: r - wall }, 32), 0, 2, -long * 0.4)]];
+  },
+  plate(o) {
+    const line = edge({ corner: 0.01, ...o }), thick = o.thick ?? 0.005, at = (k, z) => line.map(([x, y]) => [x * k, y * k, z]);
+    return [['own-plate', surface([at(1, -thick), at(1, -0.001), at(0.995, 0), at(1e-4, 0)], true)]];
+  },
 };
 
 /** Adds the parts to the car. `paint` gives the triangles of the paint, for the lines on it. */
@@ -119,7 +129,7 @@ export function addOwnParts(doc, scene, parts, paint) {
   const material = (name) => {
     const old = root.listMaterials().find((m) => m.getName() === name);
     if (old) return old;
-    const [color, metalness, roughness, opacity = 1] = LOOKS[name];
+    const [color, metalness, roughness, opacity = 1] = LOOKS[name] ?? [name.slice(4), 0, 0.2]; // own-#rrggbb
     return doc.createMaterial(name).setBaseColorFactor(ColorUtils.hexToFactor(parseInt(color.slice(1), 16), [0, 0, 0, 1])).setAlpha(opacity).setAlphaMode(opacity < 1 ? 'BLEND' : 'OPAQUE').setMetallicFactor(metalness).setRoughnessFactor(roughness);
   };
   const add = (name, { pos, idx }, place, mirrored, turned = mirrored) => {

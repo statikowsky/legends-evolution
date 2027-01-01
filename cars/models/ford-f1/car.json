@@ -11,8 +11,25 @@
       "metalness": 0,
       "roughness": 0.12,
       "opacity": 0.3
+    },
+    "lamp-housing": {
+      "color": "#cdd0d2",
+      "metalness": 1,
+      "roughness": 0.17,
+      "plain": true
+    },
+    "rear-lens": {
+      "color": "#c41c12",
+      "metalness": 0,
+      "roughness": 0.16,
+      "opacity": 1,
+      "plain": true
     }
   },
   "join": true,
-  "lining": true
+  "lining": true,
+  "parts": {
+    "Object_131": "lamp-housing",
+    "Object_135": "rear-lens"
+  }
 }

@@ -10,14 +10,17 @@
 //   parts                  { name of a node: new material name } gives one part a material of its own, before `looks` and `materials`
 //   split                  [{ from, to, uv: [u0, v0, u1, v1], lines }] gives the part of a material in one area of its texture
 //                          a name of its own. `lines` keeps the dark lines of that area, such as air vents, on top of the paint.
+//                          `lines: 'light'` keeps the light areas, such as white stripes.
 //                          [{ from, to, box: [[x0, y0, z0], [x1, y1, z1]] }] does this for one area of the finished car, in meters.
 //                          Without `to`, this area is left out, for example a badge with an error.
+//                          `round: true` takes only the round middle of the area, seen from the front: the closed plate inside the ring of a lamp.
 //                          `whole: true` takes only connected pieces that are fully in the area, such as the flat plate in a lamp. `both: true`
 //                          also takes the same area on the other side of the car.
 //                          [{ from, to, color: '#rrggbb', near }] does this where the texture has this color. `near` is the largest difference (0 to 255).
 //   own                    [{ part, at, ... }] adds our own simple parts, such as a headlamp with a reflector and a clear glass.
 //                          `scripts/own-parts.mjs` describes them. The places are meters on the finished car.
 //   looks                  { name in the file: { color, metalness, roughness, opacity, plain, flat } } for a model without colors.
+//                          `gray` takes the color out of the texture, if colors from outside a part show at its edges.
 //                          `plain` also takes the textures away. `flat` takes the normals away, for small parts with hard edges.
 //   tiltDeg                lowers the front (or the back, if negative), for a model that stands on two wheels only
 //   flip                   [{ node, box: [[x0, y0, z0], [x1, y1, z1]] }] turns the triangles and the normals of a part around, for a part
@@ -74,6 +77,7 @@ for (const name of cfg.remove ?? []) {
   for (const part of [...nodes, ...parts]) part.dispose();
 }
 for (const m of root.listMeshes()) if (!m.listPrimitives().length) m.dispose();
+for (const n of root.listNodes()) if (n.getName() === 'defaultMaterial' && n.getParentNode()) n.setName(n.getParentNode().getName()); // some files give the real name only to the group of a part
 await doc.transform(metalRough()); // some old files keep their colors in another form (specular and glossiness)
 await doc.transform(flatten());
 const turn = ((cfg.rotateYDeg ?? 0) * Math.PI) / 360, tilt = ((cfg.tiltDeg ?? 0) * Math.PI) / 360;
@@ -143,11 +147,11 @@ for (const { node, box: [lo, hi] } of cfg.flip ?? []) for (const prim of root.li
   }
   for (const v of turned) normal.setElement(v, normal.getElement(v, []).map((q) => -q));
 }
-for (const { from, to, uv, box, lines, color, near = 40, whole } of (cfg.split ?? []).flatMap((o) => (o.both ? [o, { ...o, box: [[-o.box[1][0], ...o.box[0].slice(1)], [-o.box[0][0], ...o.box[1].slice(1)]] }] : [o]))) {
+for (const { from, to, uv, box, lines, color, near = 40, whole, round } of (cfg.split ?? []).flatMap((o) => (o.both ? [o, { ...o, box: [[-o.box[1][0], ...o.box[0].slice(1)], [-o.box[0][0], ...o.box[1].slice(1)]] }] : [o]))) {
   const old = named(from);
   const hasColor = color && await colorTest(old.getBaseColorTexture(), color, near);
   const part = !to ? null : root.listMaterials().find((m) => m.getName() === to) ?? (to === 'paint' ? doc.createMaterial(to) : old.clone().setName(to));
-  const overlay = lines && doc.createMaterial(`${to}-lines`).setBaseColorFactor([0.01, 0.01, 0.01, 1]).setRoughnessFactor(0.6).setMetallicFactor(0).setAlphaMode('BLEND').setBaseColorTexture(await darkLines(old.getBaseColorTexture(), uv));
+  const overlay = lines && doc.createMaterial(`${to}-lines`).setBaseColorFactor(lines === 'light' ? [1, 1, 1, 1] : [0.01, 0.01, 0.01, 1]).setRoughnessFactor(lines === 'light' ? 0.3 : 0.6).setMetallicFactor(0).setAlphaMode('BLEND').setBaseColorTexture(await darkLines(old.getBaseColorTexture(), uv, lines === 'light'));
   for (const mesh of root.listMeshes()) for (const prim of mesh.listPrimitives()) {
     if (prim.getMaterial() !== old) continue;
     const at = prim.getAttribute(uv || color ? 'TEXCOORD_0' : 'POSITION'), index = prim.getIndices().getArray(), inside = [], outside = [];
@@ -155,7 +159,7 @@ for (const { from, to, uv, box, lines, color, near = 40, whole } of (cfg.split ?
     const piece = whole && piecesInside(at, index, lo, hi);
     for (let i = 0; i < index.length; i += 3) {
       const t = [...index.slice(i, i + 3)], middle = lo.map((_, k) => t.reduce((sum, v) => sum + at.getElement(v, [])[k] / 3, 0));
-      ((piece ? piece(t[0]) : color ? hasColor(middle, t.map((v) => at.getElement(v, []))) : middle.every((v, k) => v >= lo[k] && v <= hi[k])) ? inside : outside).push(...t);
+      ((piece ? piece(t[0]) : color ? hasColor(middle, t.map((v) => at.getElement(v, []))) : middle.every((v, k) => v >= lo[k] && v <= hi[k]) && (!round || Math.hypot(...[0, 1].map((k) => (2 * middle[k] - lo[k] - hi[k]) / (hi[k] - lo[k]))) <= 1)) ? inside : outside).push(...t);
     }
     if (!inside.length) continue;
     const indices = (list) => doc.createAccessor().setType('SCALAR').setArray(new Uint32Array(list)).setBuffer(root.listBuffers()[0]);
@@ -177,6 +181,10 @@ for (const [name, look] of Object.entries(cfg.looks ?? {})) {
       for (const kind of p.listSemantics()) if (/^(TEXCOORD|TANGENT)/.test(kind)) p.setAttribute(kind, null);
     }
   }
+  if (look.gray) { // on a copy, because a picture can belong to more than one material
+    const old = m.getBaseColorTexture();
+    m.setBaseColorTexture(doc.createTexture(`${name}-gray`).setMimeType('image/png').setImage(await sharp(Buffer.from(old.getImage())).greyscale().png().toBuffer()));
+  }
   if (look.flat) for (const p of root.listMeshes().flatMap((o) => o.listPrimitives())) if (p.getMaterial() === m) p.setAttribute('NORMAL', null);
   m.setAlpha(look.opacity ?? 1).setAlphaMode(look.opacity ? 'BLEND' : 'OPAQUE');
 }
@@ -196,14 +204,18 @@ async function colorTest(texture, color, near) {
   const same = ([u, v]) => { const i = (Math.floor(wrap(v) * info.height) * info.width + Math.floor(wrap(u) * info.width)) * info.channels; return want.every((c, k) => Math.abs(data[i + k] - c) <= near); };
   return (middle, corners) => [middle, ...corners.map((c) => c.map((v, k) => v * 0.6 + middle[k] * 0.4))].filter(same).length > 2;
 }
-/** Makes a texture that is black where one area of the old texture is darker than its main color, and clear in all other places. */
-async function darkLines(texture, [u0, v0, u1, v1]) {
+/** Makes a texture that is black where one area of the old texture is darker than its main color (or white where it is lighter), and clear in all other places. */
+async function darkLines(texture, [u0, v0, u1, v1], light) {
   const { data, info } = await sharp(Buffer.from(texture.getImage())).removeAlpha().greyscale().raw().toBuffer({ resolveWithObject: true });
   const inside = (x, y) => x >= u0 * info.width && x < u1 * info.width && y >= v0 * info.height && y < v1 * info.height, count = new Array(256).fill(0);
   const each = (f) => { for (let y = 0; y < info.height; y++) for (let x = 0; x < info.width; x++) f(x, y, (y * info.width + x)); };
   each((x, y, i) => { if (inside(x, y)) count[data[i * info.channels]]++; });
   const main = count.indexOf(Math.max(...count)), out = Buffer.alloc(info.width * info.height * 4);
-  each((x, y, i) => { if (inside(x, y)) out[i * 4 + 3] = Math.max(0, Math.min(255, Math.round(560 * (0.96 - data[i * info.channels] / main)))); });
+  each((x, y, i) => {
+    const v = data[i * info.channels];
+    if (light) out.fill(255, i * 4, i * 4 + 3);
+    if (inside(x, y)) out[i * 4 + 3] = Math.max(0, Math.min(255, Math.round(light ? (255 * (v - main)) / (255 - main) : 560 * (0.96 - v / main))));
+  });
   return doc.createTexture('lines').setMimeType('image/png').setImage(await sharp(out, { raw: { width: info.width, height: info.height, channels: 4 } }).png().toBuffer());
 }
 for (const name of Object.keys(cfg.materials ?? {})) {

@@ -1,0 +1,12 @@
+{
+  "lengthMm": 4293,
+  "rotateYDeg": 97.25,
+  "split": [{ "from": "glass", "to": "lamp-cover", "box": [[-1, 0.4, 1.2], [1, 0.72, 2.2]] }],
+  "looks": {
+    "rims": { "color": "#a2a5a8", "metalness": 0.9, "roughness": 0.34 },
+    "lamp-cover": { "color": "#dfe5e8", "roughness": 0.04, "opacity": 0.12, "plain": true }
+  },
+  "materials": { "body_color": "paint", "rims": "rim" },
+  "texture": 2048,
+  "lining": true
+}

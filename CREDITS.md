@@ -30,6 +30,12 @@ What we changed: the wire wheels, the tires, the steering wheel, the shift lever
 
 What we changed: the wheels, the tires, the spare tire, the hub caps, the steering wheel and the wipers are our own shapes, because the origin of the original parts was not clear. The spare wheel has no cover; in the original it has one. The hub caps have no emblem. The glass is a little clearer. Fewer triangles (from 3,040,000).
 
+### Auto Union Type C (1936)
+
+"Auto Union Type C" by [Edmund 3D](https://sketchfab.com/3d-models/9d8a1e856251435f9596c031005520bd), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the body is now a paint material of its own, and the sign on the nose is a separate layer on it. The axles, the grille and the exhaust pipes are steel and not bright white. The picture of the tires is gray now, because it had small pink marks at the edges. We lowered the rear of the car by 3 cm, because the rear wheels did not touch the floor.
+
 ### Willys MB (1941)
 
 "Willy Jeep" by [AnilG](https://sketchfab.com/3d-models/b635f6d5a7a045cf9bae3cc71952cd23), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -40,7 +46,7 @@ What we changed: the olive color of the body is a little lighter, so that it loo
 
 "Ford F1 1948" by [Kryox Shade](https://sketchfab.com/3d-models/b66d5c893b754e4bb56bc89c77aab2f0), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-What we changed: the wheels, the tires, the headlamps, the bench seat, the steering wheel and the door handles are our own shapes, because the origin of the original parts was not clear. The original is a modified truck with large chrome wheels and a low body. We use black steel wheels of the size of 1948, so the body is 6 cm higher. There are no wipers, no inner mirror and no Ford letters on the tailgate. The three plates in the tailgate were inside out, and we corrected them. Fewer triangles (from 1,694,000).
+What we changed: the wheels, the tires, the headlamps, the bench seat, the steering wheel and the door handles are our own shapes, because the origin of the original parts was not clear. The original is a modified truck with large chrome wheels and a low body. We use black steel wheels of the size of 1948, so the body is 6 cm higher. There are no wipers, no inner mirror and no Ford letters on the tailgate. The three plates in the tailgate were inside out, and we corrected them. Fewer triangles (from 1,694,000). The rear lamps were fully red and transparent. Now they have a chrome housing and a solid red lens.
 
 ### Frazer Nash Le Mans Replica (1949)
 
@@ -100,7 +106,7 @@ What we changed: the wire wheels and the tires are our own shapes, because the s
 
 "Renault Dauphine" by [boitaloran](https://sketchfab.com/3d-models/2676f92953b647b29b490883b103a5eb), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-What we changed: fewer triangles (from 2.2 million). The lamps, the chrome and the dark parts have new material values, the back of the body is black, so that you cannot look through the wheel arches, and the carpet and the radio have a plain color.
+What we changed: fewer triangles (from 2.2 million). The lamps, the chrome and the dark parts have new material values, the back of the body is black, so that you cannot look through the wheel arches, and the carpet and the radio have a plain color. The rear lamps have a chrome frame, as on the real car, and the lower part of the lens is clear. We added a black number plate without text at the front.
 
 ### Fiat 600 Multipla (1956)
 
@@ -148,7 +154,7 @@ What we changed: the wire wheels, the tires, the fuel caps and the bowls of the 
 
 "1961 Alfa Romeo Giuletta SZ" by [Kryox Shade](https://sketchfab.com/3d-models/ab81ccd0d9034be6a1c7a307daa7e060), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-What we changed: the wheels, the tires, the door handles and the bowls of the headlamps are our own shapes, because the origin of the original parts was not clear. The wipers are not there, and the windows are dark, because we removed the seats and the steering wheel for the same reason. The front wheels are straight; in the original they are turned. Fewer triangles (from 1,634,000).
+What we changed: the wheels, the tires, the door handles, the reflectors of the headlamps and the badge are our own shapes, because the origin of the original parts was not clear. The wipers are not there, and the windows are dark, because we removed the seats and the steering wheel for the same reason. The front wheels are straight; in the original they are turned. Fewer triangles (from 1,634,000). The badge is a plain disc with a blue ring, and it does not copy the badge of the maker. The body has a black inner side, so that no light comes through the lines of the doors.
 
 ### Peugeot 404 (1960)
 
@@ -190,13 +196,13 @@ What we changed: fewer triangles (from 1,034,000). The chrome is a little less s
 
 "VW Herbie" by [PapaX007](https://sketchfab.com/3d-models/5e66b2abef414facaee8e0cd807a228c), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-What we changed: the original is the car "Herbie" from the films. We removed the texture with the number 53 and the stripes, so this is a plain Beetle. The lenses of the headlights are silver, and the rear lamps have a clearer red. Fewer triangles (from 399,000).
+What we changed: the original is the car "Herbie" from the films. We removed the texture with the number 53 and the stripes, so this is a plain Beetle. The headlamps were closed metal discs, and now they have a reflector, a bulb and a clear glass of our own. The rear lamps have a clearer red. Fewer triangles (from 399,000).
 
 ### Aston Martin DB5 (1963)
 
 "Aston Martin DB5 (007)" by [OggPhish3D](https://sketchfab.com/3d-models/ddaf22acac9a43e7831166609af26058), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-What we changed: the whole car was one material with one picture. The gray of the body is now the paint, and the chrome, the wheel hubs, the headlamps and the glass have materials of their own. The windows are dark, because there is no interior. In the viewer they are pale gray, and the lamps give light. The body has a black inner side. Fewer triangles (from 858,000). In the source file we removed five equal copies of the texture coordinates and compressed the rest without loss (61 to 17 MB).
+What we changed: the whole car was one material with one picture. The gray of the body is now the paint, and the chrome, the wheel hubs and the glass have materials of their own. The windows are dark, because there is no interior. In the viewer they are pale gray, and the lamps give light. The body has a black inner side. Fewer triangles (from 858,000). In the source file we removed five equal copies of the texture coordinates and compressed the rest without loss (61 to 17 MB). The original has a flat plate behind the cover of each headlamp. We replaced it with a round lamp of our own, with a reflector, a bulb, a glass and a chrome ring.
 
 ### Jaguar E-Type 4.2 (1964)
 
@@ -218,9 +224,9 @@ What we changed: the original shows an old car with rust and moss. The body of t
 
 ### Fiat 500 F (1965)
 
-"Fiat Nuova 500F" by [freeReef](https://sketchfab.com/3d-models/0d1548037b7641f2b8fb32da8556018e), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+"FIAT500" by [Nommoc](https://sketchfab.com/3d-models/c6d45b66aba142878446802e50e83148), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-What we changed: clear glass, because the model has an interior. The paint was a part of a shared texture, so this part is now a material of its own, and the dark lines of the air vents are a layer on top of it. The chrome is less sharp and the front lamps are brighter, because both looked almost black in our room. The number plate "LPN-3" is from the artist.
+What we changed: both doors were inside out, and we turned them. The windows are dark, because the model has no interior. The number plate is black and empty; the original has a British number. The lamps have new colors and clear glass, and there is a dark plate behind the air slots of the engine lid. The chrome, the hubcaps and the wheels are lighter, because they looked almost black in our room. Fewer triangles (from 332,776).
 
 ### Bizzarrini 5300 GT (1965)
 
@@ -262,7 +268,7 @@ What we changed: the body, the grille and the chrome were one material with one 
 
 "NSU Prinz 1000 TT/TTS" by [Kryox Shade](https://sketchfab.com/3d-models/e9901a94b0a843ee841d6a14af5d4943), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-What we changed: the wheels, the tires, the mirrors and the wipers are our own shapes. The original has modern wheels with a large diameter, and we used light wheels with eight spokes that agree better with the time of the car. The windows are dark, because we removed the seats and the steering wheel. The roll cage is not there. Fewer triangles (from 4,370,000).
+What we changed: the wheels, the tires, the mirrors and the wipers are our own shapes. The original has modern wheels with a large diameter, and we used light wheels with eight spokes that agree better with the time of the car. The windows are dark, because we removed the seats and the steering wheel. The roll cage is not there. Fewer triangles (from 4,370,000). The four headlamps had a closed gray plate behind the glass. Now each has a reflector and a bulb of our own, and the glass is clearer.
 
 ### Simca 1100 GLS (1967)
 
@@ -281,6 +287,12 @@ What we changed: we removed the texture of the body: it was a drawing with the s
 "Peugeot 504 Berline" by [boitaloran](https://sketchfab.com/3d-models/fea634bddc204f018f8465b057da18e7), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 What we changed: fewer triangles (from 1.7 million). Some body parts were inside out, so we turned them. The front turn signals have a plain orange color, because their picture is not in the download, and the lamps, the chrome and the seats have new material values.
+
+### Chevrolet Camaro Z/28 (1968)
+
+"1968 Camaro Z28" by [badams](https://sketchfab.com/3d-models/25e2b9207f2a481ba657b0c33db218cc), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the body is now a paint material, and the white stripes are a separate layer on it, so you can change the color below them. The reflectors and the bulbs of the headlamps are our own shapes, because the original shows a gray plate there. The chrome, the glass and the lamps have new materials: you can see the interior, the rear lamps are solid red, and the side lamps are orange at the front and red at the rear. We removed the thin radio antenna and one loose line.
 
 ### Dodge Charger R/T (1969)
 
@@ -364,7 +376,7 @@ What we changed: fewer triangles (from 2.7 million). The number plates are blank
 
 "Triumph Spitfire MKIII" by [Yakpower](https://sketchfab.com/3d-models/9c5c1a73f65046459051f9d0bf1132a0), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-What we changed: we removed the gauges and the lamp texture, because the page does not say where they come from. The headlamps now have a plain reflector and clear glass. The car stood on the rear wheels only, so it is now tilted by 0.45 degrees. Some triangles of the body were inside out.
+What we changed: we removed the gauges and the lamp texture, because the page does not say where they come from. The headlamps now have a round reflector, a bulb and a chrome ring of our own, behind clear glass. The car stood on the rear wheels only, so it is now tilted by 0.45 degrees. Some triangles of the body were inside out.
 
 ### Fiat 126 (1972)
 
@@ -424,7 +436,7 @@ What we changed: fewer triangles (from 1.6 million). The tailgate is closed (it 
 
 "Renault 5" by [boitaloran](https://sketchfab.com/3d-models/6a984d7ebad3463d82312882fb4e6f1f), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-What we changed: fewer triangles (from 2.4 million). Some body parts were inside out, so we turned them. The bumpers and the side strips are gray, as on the real GTL; they are beige in the original. The number plates are removed, and the trim behind the rear windows has a plain color instead of a photo.
+What we changed: fewer triangles (from 2.4 million). Some body parts were inside out, so we turned them. The bumpers and the side strips are gray, as on the real GTL; they are beige in the original. The number plates are removed, and the trim behind the rear windows has a plain color instead of a photo. The rear lamps have clear red and orange colors instead of dark pictures. There is a black number plate without text at the front.
 
 ### Alpine A310 V6 (1976)
 
@@ -496,7 +508,7 @@ What we changed: we removed the floor and the walls of the scene. The lamps have
 
 "R5 Turbo Akira Shading" by [quentin.cdt](https://sketchfab.com/3d-models/1138c0bb968949b6be3530a08cc39461), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-What we changed: the original has the red colors and the light of a film ("Akira shading"), so we made all materials new: paint, black plastic, chrome, red seats and lamps. The bumpers and the roof rails have the color of the body, as on the first version. The rear lamps are red (orange in the original). The modern number plate is black.
+What we changed: the original has the red colors and the light of a film ("Akira shading"), so we made all materials new: paint, black plastic, chrome, red seats and lamps. The bumpers and the roof rails have the color of the body, as on the first version. The rear lamps are red (orange in the original). The modern number plate is black. The headlamps were two white plates, and now each has a reflector, a bulb and a clear glass of our own.
 
 ### Renault Fuego GTS (1980)
 
@@ -504,11 +516,17 @@ What we changed: the original has the red colors and the light of a film ("Akira
 
 What we changed: fewer triangles (from 2.2 million). The outer faces of the hood were turned to the outside. There is a dark wall behind the openings below the front bumper. The seats and the carpet have plain colors instead of pictures. The lamps, the metal and the plastic parts have new material values.
 
+### Audi quattro (1980)
+
+"1980 Audi Ur Quattro" by [Robert Doman](https://sketchfab.com/3d-models/b9ccdd8ddc154ee99ab153794042fd07), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the colors of the rally team and the names of all sponsors are removed, so the paint can change color. Only the letters "Audi" and "quattro" on the back stay, in black. The headlamps and the four extra lamps are our own parts, with a reflector and a clear glass: the original has white plates. The turn signals and the rear lamps are darker. The rear number plate is new and blank.
+
 ### DeLorean DMC-12 (1981)
 
 "DeLorean DMC12 || Retro wave art" by [dark_igorek](https://sketchfab.com/3d-models/6b18d3a8859749379987380bf2ac34ab), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-What we changed: we removed the scene (sun, mountains, sky, fog) and turned the car. The lamps do not give light all the time. The number plate is black and empty. The positions of the points are more exact than in other cars (`fine`), because short dark lines were visible on the hood.
+What we changed: we removed the scene (sun, mountains, sky, fog) and turned the car. The lamps do not give light all the time. The number plate is black and empty. The positions of the points are more exact than in other cars (`fine`), because short dark lines were visible on the hood. The four headlamps were flat gray plates, and now each has a reflector, a bulb and a clear glass of our own.
 
 ### Talbot Samba GLS (1981)
 
@@ -546,6 +564,12 @@ What we changed: fewer triangles (from 3.4 million). The number plates are blank
 
 What we changed: the wheels were green, and they are silver now. The number plates are black and empty, because the original plate could be a real number. The sunroof glass is dark. The picture of the engine behind the grille is gone. Fewer triangles (from 708,000).
 
+### Lamborghini Countach LP5000 QV (1985)
+
+"Lamborghini Countach 1985 | Free download" by [Denko](https://sketchfab.com/3d-models/999a8229d4ef43db9003377be41732b9), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: smaller pictures (from 50 MB to 3 MB). The paint can change color: the original is black. The windows have our glass, the headlamps are brighter, and the back of the paint is black.
+
 ### BMW M3 (1986)
 
 "BMW M3 E30" by [Martin Trafas](https://sketchfab.com/3d-models/ac3c7013434e403e8faff87948caf422), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -562,7 +586,7 @@ What we changed: fewer triangles (from 4.7 million). The number plates are blank
 
 "Mazda Miata MX-5 NA" by [Lexyc16](https://sketchfab.com/3d-models/d51fcd44b74f4daf8012c41e0400c041), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-What we changed: clear glass, because the model has an interior.
+What we changed: clear glass, because the model has an interior. We added an exhaust pipe and a number plate without letters.
 
 ### Fiat Uno Turbo i.e. (1989)
 
@@ -605,6 +629,18 @@ What we changed: dark glass, because the model has no complete interior.
 "Mazda RX-7 FD" by [Lexyc16](https://sketchfab.com/3d-models/d35ff630df614771b82e7b2f59035b1e), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 What we changed: the tires have no brand name. The glass over the small front lamps and over the rear lamps is clearer, because the lamps were too dark in our room. The back of the paint is black.
+
+### Koenigsegg CCX (2006)
+
+"2007 Koenigsegg CCX (No Roof)" by [_sho_10491](https://sketchfab.com/3d-models/423b64e085974b97b5cfd5a87d9dcce3), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the floor and the two large signs on it are removed. The photos in the pictures (lamps, tires, brakes, wheel nuts, radio) are replaced with our own drawings. The front wheels point straight: in the original they are turned. The wheels are silver, and the covers of the headlamps are clear.
+
+### Lamborghini Gallardo LP 560-4 (2008)
+
+"Lamborghini Gallardo 2010" by [Artem P (brakes by Velstyde)](https://sketchfab.com/3d-models/ff0eb2242d0e42eb8b7034b4db639e56), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the picture on the tires and the photo of the engine are removed, and the engine has our own drawing. The headlamp glass is clear, so that you can see the lamps behind it. The wheels are gray instead of black. The brake disc and the brake caliper are by Velstyde, from "Detailed rim and tire" (https://www.blendswap.com/blends/view/74983), CC BY 4.0.
 
 ## Cars that are only on the website
 

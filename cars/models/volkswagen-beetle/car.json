@@ -39,11 +39,6 @@
       "metalness": 1,
       "roughness": 0.42,
       "plain": true
-    },
-    "Material.007": {
-      "color": "#c9cfd2",
-      "metalness": 0.7,
-      "roughness": 0.25
     }
   },
   "join": true,
@@ -51,7 +46,22 @@
   "reduceMm": {
     "*": 0.3
   },
-  "smooth": [
+  "remove": [
     "Material.007"
+  ],
+  "own": [
+    {
+      "part": "headlamp",
+      "at": [
+        0.516,
+        0.615,
+        1.787
+      ],
+      "r": 0.084,
+      "depth": 0.05,
+      "dome": 0.02,
+      "ring": 0,
+      "bulb": 0.012
+    }
   ]
 }

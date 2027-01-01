@@ -64,6 +64,18 @@
       "metalness": 0,
       "roughness": 0.25,
       "opacity": 1
+    },
+    "lamp-frame": {
+      "color": "#cdd0d2",
+      "metalness": 1,
+      "roughness": 0.17,
+      "plain": true
+    },
+    "lamp-clear": {
+      "color": "#d9d6cc",
+      "metalness": 0,
+      "roughness": 0.15,
+      "plain": true
     }
   },
   "reduceMm": {
@@ -75,5 +87,60 @@
     "Noir": 1.5,
     "Gris": 1
   },
-  "lining": true
+  "lining": true,
+  "split": [
+    {
+      "from": "Noir",
+      "to": "lamp-frame",
+      "box": [
+        [
+          0.43,
+          0.415,
+          -1.9
+        ],
+        [
+          0.525,
+          0.58,
+          -1.82
+        ]
+      ],
+      "both": true,
+      "whole": true
+    },
+    {
+      "from": "Feu-Arr",
+      "to": "lamp-clear",
+      "box": [
+        [
+          0.45,
+          0.44,
+          -1.875
+        ],
+        [
+          0.502,
+          0.512,
+          -1.855
+        ]
+      ],
+      "both": true,
+      "whole": true
+    }
+  ],
+  "own": [
+    {
+      "part": "lens",
+      "at": [
+        0,
+        0.292,
+        1.866
+      ],
+      "size": [
+        0.4,
+        0.088
+      ],
+      "corner": 0.004,
+      "dome": 0.0008,
+      "color": "#0c0c0d"
+    }
+  ]
 }

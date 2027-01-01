@@ -1,0 +1,36 @@
+{
+  "lengthMm": 4345,
+  "rotateYDeg": 0,
+  "looks": {
+    "engine": {
+      "roughness": 0.6
+    },
+    "tire": {
+      "color": "#0b0b0c",
+      "roughness": 0.85,
+      "plain": true
+    },
+    "glass_trans": {
+      "color": "#dfe6ea",
+      "roughness": 0.03,
+      "opacity": 0.1,
+      "plain": true
+    },
+    "glass_engine": {
+      "color": "#0a0b0c",
+      "roughness": 0.03,
+      "opacity": 0.35,
+      "plain": true
+    },
+    "material": {
+      "color": "#85888b",
+      "metalness": 0.9,
+      "roughness": 0.34
+    }
+  },
+  "materials": {
+    "tire": "tyre",
+    "material": "rim"
+  },
+  "lining": true
+}

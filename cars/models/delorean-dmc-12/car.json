@@ -58,5 +58,62 @@
   "materials": {
     "base": "steel"
   },
-  "fine": true
+  "fine": true,
+  "split": [
+    {
+      "from": "headlight",
+      "box": [
+        [
+          0.375,
+          0.54,
+          1.968
+        ],
+        [
+          0.76,
+          0.674,
+          2.02
+        ]
+      ],
+      "both": true,
+      "whole": true
+    }
+  ],
+  "own": [
+    {
+      "part": "headlamp",
+      "at": [
+        0.666,
+        0.608,
+        1.982
+      ],
+      "size": [
+        0.176,
+        0.122
+      ],
+      "corner": 0.01,
+      "turn": 4.2,
+      "depth": 0.032,
+      "dome": 0.005,
+      "ring": 0,
+      "bulb": 0.01
+    },
+    {
+      "part": "headlamp",
+      "at": [
+        0.472,
+        0.608,
+        2.008
+      ],
+      "size": [
+        0.176,
+        0.122
+      ],
+      "corner": 0.01,
+      "turn": 4.2,
+      "depth": 0.032,
+      "dome": 0.005,
+      "ring": 0,
+      "bulb": 0.01
+    }
+  ]
 }

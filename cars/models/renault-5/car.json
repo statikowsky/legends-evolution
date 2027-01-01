@@ -63,12 +63,16 @@
       "roughness": 0.5
     },
     "Stop": {
+      "color": "#b5170f",
       "metalness": 0,
-      "roughness": 0.3
+      "roughness": 0.16,
+      "plain": true
     },
     "Cligno": {
+      "color": "#d2711a",
       "metalness": 0,
-      "roughness": 0.3
+      "roughness": 0.16,
+      "plain": true
     },
     "Veil": {
       "metalness": 0,
@@ -77,11 +81,6 @@
     "Phare-avt": {
       "metalness": 0,
       "roughness": 0.25
-    },
-    "Badge": {
-      "color": "#d4d6d7",
-      "metalness": 0,
-      "roughness": 0.4
     }
   },
   "lining": true,
@@ -94,5 +93,23 @@
     "nOIR": 1.5,
     "Jante": 0.4,
     "Blanc": 0.5
-  }
+  },
+  "own": [
+    {
+      "part": "lens",
+      "at": [
+        0,
+        0.374,
+        1.736
+      ],
+      "size": [
+        0.48,
+        0.064
+      ],
+      "corner": 0.004,
+      "dome": 0.0008,
+      "tilt": -2,
+      "color": "#0c0c0d"
+    }
+  ]
 }

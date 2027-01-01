@@ -1,0 +1,143 @@
+{
+  "lengthMm": 4691,
+  "rotateYDeg": 0,
+  "remove": [
+    "Object_3",
+    "ext_wire"
+  ],
+  "centerX": 0,
+  "materials": {
+    "ext_glass": "glass"
+  },
+  "split": [
+    {
+      "from": "ext_body",
+      "to": "paint",
+      "uv": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "lines": "light"
+    },
+    {
+      "from": "ext_bulbmat",
+      "box": [
+        [
+          0.5,
+          0.45,
+          2.1
+        ],
+        [
+          0.8,
+          0.75,
+          2.3
+        ]
+      ],
+      "both": true
+    },
+    {
+      "from": "ext_bulbmat",
+      "to": "marker",
+      "box": [
+        [
+          0.78,
+          0.4,
+          1.8
+        ],
+        [
+          1,
+          0.6,
+          2.1
+        ]
+      ],
+      "both": true
+    },
+    {
+      "from": "ext_bulbmat",
+      "to": "ext_brakelight",
+      "box": [
+        [
+          0.78,
+          0.4,
+          -2.2
+        ],
+        [
+          1,
+          0.8,
+          -1.7
+        ]
+      ],
+      "both": true
+    }
+  ],
+  "looks": {
+    "ext_metal1": {
+      "color": "#cdd0d2",
+      "metalness": 1,
+      "roughness": 0.17,
+      "plain": true
+    },
+    "ext_trim": {
+      "color": "#cdd0d2",
+      "metalness": 1,
+      "roughness": 0.17,
+      "plain": true
+    },
+    "ext_glass": {
+      "color": "#1c2226",
+      "roughness": 0.05,
+      "opacity": 0.45,
+      "plain": true
+    },
+    "ext_lampglass": {
+      "color": "#eef2f4",
+      "metalness": 0,
+      "roughness": 0.05,
+      "opacity": 0.2,
+      "plain": true
+    },
+    "ext_bulbmat": {
+      "color": "#b9bdc0",
+      "metalness": 0.9,
+      "roughness": 0.3,
+      "plain": true
+    },
+    "marker": {
+      "color": "#c86a1c",
+      "metalness": 0,
+      "roughness": 0.16,
+      "plain": true
+    },
+    "ext_brakelight": {
+      "color": "#b5170f",
+      "metalness": 0,
+      "roughness": 0.16,
+      "plain": true
+    },
+    "Material.001": {
+      "color": "#c3c7ca",
+      "metalness": 1,
+      "roughness": 0.26,
+      "plain": true
+    }
+  },
+  "own": [
+    {
+      "part": "headlamp",
+      "at": [
+        0.647,
+        0.598,
+        2.178
+      ],
+      "r": 0.086,
+      "turn": 8.4,
+      "depth": 0.034,
+      "ring": 0,
+      "bulb": 0.011,
+      "glass": false
+    }
+  ],
+  "texture": 2048
+}

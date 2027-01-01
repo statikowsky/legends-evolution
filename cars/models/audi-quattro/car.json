@@ -1,0 +1,27 @@
+{
+  "lengthMm": 4404,
+  "rotateYDeg": 0,
+  "split": [
+    { "from": "Metal", "to": "paint", "uv": [0.9, 0, 0.97, 0.34], "lines": true },
+    { "from": "lambert4", "box": [[-0.7, 0.6, 1.95], [0.7, 0.72, 2.05]] }
+  ],
+  "own": [
+    { "part": "headlamp", "at": [0.6175, 0.6615, 2.002], "size": [0.139, 0.091], "depth": 0.03, "ring": 0.003 },
+    { "part": "headlamp", "at": [0.4405, 0.6615, 2.031], "size": [0.131, 0.091], "depth": 0.03, "ring": 0.003 },
+    { "part": "headlamp", "at": [0.326, 0.501, 2.199], "r": 0.093, "depth": 0.04, "ring": 0.005 },
+    { "part": "headlamp", "at": [0.2075, 0.679, 2.168], "r": 0.093, "depth": 0.04, "ring": 0.005 },
+    { "part": "plate", "at": [0, 0.816, -2.082], "size": [0.46, 0.105], "back": true }
+  ],
+  "remove": ["BlackPaint"],
+  "looks": {
+    "RedPaint": { "color": "#101011", "roughness": 0.35, "plain": true },
+    "SilverPaint": { "color": "#141415", "roughness": 0.5, "plain": true },
+    "Orange": { "color": "#c8640f", "roughness": 0.14, "plain": true },
+    "material": { "color": "#a10f0c", "roughness": 0.14, "plain": true },
+    "lambert5": { "color": "#6f0a08", "roughness": 0.16, "plain": true },
+    "lambert4": { "color": "#c6cacc", "roughness": 0.14, "metalness": 0.2, "plain": true }
+  },
+  "materials": { "Metal": "paint", "Glass": "glass", "Rubber": "tyre", "Rims": "rim" },
+  "texture": 2048,
+  "lining": true
+}
