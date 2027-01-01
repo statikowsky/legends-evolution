@@ -1,6 +1,7 @@
 {
   "lengthMm": 3054,
   "rotateYDeg": 0,
+  "turnFaces": true,
   "remove": ["Scene"],
   "looks": {
     "Fiat_126P_Brake_Lights": { "color": "#ffffff", "roughness": 0.12, "opacity": 0.9 },

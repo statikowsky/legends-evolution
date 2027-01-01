@@ -160,7 +160,7 @@ What we changed: fewer triangles (from 2.1 million). The faces of the front door
 
 "VW Bus" by [PapaX007](https://sketchfab.com/3d-models/dd15ecf964bf46abb3b307bcf6674ad4), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-What we changed: dark glass, because the model has no interior. Fewer triangles (from 668,000). The glass has new normals, because the reflections showed zigzag lines. Only the lower half changes color; the upper half stays white.
+What we changed: dark glass, because the model has no interior. Fewer triangles (from 668,000). The glass has new normals, because the reflections showed zigzag lines. Only the lower half changes color; the upper half stays white. The headlamps have our own reflectors and bulbs behind the clear glass, because the original has a flat plate there. The rear lamps are our own shapes: an orange upper part, a red lower part and a chrome ring, as on a car of 1962 in a photo. The turn signals are orange. The air slots behind the side windows have dark openings.
 
 ### Maserati Tipo 151 (1962)
 
@@ -370,7 +370,7 @@ What we changed: we removed the gauges and the lamp texture, because the page do
 
 "Polski Fiat (Fiat 126p)" by [Martin Trafas](https://sketchfab.com/3d-models/edc1b9d866484e048b4c54d917cca900), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-What we changed: we removed the floor. The lamps do not glow. The chrome of the bumpers is clean and lighter, and the wheels are a little lighter, because both looked almost black in our room. The interior of the model is only a black shape with seats and a steering wheel. The glass is clear, so you can see this shape, as in the original viewer.
+What we changed: we removed the floor. The lamps do not glow. The chrome of the bumpers is clean and lighter, and the wheels are a little lighter, because both looked almost black in our room. The interior of the model is only a black shape with seats and a steering wheel. The glass is clear, so you can see this shape, as in the original viewer. The triangles of the two right wheels were inside out, and we turned them around.
 
 ### Fiat X1/9 (1972)
 
@@ -472,7 +472,7 @@ What we changed: fewer triangles (from 2.9 million). The bumpers and the plastic
 
 "1978 Subaru Brat" by [Kryox Shade](https://sketchfab.com/3d-models/caf33ded9a4842cfa6df6b88236fc3eb), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-What we changed: the wheels, the tires, the headlamps, the front seats, the steering wheel and the wipers are our own shapes, because the origin of the original parts was not clear. We also removed the two long antennas, the winch and the number plates, because they are not parts of the factory car. The grille is dark and not in the body color. The red part of the rear lamps is darker. Fewer triangles (from 2,400,000).
+What we changed: the wheels, the tires, the headlamps, the front seats, the steering wheel and the wipers are our own shapes, because the origin of the original parts was not clear. We also removed the two long antennas, the winch and the number plates, because they are not parts of the factory car. The grille is dark and not in the body color. The word "BRAT" on the left side was a mirror image, so we turned its letters around. The red part of the rear lamps is darker. Fewer triangles (from 2,400,000). The wheels are white, as on a car of 1978 in a photo.
 
 ### Citroën Visa Club (1978)
 

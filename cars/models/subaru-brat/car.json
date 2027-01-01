@@ -32,6 +32,11 @@
       "metalness": 0,
       "roughness": 0.05,
       "opacity": 0.25
+    },
+    "wheel-black": {
+      "color": "#dcddda",
+      "metalness": 0,
+      "roughness": 0.32
     }
   },
   "join": true,

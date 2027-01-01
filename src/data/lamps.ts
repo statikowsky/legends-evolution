@@ -28,7 +28,7 @@ export const lamps: Record<string, { front: Lamp; rear: Lamp }> = {
   'aston-martin-db4-gt-zagato': { front: [0.65, 0.645, 0.1, 0.1, 0.92], rear: [0.66, 0.535, 0.035, 0.037, 0.95] },
   'alfa-romeo-giulietta-sz': { front: [0.543, 0.612, 0.092, 0.092, 0.8], rear: [0.506, 0.531, 0.052, 0.075, 0.85] },
   'peugeot-404': { front: [0.669, 0.777, 0.095, 0.095, 0.95], rear: [0.706, 0.69, 0.055, 0.065, 0.9] },
-  'volkswagen-type-2-bus': { front: [0.49, 0.81, 0.095, 0.095, 0.86], rear: [0.593, 0.675, 0.055, 0.08, 0.95] },
+  'volkswagen-type-2-bus': { front: [0.49, 0.81, 0.095, 0.095, 0.86], rear: [0.593, 0.675, 0.062, 0.088, 0.92] },
   'maserati-tipo-151': { front: [0.575, 0.446, 0.084, 0.084, 0.75], rear: [0.48, 0.326, 0.038, 0.058, 0.985] },
   'renault-estafette': { front: [0.461, 0.834, 0.065, 0.065, 0.92], rear: [0.595, 0.66, 0.033, 0.036, 0.9] },
   'alfa-romeo-giulia-sprint-gt': { front: [0.49, 0.49, 0.14, 0.14], rear: [0.54, 0.48, 0.13, 0.09] },

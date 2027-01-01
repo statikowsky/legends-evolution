@@ -12,7 +12,11 @@
 //                          a name of its own. `lines` keeps the dark lines of that area, such as air vents, on top of the paint.
 //                          [{ from, to, box: [[x0, y0, z0], [x1, y1, z1]] }] does this for one area of the finished car, in meters.
 //                          Without `to`, this area is left out, for example a badge with an error.
+//                          `whole: true` takes only connected pieces that are fully in the area, such as the flat plate in a lamp. `both: true`
+//                          also takes the same area on the other side of the car.
 //                          [{ from, to, color: '#rrggbb', near }] does this where the texture has this color. `near` is the largest difference (0 to 255).
+//   own                    [{ part, at, ... }] adds our own simple parts, such as a headlamp with a reflector and a clear glass.
+//                          `scripts/own-parts.mjs` describes them. The places are meters on the finished car.
 //   looks                  { name in the file: { color, metalness, roughness, opacity, plain, flat } } for a model without colors.
 //                          `plain` also takes the textures away. `flat` takes the normals away, for small parts with hard edges.
 //   tiltDeg                lowers the front (or the back, if negative), for a model that stands on two wheels only
@@ -42,6 +46,7 @@ import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import { dedup, dequantize, prune, weld, flatten, join, metalRough, transformMesh, meshopt, textureCompress, simplifyPrimitive, weldPrimitive } from '@gltf-transform/functions';
 import { MeshoptDecoder, MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
 import sharp from 'sharp';
+import { addOwnParts } from './own-parts.mjs';
 
 const slug = process.argv[2];
 if (!slug) throw new Error('Give the slug of the car.');
@@ -138,7 +143,7 @@ for (const { node, box: [lo, hi] } of cfg.flip ?? []) for (const prim of root.li
   }
   for (const v of turned) normal.setElement(v, normal.getElement(v, []).map((q) => -q));
 }
-for (const { from, to, uv, box, lines, color, near = 40 } of cfg.split ?? []) {
+for (const { from, to, uv, box, lines, color, near = 40, whole } of (cfg.split ?? []).flatMap((o) => (o.both ? [o, { ...o, box: [[-o.box[1][0], ...o.box[0].slice(1)], [-o.box[0][0], ...o.box[1].slice(1)]] }] : [o]))) {
   const old = named(from);
   const hasColor = color && await colorTest(old.getBaseColorTexture(), color, near);
   const part = !to ? null : root.listMaterials().find((m) => m.getName() === to) ?? (to === 'paint' ? doc.createMaterial(to) : old.clone().setName(to));
@@ -147,9 +152,10 @@ for (const { from, to, uv, box, lines, color, near = 40 } of cfg.split ?? []) {
     if (prim.getMaterial() !== old) continue;
     const at = prim.getAttribute(uv || color ? 'TEXCOORD_0' : 'POSITION'), index = prim.getIndices().getArray(), inside = [], outside = [];
     const [lo, hi] = color ? [[0, 0]] : uv ? [uv.slice(0, 2), uv.slice(2)] : box;
+    const piece = whole && piecesInside(at, index, lo, hi);
     for (let i = 0; i < index.length; i += 3) {
       const t = [...index.slice(i, i + 3)], middle = lo.map((_, k) => t.reduce((sum, v) => sum + at.getElement(v, [])[k] / 3, 0));
-      ((color ? hasColor(middle, t.map((v) => at.getElement(v, []))) : middle.every((v, k) => v >= lo[k] && v <= hi[k])) ? inside : outside).push(...t);
+      ((piece ? piece(t[0]) : color ? hasColor(middle, t.map((v) => at.getElement(v, []))) : middle.every((v, k) => v >= lo[k] && v <= hi[k])) ? inside : outside).push(...t);
     }
     if (!inside.length) continue;
     const indices = (list) => doc.createAccessor().setType('SCALAR').setArray(new Uint32Array(list)).setBuffer(root.listBuffers()[0]);
@@ -158,6 +164,10 @@ for (const { from, to, uv, box, lines, color, near = 40 } of cfg.split ?? []) {
     if (outside.length) prim.setIndices(indices(outside)); else prim.dispose();
   }
 }
+if (cfg.own) addOwnParts(doc, scene, cfg.own, () => root.listMeshes().flatMap((m) => m.listPrimitives()).filter((p) => [p.getMaterial()?.getName()].some((n) => n === 'paint' || cfg.materials?.[n] === 'paint')).flatMap((p) => {
+  const at = p.getAttribute('POSITION'), index = p.getIndices().getArray();
+  return Array.from({ length: index.length / 3 }, (_, t) => [0, 1, 2].map((k) => at.getElement(index[t * 3 + k], [])));
+}));
 for (const [name, look] of Object.entries(cfg.looks ?? {})) {
   const m = named(name);
   m.setBaseColorFactor(ColorUtils.hexToFactor(parseInt((look.color ?? '#ffffff').slice(1), 16), [0, 0, 0, 1])).setMetallicFactor(look.metalness ?? 0).setRoughnessFactor(look.roughness ?? 0.5).setEmissiveFactor([0, 0, 0]);
@@ -169,6 +179,15 @@ for (const [name, look] of Object.entries(cfg.looks ?? {})) {
   }
   if (look.flat) for (const p of root.listMeshes().flatMap((o) => o.listPrimitives())) if (p.getMaterial() === m) p.setAttribute('NORMAL', null);
   m.setAlpha(look.opacity ?? 1).setAlphaMode(look.opacity ? 'BLEND' : 'OPAQUE');
+}
+/** Finds the connected pieces of a part that are fully in a box. Gives a function that says if a point is in such a piece. */
+function piecesInside(at, index, lo, hi) {
+  const ids = new Map(), up = [], find = (k) => { while (up[k] !== k) k = up[k] = up[up[k]]; return k; };
+  const id = Array.from({ length: at.getCount() }, (_, i) => { const key = at.getElement(i, []).map((v) => Math.round(v * 1e4)).join(); if (!ids.has(key)) { ids.set(key, up.length); up.push(up.length); } return ids.get(key); });
+  for (let i = 0; i < index.length; i += 3) for (const k of [1, 2]) up[find(id[index[i + k]])] = find(id[index[i]]);
+  const outside = new Set();
+  for (const i of index) if (!at.getElement(i, []).every((v, k) => v >= lo[k] && v <= hi[k])) outside.add(find(id[i]));
+  return (i) => !outside.has(find(id[i]));
 }
 /** Says if most of a triangle has one color in the texture. */
 async function colorTest(texture, color, near) {
@@ -255,7 +274,7 @@ if (cfg.reduceMm) {
   for (const mesh of root.listMeshes()) for (const prim of mesh.listPrimitives()) {
     const name = prim.getMaterial()?.getName(), own = typeof cfg.reduceMm === 'number' ? { '*': cfg.reduceMm } : cfg.reduceMm;
     const mm = own[root.listNodes().find((n) => n.getMesh() === mesh)?.getName()] ?? own[name] ?? (name === 'paint' ? 0 : own['*']);
-    if (!mm) continue;
+    if (!mm || name?.startsWith('own-')) continue;
     const a = prim.getAttribute('POSITION'), lo = a.getMin([]), hi = a.getMax([]), size = Math.max(...hi.map((v, i) => v - lo[i]));
     if (name === 'paint') { // also keeps the normals, to a tenth of a degree, because the reflections show them
       const float = (o) => new Float32Array(o.getArray()), w = (mm / 1000 / size) / 0.002;
