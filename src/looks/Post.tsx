@@ -106,6 +106,7 @@ export function Post({ look, lens, light, bare, instant }: { look: Look; lens: L
     const half = { type: THREE.HalfFloatType, depthBuffer: false }, style = styles[look];
     const scene = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: look === 'tv' ? 0 : 4, depthTexture: new THREE.DepthTexture(4, 4, THREE.UnsignedIntType) });
     const bloom = new UnrealBloomPass(new THREE.Vector2(4, 4), ...style.bloom);
+    if (look === 'night') (bloom.highPassUniforms as Record<string, THREE.IUniform>).smoothWidth.value = 0.4; // the lamps glow fully, and a reflection on flat glass or paint glows a little, without a jump when the light moves
     const tint = new THREE.Color(style.tint), one = new THREE.Vector3(1, 1, 1), warm = new THREE.Vector3(tint.r, tint.g, tint.b);
     (bloom.compositeMaterial.uniforms as Record<string, THREE.IUniform>).bloomTintColors.value = [0, 0.3, 0.7, 1, 1].map((t) => one.clone().lerp(warm, t));
     const optics = { tColor: { value: null }, tDepth: { value: null }, tSoft: { value: null }, uPx: { value: new THREE.Vector2() }, uNear: { value: 0 }, uFar: { value: 0 }, uFocus: { value: 0 }, uAperture: { value: 0 }, uReach: { value: 0 }, uTaps: { value: 0 } }; // the two steps of the lens share these

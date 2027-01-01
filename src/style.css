@@ -154,7 +154,7 @@ body:has(> .flyer) :is(.ui, .hide, .stage canvas) { opacity: 0; transition: none
 /* ---- The showroom with the cars of one collection ---- */
 .own-line { position: absolute; z-index: 1; inset: calc(var(--name) - 13px) 2px auto; display: flex; align-items: center; gap: 10px; height: 40px; font-size: 14px; white-space: nowrap; }
 .own-line i { flex: none; font-style: normal; color: var(--dim); } .own-line button { min-width: 0; height: 100%; padding: 0; border: 0; background: none; color: var(--text); font: inherit; font-weight: 500; overflow: hidden; text-overflow: ellipsis; cursor: pointer; } .own-line button:hover { text-decoration: underline; text-underline-offset: 4px; }
-.own-line .out { flex: none; display: flex; align-items: center; gap: 5px; margin-left: auto; font-weight: 400; } .own-line svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+.own-line .go, .leave { display: none; } .own-line .out { flex: none; display: flex; align-items: center; gap: 5px; margin-left: auto; font-weight: 400; } .own-line svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
 @media (min-width: 861px) and (min-height: 561px) and (min-aspect-ratio: 11/10) {
   .film.kept { opacity: 1; transform: none; pointer-events: auto; } .ui.in main, body:has(.film.open) .ui.in main { bottom: calc(var(--floor) + 158px); transform: none; } .ui.in :is(.story, .specs), body:has(.film.open) .ui.in :is(.story, .specs) { opacity: 1; }
   body:has(.ui.in:not(.bare)) .stage::after { background: linear-gradient(rgb(var(--shade) / 0.5), rgb(var(--shade) / 0) 14%), radial-gradient(ellipse 54% 54% at 0% 66%, rgb(var(--shade) / 0.9) 34%, rgb(var(--shade) / 0)), radial-gradient(ellipse 38% 46% at 100% 64%, rgb(var(--shade) / 0.9) 40%, rgb(var(--shade) / 0)), linear-gradient(rgb(var(--shade) / 0) 50%, rgb(var(--shade) / 0.92) 78%); }
@@ -210,12 +210,14 @@ body:has([data-look='sunny']) .key:hover svg { stroke: #000; }
   .keys :is(.previous, .next) { display: none; } .keys :is(.turn, .play) { position: fixed; top: calc(10px + var(--top)); right: 8px; } .keys .play { right: 52px; }
   .menu { position: fixed; top: calc(58px + var(--top)); right: 12px; bottom: auto; }
   .keys .every { position: absolute; top: 51px; right: var(--right); width: auto; height: 36px; margin: 0; padding: 0 14px 0 11px; flex-direction: row; gap: 8px; border: 1px solid color-mix(in srgb, var(--dim) 65%, transparent); } .every svg { width: 18px; }
-  .keys .every .tag { position: static; clip-path: none; width: auto; font-size: 14px; color: var(--text); } .keys .every.slim { width: 44px; padding: 0; } .keys .every.slim .tag { display: none; }
+  .keys .every .tag { position: static; clip-path: none; width: auto; font-size: 14px; color: var(--text); } .keys .every.slim { width: 44px; padding: 0; } .keys .every.slim .tag { position: absolute; clip-path: inset(50%); width: 1px; }
   .all header { flex-wrap: wrap; gap: 0 18px; padding-top: 8px; padding-bottom: 4px; } .all-mark { display: none; } .search { order: 1; flex: 0 0 100%; margin: 2px 0 3px; } .all fieldset { order: 2; width: 100%; }
   .about { flex-wrap: wrap; gap: 0 12px; } .about h3 { font-size: 18px; } .about p { order: 1; width: 100%; margin: -6px 0 6px; font-size: 14px; } .row { gap: 12px; } .row .pick { width: 172px; }
   .hero h2 { font-size: clamp(31px, 9vw, 42px); } .hero { height: max(68svh, 490px); } .hero > img { object-position: 57% 50%; } .hero::after { background: linear-gradient(rgb(var(--shade) / 0.3), rgb(var(--shade) / 0) 30%, rgb(var(--shade)) 92%); } .hero > div { bottom: 4px; } .hero p { margin: 8px 0 16px; font-size: 17px; }
   .items li, .items li:nth-child(even), .items li:first-child, .items li:first-child > div { display: block; padding: 18px 0; } .items li:first-child, .items li:first-child > div { padding: 0; } .items .when { margin-top: 12px; } .items h3 { margin-bottom: 6px; font-size: 26px; }
-  .own-line { inset: 14px 4px auto; } .decades.own > button { padding-bottom: 20px; }
+  :root:has(.decades.own) { --panel: 120px; } .decades.own { height: 56px; } .decades.own > button { padding-bottom: 26px; }
+  .own-line { inset: 17px 4px auto; } .own-line .out { display: none; } .own-line .go { display: inline; width: 13px; height: 13px; margin-left: 5px; vertical-align: -1px; } .own-line i { margin-left: auto; }
+  .keys:has(.leave) .every { top: 57px; } .keys:has(.leave) .every:not(.leave) { display: none; } .keys .leave { display: flex; }
   .looks { top: auto; bottom: calc(var(--floor) + 116px); gap: 0; } .looks label { padding: 11px 10px; } body:has(.details) .looks { display: none; }
 }
 
@@ -269,7 +271,7 @@ body:has([data-look='sunny']) .key:hover svg { stroke: #000; }
   .wall { gap: 8px; } .wall nav { order: 1; display: flex; flex-direction: column; width: 34px; padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)); } .wall nav button { flex: 0 1 44px; min-height: 0; justify-content: center; } .wall nav :is(span, i, .same) { display: none; } .wall nav b { display: block; font-weight: inherit; font-size: 13px; }
   .groups { padding-right: 0; scrollbar-width: none; } .found .groups { padding-right: var(--right); } .grid { gap: 14px 10px; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
 }
-@media (max-width: 350px) { .keys .every { width: 44px; padding: 0; } .keys .every .tag { display: none; } }
+@media (max-width: 350px) { .keys .every { width: 44px; padding: 0; } .keys .every .tag { position: absolute; clip-path: inset(50%); width: 1px; } }
 @media (max-height: 560px) and (min-aspect-ratio: 11/10) {
   :root { --rest: 24px; --drop: 27px; }
   .console::before { height: calc(96px + var(--low)); }

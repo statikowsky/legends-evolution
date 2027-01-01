@@ -129,13 +129,15 @@ export function Controls({ index, set, paint, turning, instant, onSelect, onPrev
           <div className="cap" ref={cap} />
           {set && (
             <span className="own-line" onPointerDown={(e) => e.stopPropagation()}>
-              <button type="button" onClick={onPage}>{set.name}</button><i>{near + 1} of {set.cars.length}</i>
+              <button type="button" onClick={onPage}>{set.name}<svg className="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button><i>{near + 1} of {set.cars.length}</i>
               <button type="button" className="out" onClick={onLeave} aria-label={`Leave the collection: ${set.name}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>Leave</button>
             </span>
           )}
         </div>
         <div className="keys">
           <Key as={cars[index].paints.length > 6 ? 'every slim' : 'every'} name="All cars" icon="M3.5 5.5h7v5.5h-7zM13.5 5.5h7v5.5h-7zM3.5 13.5h7V19h-7zM13.5 13.5h7V19h-7z" onClick={onAll} />
+          {/* On a phone in portrait, this button takes the place of "All cars" and of the "Leave" above: two buttons for almost the same thing were too near to each other. */}
+          {set && <Key as={cars[index].paints.length > 6 ? 'every slim leave' : 'every leave'} name="Leave" icon="M5 5l14 14M19 5L5 19" onClick={onLeave} />}
           <Key as="previous" name="Previous" icon="M15 5l-7 7 7 7" onClick={onPrevious} />
           <Key as="next" name="Next" icon="M9 5l7 7-7 7" onClick={onNext} />
           <Key as="turn" name="Turntable" icon="M20 12a8 8 0 1 1-2.6-5.9M20 3v5h-5" on={turning} onClick={onTurn} />
