@@ -39,7 +39,7 @@ export const lamps: Record<string, { front: Lamp; rear: Lamp }> = {
   'alfa-romeo-giulia-sprint-gt': { front: [0.49, 0.49, 0.14, 0.14], rear: [0.54, 0.48, 0.13, 0.09] },
   'chevrolet-corvette-sting-ray': { front: [0.703, 0.386, 0.03, 0.03, 0.9], rear: [0.625, 0.615, 0.105, 0.05, 0.93] },
   'volkswagen-beetle': { front: [0.516, 0.615, 0.095, 0.095, 0.85], rear: [0.551, 0.59, 0.075, 0.095, 0.75] },
-  'aston-martin-db5': { front: [0.714, 0.721, 0.1, 0.1, 0.84], rear: [0.69, 0.681, 0.045, 0.145, 0.93] },
+  'aston-martin-db5': { front: [0.66, 0.642, 0.08, 0.08, 0.84], rear: [0.636, 0.673, 0.041, 0.04, 0.93] },
   'citroen-2cv': { front: [0.464, 0.743, 0.082, 0.082, 0.88], rear: [0.382, 0.577, 0.06, 0.046, 0.92] },
   'jaguar-e-type': { front: [0.58, 0.62, 0.13, 0.13, 0.6], rear: [0.4, 0.59, 0.114, 0.022] },
   'marcos-1800-gt': { front: [0.504, 0.59, 0.14, 0.07, 0.72], rear: [0.43, 0.429, 0.105, 0.05, 0.93] },
@@ -133,4 +133,5 @@ export const lamps: Record<string, { front: Lamp; rear: Lamp }> = {
   'bugatti-veyron': { front: [0.605, 0.597, 0.205, 0.068, 0.785], rear: [0.43, 0.785, 0.14, 0.075, 0.88] },
   'koenigsegg-ccx': { front: [0.63, 0.55, 0.125, 0.075, 0.76], rear: [0.622, 0.709, 0.1, 0.045, 0.86] },
   'lamborghini-gallardo': { front: [0.747, 0.616, 0.06, 0.06, 0.68], rear: [0.615, 0.77, 0.16, 0.055, 0.82] },
+  'lexus-lfa': { front: [0.665, 0.655, 0.1, 0.08, 0.7], rear: [0.64, 0.825, 0.2, 0.065, 0.7] },
 };

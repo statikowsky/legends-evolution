@@ -228,12 +228,6 @@ What we changed: fewer triangles (from 1,034,000). The chrome is a little less s
 
 What we changed: the original is the car "Herbie" from the films. We removed the texture with the number 53 and the stripes, so this is a plain Beetle. The headlamps were closed metal discs, and now they have a reflector, a bulb and a clear glass of our own. The rear lamps have a clearer red. Fewer triangles (from 399,000).
 
-### Aston Martin DB5 (1963)
-
-"Aston Martin DB5 (007)" by [OggPhish3D](https://sketchfab.com/3d-models/ddaf22acac9a43e7831166609af26058), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-
-What we changed: the whole car was one material with one picture. The gray of the body is now the paint, and the chrome, the wheel hubs and the glass have materials of their own. The windows are dark, because there is no interior. In the viewer they are pale gray, and the lamps give light. The body has a black inner side. Fewer triangles (from 858,000). In the source file we removed five equal copies of the texture coordinates and compressed the rest without loss (61 to 17 MB). The original has a flat plate behind the cover of each headlamp. We replaced it with a round lamp of our own, with a reflector, a bulb, a glass and a chrome ring.
-
 ### Citroën 2CV (1963)
 
 "2CV" by [Parasar2022](https://sketchfab.com/3d-models/d2e060f0a7c44e8396828a5e01630ff4), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -754,6 +748,12 @@ What we changed: the size comes from the page of the museum for this car. The fr
 
 What we changed: the original shows a modern cigarette advertisement on the body, which the real car of 1955 never had. We removed it, and the body now has plain paint. The tires are our own shapes without names, and the wheels are silver and not gold. Small rivets on the doors were only painted, so they are not there now. The headlamps behind the clear covers are our own shapes.
 
+### Aston Martin DB5 (1963)
+
+"Aston Martin DB5" by [natman](https://blendswap.com/blend/8754), [CC BY 3.0, fan art, not for commercial use](https://creativecommons.org/licenses/by/3.0/).
+
+What we changed: we gave all parts new materials, because the old ones do not work on the web, and left out the studio and the engine parts that you cannot see. The pictures of the two badges and the number plates are our own, and the plates show the year 1963. The tires have no letters. New are the reflectors and the bulbs in the headlamps, the red reflectors on the rear bumper, and the DB5 badge on the right side. The openings at the sides and on the hood are dark.
+
 ### Lancia Fulvia Coupé Rallye 1.3 HF (1967)
 
 "Lancia Fulvia rallye" by [Floppy](https://sketchfab.com/3d-models/5f02ef9e0daf481aba8c8b51216c0a6b), [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
@@ -807,3 +807,9 @@ What we changed: the tires, the white side stripes with the letters, the badge a
 "Bugatti Veyron" by [attix84work](https://sketchfab.com/3d-models/2d6b0584741b414692b71601b09cccb9), [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
 
 What we changed: the center of the car is black and the sides change color, as on the first Veyrons; the original is silver and turquoise. The rear wing is down, as on a car that stands or drives slowly: we took the raised wing and its supports away, and we drew the edge of the wing on the tail. The high brake lamp is our own. The air scoops and the wheels are polished aluminum, the mesh is dark, and the brakes are dark gray instead of turquoise. The headlamps have clear lenses in place of turquoise ones, and the rear lamps are a darker red. The side panels were inside out, and now they are visible. The floor of the original is removed. Fewer triangles (from 1,147,000).
+
+### Lexus LFA (2010)
+
+"Lexus LFA" by [ctdabomb](https://blendswap.com/blend/11265), [CC BY 3.0, fan art, not for commercial use](https://creativecommons.org/licenses/by/3.0/).
+
+What we changed: we made the surfaces smooth and gave all parts new materials, because the old ones do not work on the web. The glass is dark and the two simple seats are removed. The pictures of the mesh, the brake discs, the wheel badges and the number plate with the year are our own. New are the orange lamps at the sides of the front bumper, the line of the fuel door and the dark gaps around the doors and the hood. The front wheels stood above the floor, so we turned the car by less than one degree.

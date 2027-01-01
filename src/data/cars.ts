@@ -549,7 +549,7 @@ export const all: Car[] = [
     sources: ['https://www.volkswagen-newsroom.com/en/engine-versions-beetle-kaefer-12001200l-profile-19586', 'https://www.volkswagen-newsroom.com/en/vehicle-data-beetle-kaefer-12001200l-profile-19585', 'https://en.wikipedia.org/wiki/Volkswagen_Beetle'],
   },
   {
-    slug: 'aston-martin-db5', make: 'Aston Martin', model: 'DB5', country: 'United Kingdom', year: 1963, interior: false,
+    slug: 'aston-martin-db5', make: 'Aston Martin', model: 'DB5', country: 'United Kingdom', year: 1963, interior: true,
     story: 'James Bond made this car famous: in the film Goldfinger of 1964, his DB5 has machine guns at the front and a seat that throws the passenger out. It came back in many later Bond films.',
     specs: [['Engine', '4.0', 'L inline six'], ['Power', '210', 'kW (282 hp)'], ['Torque', '390', 'Nm'], ['Weight', '1,502', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
@@ -560,7 +560,7 @@ export const all: Car[] = [
       { name: 'Sierra Blue', color: '#4a6a86', metalness: 0.4 },
       { name: 'Black', color: '#0b0b0c', metalness: 0 },
     ],
-    credit: { title: 'Aston Martin DB5 (007)', author: 'OggPhish3D', url: `${sketchfab}ddaf22acac9a43e7831166609af26058` },
+    credit: { title: 'Aston Martin DB5', author: 'natman', url: 'https://blendswap.com/blend/8754', license: 'CC BY 3.0 fan art' },
     sources: ['https://en.wikipedia.org/wiki/Aston_Martin_DB5', 'https://www.astonstore.co.uk/everything-you-need-to-know-about-the-aston-martin-db5/', 'https://www.classicdriver.com/en/car/aston-martin/db5/1965/1114759'],
   },
   {
@@ -1876,5 +1876,20 @@ export const all: Car[] = [
     ],
     credit: { title: 'Lamborghini Gallardo 2010', author: 'Artem P (brakes by Velstyde)', url: `${sketchfab}ff0eb2242d0e42eb8b7034b4db639e56` },
     sources: ['https://en.wikipedia.org/wiki/Lamborghini_Gallardo', 'https://jalopnik.com/end-of-production-for-the-lamborghini-gallardo-1471225154', 'https://www.lamborghini.com/en-en/history/gallardo-lp-560-4-coupe', 'https://www.topgear.com/car-reviews/lamborghini/lp-560-4-2dr/spec', 'https://lambocars.com/gallardo-lp560-4-bicolore/'],
+  },
+  {
+    slug: 'lexus-lfa', make: 'Lexus', model: 'LFA', country: 'Japan', year: 2010, interior: false,
+    story: 'Its V10 engine is famous for its sound: it goes up to 9,000 rpm, and Yamaha, known for musical instruments, helped to tune it. The radiators are at the back, behind the large black grilles below the rear lamps.',
+    specs: [['Engine', '4.8', 'L V10'], ['Power', '412', 'kW (560 PS)'], ['Torque', '480', 'Nm'], ['Weight', '1,480', 'kg'], ['Drive', 'Rear wheels']],
+    paints: [
+      { name: 'Whitest White', code: '079', color: '#e6e7e5', metalness: 0 },
+      { name: 'Absolutely Red', code: '3P0', color: '#a30d14', metalness: 0 },
+      { name: 'Pearl Yellow', code: '5B0', color: '#e8b90f', metalness: 0.1 },
+      { name: 'Sunset Orange', code: '9K6', color: '#d9560f', metalness: 0.2 },
+      { name: 'Mercury Gray Mica', code: '1H9', color: '#4b4f53', metalness: 0.5 },
+      { name: 'Black', code: '212', color: '#0b0b0c', metalness: 0 },
+    ],
+    credit: { title: 'Lexus LFA', author: 'ctdabomb', url: 'https://blendswap.com/blend/11265', license: 'CC BY 3.0 fan art' },
+    sources: ['https://en.wikipedia.org/wiki/Lexus_LFA', 'https://global.toyota/en/detail/1304060', 'https://archive.yamaha.com/en/news_release/2009/20091021.html', 'https://supercarnostalgia.com/blog/lexus-lfa', 'https://www.automotivetouchup.com/touch-up-paint/lexus/2012/lfa'],
   },
 ];

@@ -4,6 +4,7 @@
 //
 // car.json:
 //   lengthMm, rotateYDeg   the real length, and the turn that puts the front toward +Z
+//   blend                  only for a model that is a Blender file: see scripts/from-blend.py, which writes source.glb
 //   materials              { name in the file: name for the page }. `paint` is the paint that changes. `paint-2` is a second paint that stays.
 //   remove                 [name of a node or a material to leave out, such as a studio floor]
 //   pose                   [{ nodes: [name], rotation: [x, y, z, w], translation: [x, y, z] }] sets the own turn and place of nodes, to close an open door
@@ -39,6 +40,7 @@
 //                          a part smaller if each triangle has its own points, as the rubber in some files. This helps.
 //   lining                 true: makes the back of the paint black, if you can see through the gaps between the body parts, or if the body is one
 //                          thin sheet. { color, reduceMm } gives it a different color, for example for the inner side of an open car.
+//                          { insetMm } moves it inside by this distance, if you see short dark scratches on the paint.
 //   join                   true: joins all parts of one material. Use it for a model with very many small parts.
 //   reduceMm               leaves out triangles where the shape moves less than this distance. The paint keeps all triangles,
 //                          because its reflections show each change. { '*': mm, name: mm } gives a distance for one material (name for the page) or one node.
@@ -289,12 +291,14 @@ for (const name of cfg.turnOut ?? []) {
 }
 if (cfg.lining) {
   await MeshoptSimplifier.ready;
-  const { color, reduceMm = 1 } = cfg.lining;
+  const { color, reduceMm = 1, insetMm = 0 } = cfg.lining;
   const back = doc.createMaterial('lining').setBaseColorFactor(color ? ColorUtils.hexToFactor(parseInt(color.slice(1), 16), [0, 0, 0, 1]) : [0.004, 0.004, 0.004, 1]).setRoughnessFactor(1).setMetallicFactor(0);
   for (const mesh of root.listMeshes()) for (const prim of mesh.listPrimitives()) {
     if (prim.getMaterial()?.getName() !== 'paint') continue;
     const at = prim.getAttribute('POSITION'), lo = at.getMin([]), hi = at.getMax([]);
-    const layer = doc.createPrimitive().setAttribute('POSITION', at.clone()).setIndices(prim.getIndices().clone().setArray(prim.getIndices().getArray().slice().reverse())).setMaterial(back);
+    const inside = at.clone(), up = prim.getAttribute('NORMAL');
+    for (let i = 0; insetMm && i < at.getCount(); i++) { const n = up.getElement(i, []); inside.setElement(i, at.getElement(i, []).map((v, k) => v - (n[k] * insetMm) / 1000)); }
+    const layer = doc.createPrimitive().setAttribute('POSITION', inside).setIndices(prim.getIndices().clone().setArray(prim.getIndices().getArray().slice().reverse())).setMaterial(back);
     if (color) layer.setAttribute('NORMAL', prim.getAttribute('NORMAL').clone().setArray(prim.getAttribute('NORMAL').getArray().map((v) => -v)));
     simplifyPrimitive(layer, { simplifier: MeshoptSimplifier, ratio: 0, error: reduceMm / 1000 / Math.max(...hi.map((v, i) => v - lo[i])) });
     mesh.addPrimitive(layer);
