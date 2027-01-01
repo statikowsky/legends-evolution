@@ -122,7 +122,7 @@ body:has([data-look='sunny']) .key:hover svg { stroke: #000; }
 /* ---- Phone in portrait: name at the top, car in the middle, pictures always open ---- */
 @media (max-width: 860px) and (min-height: 561px), (max-aspect-ratio: 11/10) {
   :root { --panel: 126px; --pic: 132px; --edge: 18px; --top: env(safe-area-inset-top, 0px); }
-  .stage::after { background: linear-gradient(rgb(var(--shade) / 0.85), rgb(var(--shade) / 0.65) 15%, rgb(var(--shade) / 0) 32%), linear-gradient(rgb(var(--shade) / 0) 56%, rgb(var(--shade) / 0.9) 72%); }
+  .stage::after { background: linear-gradient(rgb(var(--shade) / 0.85), rgb(var(--shade) / 0.65) 15%, rgb(var(--shade) / 0) 32%), linear-gradient(rgb(var(--shade) / 0) calc(100% - var(--floor) - 230px), rgb(var(--shade) / 0.72) calc(100% - var(--floor) - 150px), rgb(var(--shade) / 0.9) calc(100% - var(--floor) - 60px)); }
   body:has(.details) .stage::after { background-color: rgb(var(--shade) / 0.85); }
   .mark { display: none; }
   main, body:has(.film.open) main { inset: calc(18px + var(--top)) var(--right) auto var(--left); transform: none; grid-template-columns: 1fr; gap: 14px; }

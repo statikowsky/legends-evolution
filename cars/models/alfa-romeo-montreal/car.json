@@ -1,0 +1,31 @@
+{
+  "lengthMm": 4220,
+  "rotateYDeg": -90,
+  "parts": {
+    "Object_8": "Material",
+    "Object_118": "glass",
+    "Object_120": "glass",
+    "Object_122": "glass"
+  },
+  "materials": {
+    "CP-Ferrari_Red": "paint"
+  },
+  "looks": {
+    "Material.003": {
+      "color": "#cdd0d2",
+      "metalness": 1,
+      "roughness": 0.16
+    },
+    "Material.003_0": {
+      "color": "#cdd0d2",
+      "metalness": 1,
+      "roughness": 0.2
+    },
+    "Old_Silver": {
+      "color": "#c3c6c8",
+      "metalness": 1,
+      "roughness": 0.28
+    }
+  },
+  "join": true
+}

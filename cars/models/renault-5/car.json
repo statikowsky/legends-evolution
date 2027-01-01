@@ -1,0 +1,98 @@
+{
+  "lengthMm": 3521,
+  "rotateYDeg": 0,
+  "materials": {
+    "Caros": "paint",
+    "Vitre": "glass"
+  },
+  "looks": {
+    "Jante": {
+      "color": "#b9bcbe",
+      "metalness": 0.5,
+      "roughness": 0.35
+    },
+    "Chrome": {
+      "color": "#e3e5e6",
+      "metalness": 1,
+      "roughness": 0.18
+    },
+    "Chrome.002": {
+      "color": "#3a3b3d",
+      "metalness": 0.3,
+      "roughness": 0.5
+    },
+    "Noir": {
+      "color": "#0e0e0f",
+      "metalness": 0,
+      "roughness": 0.6
+    },
+    "nOIR": {
+      "color": "#0e0e0f",
+      "metalness": 0,
+      "roughness": 0.6
+    },
+    "Caout.001": {
+      "color": "#0c0c0d",
+      "metalness": 0,
+      "roughness": 0.6
+    },
+    "Blanc": {
+      "color": "#8b8c89",
+      "metalness": 0,
+      "roughness": 0.5
+    },
+    "renault-5": {
+      "color": "#141415",
+      "metalness": 0,
+      "roughness": 0.6,
+      "plain": true
+    },
+    "Jauge": {
+      "color": "#0e0e0f",
+      "metalness": 0,
+      "roughness": 0.6
+    },
+    "Tissu": {
+      "color": "#2c2a28",
+      "metalness": 0,
+      "roughness": 0.75
+    },
+    "Vert": {
+      "color": "#1b4020",
+      "metalness": 0,
+      "roughness": 0.5
+    },
+    "Stop": {
+      "metalness": 0,
+      "roughness": 0.3
+    },
+    "Cligno": {
+      "metalness": 0,
+      "roughness": 0.3
+    },
+    "Veil": {
+      "metalness": 0,
+      "roughness": 0.3
+    },
+    "Phare-avt": {
+      "metalness": 0,
+      "roughness": 0.25
+    },
+    "Badge": {
+      "color": "#d4d6d7",
+      "metalness": 0,
+      "roughness": 0.4
+    }
+  },
+  "lining": true,
+  "reduceMm": {
+    "*": 1,
+    "paint": 0.25,
+    "glass": 0.3,
+    "Chrome": 0.4,
+    "Noir": 1.2,
+    "nOIR": 1.5,
+    "Jante": 0.4,
+    "Blanc": 0.5
+  }
+}

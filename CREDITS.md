@@ -144,6 +144,12 @@ What we changed: the body, the grille and the chrome were one material with one 
 
 What we changed: we removed the texture of the body: it was a drawing with the start number and the names of sponsors, and it was not sharp. The paint is plain now. The right side of the front lid had an error in its shape, so it is a mirror image of the left side. The orange wheels are gray, because they belong to the racing colors. The windows are dark, because the model has no interior. Fewer triangles (from 611,000).
 
+### Peugeot 504 (1968)
+
+"Peugeot 504 Berline" by [boitaloran](https://sketchfab.com/3d-models/fea634bddc204f018f8465b057da18e7), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: fewer triangles (from 1.7 million). Some body parts were inside out, so we turned them. The front turn signals have a plain orange color, because their picture is not in the download, and the lamps, the chrome and the seats have new material values.
+
 ### Dodge Charger R/T (1969)
 
 "Dodge Charger 1969" by [Ilya_1392](https://sketchfab.com/3d-models/5d0a26841d5145289b72b7198469d872), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -186,6 +192,12 @@ What we changed: the headlights, the rear lamps and the oil cooler in the nose a
 
 What we changed: the number plates are black and empty, because the original had a photo of a real plate from California. The red and orange lenses have a stronger color, and the headlights are lighter, because they were almost black in our room. The exhaust pipes are dull. Fewer triangles (from 941,000).
 
+### Alfa Romeo Montreal (1970)
+
+"1970 Alfa Romeo Montreal" by [Kryox Shade](https://sketchfab.com/3d-models/67e6533a622f48afaf60752752e147de), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the tires are our own shapes, because the origin of the original tires was not clear. The windows are dark, because we removed the seats and the steering wheel for the same reason. The chrome does not have the gold tone of the original. Fewer triangles (from 1,777,000).
+
 ### Triumph Spitfire Mk IV (1972)
 
 "Triumph Spitfire MKIII" by [Yakpower](https://sketchfab.com/3d-models/9c5c1a73f65046459051f9d0bf1132a0), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -227,6 +239,12 @@ What we changed: dark glass, because the model has no complete interior.
 "Manta B" by [PapaX007](https://sketchfab.com/3d-models/eae008cab64348ea8517ce28b06b824b), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 What we changed: the red, orange and white lenses have a stronger color, because they were almost black in our room. Fewer triangles in the small parts.
+
+### Renault 5 GTL (1976)
+
+"Renault 5" by [boitaloran](https://sketchfab.com/3d-models/6a984d7ebad3463d82312882fb4e6f1f), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: fewer triangles (from 2.4 million). Some body parts were inside out, so we turned them. The bumpers and the side strips are gray, as on the real GTL; they are beige in the original. The number plates are removed, and the trim behind the rear windows has a plain color instead of a photo.
 
 ### BMW M1 (1978)
 

@@ -1,0 +1,20 @@
+{
+  "lengthMm": 4486,
+  "rotateYDeg": 90,
+  "materials": { "Carios": "paint", "Vitre": "glass" },
+  "looks": {
+    "Chrome": { "color": "#e3e5e6", "metalness": 1, "roughness": 0.18 },
+    "Jante": { "color": "#a4a7a9", "metalness": 0.5, "roughness": 0.4 },
+    "Noir": { "color": "#0e0e0f", "metalness": 0, "roughness": 0.6 },
+    "Noir.001": { "color": "#0e0e0f", "metalness": 0, "roughness": 0.7 },
+    "Matériau": { "color": "#1b1d1e", "metalness": 0, "roughness": 0.6 },
+    "Cligno-avt": { "color": "#d9620d", "metalness": 0, "roughness": 0.25 },
+    "Cuir brun": { "color": "#4d2c1b", "metalness": 0, "roughness": 0.45 },
+    "Tissu": { "color": "#5f3a26", "metalness": 0, "roughness": 0.75 },
+    "Beige": { "color": "#b9a78d", "metalness": 0, "roughness": 0.6 },
+    "Feu-arr": { "metalness": 0, "roughness": 0.25 },
+    "Phare-avt": { "metalness": 0, "roughness": 0.25 }
+  },
+  "lining": true,
+  "reduceMm": { "*": 1, "paint": 0.25, "glass": 0.3, "Chrome": 0.3, "Noir": 1 }
+}
