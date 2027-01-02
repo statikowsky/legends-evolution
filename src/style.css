@@ -67,13 +67,19 @@ body:has(.film.open) :is(.story, .specs) { opacity: 0; }
 
 /* ---- Paints, timeline, buttons ---- */
 .console { position: fixed; z-index: 3; inset: auto 0 0; height: var(--floor); padding: 0 calc(var(--right) + 72px) 0 var(--left); display: grid; grid-template-columns: 268px 1fr auto; gap: 64px; }
-.paints { position: relative; border: 0; padding: 38px 0 0; display: flex; gap: 12px; }
+.paints { position: relative; border: 0; padding: 38px 0 0; display: flex; gap: clamp(1px, (300px - 28px * var(--n)) / (var(--n) - 0.99), 12px); }
 .paints legend { position: absolute; top: 80px; padding: 0; }
 .paints label { position: relative; width: 28px; height: 28px; }
 .paints label::before { content: ''; position: absolute; inset: 3px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px #ffffff2e; }
 .paints label:hover::before { box-shadow: 0 0 0 1px var(--text); }
 .paints label:has(:checked)::before { box-shadow: 0 0 0 3px var(--room), 0 0 0 4px var(--text); }
 .paints label:has(:focus-visible) { outline: 2px solid var(--text); outline-offset: 3px; border-radius: 50%; }
+.paints .own::before { background: linear-gradient(var(--text) 0 0) 50% / 9px 1.5px no-repeat, linear-gradient(var(--text) 0 0) 50% / 1.5px 9px no-repeat, color-mix(in srgb, var(--dim) 18%, transparent); box-shadow: 0 0 0 1px var(--dim); }
+.paints .made::before { background: radial-gradient(circle, var(--c) 58%, var(--room) 60% 66%, transparent 68%), conic-gradient(#c33, #bb3, #3a3, #3aa, #44c, #b3b, #c33); }
+.mixer { left: -4px; bottom: calc(100% - 26px); width: 300px; padding: 10px 16px 12px; } .mixer .line { display: grid; grid-template-columns: 64px 1fr; align-items: center; }
+.paints .mixer input { position: static; appearance: none; width: 100%; height: 28px; opacity: 1; background: var(--line) 50% / 100% 4px no-repeat; border-radius: 2px; }
+.mixer ::-webkit-slider-thumb { appearance: none; width: 16px; height: 16px; border: 0; border-radius: 50%; background: var(--text); box-shadow: 0 0 0 3px var(--room); } .mixer ::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: var(--text); box-shadow: 0 0 0 3px var(--room); }
+.finish { display: flex; gap: 8px; margin-top: 8px; } .finish button { height: 32px; padding: 0 14px; border: 1px solid transparent; border-radius: 17px; background: none; color: var(--dim); font: inherit; font-size: 14px; cursor: pointer; } .finish button:hover { color: var(--text); } .finish [aria-pressed='true'] { border-color: color-mix(in srgb, var(--dim) 65%, transparent); color: var(--text); } .finish .done { margin-left: auto; color: var(--text); padding-right: 4px; }
 .paints input { position: absolute; inset: -6px; width: 40px; height: 40px; margin: 0; opacity: 0; cursor: pointer; }
 .decades { --bar: 52px; --name: 79px; position: relative; display: flex; touch-action: none; user-select: none; -webkit-user-select: none; }
 .decades > button { position: relative; flex: 1 1 0; min-width: 0; padding: var(--name) 0 0; border: 0; background: none; color: var(--dim); font: inherit; font-size: 14px; line-height: 1; cursor: pointer; display: flex; justify-content: center; transition: color 0.2s; }
@@ -341,7 +347,9 @@ body:has([data-look='sunny']) .key:hover svg { stroke: #000; }
   /* The paints are at the bottom: a drag on the timeline must not touch the swipe area of the phone. */
   .console { padding: 0 var(--right) 0 var(--left); display: flex; flex-direction: column; gap: 0; }
   .decades { --bar: 13px; --name: 22px; order: -1; flex: none; height: 50px; margin: 0 -4px; } .decades > button { font-size: 15px; } .decades > button i { display: none; }
-  .paints { height: 64px; padding-top: 6px; gap: 10px; } .paints legend { top: 42px; }
+  .paints { height: 64px; padding-top: 6px; gap: clamp(2px, (100vw - 2 * var(--edge) - 108px - 28px * var(--n)) / (var(--n) - 0.99), 10px); } .console:has(.slim) .paints { gap: clamp(2px, (100vw - 2 * var(--edge) - 50px - 28px * var(--n)) / (var(--n) - 0.99), 10px); }
+  .film { transition: opacity 0.2s; } body:has(.mixer) .film { opacity: 0; pointer-events: none; }
+  .mixer { position: fixed; inset: auto 0 0; width: min(100%, 560px); margin: auto; padding: 14px 18px calc(14px + env(safe-area-inset-bottom, 0px)); border-radius: 18px 18px 0 0; animation: sheet 0.28s cubic-bezier(0.2, 0.8, 0.2, 1); } .paints .mixer input { height: 44px; } .finish button { height: 42px; padding: 0 18px; border-radius: 21px; } .paints legend { top: 42px; }
   .key { width: 44px; height: 44px; justify-content: center; } .key svg { width: 20px; } .key .tag { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden; }
   .keys :is(.previous, .next) { display: none; } .plays .play { position: fixed; top: calc(10px + var(--top)); right: 96px; } .menu-key { top: calc(10px + var(--top)); right: 8px; } .badge { margin-right: 0; translate: 0 3px; }
   .panel.radio { inset: auto 0 0; width: min(100%, 560px); max-height: calc(100svh - 60px - var(--top)); margin: auto; padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px)); border-radius: 18px 18px 0 0; animation: sheet 0.28s cubic-bezier(0.2, 0.8, 0.2, 1); } .panel.radio { padding-top: 0; transition: translate 0.15s; } .radio .grab { order: -1; display: block; margin: 0 -20px; } .mixes { --row: 44px; max-height: 242px; } /* at the place of the menu */
@@ -391,7 +399,7 @@ body:has([data-look='sunny']) .key:hover svg { stroke: #000; }
   .console { padding: 0 var(--right) 0 var(--left); grid-template-columns: 232px 1fr auto; gap: 18px; }
   .keys .every { width: auto; height: 36px; margin: 7px 0 0; padding: 0 14px 0 11px; flex-direction: row; gap: 8px; border: 1px solid color-mix(in srgb, var(--dim) 65%, transparent); } .keys .every:not(.leave) .tag { position: static; clip-path: none; width: auto; font-size: 14px; color: var(--text); }
   .decades { --bar: 13px; --name: 22px; height: 52px; } .decades > button { font-size: 15px; } .decades > button i { display: none; }
-  .paints { padding-top: 6px; gap: 8px; } .paints legend { top: 42px; }
+  .paints { padding-top: 6px; gap: clamp(1px, (246px - 28px * var(--n)) / (var(--n) - 0.99), 8px); } .mixer { bottom: calc(100% + 4px); } .paints .mixer input { height: 36px; } .paints legend { top: 42px; }
   .keys { padding: 0; gap: 4px; } .key { width: 44px; height: 44px; justify-content: center; } .key .tag { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden; }
   .keys .key svg { width: 20px; } .keys :is(.previous, .next) { position: fixed; top: calc(50% - 52px); width: 48px; height: 72px; } .keys :is(.previous, .next) svg { width: 26px; }
   .menu-key { top: calc(8px + env(safe-area-inset-top, 0px)); right: calc(var(--right) - 12px); } .plays .play { position: fixed; top: calc(8px + env(safe-area-inset-top, 0px)); right: calc(var(--right) + 76px); } body:has(.details) :is(.menu-key, .plays) { display: none; }

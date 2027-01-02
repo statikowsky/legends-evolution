@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type FocusEvent, type KeyboardEvent, type PointerEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type FocusEvent, type KeyboardEvent, type PointerEvent } from 'react';
 import { cars } from './cars';
 import type { Paint } from './data/cars';
+import { Paints } from './Paints';
 import type { Tour } from './tours';
 import { decades, everyone, useFilm } from './film';
 import { small } from './flight';
@@ -65,6 +66,7 @@ function PlayMenu({ set, animation, last, tour, onPlay, onStop, onTour, onDuel }
 
 /** Paints, timeline and buttons. The row of car pictures opens above them when the pointer or the focus is on the timeline. */
 export function Controls({ index, set, paint, turning, instant, onSelect, onPrevious, onNext, onAll, onPage, onLeave, onPaint, onTurn, animation, last, tour, onPlay, onStop, onTour, onDuel }: Props) {
+  const slim = cars[index].paints.length > 6; // on a phone, many paints need the place of the words
   const list = set?.cars ?? everyone, { film, near } = useFilm(list, index, onSelect, instant);
 
   // The row also opens for a short time after a car change or a touch, so that people find it.
@@ -126,14 +128,7 @@ export function Controls({ index, set, paint, turning, instant, onSelect, onPrev
   return (
     <>
       <div className={drag ? 'console dragging' : 'console'}>
-        <fieldset className="paints">
-          <legend className="tag">Paint: {paint.name} {paint.code}</legend>
-          {cars[index].paints.map((p) => (
-            <label key={p.name} style={{ '--c': p.color } as CSSProperties}>
-              <input type="radio" name="paint" checked={p === paint} onChange={() => onPaint(p)} aria-label={p.name} />
-            </label>
-          ))}
-        </fieldset>
+        <Paints key={cars[index].slug} car={cars[index]} paint={paint} onPaint={onPaint} />
         <div className={set ? `decades own${set.cars.length > 40 ? ' many' : ''}` : 'decades'} role="group" aria-label={set?.name ?? 'Years'} {...opens} onKeyDown={ends}
           onPointerDown={(e) => { if (!e.button) press.current = { on: true, moved: false, x: e.clientX }; }} onPointerMove={pressMove} onPointerUp={pressUp} onPointerCancel={pressUp}>
           {set ? set.cars.map((i, k) => (
@@ -151,9 +146,9 @@ export function Controls({ index, set, paint, turning, instant, onSelect, onPrev
           )}
         </div>
         <div className="keys">
-          <Key as={cars[index].paints.length > 6 ? 'every slim' : 'every'} name="All cars" icon="M3.5 5.5h7v5.5h-7zM13.5 5.5h7v5.5h-7zM3.5 13.5h7V19h-7zM13.5 13.5h7V19h-7z" onClick={onAll} />
+          <Key as={slim ? 'every slim' : 'every'} name="All cars" icon="M3.5 5.5h7v5.5h-7zM13.5 5.5h7v5.5h-7zM3.5 13.5h7V19h-7zM13.5 13.5h7V19h-7z" onClick={onAll} />
           {/* On a phone in portrait, this button takes the place of "All cars" and of the "Leave" above: two buttons for almost the same thing were too near to each other. */}
-          {set && <Key as={cars[index].paints.length > 6 ? 'every slim leave' : 'every leave'} name="Leave" icon="M5 5l14 14M19 5L5 19" onClick={onLeave} />}
+          {set && <Key as={slim ? 'every slim leave' : 'every leave'} name="Leave" icon="M5 5l14 14M19 5L5 19" onClick={onLeave} />}
           <Key as="previous" name="Previous" icon="M15 5l-7 7 7 7" onClick={onPrevious} />
           <Key as="next" name="Next" icon="M9 5l7 7-7 7" onClick={onNext} />
           <Key as="turn" name="Turntable" icon="M20 12a8 8 0 1 1-2.6-5.9M20 3v5h-5" on={turning} onClick={onTurn} />

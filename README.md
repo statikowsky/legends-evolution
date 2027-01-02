@@ -15,6 +15,7 @@ There are no ads and no sales, and we do not track you. Your favorites and your 
 - Select a car on a timeline that starts in 1886, search for it (key `/`), or open the page with all cars: collections, years, makers and countries.
 - Explore a collection, such as rally winners: read its page, or see only its cars in the showroom.
 - Keep your favorites with the heart, make your own collections, and share them with a link.
+- Mix your own paint color for almost each car, solid or metallic.
 - Turn the car, go closer, and change the paint. The colors are real colors of that car.
 - Read a short story and the specifications. Each number has a source.
 - Change the look of the room: Studio, Film, Sunny, Night or 2004.

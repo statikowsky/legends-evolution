@@ -14,6 +14,8 @@ export type Car = {
   slug: string; make: string; model: string; chassis?: string; country: string; year: number;
   /** True only if the model has a complete interior. If not, the glass is dark. */
   interior: boolean;
+  /** The model has no part with the paint material, for example the bare steel of the DeLorean. So the visitor cannot change its color. */
+  fixed?: true;
   /** In meters. Only for a vehicle higher than 2 m: the camera then shows more, so that the roof stays below the menu. */
   height?: number;
   story: string; specs: [label: string, value: string, unit?: string][]; paints: Paint[];
@@ -27,7 +29,7 @@ const sketchfab = 'https://sketchfab.com/3d-models/';
 /** All cars. `src/cars.ts` takes only those with a model file. */
 export const all: Car[] = [
   {
-    slug: 'benz-patent-motorwagen', make: 'Benz', model: 'Patent-Motorwagen', chassis: 'Nr. 1', country: 'Germany', year: 1886, interior: true,
+    slug: 'benz-patent-motorwagen', fixed: true, make: 'Benz', model: 'Patent-Motorwagen', chassis: 'Nr. 1', country: 'Germany', year: 1886, interior: true,
     story: 'The patent of this car, from 29 January 1886, is often called the birth certificate of the automobile. Carl Benz did not put an engine in a carriage: he designed the engine and the frame together, on three wheels.',
     specs: [['Engine', '1.0', 'L single cylinder'], ['Power', '0.5', 'kW (0.7 PS)'], ['Length', '2,480', 'mm'], ['Weight', '256', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
@@ -124,7 +126,7 @@ export const all: Car[] = [
     sources: ['https://www.audi.com/en/press-releases/how-the-silver-arrow-legend-was-born-1166', 'https://www.supercars.net/blog/auto-union-type-c', 'https://en.wikipedia.org/wiki/Auto_Union_racing_car'],
   },
   {
-    slug: 'willys-mb', make: 'Willys', model: 'MB', country: 'United States', year: 1941, interior: true,
+    slug: 'willys-mb', fixed: true, make: 'Willys', model: 'MB', country: 'United States', year: 1941, interior: true,
     story: 'Eisenhower counted this small car among the vehicles that won the Second World War, and the civilian Jeep of 1945 came from it. The shovel and the axe on its side show the hard work that it did.',
     specs: [['Engine', '2.2', 'L inline four'], ['Power', '45', 'kW (60 hp)'], ['Torque', '142', 'Nm'], ['Weight', '1,113', 'kg'], ['Drive', 'All wheels']],
     paints: [
@@ -258,7 +260,7 @@ export const all: Car[] = [
     sources: ['https://en.wikipedia.org/wiki/Peugeot_403', 'https://fr.wikipedia.org/wiki/Peugeot_403', 'https://www.caradisiac.com/Peugeot-403-1955-67-51303.htm'],
   },
   {
-    slug: 'mercedes-benz-300-slr', make: 'Mercedes-Benz', model: '300 SLR', country: 'Germany', year: 1955, interior: true,
+    slug: 'mercedes-benz-300-slr', fixed: true, make: 'Mercedes-Benz', model: '300 SLR', country: 'Germany', year: 1955, interior: true,
     story: 'Stirling Moss won the Mille Miglia of 1955 with this car and set the record of the race: 157.65 km/h on average over 1,600 km. The body is made of a very light magnesium alloy, and the exhaust pipes come out of the side.',
     specs: [['Engine', '3.0', 'L inline eight'], ['Power', '228', 'kW (310 PS)'], ['Torque', '311', 'Nm'], ['Weight', '901', 'kg'], ['Drive', 'Rear wheels']],
     paints: [
@@ -1524,7 +1526,7 @@ export const all: Car[] = [
     sources: ['https://en.wikipedia.org/wiki/Audi_Quattro', 'https://www.wrc.com/en/misc/audi-quattro', 'https://silodrome.com/audi-quattro-group-4/', 'https://www.audi-mediacenter.com/en/25-years-of-audi-quattro-2831/the-first-ever-quattro-2865', 'https://www.automotivetouchup.com/touch-up-paint/audi/1980/quattro/'],
   },
   {
-    slug: 'delorean-dmc-12', make: 'DeLorean', model: 'DMC-12', country: 'United Kingdom', year: 1981, interior: false,
+    slug: 'delorean-dmc-12', fixed: true, make: 'DeLorean', model: 'DMC-12', country: 'United Kingdom', year: 1981, interior: false,
     story: 'Most people know it as the time machine in the film Back to the Future. The real car was no success: after about 9,000 cars, with bodies of stainless steel without paint, the company had no more money.',
     specs: [['Engine', '2.8', 'L V6'], ['Power', '97', 'kW (130 hp)'], ['Torque', '207', 'Nm'], ['Weight', '1,233', 'kg'], ['Drive', 'Rear wheels']],
     paints: [

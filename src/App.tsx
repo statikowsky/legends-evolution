@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { badge } from './badge';
 import { at, cars } from './cars';
 import { terms, type Paint } from './data/cars';
+import { own } from './paint';
 import { Pace } from './pace';
 import { Update } from './Update';
 import { Radio } from './Radio';
@@ -51,7 +52,7 @@ const phone = () => getComputedStyle(document.documentElement).getPropertyValue(
 
 export function App() {
   const [index, setIndex] = useState(first.index);
-  const [chosen, setChosen] = useState<Record<string, Paint>>({}); // each car keeps its paint
+  const [chosen, setChosen] = useState<Record<string, Paint>>(own.worn); // each car keeps its paint
   const [turning, setTurning] = useState(!reduced);
   const [details, setDetails] = useState(false); // phone only: on a large screen the details are always open
   const [menu, setMenu] = useState(false); // phone only
@@ -201,7 +202,7 @@ export function App() {
     <>
       {/* A click on the stage brings the interface back. During an animation, a second click hides it again. A drag only turns the camera. */}
       <div className={awake ? 'stage' : 'stage resting'} data-look={game ? 'night' : look} onPointerDown={(e) => { pressed.current = { x: e.clientX, y: e.clientY }; }}
-        onPointerMove={(e) => { if (!bare && !game && e.buttons && Math.hypot(e.clientX - pressed.current.x, e.clientY - pressed.current.y) > 10 && phone()) setBare(true); }}
+        onPointerMove={(e) => { if (!bare && !game && e.buttons && Math.hypot(e.clientX - pressed.current.x, e.clientY - pressed.current.y) > 10 && phone() && !document.querySelector('.mixer')) setBare(true); }}
         onClick={(e) => { if (Math.hypot(e.clientX - pressed.current.x, e.clientY - pressed.current.y) < 6 && !game) setBare((b) => animation !== null && !b); }}>
         <Canvas frameloop="never" shadows="percentage" dpr={[1, sharp && !game ? 2 : 1.5]} camera={{ fov: 17, near: 0.5, far: 90, position: [7.6, 1.75, 13] }}
           gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.05 }}>
@@ -245,7 +246,7 @@ export function App() {
 
         <Controls index={index} set={set} paint={paint} turning={turning} instant={reduced} onSelect={go} onPrevious={() => go(beside(-1))} onNext={next} onAll={() => openAll()}
           onPage={() => { if (history.state?.page) history.back(); else if (set) openPage(set, 1); }} onLeave={() => { history.replaceState(null, '', place(index, null)); setSet(null); }}
-          onPaint={(p) => setChosen((c) => ({ ...c, [car.slug]: p }))} onTurn={() => setTurning((t) => !t)}
+          onPaint={(p) => { own.wear(car.slug, p); setChosen((c) => ({ ...c, [car.slug]: p })); }} onTurn={() => setTurning((t) => !t)}
           animation={animation} last={last} tour={tour} onPlay={play} onStop={stop} onTour={setTour} onDuel={startDuel} />
         <Menu open={menu} onOpen={(o) => { setMenu(o); if (o) setDetails(false); }} look={look} onLook={see} turning={turning} onTurn={() => setTurning((t) => !t)} set={set} last={last} tour={tour} onPlay={play} onTour={setTour} onDuel={startDuel} onAbout={() => openPage('about', 1)} />
       </div>
