@@ -324,6 +324,12 @@ What we changed: fewer triangles (from 3.2 million). The number plates are blank
 
 What we changed: the start number 26, the white circles, the badges, the texts on the tail, the number plate and the name on the tires are not there. The paint, the gold wheels, the metal and the lamps have new materials. The vents and the wheel wells are black. The windows are dark, because the model has no interior.
 
+### Toyota 2000GT (1967)
+
+"Toyota GT2000" by [Nommoc](https://sketchfab.com/3d-models/9df8f5f1ce4e48c889ae79d1b2c964a0), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the original has few triangles, and its body shows flat faces and corners. We added triangles and made the surfaces round again. No point of the original on the body moved more than 27 mm, and most of them moved only a few millimeters. The wheels, the tires, the front lamps, the two lamps on each side of the tail, the wipers, the number plate without a number and the line of the panel behind the front wheel are our own shapes. The original has wire wheels, which only the first prototypes had, so we made the magnesium wheels of the cars for sale. The front turn signals have clear glass, as on the real cars, and not orange glass. The glass is dark, because there is no interior.
+
 ### Ford GT40 Mk I (1968)
 
 "Ford GT40" by [PapaX007](https://sketchfab.com/3d-models/58ceb34b4b3f466cbee2acc0c1779497), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -702,11 +708,23 @@ What we changed: fewer triangles (from 2.3 million). The wheels are silver inste
 
 What we changed: the lamps are less metallic, because they were gray in our room. Fewer triangles in the small parts. The back of the paint is black, so that no light comes through the gaps.
 
+### McLaren F1 (1994)
+
+"MclarenF1 lm 1998" by [Drstufet](https://sketchfab.com/3d-models/d19b612496bf46a78ca9e09d832fe7d6), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the title says "LM 1998", but the shape is the normal road car: no wing on the tail, wheels of the road car and turn signals in the nose. So the name here is McLaren F1, with the year 1994. The tires, the headlamps, the round lamps at the back and the turn signals on the sides are our own shapes. At the back, the outer lamps are orange and the inner ones red, as on the real car. The wheels have a silver color and not chrome, and the grilles and the exhaust pipes are dark. We put the glass of the side windows and its frame on one smooth surface, because each part had its own reflection. The glass is dark, because there is no interior. The paint is silver and not black.
+
 ### Lotus Elise (1996)
 
 "LOTUS ÉLISE" by [Stéphane Agullo](https://sketchfab.com/3d-models/75e9045ac1af4cdbb69318108c81edfd), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 What we changed: we removed the driver, the sea and the animation of the original scene. The number plates are blank. The original is black, in a black and white scene, so we gave the lamps red, amber and clear glass, the wheels a silver color and the tires a dark gray. The reflector of the left front turn signal was missing: we made a mirror image of the right one. The body has the paint colors of the factory.
+
+### Subaru Impreza 22B (1998)
+
+"Subaru Impreza 22B_v2" by [Lukas Scheermann](https://sketchfab.com/3d-models/dbd871a37f80439f982ca523c1de4eef), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the wheels of the original were 13 % too large and stood too far out, so we made them smaller and moved them in. The tires, the wipers, the reflectors of the lamps, the orange lamps in the bumper, the third brake lamp and the black wheel wells are our own shapes. The original body had no lines between its parts, so we added the lines of the doors, the hood, the trunk, the bumpers and the fuel lid. The number plate has no number now. The wheels are gold and not yellow. The glass is dark, because there is no interior. Fewer triangles (from 620,300).
 
 ### Nissan Skyline GT-R (1999)
 
@@ -885,6 +903,7 @@ The badges next to the names of the cars are photos of real badges, most of them
 - **Lada 2101, Lada Niva 1600*:** VAZ-2101. [Photo](https://commons.wikimedia.org/wiki/File:Fiat242Ziguli_3.jpg) by SurfAst, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 - **Chevrolet Corvette Sting Ray:** Chevrolet Corvette Sting Ray, 1963. [Photo](https://commons.wikimedia.org/wiki/File:1963CorvetteCoupeDetail.jpg) by James J. Ludemann, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 - **Volkswagen Type 2 Samba, Volkswagen Beetle 1200*, Volkswagen Karmann Ghia 1500*:** Volkswagen Type 2 van, 1963. [Photo](https://commons.wikimedia.org/wiki/File:1963_Volkswagen_panel_van_(24909147471).jpg) by Bob Adams, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/).
+- **Toyota 2000GT:** Toyota 2000GT. [Photo](https://commons.wikimedia.org/wiki/File:Emblem_of_Toyota_2000GT.JPG) by Tokumeigakarinoaoshima, [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
 - **Toyota Sprinter Trueno*, Toyota MR2 Turbo, Toyota Supra Turbo:** Toyota Echo, 2000. [Photo](https://commons.wikimedia.org/wiki/File:My_car_(car.._car..car..).jpg) by Keith Cooper, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
 - **Ford GT:** Ford badge. [Photo](https://commons.wikimedia.org/wiki/File:FORD_badge_on_a_car.jpg) by Ivan Radic, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
 - **Lexus LFA:** Lexus LS 460, 2013. [Photo](https://commons.wikimedia.org/wiki/File:Lexus_Emblem_-_2013_Lexus_LS_460_(9864196465).jpg) by Michael Sheehan, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
@@ -903,6 +922,7 @@ The badges next to the names of the cars are photos of real badges, most of them
 - **Triumph Spitfire:** Triumph Spitfire Mk IV. [Photo](https://commons.wikimedia.org/wiki/File:W12070_Triumph_SpitfireIV_BH_Logo_ChtCour_20261004_122855460Pxl.jpg) by Llann Wé², [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - **Chevrolet Bel Air Sport Coupe:** Chevrolet Bel Air, 1956. [Photo](https://commons.wikimedia.org/wiki/File:Chevrolet_Bel_Air,_1956_(3).jpg) by Cjp24, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - **Chevrolet El Camino, Chevrolet Impala Sport Sedan*:** Chevrolet El Camino, 1959. [Photo](https://commons.wikimedia.org/wiki/File:Licence_plate_(5004196103).jpg) by allen watkin, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/).
+- **Subaru Impreza 22B:** Subaru Impreza 22B, 1998. [Photo](https://commons.wikimedia.org/wiki/File:Techno-Classica_2025,_Essen_(P1046067).jpg) by Matti Blume, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - **Subaru BRAT*:** Subaru Leone van, 1975. [Photo](https://commons.wikimedia.org/wiki/File:Subaru_Leone_1975_Van_-_Samsung_Mobility_Museum,_Yongin,_South_Korea_3.jpg) by Viva Chile!, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - **Buick GNX*:** Buick Electra or LeSabre, 1978. [Photo](https://commons.wikimedia.org/wiki/File:1978_Buick_Electra_or_LeSabre_-_04.jpg) by Oleg Yunakov, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - **Alpine A110 1600 S*:** Alpine A110 1600 S, 1972. [Photo](https://commons.wikimedia.org/wiki/File:W11493_AlpineRenault_A110_1600S_1972_GE_Logo_PoleSud_20260909_170338854PXLPxl.jpg) by Llann Wé², [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

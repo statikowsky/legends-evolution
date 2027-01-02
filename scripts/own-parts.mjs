@@ -19,6 +19,8 @@
 //                          open, and `start` is the angle of the middle of the first one, from the top to the front. Put a dark wheel behind them. With `turn: 90` and `both: false`, a tire and a wheel are a spare wheel that looks to the rear.
 //                          `windows: { count, radius: [from, to], spoke, round, wall, start }` makes spokes that have the same width everywhere, in meters. `round` is the radius of the
 //                          corners of the openings, and `wall` is the thickness of the metal at their edges.
+//                          `ribs: [{ count, radius: [from, to], width, high, start, shift }]` adds raised ribs from the middle to the edge. `shift` moves each rib to its side,
+//                          for a pair on one spoke. `studs: { count, radius, r, high, start, color }` adds a circle of round bolts.
 //   { part: 'arch', at, r, width, from: 0, to: 180 }   a black inner side for a wheel arch that is open to the room. `at` is the middle of the wheel in the plane of the
 //                          fender, `r` is a little larger than the opening, `width` goes to the inside (negative for the
 //                          right side, if `both` is false). `from` and `to` are angles: 0 is the front, 90 is the top. `edge` is a list of distances from `from` to
@@ -34,15 +36,18 @@
 //   { part: 'rod', at, path: [[x, y, z], ...], r, color }   a round rod along a path, for a wiper or an arm. The path starts at `at`. `r` can be one radius or a list.
 //   { part: 'line', path: [[x, y, z], ...], from: 'back' | 'front' | 'top' | 'side', width }   a thin dark gap on the paint. The path is put
 //                          on the surface of the paint, as you see it from that side. `on` is the name of a second material under it, for example a stripe.
-//                          `color` as in a lens makes a narrow lamp, such as a third brake lamp.
+//                          `color` as in a lens makes a narrow lamp, such as a third brake lamp. `below` is a height (m): the line goes under the paint above it, such as a wing.
 //   { part: 'patch', from: 'back' | 'front' | 'side', box: [[from, to], [from, to]], on }   closes a dent in a surface, for example the place of a badge. `on` is the name
 //                          of the material in the file. `box` is a little larger than the dent, and has x and y, or y and z for `side`. `side` makes both sides of the car.
 //   { part: 'cover', path: [[x, y], ...], high, rim }   a clear cover over a dent in the paint, such as the housing of a headlamp. `path` is its closed edge, seen from
 //                          the front: each point is put on the paint. `high` is how far the middle stands out, `rim` the width of its dark edge.
+//   { part: 'skin', from: 'front' | 'back', box: [[x, x], [y, y]], on, deep, flutes, wave, color }   a second layer behind (or, with a negative `deep`, in front of) a part, with the
+//                          same curves: the reflector behind a clear headlamp glass, or the red and the clear part of a rear lamp. `box` cuts it along straight lines, and its third pair [z, z] selects the triangles. `flutes` is
+//                          the distance of its vertical waves and `wave` is their height, as in the glass of older lamps.
 //   { part: 'net', from: 'front' | 'back', box: [[x, x], [y, y]], on, pitch: [x, y], width, color }   thin lines in front of a grille that is a flat plate.
 //
 //   tilt: turns the part up. turn: turns the part to the outside of the car. back: true for a part that looks to the rear of the car.
-//   Each part is made on the left side and on the right side, unless x is 0 or `both` is false.
+//   Each part is made on the left side and on the right side, unless x is 0 or `both` is false. `only: 'right'` makes only the one on the right.
 // The parts use the materials own-reflector, own-bulb, own-glass, own-chrome, own-red, own-orange, own-dark, own-pipe, own-plate, own-rubber and own-black. `looks` can change them.
 import { ColorUtils } from '@gltf-transform/core';
 
@@ -167,6 +172,26 @@ function spoked(profile, { count, radius: [near, far], spoke, round = 0.01, wall
   }
   return { pos, idx, sharp: true };
 }
+/** How far out a profile is at this radius. */
+const outAt = (profile, r) => { for (let k = profile.length - 1; k > 0; k--) { const [[x, a], [y, b]] = [profile[k], profile[k - 1]]; if ((r - a) * (r - b) <= 0 && a !== b) return x + ((y - x) * (r - a)) / (b - a); } return profile[0][0]; };
+/** Raised ribs on a wheel. Their ends and sides go down into the metal. */
+function ribs(profile, { count, radius: [near, far], width, high, start = 0, shift = 0 }, along = 20, across = 10) {
+  const pos = [], idx = [], n = across + 1;
+  for (let c = 0; c < count; c++) {
+    const t = ((start / 360 + c / count) * 2 * Math.PI), first = pos.length;
+    for (let i = 0; i <= along; i++) for (let j = 0; j <= across; j++) {
+      const r = near + ((far - near) * i) / along, u = (2 * j) / across - 1, end = Math.min(1, (Math.min(i, along - i) / along) * 5), rise = high * Math.sin((end * Math.PI) / 2) * Math.sqrt(Math.max(0, 1 - Math.abs(u) ** 3)), side = shift + (u * width) / 2;
+      pos.push([outAt(profile, r) - 0.002 + rise + 0.002 * Math.min(1, rise / 0.002), r * Math.cos(t) - side * Math.sin(t), r * Math.sin(t) + side * Math.cos(t)]);
+    }
+    for (let i = 0; i < along; i++) for (let j = 0; j < across; j++) { const q = first + i * n + j; idx.push(q, q + n, q + 1, q + 1, q + n, q + n + 1); }
+  }
+  return { pos, idx, sharp: true };
+}
+/** A circle of round bolts on a wheel. */
+function studs(profile, { count, radius, r, high, start = 0 }) {
+  const one = lathe([[0, r], [high * 0.55, r * 0.95], [high * 0.9, r * 0.6], [high, 1e-4]], 16);
+  return { ...merge(...Array.from({ length: count }, (_, c) => { const t = (start / 360 + c / count) * 2 * Math.PI; return { pos: one.pos.map(([x, y, z]) => [x + outAt(profile, radius), y + radius * Math.cos(t), z + radius * Math.sin(t)]), idx: one.idx }; })), sharp: true };
+}
 /** The inner side of a wheel arch: a part of a drum around the wheel, with a wall at its inner end. */
 function arch({ r, width, from = 0, to = 180, edge = [0, 0] }, steps = 48) {
   const out = (k) => { const q = (k / steps) * (edge.length - 1), i = Math.min(Math.floor(q), edge.length - 2); return Math.sign(width) * (edge[i] + (edge[i + 1] - edge[i]) * (q - i)); };
@@ -227,6 +252,29 @@ function wiper({ at, blade: [from, to], r = 0.0035 }, glass) {
   const frame = [0.08, 0.3, 0.5, 0.7, 0.92].map((f, i) => put(on(f), [0.005, 0.012, 0.014, 0.012, 0.005][i])), foot = put(at, 0.012);
   const arm = [...frame.slice(1).map((p, i) => bar(frame[i], p, r * 0.85)), bar(foot, frame[2], r * 1.5, r), bar(put(at, -0.004), put(at, 0.015), r * 2.3, r * 1.9, 20)];
   return [merge(...pieces), merge(...arm)];
+}
+/** A second layer behind a part, with the same curves. It is cut along the lines of a box and, for the waves of a lamp glass, along many vertical lines. */
+function skin({ from, box: [[x0, x1], [y0, y1], [z0, z1] = [-9, 9]], deep = 0.01, flutes, wave = 0.0015 }, triangles) {
+  const sign = from === 'back' ? -1 : 1, ids = new Map(), sums = [], id = (p) => { const key = p.map((v) => Math.round(v * 2e4)).join(); if (!ids.has(key)) { ids.set(key, sums.length); sums.push([0, 0, 0]); } return ids.get(key); };
+  const seen = triangles.map((t) => { const [e, f] = [t[1], t[2]].map((p) => p.map((v, k) => v - t[0][k])), n = [e[1] * f[2] - e[2] * f[1], e[2] * f[0] - e[0] * f[2], e[0] * f[1] - e[1] * f[0]]; return { t, n, l: Math.hypot(...n) }; })
+    .filter(({ t, n, l }) => l > 1e-10 && ((n[2] * sign) / l > 0.02 || (n[0] / l > 0.5 && (n[2] * sign) / l > -0.5)) && t.every((p) => p[2] > z0 && p[2] < z1) && Math.max(...t.map((p) => p[0])) > x0 && Math.min(...t.map((p) => p[0])) < x1 && Math.max(...t.map((p) => p[1])) > y0 && Math.min(...t.map((p) => p[1])) < y1);
+  for (const { t, n } of seen) for (const p of t) { const s = sums[id(p)]; n.forEach((v, k) => { s[k] += v; }); }
+  const cut = (poly, k, at, side) => poly.flatMap((a, i) => { const b = poly[(i + 1) % poly.length], p = (a[k] - at) * side, q = (b[k] - at) * side, out = p >= 0 ? [a] : []; if (p * q < 0) out.push(a.map((v, j) => v + ((b[j] - v) * p) / (p - q))); return out; });
+  const pos = [], idx = [], made = new Map(), step = flutes ? flutes / 6 : x1 - x0;
+  const point = (p) => { const key = p.map((v) => Math.round(v * 1e5)).join(); if (!made.has(key)) { made.set(key, pos.length); pos.push(p); } return made.get(key); };
+  for (const { t } of seen) {
+    let poly = t.map((p) => { const s = sums[id(p)], l = Math.hypot(...s) || 1; return [...p, ...s.map((v) => v / l)]; }); // the place and the direction of each corner
+    for (const [k, at, side] of [[0, x0, 1], [0, x1, -1], [1, y0, 1], [1, y1, -1]]) poly = cut(poly, k, at, side);
+    if (poly.length < 3) continue;
+    const a = Math.floor((Math.min(...poly.map((p) => p[0])) - x0) / step), b = Math.ceil((Math.max(...poly.map((p) => p[0])) - x0) / step);
+    for (let i = a; i < b; i++) {
+      const piece = cut(cut(poly, 0, x0 + i * step, 1), 0, x0 + (i + 1) * step, -1); if (piece.length < 3) continue;
+      const corners = piece.map(([x, y, z, ...n]) => { const high = (flutes ? wave * n[2] ** 2 * Math.cos(((x - x0) / flutes) * 2 * Math.PI) : 0) - deep; return point([x + n[0] * high, y + n[1] * high, z + n[2] * high]); });
+      for (let j = 1; j < corners.length - 1; j++) if (new Set([corners[0], corners[j], corners[j + 1]]).size === 3) idx.push(corners[0], corners[j], corners[j + 1]);
+    }
+  }
+  if (!pos.length) throw new Error('A skin of car.json finds no surface in its box.');
+  return { pos, idx, sharp: true };
 }
 /** Gives a function that puts a point on the outer side of a surface, as you see it from one direction. `box` is the area that the function needs. */
 function onto(triangles, from, box) {
@@ -333,7 +381,8 @@ const SHAPES = {
   },
   tire: (o) => [['own-rubber', o.tread === 'lugs' ? lugs(o) : tire(o)]],
   arch: (o) => [['own-dark', arch(o)]],
-  wheel: (o) => [[`own-${o.color ?? 'chrome'}`, o.windows ? (o.windows.spoke ? spoked : opened)(o.profile, o.windows) : lathe(o.profile, 120)]],
+  wheel: (o) => [[`own-${o.color ?? 'chrome'}`, o.windows ? (o.windows.spoke ? spoked : opened)(o.profile, o.windows) : lathe(o.profile, 120)],
+    ...(o.ribs ?? []).map((q) => [`own-${o.color ?? 'chrome'}`, ribs(o.profile, q)]), ...(o.studs ? [[`own-${o.studs.color ?? 'chrome'}`, studs(o.profile, o.studs)]] : [])],
   mirror({ r = 0.05, high = 0.08, out = 0.05, long = 0.06, bar: q = 0.005 }) { // the glass looks to the rear (-z)
     const turn = ({ pos, idx }, x, y) => ({ pos: pos.map(([a, b, c]) => [c + x, b + y, a]), idx: idx.toReversed(), sharp: true });
     const shell = lathe([[-0.21, 0], [-0.21, 0.92], [-0.25, 0.94], [-0.2, 1], [0, 0.97], [0.3, 0.78], [0.55, 0.46], [0.68, 0.2], [0.72, 0.001]].map(([x, y]) => [x * long, y * r]), 40);
@@ -409,9 +458,10 @@ export function addOwnParts(doc, scene, parts, paint) {
     scene.addChild(doc.createNode(name).setMesh(doc.createMesh(name).addPrimitive(prim)));
   };
   for (const o of parts) {
-    const sides = (o.both ?? true) && (o.at ? o.at[0] !== 0 : o.box ? o.from === 'side' : o.path.some((p) => p[0] !== 0)) ? [false, true] : [false];
-    if (o.part === 'line') { for (const mirrored of sides) add(`own-${o.color ?? 'dark'}`, strip(o, o.on ? [...paint(), ...paint(o.on)] : paint()), (p) => p, mirrored); continue; }
+    const sides = o.only === 'right' ? [true] : (o.both ?? true) && (o.at ? o.at[0] !== 0 : o.box ? o.from === 'side' : o.path.some((p) => p[0] !== 0)) ? [false, true] : [false];
+    if (o.part === 'line') { for (const mirrored of sides) add(`own-${o.color ?? 'dark'}`, strip(o, (o.on ? [...paint(), ...paint(o.on)] : paint()).filter((t) => t.some((p) => p[1] < (o.below ?? 9)))), (p) => p, mirrored); continue; }
     if (o.part === 'patch' || o.part === 'net') { for (const mirrored of sides) add(o.part === 'patch' ? o.on : `own-${o.color ?? 'pipe'}`, (o.part === 'patch' ? patch : net)(o, paint(o.on)), (p) => p, mirrored); continue; }
+    if (o.part === 'skin') { for (const mirrored of o.only || o.both === false ? sides : [false, true]) add(`own-${o.color ?? 'reflector'}`, skin(o, paint(o.on)), (p) => p, mirrored); continue; }
     if (o.part === 'cover') { const [glass, rim] = cover(o, paint()); for (const mirrored of sides) { add('own-cover', glass, (p) => p, mirrored); add('own-black', rim, (p) => p, mirrored); } continue; }
     if (o.part === 'wiper') { const [blade, arm] = wiper(o, paint(o.on)); for (const mirrored of (o.both ? [false, true] : [false])) { add('own-black', blade, (p) => p, mirrored); add(o.color === 'dark' ? 'own-black' : 'own-pipe', arm, (p) => p, mirrored); } continue; }
     if (!SHAPES[o.part]) throw new Error(`car.json asks for an own part that does not exist: ${o.part}`);

@@ -254,7 +254,7 @@ export function Car({ car, paint, screen = false, shade = true, onArrive }: { ca
       if (m.name === 'colored-lens') colorLens(o, m);
       if (m.name === 'rim') { m.metalness = 0.9; m.roughness = 0.34; }
     });
-    scene.traverse((o) => { if (o instanceof THREE.Mesh) wire(o.material as THREE.Material, !['paint', 'paint-2', 'glass', 'tyre', 'rim'].includes((o.material as THREE.Material).name), car.slug); });
+    scene.traverse((o) => { if (o instanceof THREE.Mesh) wire(o.material as THREE.Material, !['paint', 'paint-2', 'glass', 'tyre', 'rim', 'clear-cover'].includes((o.material as THREE.Material).name), car.slug); });
     return warm(gl, scene, camera, room, flat.current, () => onArrive(size));
   }, [scene, body, pane, car, size, onArrive, get]);
   useFrame((_, dt) => {

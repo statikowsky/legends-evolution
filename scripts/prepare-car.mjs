@@ -7,7 +7,10 @@
 //   blend                  only for a model that is a Blender file: see scripts/from-blend.py, which writes source.glb
 //   materials              { name in the file: name for the page }. `paint` is the paint that changes. `paint-2` is a second paint that stays.
 //   remove                 [name of a node or a material to leave out, such as a studio floor]
-//   pose                   [{ nodes: [name], rotation: [x, y, z, w], translation: [x, y, z] }] sets the own turn and place of nodes, to close an open door
+//   pose                   [{ nodes: [name], rotation: [x, y, z, w], translation: [x, y, z], scale }] sets the own turn and place of nodes, to close an open door. `scale` makes
+//                          them larger or smaller around their own origin, for example 0.9 for wheels that are too large. It can be a list [x, y, z].
+//   round                  [{ nodes: [name], stepMm, creaseDeg, hold }] makes a body with few triangles round. `scripts/round-body.mjs` describes it.
+//   even                   [{ names: [material], degree, maxMm }] puts the glass of a side window and its frame on one smooth surface, after `parts`. Each next name is 1 mm deeper. It stops if a point moves too far.
 //   parts                  { name of a node: new material name } gives one part a material of its own, before `looks` and `materials`
 //   split                  [{ from, to, uv: [u0, v0, u1, v1], lines }] gives the part of a material in one area of its texture
 //                          a name of its own. `lines` keeps the dark lines of that area, such as air vents, on top of the paint.
@@ -23,11 +26,12 @@
 //                          `full: true` takes only triangles that have this color everywhere. Put `lines: 'light'` after it for the edge of a second paint.
 //   own                    [{ part, at, ... }] adds our own simple parts, such as a headlamp with a reflector and a clear glass.
 //                          `scripts/own-parts.mjs` describes them. The places are meters on the finished car.
-//   looks                  { name in the file: { color, metalness, roughness, opacity, plain, flat } } for a model without colors.
+//   looks                  { name in the file: { color, metalness, roughness, opacity, plain, flat, coat } } for a model without colors. `coat: false` takes the clear coat away.
 //                          `clearcoat: true` adds the same clear layer that our paint has, for a second paint that does not change.
 //                          `gray` takes the color out of the texture, if colors from outside a part show at its edges.
 //                          `hue` turns the colors of the texture by this number of degrees, for example 15 to make a red turn signal orange.
 //                          `plain` also takes the textures away. `flat` takes the normals away, for small parts with hard edges.
+//   liftMm                 how high the lowest part of the file is above the floor, if the tires are not in the file any more. Our own tires stand on the floor.
 //   tiltDeg                lowers the front (or the back, if negative), for a model that stands on two wheels only
 //   flip                   [{ node, box: [[x0, y0, z0], [x1, y1, z1]] }] turns the triangles and the normals of a part around, for a part
 //                          that is fully inside out. The box is the area of the finished car, in meters.
@@ -66,6 +70,7 @@ import { dedup, dequantize, prune, weld, flatten, join, metalRough, transformMes
 import { MeshoptDecoder, MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
 import sharp from 'sharp';
 import { addOwnParts } from './own-parts.mjs';
+import { roundParts } from './round-body.mjs';
 
 const slug = process.argv[2];
 if (!slug) throw new Error('Give the slug of the car.');
@@ -80,11 +85,12 @@ if (root.listExtensionsUsed().some((e) => e.extensionName === 'KHR_mesh_quantiza
 const scene = root.getDefaultScene() ?? root.listScenes()[0];
 
 for (const a of root.listAnimations()) a.dispose(); // animated nodes cannot be flattened
-for (const { nodes, rotation, translation } of cfg.pose ?? []) for (const name of nodes) {
+for (const { nodes, rotation, translation, scale } of cfg.pose ?? []) for (const name of nodes) {
   const node = root.listNodes().find((n) => n.getName() === name);
   if (!node) throw new Error(`car.json moves a node that the model does not have: ${name}`);
   if (rotation) node.setRotation(rotation);
   if (translation) node.setTranslation(translation);
+  if (scale) node.setScale(node.getScale().map((v, k) => v * (scale[k] ?? scale)));
 }
 for (const name of cfg.remove ?? []) {
   const nodes = root.listNodes().filter((n) => n.getName() === name);
@@ -101,10 +107,11 @@ const wrap = doc.createNode('car').setRotation([Math.sin(tilt) * Math.cos(turn),
 for (const n of scene.listChildren()) wrap.addChild(n);
 scene.addChild(wrap);
 let b = getBounds(scene);
+const lift = (cfg.liftMm ?? 0) / 1000;
 const s = cfg.lengthMm / 1000 / (b.max[2] - b.min[2]);
 wrap.setScale([s, s, s]);
 b = getBounds(scene);
-wrap.setTranslation([-(cfg.centerX === undefined ? (b.min[0] + b.max[0]) / 2 : cfg.centerX * s), -b.min[1], -(b.min[2] + b.max[2]) / 2]);
+wrap.setTranslation([-(cfg.centerX === undefined ? (b.min[0] + b.max[0]) / 2 : cfg.centerX * s), lift - b.min[1], -(b.min[2] + b.max[2]) / 2]);
 // Bake the full transform into each mesh, so that the nodes need none.
 for (const n of wrap.listChildren()) {
   const world = n.getWorldMatrix();
@@ -119,7 +126,7 @@ for (const n of wrap.listChildren()) {
 }
 wrap.dispose();
 b = getBounds(scene);
-if (Math.abs(b.min[1]) > 0.005 || Math.abs(b.min[2] + b.max[2]) > 0.01) throw new Error(`The car is not centred on the floor: ${JSON.stringify(b)}`);
+if (Math.abs(b.min[1] - lift) > 0.005 || Math.abs(b.min[2] + b.max[2]) > 0.01) throw new Error(`The car is not centred on the floor: ${JSON.stringify(b)}`);
 
 const named = (name) => {
   const m = root.listMaterials().find((o) => o.getName() === name);
@@ -147,6 +154,7 @@ for (const { nodes, keep } of cfg.mirror ?? []) for (const name of nodes) {
     mesh.addPrimitive(other);
   }
 }
+if (cfg.round) roundParts(doc, cfg.round);
 for (const [part, name] of Object.entries(cfg.parts ?? {})) {
   const meshes = root.listNodes().filter((n) => n.getName() === part).map((n) => n.getMesh()).filter(Boolean);
   if (!meshes.length) throw new Error(`car.json names a part that the model does not have: ${part}`);
@@ -154,6 +162,26 @@ for (const [part, name] of Object.entries(cfg.parts ?? {})) {
   const old = meshes[0].listPrimitives()[0].getMaterial(), same = meshes.filter((m) => m.listPrimitives()[0].getMaterial() === old);
   const own = root.listMaterials().find((m) => m.getName() === name) ?? old.clone().setName(name);
   for (const m of same) for (const p of m.listPrimitives()) p.setMaterial(own);
+}
+/** Puts the glass of a side window and the frame around it on one smooth surface: x is a polynomial of y and z. Without this, each part of the window has its own reflection. */
+for (const { names, degree = 4, maxMm = 6 } of cfg.even ?? []) {
+  const prims = root.listMeshes().flatMap((m) => m.listPrimitives()).filter((p) => names.includes(p.getMaterial()?.getName())), powers = [], points = [];
+  for (let i = 0; i <= degree; i++) for (let j = 0; i + j <= degree; j++) powers.push([i, j]);
+  for (const p of prims) { const at = p.getAttribute('POSITION').clone(); p.setAttribute('POSITION', at); for (let i = 0; i < at.getCount(); i++) points.push(at.getElement(i, [])); }
+  const [my, mz] = [1, 2].map((k) => points.reduce((sum, v) => sum + v[k], 0) / points.length), n = powers.length, m = Array.from({ length: n }, () => new Array(n + 1).fill(0));
+  for (const [x, y, z] of points) { const row = powers.map(([i, j]) => (y - my) ** i * (z - mz) ** j); for (let a = 0; a < n; a++) { for (let b = 0; b < n; b++) m[a][b] += row[a] * row[b]; m[a][n] += row[a] * Math.abs(x); } }
+  for (let c = 0; c < n; c++) { let best = c; for (let r = c; r < n; r++) if (Math.abs(m[r][c]) > Math.abs(m[best][c])) best = r; [m[c], m[best]] = [m[best], m[c]]; for (let r = 0; r < n; r++) if (r !== c) { const f = m[r][c] / m[c][c]; for (let k = c; k <= n; k++) m[r][k] -= f * m[c][k]; } }
+  const f = m.map((row, i) => row[n] / row[i]), on = (y, z, a = 0, b = 0) => powers.reduce((sum, [i, j], k) => sum + (i < a || j < b ? 0 : f[k] * (a ? i : 1) * (b ? j : 1) * (y - my) ** (i - a) * (z - mz) ** (j - b)), 0);
+  let far = 0;
+  for (const p of prims) {
+    const at = p.getAttribute('POSITION'), normal = p.getAttribute('NORMAL').clone(); p.setAttribute('NORMAL', normal);
+    for (let i = 0; i < at.getCount(); i++) {
+      const [x, y, z] = at.getElement(i, []), s = Math.sign(x), v = [s, -on(y, z, 1, 0), -on(y, z, 0, 1)], l = Math.hypot(...v), turned = normal.getElement(i, [])[0] * s < 0 ? -1 : 1;
+      far = Math.max(far, Math.abs(on(y, z) - Math.abs(x))); at.setElement(i, [s * (on(y, z) - 0.001 * names.indexOf(p.getMaterial().getName())), y, z]); normal.setElement(i, v.map((q) => (q * turned) / l));
+    }
+  }
+  if (far * 1000 > maxMm) throw new Error(`One smooth surface for ${names} moves a point ${(far * 1000).toFixed(1)} mm.`);
+  console.log(`${names}: one smooth surface, no point moved more than ${(far * 1000).toFixed(1)} mm`);
 }
 /** Does the triangle a, b, c look in this direction (less than about 70 degrees away)? */
 const faces = ([a, b, c], d) => {
@@ -219,6 +247,7 @@ for (const [name, look] of Object.entries(cfg.looks ?? {})) {
   if (look.flat) for (const p of root.listMeshes().flatMap((o) => o.listPrimitives())) if (p.getMaterial() === m) p.setAttribute('NORMAL', null);
   if (look.clearcoat) m.setExtension('KHR_materials_clearcoat', doc.createExtension(KHRMaterialsClearcoat).createClearcoat().setClearcoatFactor(1).setClearcoatRoughnessFactor(0.03));
   m.setAlpha(look.opacity ?? 1).setAlphaMode(look.opacity ? 'BLEND' : 'OPAQUE');
+  if (look.coat === false) m.setExtension('KHR_materials_clearcoat', null);
 }
 /** Finds the connected pieces of a part that are fully in a box. Gives a function that says if a point is in such a piece. */
 function piecesInside(at, index, lo, hi) {

@@ -856,6 +856,21 @@ export const all: Car[] = [
     sources: ['https://en.wikipedia.org/wiki/Ferrari_P', 'https://supercarnostalgia.com/blog/review-ferrari-330-p4-and-330-p3/4-1967-world-sportscar-championship', 'https://supercarnostalgia.com/blog/ferrari-330-p4-and-330-p3/4'],
   },
   {
+    slug: 'toyota-2000gt', make: 'Toyota', model: '2000GT', chassis: 'MF10', country: 'Japan', year: 1967, interior: false,
+    story: 'It changed how the world saw cars from Japan, and two without a roof were made for the James Bond film You Only Live Twice. The large lamps beside the grille are only driving lights: the headlights pop up from the hood.',
+    specs: [['Engine', '2.0', 'L straight six'], ['Power', '110', 'kW (150 PS)'], ['Torque', '175', 'Nm'], ['Weight', '1,120', 'kg'], ['Drive', 'Rear wheels']],
+    paints: [
+      { name: 'Pegasus White', color: '#dedfda', metalness: 0 },
+      { name: 'Solar Red', color: '#a8120e', metalness: 0 },
+      { name: 'Thunder Silver', color: '#a3a8ac', metalness: 0.7 },
+      { name: 'Bellatrix Yellow', color: '#dba81c', metalness: 0 },
+      { name: 'Atlantis Green', color: '#1f4a38', metalness: 0 },
+      { name: 'Twilight Turquoise', color: '#3c8790', metalness: 0.6 },
+    ],
+    credit: { title: 'Toyota GT2000', author: 'Nommoc', url: `${sketchfab}9df8f5f1ce4e48c889ae79d1b2c964a0` },
+    sources: ['https://en.wikipedia.org/wiki/Toyota_2000GT', 'https://supercarnostalgia.com/blog/toyota-2000-gt', 'https://mag.toyota.co.uk/toyota-2000gt-history'],
+  },
+  {
     slug: 'ford-gt40', make: 'Ford', model: 'GT40', chassis: 'Mk I', country: 'United States', year: 1968, interior: false,
     story: 'Ford built it to beat Ferrari at Le Mans, and it won there four times in a row from 1966 to 1969. The 40 in the name is the height of the car in inches, which is only about one meter.',
     specs: [['Engine', '4.9', 'L V8'], ['Power', '317', 'kW (425 hp)'], ['Torque', '536', 'Nm'], ['Weight', '1,075', 'kg'], ['Drive', 'Rear wheels']],
@@ -1790,6 +1805,23 @@ export const all: Car[] = [
     sources: ['https://global.toyota/en/detail/7868203', 'https://www.supercars.net/blog/1993-toyota-supra-turbo/', 'https://www.edmunds.com/toyota/supra/1993/features-specs', 'https://www.automotivetouchup.com/touch-up-paint/toyota/1994/supra/'],
   },
   {
+    slug: 'mclaren-f1', make: 'McLaren', model: 'F1', country: 'United Kingdom', year: 1994, interior: false,
+    story: 'A race version won Le Mans in 1995, and in 1998 an F1 set a world record for production cars at 386 km/h. The driver sits in the middle, and the road car needs no large wing: fans help to pull it down.',
+    specs: [['Engine', '6.1', 'L V12'], ['Power', '461', 'kW (627 PS)'], ['Torque', '650', 'Nm'], ['Weight', '1,140', 'kg'], ['Drive', 'Rear wheels']],
+    paints: [
+      { name: 'Magnesium Silver', color: '#a2a4a3', metalness: 0.5 },
+      { name: 'Jet Black', color: '#0a0a0b', metalness: 0 },
+      { name: 'Gran Prix Red', color: '#9a0f14', metalness: 0 },
+      { name: 'Historic Orange', color: '#d9560f', metalness: 0 },
+      { name: 'Titanium Yellow', color: '#d8a80c', metalness: 0.2 },
+      { name: 'British Racing Green', color: '#0f3522', metalness: 0.3 },
+      { name: 'Cobalt Blue', color: '#123a8c', metalness: 0.3 },
+      { name: 'Creighton Brown', color: '#4a2f22', metalness: 0.5 },
+    ],
+    credit: { title: 'MclarenF1 lm 1998', author: 'Drstufet', url: `${sketchfab}d19b612496bf46a78ca9e09d832fe7d6` },
+    sources: ['https://en.wikipedia.org/wiki/McLaren_F1'],
+  },
+  {
     slug: 'lotus-elise', make: 'Lotus', model: 'Elise', country: 'United Kingdom', year: 1996, interior: true,
     story: 'It saved Lotus in 1996: a light car for two people, with a frame of aluminum parts that are glued together. The engine is behind the seats, so a scoop in each side brings cool air to it.',
     specs: [['Engine', '1.8', 'L four-cylinder'], ['Power', '88', 'kW (120 PS)'], ['Torque', '165', 'Nm'], ['Weight', '725', 'kg'], ['Drive', 'Rear wheels']],
@@ -1802,6 +1834,16 @@ export const all: Car[] = [
     ],
     credit: { title: 'LOTUS ÉLISE', author: 'Stéphane Agullo', url: `${sketchfab}75e9045ac1af4cdbb69318108c81edfd` },
     sources: ['https://en.wikipedia.org/wiki/Lotus_Elise', 'https://www.goodwood.com/grr/car-reviews/lotus/elise-s1/', 'https://supercarnostalgia.com/blog/lotus-elise-s1', 'https://wiki.seloc.org/a/Paint_codes'],
+  },
+  {
+    slug: 'subaru-impreza-22b', make: 'Subaru', model: 'Impreza 22B', chassis: 'GC8', country: 'Japan', year: 1998, interior: false,
+    story: 'Subaru made about 400 of them for Japan after its third world rally title in a row, and all were sold within days. The wide fenders give the road car the same shape as the rally car.',
+    specs: [['Engine', '2.2', 'L flat four'], ['Power', '206', 'kW (280 PS)'], ['Torque', '363', 'Nm'], ['Weight', '1,270', 'kg'], ['Drive', 'All wheels']],
+    paints: [
+      { name: 'Sonic Blue Mica', color: '#1453b0', metalness: 0.5 },
+    ],
+    credit: { title: 'Subaru Impreza 22B_v2', author: 'Lukas Scheermann', url: `${sketchfab}dbd871a37f80439f982ca523c1de4eef` },
+    sources: ['https://en.wikipedia.org/wiki/Subaru_Impreza_(first_generation)', 'https://www.evo.co.uk/subaru/impreza/207472/subaru-impreza-22b-sti-1998-a-rally-inspired-icon'],
   },
   {
     slug: 'nissan-skyline-gt-r-r34', make: 'Nissan', model: 'Skyline GT-R', chassis: 'R34', country: 'Japan', year: 1999, interior: false,

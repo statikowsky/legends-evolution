@@ -8,7 +8,7 @@ export const contact = {
 export const code = 'https://github.com/statikowsky/legends-evolution';
 
 export const wanted: [year: number, name: string][] = [
-  [1957, 'Ferrari 250 Testa Rossa'], [1967, 'Toyota 2000GT'], [1973, 'BMW 2002 Turbo'], [1983, 'Audi Sport Quattro S1'],
-  [1985, 'Peugeot 205 Turbo 16'], [1987, 'Ferrari F40'], [1991, 'Mazda 787B'], [1994, 'McLaren F1'], [1998, 'Subaru Impreza 22B'],
+  [1957, 'Ferrari 250 Testa Rossa'], [1973, 'BMW 2002 Turbo'], [1983, 'Audi Sport Quattro S1'],
+  [1985, 'Peugeot 205 Turbo 16'], [1987, 'Ferrari F40'], [1991, 'Mazda 787B'],
   [2003, 'Porsche Carrera GT'],
 ];

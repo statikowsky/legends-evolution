@@ -25,9 +25,9 @@ export function wire(m: THREE.Material, lamp: boolean, slug: string) {
         float lum = dot(diffuseColor.rgb, vec3(0.3, 0.6, 0.1));
         totalEmissiveRadiance += uLampOn * (vLamp.z > uLampZ * uLampStart ? vec3(1.0, 0.93, 0.82) * (0.5 + 3.6 * lum) * inLamp(uLampFront) : vLamp.z < -uLampZ * uLampBack ? vec3(1.0, 0.035, 0.015) * (0.5 + 3.0 * diffuseColor.r) * inLamp(uLampRear) : vec3(0.0));
       }`)
-      // The red lights on the floor are the only point lights. They have no shadow, so without the first line they go through the car and make red spots on its front: there, only surfaces that point back to them, such as the mirrors, get their light. Without a limit, paint and chrome show them as sharp bright spots.
+      // The red lights on the floor are the only point lights. They have no shadow, so without the first line they go through the car and make red spots on its front: there, only surfaces that point back to them get their light. A material with the name `mirror` gets nothing, because the whole glass becomes red. Without a limit, paint and chrome show them as sharp bright spots.
       .replace('#include <lights_fragment_begin>', THREE.ShaderChunk.lights_fragment_begin.replace('getPointLightInfo( pointLight, geometryPosition, directLight );', `$&
-        directLight.color *= mix(1.0, smoothstep(0.2, 0.6, dot(geometryNormal, directLight.direction)), smoothstep(-0.1, 0.2, vLamp.z / uLampZ));`).replace('#if ( NUM_SPOT_LIGHTS > 0 )', `reflectedLight.directSpecular = min(reflectedLight.directSpecular, vec3(0.25));
+        directLight.color *= ${m.name === 'mirror' ? '0.0' : 'mix(1.0, smoothstep(0.2, 0.6, dot(geometryNormal, directLight.direction)), smoothstep(-0.1, 0.2, vLamp.z / uLampZ))'};`).replace('#if ( NUM_SPOT_LIGHTS > 0 )', `reflectedLight.directSpecular = min(reflectedLight.directSpecular, vec3(0.25));
       #ifdef USE_CLEARCOAT
         clearcoatSpecularDirect = min(clearcoatSpecularDirect, vec3(0.008)); // the clear layer is so smooth that it shows each light as a red point
       #endif
@@ -37,7 +37,7 @@ export function wire(m: THREE.Material, lamp: boolean, slug: string) {
       #endif
       #if ( NUM_SUN_LIGHTS > 0 )`));
   };
-  m.customProgramCacheKey = () => lamp ? 'lamps' : m.name === 'glass' ? 'glass' : 'limit';
+  m.customProgramCacheKey = () => m.name === 'mirror' ? `mirror ${lamp}` : lamp ? 'lamps' : m.name === 'glass' ? 'glass' : 'limit';
   m.needsUpdate = true;
 }
 
