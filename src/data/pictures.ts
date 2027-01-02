@@ -14,6 +14,7 @@ export const scales: Record<string, number> = {
   'citroen-type-hy': 1.2,
   'dodge-challenger': 1.056,
   'dodge-charger': 1.148,
+  'ferrari-enzo': 1.022,
   'ford-f1': 1.042,
   'ford-gt': 1.009,
   'ford-model-t': 1.2,

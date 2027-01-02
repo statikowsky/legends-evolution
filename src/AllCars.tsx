@@ -48,7 +48,7 @@ type Props = {
 export function AllCars({ page, index, leaving, ask, onSelect, onPage, onBack, onTour, onClose }: Props) {
   const [way, setWay] = useState(kept), [text, setText] = useState(ask ?? ''), [now, setNow] = useState(0);
   const box = useRef<HTMLDialogElement>(null!), input = useRef<HTMLInputElement>(null!), list = useRef<HTMLDivElement>(null);
-  useLayoutEffect(() => { const d = box.current; (ask === null ? d.querySelector('h2')! : input.current).setAttribute('autofocus', ''); d.showModal(); return () => d.close(); }, []);
+  useLayoutEffect(() => { const d = box.current; (ask === null || (ask && matchMedia('(pointer: coarse)').matches) ? d.querySelector('h2')! : input.current).setAttribute('autofocus', ''); d.showModal(); return () => d.close(); }, []);
 
   const wide = page !== 'all', spot = page === 'all' ? 'sets' : page === 'about' ? page : page.slug;
   const asked = text.trim() !== '', shown = useMemo(() => (asked ? search(text) : way === 'sets' ? [] : groups[way]), [asked, text, way]);

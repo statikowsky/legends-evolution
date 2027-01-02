@@ -1,5 +1,6 @@
 // The artist of the 3D model, next to the name of the car. A click shows the model, its license and the sources of the facts.
 import { useEffect, useRef, useState } from 'react';
+import { badge } from './badge';
 import { terms, type Car } from './data/cars';
 
 /** "ultimatecarpage.com", or for Wikipedia the name of the article: one car can have two of them. */
@@ -10,7 +11,7 @@ const source = (url: string) => {
 
 export function Credit({ car }: { car: Car }) {
   const [open, setOpen] = useState(false), box = useRef<HTMLSpanElement>(null!), button = useRef<HTMLButtonElement>(null!);
-  const { credit, sources } = car, { name, url } = terms(car.credit.license);
+  const { credit, sources } = car, { name, url } = terms(car.credit.license), mine = badge(car.slug);
   useEffect(() => setOpen(false), [car]);
   useEffect(() => {
     if (!open) return;
@@ -29,6 +30,7 @@ export function Credit({ car }: { car: Car }) {
           <span>3D model by {credit.author}</span>
           <span className="quiet">License: <a href={url} target="_blank" rel="noopener">{name}</a>. We changed the model a little for this room.</span>
           <a className="go" href={credit.url} target="_blank" rel="noopener">See the original model<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg></a>
+          {mine && <span className="quiet">Badge: <a href={mine.url} target="_blank" rel="noopener">photo by {mine.author}</a>, <a href={mine.terms} target="_blank" rel="noopener">{mine.license}</a>, cut out. {mine.shows}.</span>}
           {sources.length > 0 && <span className="facts"><span className="quiet">Where the facts come from</span>{sources.map((s) => <a key={s} href={s} target="_blank" rel="noopener">{source(s)}</a>)}</span>}
         </span>
       )}

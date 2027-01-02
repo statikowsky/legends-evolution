@@ -64,3 +64,5 @@ The font is [Barlow](https://github.com/jpt/barlow) by Jeremy Tribby. The 3D vie
 ## License
 
 The code has the [MIT license](LICENSE). This license is not for the 3D models: each model keeps the license of its artist, as [CREDITS.md](CREDITS.md) shows. It is also not for the name and the logo of Legends Evolution.
+
+Legends Evolution is not connected with the car makers. Their names and badges belong to them. The pictures of the badges are only on the website, and the code works without them.

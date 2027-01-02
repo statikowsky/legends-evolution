@@ -5,29 +5,31 @@ import * as THREE from 'three';
 import { lamps } from '../data/lamps';
 
 const uniforms = { uLampOn: { value: 0 }, uLampCar: { value: new THREE.Matrix4() }, uLampFront: { value: new THREE.Vector4() }, uLampRear: { value: new THREE.Vector4() }, uLampZ: { value: 1 }, uLampStart: { value: 0.72 }, uLampBack: { value: 0.55 } };
-/** Makes the parts of a material that are in a lamp give light. All the cars share the same numbers, because one car is visible at a time. */
-export function wire(m: THREE.Material) {
+/** Limits the red light on the car and, if `lamp` is true, makes the parts of a material that are in a lamp give light. All the cars share the same numbers, because one car is visible at a time. */
+export function wire(m: THREE.Material, lamp: boolean) {
   if (!(m instanceof THREE.MeshStandardMaterial) || m.userData.wired) return;
   m.userData.wired = true;
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, uniforms);
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vLamp; uniform mat4 uLampCar;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvLamp = (uLampCar * modelMatrix * vec4(transformed, 1.0)).xyz;');
+    // A lamp with the same width and height is a circle. The others are rectangles with round corners.
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
       varying vec3 vLamp; uniform float uLampOn, uLampZ, uLampStart, uLampBack; uniform vec4 uLampFront, uLampRear;
-      float inLamp(vec4 b){ vec2 q = (vec2(abs(vLamp.x), vLamp.y) - b.xy) / b.zw; return 1.0 - smoothstep(0.7, 1.05, length(q * q)); }`)
-      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+      float inLamp(vec4 b){ vec2 q = (vec2(abs(vLamp.x), vLamp.y) - b.xy) / b.zw; return 1.0 - smoothstep(0.7, 1.05, b.z == b.w ? dot(q, q) : length(q * q)); }`)
+      .replace('#include <emissivemap_fragment>', !lamp ? '#include <emissivemap_fragment>' : `#include <emissivemap_fragment>
       if (uLampOn > 0.0) {
         float lum = dot(diffuseColor.rgb, vec3(0.3, 0.6, 0.1));
         totalEmissiveRadiance += uLampOn * (vLamp.z > uLampZ * uLampStart ? vec3(1.0, 0.93, 0.82) * (0.5 + 3.6 * lum) * inLamp(uLampFront) : vLamp.z < -uLampZ * uLampBack ? vec3(1.0, 0.035, 0.015) * (0.5 + 3.0 * diffuseColor.r) * inLamp(uLampRear) : vec3(0.0));
       }`)
-      // The red lights on the floor are the only point lights. Without a limit, a polished bumper shows them as sharp bright spots.
-      .replace('#include <lights_fragment_begin>', THREE.ShaderChunk.lights_fragment_begin.replace('#if ( NUM_SPOT_LIGHTS > 0 )', `reflectedLight.directSpecular = min(reflectedLight.directSpecular, vec3(0.25));
+      // The red lights on the floor are the only point lights. They have no shadow, so without the first line they go through the car and make red spots on its front: there, only surfaces that point back to them, such as the mirrors, get their light. Without a limit, paint and chrome show them as sharp bright spots.
+      .replace('#include <lights_fragment_begin>', THREE.ShaderChunk.lights_fragment_begin.replace('getPointLightInfo( pointLight, geometryPosition, directLight );', `$&
+        directLight.color *= mix(1.0, smoothstep(0.2, 0.6, dot(geometryNormal, directLight.direction)), smoothstep(-0.1, 0.2, vLamp.z / uLampZ));`).replace('#if ( NUM_SPOT_LIGHTS > 0 )', `reflectedLight.directSpecular = min(reflectedLight.directSpecular, vec3(0.25));
       #ifdef USE_CLEARCOAT
         clearcoatSpecularDirect = min(clearcoatSpecularDirect, vec3(0.25));
       #endif
       #if ( NUM_SPOT_LIGHTS > 0 )`));
   };
-  m.customProgramCacheKey = () => 'lamps';
+  m.customProgramCacheKey = () => lamp ? 'lamps' : 'limit';
   m.needsUpdate = true;
 }
 

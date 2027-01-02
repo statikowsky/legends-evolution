@@ -1,6 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
 import * as THREE from 'three';
+import { badge } from './badge';
 import { cars } from './cars';
 import { terms, type Paint } from './data/cars';
 import { Pace } from './pace';
@@ -10,6 +11,7 @@ import { Studio, preload } from './Studio';
 import { Controls } from './Controls';
 import { AllCars, tours, type Tour } from './AllCars';
 import { Credit } from './Credit';
+import { Title, preloadBadge } from './Title';
 import { Search } from './Search';
 import { canFull, toggleFull, useFull } from './full';
 import { arrived, leaveRoom, pictureOf, toRoom } from './flight';
@@ -51,7 +53,7 @@ export function App() {
   const pressed = useRef({ x: 0, y: 0 });
   const [here, setHere] = useState(''); // the car that is in the room
   useEffect(() => { if (here || page) open(); }); // the logo goes away
-  const car = cars[index], license = terms(car.credit.license);
+  const car = cars[index], license = terms(car.credit.license), sign = badge(car.slug);
   const paint = chosen[car.slug] ?? car.paints[0];
 
   const go = useCallback((i: number) => {
@@ -133,8 +135,7 @@ export function App() {
 
   useEffect(() => {
     if (here !== car.slug) return; // the car comes alone, then its neighbors
-    preload(cars[beside(1)].slug);
-    preload(cars[beside(-1)].slug);
+    for (const i of [beside(1), beside(-1)]) { preload(cars[i].slug); preloadBadge(i); }
   }, [car, beside, here]);
 
   // The name of the site is first, for bookmarks. The first car has no name until a person selects a car.
@@ -165,20 +166,16 @@ export function App() {
         <header className="top">
           <button type="button" className="mark" title="About Legends Evolution" onClick={() => openPage('about', 1)}><img src={`${import.meta.env.BASE_URL}logo.webp`} alt="About Legends Evolution" width="172" height="64" /></button>
           {/* On phones, in the details. On a large screen, Credit shows this next to the name of the car. */}
-          <p className="credit">3D model: <a href={car.credit.url} target="_blank" rel="noopener">{car.credit.author}</a>, <a href={license.url} target="_blank" rel="noopener">{license.name}</a>, modified</p>
+          <p className="credit">3D model: <a href={car.credit.url} target="_blank" rel="noopener">{car.credit.author}</a>, <a href={license.url} target="_blank" rel="noopener">{license.name}</a>, modified{sign && <span>Badge: photo by <a href={sign.url} target="_blank" rel="noopener">{sign.author}</a>, <a href={sign.terms} target="_blank" rel="noopener">{sign.license}</a>, cut out</span>}</p>
         </header>
         <Search hidden={bare || !!page} onSelect={choose} onAll={openAll} />
 
         {here && here !== car.slug && <p className="loading" role="status" aria-label="The car is loading" />}
 
         <main key={car.slug} className={details ? 'details' : undefined}>
-          <section className="title" aria-live="polite">
-            <p className="year">{car.year}</p>
-            <h1>{car.model}</h1>
-            <p className="sub">{[car.make, car.chassis].filter(Boolean).join(' ')}, {car.country}
-              <button type="button" className="more" aria-expanded={details} onClick={() => setDetails((d) => !d)}>{details ? 'Close' : 'Details'}</button><Credit car={car} /></p>
-            <p className="story">{car.story}</p>
-          </section>
+          <Title car={car} onAsk={openAll}>
+            <button type="button" className="more" aria-expanded={details} onClick={() => setDetails((d) => !d)}>{details ? 'Close' : 'Details'}</button><Credit car={car} />
+          </Title>
           <dl className="specs">
             {car.specs.map(([label, value, unit]) => (
               <div key={label}><dt>{label}</dt><dd>{value}{unit && <small> {unit}</small>}</dd></div>

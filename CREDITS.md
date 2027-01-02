@@ -796,6 +796,12 @@ What we changed: the lamps, the tires, the rims and the brake calipers have plai
 
 What we changed: the text on the number plates and the names on the tires are removed. The badge on the hood is our own drawing. The covers of the headlamps are clear, and the reflectors are brighter.
 
+### Ferrari Enzo (2002)
+
+"Ferrari Enzo" by [Moenthefields](https://blendswap.com/blend/8217), [CC BY 3.0, fan art, not for commercial use](https://creativecommons.org/licenses/by/3.0/).
+
+What we changed: only the body is from Moenthefields. The wheels, the tires, the brakes, the seats, the dashboard and the steering wheel of the file came from other models, so we left them out. We made our own wheels with five double spokes and one center nut, the ceramic brakes, the tires, the headlamps, the round rear lamps, the mirrors, the wire nets, the badges, the reflectors, the wiper and the plain number plate. We corrected the body: round wheel openings, a smooth rear window, dark wheel housings, a closed floor and inner walls in the front openings. There is no interior, and the glass is dark.
+
 ### Ford GT (2005)
 
 "Ford GT 2006" by [Pooya_dh](https://sketchfab.com/3d-models/ee5db1918a2b4c8cbe0388b67dee4b17), [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).

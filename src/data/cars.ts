@@ -1820,6 +1820,21 @@ export const all: Car[] = [
     sources: ['https://en.wikipedia.org/wiki/Honda_S2000', 'https://www.honda.co.uk/engineroom/cars/how-the-honda-s2000-ripped-up-the-rulebook/', 'https://www.jdmbuysell.com/learn/honda/s2000/', 'https://www.s2ki.com/2006/03/04/s2000-paint-color-codes/'],
   },
   {
+    slug: 'ferrari-enzo', make: 'Ferrari', model: 'Enzo', country: 'Italy', year: 2002, interior: false,
+    story: 'Ferrari named this car after its founder and used Formula 1 technology, such as a body of carbon fiber and ceramic brakes. The raised point at the front has the shape of the nose of a Formula 1 car.',
+    specs: [['Engine', '6.0', 'L V12'], ['Power', '485', 'kW (660 PS)'], ['Torque', '657', 'Nm'], ['Weight', '1,255', 'kg (dry)'], ['Drive', 'Rear wheels']],
+    paints: [
+      { name: 'Rosso Corsa', code: 'FER 322', color: '#a90c0f', metalness: 0 },
+      { name: 'Giallo Modena', code: 'FER 4305', color: '#d99e03', metalness: 0 },
+      { name: 'Nero', code: 'FER 1250', color: '#0b0b0c', metalness: 0 },
+      { name: 'Rosso Scuderia', code: 'FER 323', color: '#bb1c0b', metalness: 0 },
+      { name: 'Argento Nürburgring', code: 'FER 101/C', color: '#a4a8ab', metalness: 0.8 },
+      { name: 'Bianco Avus', code: 'FER 100', color: '#dcdcd7', metalness: 0 },
+    ],
+    credit: { title: 'Ferrari Enzo', author: 'Moenthefields', url: 'https://blendswap.com/blend/8217', license: 'CC BY 3.0 fan art' },
+    sources: ['https://supercarnostalgia.com/blog/ferrari-enzo', 'https://sbraceengineering.co.uk/ferrari-specialists/ferrari-models-2000-to-2009/ferrari-enzo-ferrari', 'https://www.thedrive.com/news/every-ferrari-enzo-is-rare-but-this-one-thats-for-sale-is-just-1-of-9', 'https://rmsothebys.com/en/auctions/mo15/monterey/lots/r172-2005-ferrari-enzo/180565', 'https://www.topcarrating.com/?p=2301', 'https://en.wikipedia.org/wiki/Ferrari_Enzo'],
+  },
+  {
     slug: 'ford-gt', make: 'Ford', model: 'GT', country: 'United States', year: 2005, interior: true,
     story: 'It brought the shape of the GT40, which beat Ferrari at Le Mans in the 1960s, back to the road. Ford could not agree on a price for the old name, so this car is only called GT: look at the letters in the white stripes on the side.',
     specs: [['Engine', '5.4', 'L V8, supercharged'], ['Power', '410', 'kW (550 hp)'], ['Torque', '678', 'Nm'], ['Weight', '1,581', 'kg'], ['Drive', 'Rear wheels']],
