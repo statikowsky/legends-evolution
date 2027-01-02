@@ -10,12 +10,16 @@
 #   leaveOut      [name of an object or a material to leave out, such as the studio]. `*` at the end is for all names that start so.
 #   levels        { name of an object or a material: number } how many times a subdivision divides the faces: each step gives four times the triangles.
 #                 `*` is for all other parts. Without a number, the part keeps the level that the artist selected for pictures.
+#   fewer         { name of an object or a material: share } leaves only this share of the triangles of a part that has very many without a
+#                 subdivision, such as the stitches on a seat: 0.2 keeps one of five. Without it, source.glb can be too large for the repository.
 #   bothSides     [name of an object] that also gets a copy on the other side of the car, such as a badge. Letters in a picture stay correct.
 #   thin          [name of an object] without the modifier that gives it a thickness (Solidify). For dark glass, one side is sufficient.
+#   outside       [name of an object] whose faces look to the inside: Blender makes them look to the outside again. The page shows the paint
+#                 from the outside only, so without this the body has holes.
 #   pictures      { name of a material: file } a picture in the folder of the car, as the color of this material. It needs texture coordinates.
 #   gaps          { name of a material: mm } gives the material `gap` to the walls of gaps that are narrower than this, such as the lines around
 #                 a door. Without it, the walls have the color of the paint, and some lines are light.
-import bpy, json, os, sys
+import bmesh, bpy, json, os, sys
 from mathutils.bvhtree import BVHTree
 
 slug = sys.argv[sys.argv.index('--') + 1]
@@ -24,7 +28,7 @@ with open(os.path.join(folder, 'car.json'), encoding='utf-8') as f:
     config = json.load(f)
 options = config.get('blend', {})
 leave_out, levels, pictures, gaps = options.get('leaveOut', []), options.get('levels', {}), options.get('pictures', {}), options.get('gaps', {})
-thin, both_sides = options.get('thin', []), options.get('bothSides', [])
+thin, both_sides, fewer, outside = options.get('thin', []), options.get('bothSides', []), options.get('fewer', {}), options.get('outside', [])
 used = set()
 
 
@@ -48,7 +52,7 @@ def level(o):
 
 parts = [o for o in bpy.context.scene.objects if o.type in ('MESH', 'CURVE', 'FONT', 'SURFACE', 'META') and not o.hide_render and o.visible_get()]
 parts = [o for o in parts if not left_out(o.name)]
-used.update(o.name for o in parts if o.name in thin + both_sides)
+used.update(o.name for o in parts if o.name in thin + both_sides + outside)
 middle = bpy.data.objects.new('the middle of the car', None)
 bpy.context.scene.collection.objects.link(middle)
 for o in parts:
@@ -61,6 +65,11 @@ for o in parts:
             m.levels = m.render_levels if wanted is None else wanted
         if m.type == 'MIRROR' and any(name in pictures for name in names(o)):
             m.use_mirror_u = True  # letters on the other side of the car are not mirrored
+    for name in names(o):
+        if name in fewer:
+            used.add(name)
+            o.modifiers.new('fewer', 'DECIMATE').ratio = fewer[name]
+            break
 
 # The new materials. The old ones give their names away first.
 bpy.data.materials.new('no material')  # for parts without one
@@ -94,11 +103,12 @@ for o in parts:
         mesh.materials[i] = new[name or 'no material']
     if not slots:
         mesh.materials.append(new['no material'])
-    if gone:
-        import bmesh
+    if gone or o.name in outside:
         b = bmesh.new()
         b.from_mesh(mesh)
         bmesh.ops.delete(b, geom=[face for face in b.faces if face.material_index in gone], context='FACES')
+        if o.name in outside:
+            bmesh.ops.recalc_face_normals(b, faces=b.faces)
         b.to_mesh(mesh)
         b.free()
     mesh.calc_loop_triangles()
@@ -138,7 +148,7 @@ for name, mm in gaps.items():
         face.material_index = mesh.materials.find('gap')
     print(f'{len(hits)} faces of {name} are in gaps')
 
-unknown = [rule for rule in [*leave_out, *levels, *thin, *both_sides, *pictures, *gaps] if rule != '*' and rule not in used]
+unknown = [rule for rule in [*leave_out, *levels, *thin, *both_sides, *pictures, *gaps, *fewer, *outside] if rule != '*' and rule not in used]
 if unknown:
     raise SystemExit(f'car.json names parts that the file does not have: {unknown}')
 bpy.context.window.scene = scene

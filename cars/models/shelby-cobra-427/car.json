@@ -1,0 +1,490 @@
+{
+ "lengthMm": 3962,
+ "rotateYDeg": 0,
+ "fine": true,
+ "join": true,
+ "blend": {
+  "leaveOut": [
+   "Plane.015",
+   "Plane.016",
+   "Plane.021",
+   "Plane.018",
+   "Circle.040",
+   "Circle.041",
+   "Circle.002",
+   "Circle.009"
+  ],
+  "levels": {
+   "*": 2,
+   "body": 3,
+   "Circle.001": 3,
+   "Circle.007": 3,
+   "Circle.044": 3,
+   "Circle.036": 3
+  },
+  "pictures": {
+   "rpm": "tachometer.png",
+   "mph 1": "speedometer.png",
+   "water": "dial-water.png",
+   "oil 140": "dial-oil-heat.png",
+   "oil 100": "dial-oil.png",
+   "amps": "dial-amps.png",
+   "fuel": "dial-fuel.png",
+   "mph 2": "miles.png",
+   "stear texture": "steering.png",
+   "427": "sign-427.png",
+   "ford": "sign-ford.png",
+   "grid": "mesh.png",
+   "wood": "wood.png"
+  },
+  "outside": [
+   "body"
+  ],
+  "gaps": {
+   "Material": 8
+  }
+ },
+ "materials": {
+  "Material": "paint",
+  "good tire": "tyre",
+  "wheels": "rim"
+ },
+ "looks": {
+  "Material": {
+   "color": "#1b3a7a"
+  },
+  "chrome": {
+   "color": "#d2d4d6",
+   "metalness": 1,
+   "roughness": 0.14
+  },
+  "new glossy": {
+   "color": "#d2d4d6",
+   "metalness": 1,
+   "roughness": 0.14
+  },
+  "metal": {
+   "color": "#c6c8ca",
+   "metalness": 1,
+   "roughness": 0.28
+  },
+  "good tire": {
+   "color": "#1a1a1b",
+   "roughness": 0.85
+  },
+  "tire": {
+   "color": "#101011",
+   "roughness": 0.5
+  },
+  "rubber": {
+   "color": "#121213",
+   "roughness": 0.75
+  },
+  "glass": {
+   "color": "#0b0c0d",
+   "opacity": 0.35,
+   "roughness": 0.03
+  },
+  "black skin": {
+   "color": "#151516",
+   "roughness": 0.55
+  },
+  "velvet": {
+   "color": "#101012",
+   "roughness": 0.95
+  },
+  "black glossy": {
+   "color": "#0c0c0d",
+   "roughness": 0.25
+  },
+  "wood": {
+   "roughness": 0.35
+  },
+  "no material": {
+   "color": "#e8e9ea",
+   "roughness": 0.5
+  },
+  "blue light": {
+   "color": "#1c4fc0",
+   "roughness": 0.15
+  },
+  "front lights 2": {
+   "color": "#d9791a",
+   "roughness": 0.15
+  },
+  "back lights": {
+   "color": "#a81210",
+   "roughness": 0.12
+  },
+  "red glossy": {
+   "color": "#a3161a",
+   "roughness": 0.3
+  },
+  "blue glossy": {
+   "color": "#1d3f86",
+   "roughness": 0.3
+  },
+  "diffuse": {
+   "color": "#0a0a0b",
+   "roughness": 0.9
+  },
+  "427": {
+   "metalness": 0.4,
+   "roughness": 0.35
+  },
+  "ford": {
+   "metalness": 0.4,
+   "roughness": 0.35
+  },
+  "grid": {
+   "metalness": 0.3,
+   "roughness": 0.5
+  },
+  "rpm": {
+   "roughness": 0.5
+  },
+  "mph 1": {
+   "roughness": 0.5
+  },
+  "mph 2": {
+   "roughness": 0.5
+  },
+  "water": {
+   "roughness": 0.5
+  },
+  "oil 140": {
+   "roughness": 0.5
+  },
+  "oil 100": {
+   "roughness": 0.5
+  },
+  "amps": {
+   "roughness": 0.5
+  },
+  "fuel": {
+   "roughness": 0.5
+  },
+  "stear texture": {
+   "roughness": 0.3
+  },
+  "wheels": {
+   "color": "#b4b7ba"
+  },
+  "mirror": {
+   "color": "#a8aeb3",
+   "metalness": 0.6,
+   "roughness": 0.6
+  },
+  "gap": {
+   "color": "#050506",
+   "roughness": 0.9
+  },
+  "own-#232527": {
+   "color": "#0e0f10",
+   "metalness": 1,
+   "roughness": 0.8
+  },
+  "barrel": {
+   "color": "#2a2c2e",
+   "metalness": 0.8,
+   "roughness": 0.6
+  }
+ },
+ "reduceMm": {
+  "*": 0.2,
+  "tyre": 0.4,
+  "rim": 0.2,
+  "chrome": 0.1,
+  "mirror": 0.01
+ },
+ "parts": {
+  "Circle.007": "wheels",
+  "Circle.044": "wheels"
+ },
+ "split": [
+  {
+   "from": "chrome",
+   "to": "mirror",
+   "box": [
+    [
+     0.65,
+     0.75,
+     0.06
+    ],
+    [
+     0.85,
+     0.9,
+     0.076
+    ]
+   ],
+   "facing": [
+    0,
+    0,
+    -1
+   ],
+   "both": true
+  },
+  {
+   "from": "wheels",
+   "to": "barrel",
+   "box": [
+    [
+     0.5,
+     0.05,
+     -1.3
+    ],
+    [
+     0.79,
+     0.65,
+     -0.75
+    ]
+   ],
+   "both": true
+  },
+  {
+   "from": "wheels",
+   "to": "barrel",
+   "box": [
+    [
+     0.5,
+     0.05,
+     1.0
+    ],
+    [
+     0.765,
+     0.65,
+     1.56
+    ]
+   ],
+   "both": true
+  }
+ ],
+ "lining": {
+  "color": "#0c0c0d"
+ },
+ "own": [
+  {
+   "part": "headlamp",
+   "at": [
+    0.6137,
+    0.5576,
+    1.858
+   ],
+   "r": 0.112,
+   "depth": 0.05,
+   "dome": 0.016,
+   "ring": 0,
+   "bulb": 0.014,
+   "flutes": 0.0085
+  },
+  {
+   "part": "arch",
+   "at": [
+    0.84,
+    0.3354,
+    1.2833
+   ],
+   "r": 0.42,
+   "width": 0.36,
+   "from": -8,
+   "to": 183
+  },
+  {
+   "part": "arch",
+   "at": [
+    0.84,
+    0.3515,
+    -1.0177
+   ],
+   "r": 0.42,
+   "width": 0.36,
+   "from": -3,
+   "to": 165
+  },
+  {
+   "part": "turned",
+   "at": [
+    0.63,
+    0.3354,
+    1.2833
+   ],
+   "turn": 90,
+   "profile": [
+    [
+     0.15,
+     -0.012
+    ],
+    [
+     0.15,
+     0
+    ],
+    [
+     0.075,
+     0
+    ],
+    [
+     0.073,
+     0.012
+    ],
+    [
+     0.0001,
+     0.012
+    ]
+   ],
+   "color": "#232527"
+  },
+  {
+   "part": "turned",
+   "at": [
+    0.565,
+    0.3354,
+    1.2833
+   ],
+   "turn": 90,
+   "profile": [
+    [
+     0.2,
+     0
+    ],
+    [
+     0.0001,
+     0
+    ]
+   ],
+   "color": "dark"
+  },
+  {
+   "part": "turned",
+   "at": [
+    0.63,
+    0.3515,
+    -1.0177
+   ],
+   "turn": 90,
+   "profile": [
+    [
+     0.15,
+     -0.012
+    ],
+    [
+     0.15,
+     0
+    ],
+    [
+     0.075,
+     0
+    ],
+    [
+     0.073,
+     0.012
+    ],
+    [
+     0.0001,
+     0.012
+    ]
+   ],
+   "color": "#232527"
+  },
+  {
+   "part": "turned",
+   "at": [
+    0.565,
+    0.3515,
+    -1.0177
+   ],
+   "turn": 90,
+   "profile": [
+    [
+     0.2,
+     0
+    ],
+    [
+     0.0001,
+     0
+    ]
+   ],
+   "color": "dark"
+  },
+  {
+   "part": "turned",
+   "at": [
+    -0.64,
+    0.816,
+    -1.45
+   ],
+   "back": true,
+   "both": false,
+   "tilt": 80,
+   "profile": [
+    [
+     0.056,
+     -0.012
+    ],
+    [
+     0.056,
+     0.008
+    ],
+    [
+     0.046,
+     0.014
+    ],
+    [
+     0.046,
+     0.032
+    ],
+    [
+     0.04,
+     0.037
+    ],
+    [
+     0.0001,
+     0.039
+    ]
+   ]
+  },
+  {
+   "part": "wiper",
+   "at": [
+    0.1,
+    0.89
+   ],
+   "blade": [
+    [
+     0.08,
+     0.912
+    ],
+    [
+     0.45,
+     0.877
+    ]
+   ],
+   "on": "glass",
+   "both": true
+  }
+ ],
+ "flip": [
+  {
+   "node": "Plane",
+   "box": [
+    [
+     -0.85,
+     0.75,
+     0.06
+    ],
+    [
+     0.85,
+     0.9,
+     0.076
+    ]
+   ],
+   "facing": [
+    0,
+    0,
+    1
+   ]
+  }
+ ],
+ "smooth": [
+  "mirror"
+ ]
+}

@@ -270,6 +270,12 @@ What we changed: the original mixes three versions: the small badge of the 500 L
 
 What we changed: the tires, the mufflers and the bowls of the headlamps are our own shapes. The start number 3 is not there; on the right side of the original it is a mirror image. The windows are dark, because we removed the seats and the steering wheel. The gold of the wheels is less bright. Fewer triangles (from 2,329,000).
 
+### Shelby Cobra 427 (1965)
+
+"Shelby Cobra 427" by [blend2cap](https://blendswap.com/blend/11973), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+
+What we changed: all parts have new materials, and no picture of the original file is in our model. The pictures of the gauges and the steering wheel, the two signs at the sides, the wood and the grille are our own drawings. New are the headlamps with lines in the glass, the brake discs, the dark wheel arches, the fuel cap, the wipers, the glass of the mirrors, and the dark gaps around the doors, the hood and the trunk. We turned the outer faces of the body to the correct side. The guide drawing, the text on the tires and the studio of the file are not in our model.
+
 ### Porsche 911 (1966)
 
 "Porsche 911" by [PapaX007](https://sketchfab.com/3d-models/5eb2c59dd6f24b56af57d3e9fc29bf14), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -754,6 +760,12 @@ What we changed: the original shows a modern cigarette advertisement on the body
 
 What we changed: we gave all parts new materials, because the old ones do not work on the web, and left out the studio and the engine parts that you cannot see. The pictures of the two badges and the number plates are our own, and the plates show the year 1963. The tires have no letters. New are the reflectors and the bulbs in the headlamps, the red reflectors on the rear bumper, and the DB5 badge on the right side. The openings at the sides and on the hood are dark.
 
+### Lamborghini Miura P400 (1966)
+
+"Lamborghini Miura" by [dopeless](https://blendswap.com/blend/13849), [CC BY 3.0, fan art, not for commercial use](https://creativecommons.org/licenses/by/3.0/).
+
+What we changed: the file had almost 10 million triangles, and we made it lighter without visible corners. All parts have new materials, because the old ones do not work on the web. The pictures of the dials, the two bulls, the wood and the sign at the side are our own. New are the headlamps and the fog lamps with lines in the glass, the thin ribs in the rear lamps, the brake discs, and the dark insides of the exhaust pipes and the gaps. The frames of the side windows are black, as on the first cars. The drawings, the photo and the studio of the file are not in our model.
+
 ### Lancia Fulvia Coupé Rallye 1.3 HF (1967)
 
 "Lancia Fulvia rallye" by [Floppy](https://sketchfab.com/3d-models/5f02ef9e0daf481aba8c8b51216c0a6b), [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
@@ -845,6 +857,7 @@ The badges next to the names of the cars are photos of real badges, most of them
 - **Austin Mini Cooper:** Austin Mini Cooper Mark II. [Photo](https://commons.wikimedia.org/wiki/File:Austin_Mini_Cooper_Mark_II_001.jpg) by 天然ガス, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 - **Dodge Charger R/T, Dodge Challenger R/T:** Dodge, 1963. [Photo](https://commons.wikimedia.org/wiki/File:1963_Dodge_(4218265464).jpg) by John Lloyd, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
 - **DeLorean DMC-12:** DeLorean DMC-12. [Photo](https://commons.wikimedia.org/wiki/File:DeLorean_Tallahassee_Grill_Logo.jpg) by Infrogmation of New Orleans, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+- **Lamborghini Miura P400:** Lamborghini badge. [Photo](https://commons.wikimedia.org/wiki/File:Stemma_Lamborghini.jpg) by Vllmtt, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - **Lamborghini Countach LP5000 QV:** Lamborghini Countach 5000 S, 1984. [Photo](https://commons.wikimedia.org/wiki/File:Lamborghini_Countach_1984_5000S_Emblem_LakeMirrorClassic_17Oct09_(14598604924).jpg) by Valder137, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
 - **Lamborghini Gallardo LP 560-4:** Lamborghini Gallardo LP 560-4, 2008. [Photo](https://commons.wikimedia.org/wiki/File:Lamborghini_Gallardo_5.2_%2708_(9403022249)_(cropped).jpg) by Falcon® Photography, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/).
 - **Lotus Elise:** Lotus Elise. [Photo](https://commons.wikimedia.org/wiki/File:Lotus_Elise_135_-_Flickr_-_The_Car_Spy_(4).jpg) by The Car Spy, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
@@ -876,6 +889,7 @@ The badges next to the names of the cars are photos of real badges, most of them
 - **Ford GT:** Ford badge. [Photo](https://commons.wikimedia.org/wiki/File:FORD_badge_on_a_car.jpg) by Ivan Radic, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
 - **Lexus LFA:** Lexus LS 460, 2013. [Photo](https://commons.wikimedia.org/wiki/File:Lexus_Emblem_-_2013_Lexus_LS_460_(9864196465).jpg) by Michael Sheehan, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
 - **Porsche 550 Spyder, Porsche 356 C, Porsche 911, Porsche 914/6 GT*:** Porsche 911. [Photo](https://commons.wikimedia.org/wiki/File:Porsche-911-capot.jpg) by Rundvald, [Public domain](https://commons.wikimedia.org/wiki/Template:PD-self).
+- **Shelby Cobra 427:** Cobra badge. [Photo](https://commons.wikimedia.org/wiki/File:Cobra_insignia.jpg) by Cam Vilay, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 - **Shelby Mustang GT500:** Shelby Mustang GT500, 1967 or 1968. [Photo](https://commons.wikimedia.org/wiki/File:1967-68_Shelby_Mustang_GT500_badge.JPG) by BrokenSphere, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 - **Ford Mustang Fastback:** Ford Mustang, 1967. [Photo](https://commons.wikimedia.org/wiki/File:Mustang-Logo_im_K%C3%BChlergrill_eines_1967_Ford_Mustang.jpg) by MerlinS.69, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - **Nissan Skyline GT-R:** Nissan Skyline 2000 GT-R, 1973. [Photo](https://commons.wikimedia.org/wiki/File:Nissan_Skyline_2000_GTR,_1973_(6633384475).jpg) by Iwao, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).

@@ -1,8 +1,9 @@
 /** The license of a 3D model. Only CC BY and CC0 models go into the open source release; the others are "site only" (see CREDITS.md). */
-export type License = 'CC0' | 'CC BY' | 'CC BY-SA' | 'CC BY-NC' | 'CC BY-NC-SA' | 'CC BY 3.0 fan art';
+export type License = 'CC0' | 'CC BY' | 'CC BY-SA' | 'CC BY-NC' | 'CC BY-NC-SA' | 'CC BY 3.0' | 'CC BY 3.0 fan art';
 /** The full name and the text of a license. `open` is true if the model goes into the open source release. */
 export function terms(license: License = 'CC BY') {
   if (license === 'CC0') return { name: 'CC0', url: 'https://creativecommons.org/publicdomain/zero/1.0/', open: true };
+  if (license === 'CC BY 3.0') return { name: 'CC BY 3.0', url: 'https://creativecommons.org/licenses/by/3.0/', open: true };
   // Blend Swap adds "fan art: not for commercial use" to the CC BY license of these files.
   if (license === 'CC BY 3.0 fan art') return { name: 'CC BY 3.0, fan art, not for commercial use', url: 'https://creativecommons.org/licenses/by/3.0/', open: false };
   return { name: `${license} 4.0`, url: `https://creativecommons.org/licenses/${license.slice(3).toLowerCase()}/4.0/`, open: license === 'CC BY' };
@@ -665,6 +666,20 @@ export const all: Car[] = [
     sources: ['https://en.wikipedia.org/wiki/Bizzarrini_5300_GT', 'https://www.conceptcarz.com/w6365/bizzarrini-5300-gt.aspx', 'https://www.supercars.net/blog/1965-bizzarrini-5300-gt-corsa/'],
   },
   {
+    slug: 'shelby-cobra-427', make: 'Shelby', model: 'Cobra 427', country: 'United States', year: 1965, interior: true,
+    story: 'The Cobra is often called the most copied car in the world, and there are more kit cars than real ones. This version of 1965 got a 7.0 L Ford V8, and with it the wide fenders and a larger opening for the radiator.',
+    specs: [['Engine', '7.0', 'L V8'], ['Power', '317', 'kW (425 hp)'], ['Torque', '651', 'Nm'], ['Length', '3,962', 'mm'], ['Weight', '1,068', 'kg'], ['Drive', 'Rear wheels']],
+    paints: [
+      { name: 'Guardsman Blue', color: '#0f2860', metalness: 0 },
+      { name: 'Red', color: '#a3131a', metalness: 0 },
+      { name: 'White', color: '#e2dfd4', metalness: 0 },
+      { name: 'Green', color: '#12382a', metalness: 0 },
+      { name: 'Charcoal', color: '#33363a', metalness: 0.5 },
+    ],
+    credit: { title: 'Shelby Cobra 427', author: 'blend2cap', url: 'https://blendswap.com/blend/11973', license: 'CC BY 3.0' },
+    sources: ['https://en.wikipedia.org/wiki/AC_Cobra', 'https://petrolicious.com/top-ten-replicas', 'https://www.fordmuscle.com/?p=13508', 'https://rmsothebys.com/auctions/az23/lots/r0018-1965-shelby-427-competition-cobra/', 'https://rmsothebys.com/auctions/az15/lots/r174-1966-shelby-427-cobra/', 'https://rmsothebys.com/auctions/mo19/lots/r0086-1965-shelby-427-cobra/', 'https://rmsothebys.com/auctions/sp14/lots/r289-1967-shelby-427-cobra/', 'https://journal.classiccars.com/2021/01/06/carroll-shelbys-own-427-cobra-ready-for-kissimmee-auction-block/'],
+  },
+  {
     slug: 'porsche-911', make: 'Porsche', model: '911', chassis: '2.0', country: 'Germany', year: 1966, interior: true,
     story: 'Porsche still builds the 911, and a new one still has the round lamps, the sloping roof and the engine at the back of this early car. Few sports cars have kept one idea for more than sixty years.',
     specs: [['Engine', '2.0', 'L flat six'], ['Power', '96', 'kW (130 PS)'], ['Torque', '175', 'Nm'], ['Weight', '1,080', 'kg'], ['Drive', 'Rear wheels']],
@@ -679,6 +694,20 @@ export const all: Car[] = [
     ],
     credit: { title: 'Porsche 911', author: 'PapaX007', url: `${sketchfab}5eb2c59dd6f24b56af57d3e9fc29bf14` },
     sources: ['https://zeperfs.com/en/fiche3358-porsche-911-2-0.htm', 'https://en.wikipedia.org/wiki/Porsche_911_(classic)', 'https://derwhites356literature.com/DerWhites911912SalesLiterature.html'],
+  },
+  {
+    slug: 'lamborghini-miura', make: 'Lamborghini', model: 'Miura P400', country: 'Italy', year: 1966, interior: true,
+    story: 'Many people call it the first supercar: its V12 engine is behind the seats, and most fast sports cars after it use this layout. Black lines around the headlamps look like eyelashes.',
+    specs: [['Engine', '3.9', 'L V12'], ['Power', '257', 'kW (350 PS)'], ['Torque', '355', 'Nm'], ['Length', '4,360', 'mm'], ['Drive', 'Rear wheels']],
+    paints: [
+      { name: 'Giallo Miura', color: '#e8b70a', metalness: 0 },
+      { name: 'Arancio Miura', color: '#d9480f', metalness: 0 },
+      { name: 'Verde Miura', color: '#5fa022', metalness: 0 },
+      { name: 'Rosso Miura', color: '#b3150f', metalness: 0 },
+      { name: 'Bleu Miura', color: '#1f5f9e', metalness: 0 },
+    ],
+    credit: { title: 'Lamborghini Miura', author: 'dopeless', url: 'https://blendswap.com/blend/13849', license: 'CC BY 3.0 fan art' },
+    sources: ['https://en.wikipedia.org/wiki/Lamborghini_Miura', 'https://www.lamborghini.com/en-en/history/miura', 'https://rmsothebys.com/auctions/rk24/lots/r0226-1967-lamborghini-miura-p400-by-bertone', 'https://www.thedrive.com/news/27977/1968-lamborghini-miura-from-original-the-italian-job-resurfaces-after-missing-for-decades', 'https://www.classicdriver.com/en/car/lamborghini/miura/1968/1119621', 'https://rmsothebys.com/auctions/ve13/lots/r115-1967-lamborghini-miura-p400', 'https://rmsothebys.com/auctions/mo26/lots/r0001-1967-lamborghini-miura-p400-by-bertone/'],
   },
   {
     slug: 'mini-cooper', make: 'Austin', model: 'Mini Cooper', chassis: 'Mk II', country: 'United Kingdom', year: 1967, interior: true,
