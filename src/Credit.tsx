@@ -30,7 +30,7 @@ export function Credit({ car }: { car: Car }) {
           <span>3D model by {credit.author}</span>
           <span className="quiet">License: <a href={url} target="_blank" rel="noopener">{name}</a>. We changed the model a little for this room.</span>
           <a className="go" href={credit.url} target="_blank" rel="noopener">See the original model<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg></a>
-          {mine && <span className="quiet">Badge: <a href={mine.url} target="_blank" rel="noopener">photo by {mine.author}</a>, <a href={mine.terms} target="_blank" rel="noopener">{mine.license}</a>, cut out. {mine.shows}.</span>}
+          {mine && <span className="quiet">{mine.other ? 'We did not find the correct badge, so this one comes from a different car' : 'Badge'}: {mine.shows}. {mine.photo ? <><a href={mine.photo.url} target="_blank" rel="noopener">Photo by {mine.photo.author}</a>, <a href={mine.photo.terms} target="_blank" rel="noopener">{mine.photo.license}</a>, cut out.</> : 'It is our own 3D model, made from photos of the real one.'}</span>}
           {sources.length > 0 && <span className="facts"><span className="quiet">Where the facts come from</span>{sources.map((s) => <a key={s} href={s} target="_blank" rel="noopener">{source(s)}</a>)}</span>}
         </span>
       )}

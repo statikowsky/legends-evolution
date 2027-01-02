@@ -199,7 +199,7 @@ export function App() {
         <header className="top">
           <button type="button" className="mark" title="About Legends Evolution" onClick={() => openPage('about', 1)}><img src={`${import.meta.env.BASE_URL}logo.webp`} alt="About Legends Evolution" width="172" height="64" /></button>
           {/* On phones, in the details. On a large screen, Credit shows this next to the name of the car. */}
-          <p className="credit">3D model: <a href={car.credit.url} target="_blank" rel="noopener">{car.credit.author}</a>, <a href={license.url} target="_blank" rel="noopener">{license.name}</a>, modified{sign && <span>Badge: photo by <a href={sign.url} target="_blank" rel="noopener">{sign.author}</a>, <a href={sign.terms} target="_blank" rel="noopener">{sign.license}</a>, cut out</span>}</p>
+          <p className="credit">3D model: <a href={car.credit.url} target="_blank" rel="noopener">{car.credit.author}</a>, <a href={license.url} target="_blank" rel="noopener">{license.name}</a>, modified{sign && <span>{sign.other ? 'Badge of a different car' : 'Badge'}: {sign.photo ? <>photo by <a href={sign.photo.url} target="_blank" rel="noopener">{sign.photo.author}</a>, <a href={sign.photo.terms} target="_blank" rel="noopener">{sign.photo.license}</a>, cut out</> : 'our 3D model, made from photos'}</span>}</p>
         </header>
         <Search hidden={bare || !!page} onSelect={choose} onAll={openAll} />
 
