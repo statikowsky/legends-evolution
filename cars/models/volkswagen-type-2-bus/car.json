@@ -23,6 +23,9 @@
     "Material.004",
     "glass"
   ],
+  "crisp": [
+    "paint"
+  ],
   "lining": true,
   "looks": {
     "Material.004": {

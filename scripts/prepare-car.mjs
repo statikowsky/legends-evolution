@@ -38,6 +38,10 @@
 //                          for a part with an error on one side only. Left is the side of the car (+X).
 //   smooth                 [name for the page] makes new normals: round, but sharp at edges above 35 degrees. `reduceMm` cannot make
 //                          a part smaller if each triangle has its own points, as the rubber in some files. This helps.
+//   crisp                  [name for the page] keeps each large face flat up to its edge, and only the small faces at the edge turn. Use it if
+//                          the reflections break into jagged pieces along the gaps between the body parts: there, the normals of the
+//                          file are averages of the large face and the side of the gap. Compare the whole car after this: on some round bodies it
+//                          makes hard edges, and very thin gaps become hard to see. Do not use it for these cars.
 //   lining                 true: makes the back of the paint black, if you can see through the gaps between the body parts, or if the body is one
 //                          thin sheet. { color, reduceMm } gives it a different color, for example for the inner side of an open car.
 //                          { insetMm } moves it inside by this distance, if you see short dark scratches on the paint.
@@ -261,6 +265,47 @@ if (cfg.turnFaces) for (const mesh of root.listMeshes()) for (const prim of mesh
 }
 const smooth = root.listMeshes().flatMap((m) => m.listPrimitives()).filter((p) => cfg.smooth?.includes(p.getMaterial()?.getName()));
 for (const prim of smooth) { prim.setAttribute('NORMAL', null); weldPrimitive(prim); }
+if (cfg.crisp) makeCrisp(root.listMeshes().flatMap((m) => m.listPrimitives()).filter((p) => cfg.crisp.includes(p.getMaterial()?.getName())));
+/** Makes the normal of a point again if a small face at an edge turns it away from the large faces around the point. */
+function makeCrisp(prims) {
+  const unit = (v) => { const size = Math.hypot(...v) || 1; return v.map((q) => q / size); }, dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const angle = (a, b) => (Math.acos(Math.max(-1, Math.min(1, dot(a, b)))) * 180) / Math.PI, places = new Map();
+  const corners = prims.map((prim) => { // a place has all faces with this point and this normal, also those of other parts
+    const at = prim.getAttribute('POSITION'), normal = prim.getAttribute('NORMAL'), index = prim.getIndices().getArray();
+    return Array.from(index, (i, n) => {
+      const [a, b, c] = [0, 1, 2].map((k) => at.getElement(index[n - (n % 3) + ((n + k) % 3)], [])), [e, f] = [b, c].map((p) => p.map((v, k) => v - a[k]));
+      const face = [e[1] * f[2] - e[2] * f[1], e[2] * f[0] - e[0] * f[2], e[0] * f[1] - e[1] * f[0]], old = unit(normal.getElement(i, []));
+      const own = { i, old, face: unit(face), weight: Math.hypot(...face) * angle(unit(e), unit(f)) }, id = [...a.map((v) => Math.round(v * 2e4)), ...old.map((v) => Math.round(v * 50))].join();
+      if (!places.has(id)) places.set(id, []);
+      places.get(id).push(own);
+      return own;
+    });
+  });
+  for (const list of places.values()) {
+    for (const own of list) {
+      const sum = [0, 0, 0];
+      for (const o of list) if (dot(own.face, o.face) >= 0.82) o.face.forEach((v, k) => { sum[k] += v * o.weight; });
+      own.normal = own.weight ? unit(sum) : own.old;
+    }
+    const lean = list.reduce((sum, o) => sum + o.weight * angle(o.old, o.normal), 0) / (list.reduce((sum, o) => sum + o.weight, 0) || 1), part = Math.max(0, Math.min(1, (lean - 1) / 3));
+    for (const own of list) own.normal = part ? unit(own.old.map((v, k) => v * (1 - part) + own.normal[k] * part)) : own.old;
+  }
+  prims.forEach((prim, n) => {
+    const made = new Map(), from = [], normals = [], index = new Uint32Array(corners[n].map(({ i, normal }) => {
+      if (!made.has(i)) made.set(i, []);
+      const same = made.get(i).find((j) => angle(normals[j], normal) < 1);
+      if (same === undefined) { made.get(i).push(from.length); from.push(i); normals.push(normal); }
+      return same ?? from.length - 1;
+    }));
+    for (const kind of prim.listSemantics()) {
+      const old = prim.getAttribute(kind), size = old.getElementSize(), array = new (old.getArray().constructor)(from.length * size);
+      const all = old.clone().setArray(array);
+      from.forEach((i, j) => all.setElement(j, kind === 'NORMAL' ? normals[j] : old.getElement(i, [])));
+      prim.setAttribute(kind, all);
+    }
+    prim.setIndices(prim.getIndices().clone().setArray(index));
+  });
+}
 for (const name of cfg.turnOut ?? []) {
   const prims = root.listMeshes().flatMap((m) => m.listPrimitives()).filter((p) => p.getMaterial()?.getName() === name);
   const up = new Map(), find = (k) => { while (up.get(k) !== k) k = up.get(k); return k; };

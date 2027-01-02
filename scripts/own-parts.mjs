@@ -35,6 +35,8 @@
 //                          `color` as in a lens makes a narrow lamp, such as a third brake lamp.
 //   { part: 'patch', from: 'back' | 'front' | 'side', box: [[from, to], [from, to]], on }   closes a dent in a surface, for example the place of a badge. `on` is the name
 //                          of the material in the file. `box` is a little larger than the dent, and has x and y, or y and z for `side`. `side` makes both sides of the car.
+//   { part: 'cover', path: [[x, y], ...], high, rim }   a clear cover over a dent in the paint, such as the housing of a headlamp. `path` is its closed edge, seen from
+//                          the front: each point is put on the paint. `high` is how far the middle stands out, `rim` the width of its dark edge.
 //   { part: 'net', from: 'front' | 'back', box: [[x, x], [y, y]], on, pitch: [x, y], width, color }   thin lines in front of a grille that is a flat plate.
 //
 //   tilt: turns the part up. turn: turns the part to the outside of the car. back: true for a part that looks to the rear of the car.
@@ -45,7 +47,7 @@ import { ColorUtils } from '@gltf-transform/core';
 const LOOKS = {
   'own-reflector': ['#d5d8da', 1, 0.14], 'own-bulb': ['#f3efe2', 0, 0.2], 'own-glass': ['#eef2f4', 0, 0.06, 0.24], 'own-chrome': ['#cdd0d2', 1, 0.17],
   'own-red': ['#a01412', 0, 0.16], 'own-orange': ['#c86a1c', 0, 0.18], 'own-dark': ['#060607', 1, 0.9], 'own-pipe': ['#a9adb0', 1, 0.3], 'own-plate': ['#d6d6d1', 0, 0.45],
-  'own-rubber': ['#1a1a1b', 0, 0.85], 'own-black': ['#121213', 0, 0.5],
+  'own-cover': ['#eef2f4', 0, 0.04, 0.2], 'own-rubber': ['#1a1a1b', 0, 0.85], 'own-black': ['#121213', 0, 0.5],
 };
 
 /** The edge of a lamp: points around a circle or a rectangle with round corners. */
@@ -215,6 +217,22 @@ function patch({ box: [[u0, u1], [v0, v1]], from = 'back' }, triangles) {
   for (let b = 0; b < n; b++) for (let a = 0; a < n; a++) { const p = b * (n + 1) + a, q = p + n + 1; idx.push(p, p + 1, q, q, p + 1, q + 1); }
   return { pos, idx: sign < 0 ? idx.toReversed() : idx }; // it must face the same way as the paint
 }
+/** A clear cover over a dent in the paint. Its edge is a round line on the paint, and the middle follows the edge like a soap film. Gives the cover and its dark rim. */
+function cover({ path, high = 0.012, rim = 0.004 }, paint) {
+  const n = 96, m = path.length, sum = (f) => Array.from({ length: n }, (_, i) => f(i)).reduce((a, p) => a.map((v, k) => v + p[k]));
+  const find = onto(paint, 'front', [0, 1].map((k) => [Math.min(...path.map((p) => p[k])) - 0.03, Math.max(...path.map((p) => p[k])) + 0.03]));
+  const edge = Array.from({ length: n }, (_, i) => { // a round line through the points
+    const q = (i / n) * m, k = Math.floor(q), t = q - k, [a, b, c, d] = [-1, 0, 1, 2].map((o) => path[(k + o + m) % m]);
+    const p = find(...[0, 1].map((e) => 0.5 * (2 * b[e] + (c[e] - a[e]) * t + (2 * a[e] - 5 * b[e] + 4 * c[e] - d[e]) * t ** 2 + (3 * b[e] - a[e] - 3 * c[e] + d[e]) * t ** 3)));
+    if (!p) throw new Error('The edge of a cover of car.json leaves the paint.');
+    return p;
+  });
+  const turns = Array.from({ length: 13 }, (_, k) => [Math.cos, Math.sin].map((f) => sum((i) => edge[i].map((v) => (v * f((2 * Math.PI * k * i) / n) * (k ? 2 : 1)) / n))));
+  const out = sum((i) => { const a = edge[i], b = edge[(i + 1) % n]; return [0, 1, 2].map((k) => a[(k + 1) % 3] * b[(k + 2) % 3] - a[(k + 2) % 3] * b[(k + 1) % 3]); }), size = Math.hypot(...out) * Math.sign(out[2]);
+  const film = (t, lift = 0) => edge.map((p, i) => p.map((v, e) => turns.reduce((a, [c, s], k) => a + t ** k * (c[e] * Math.cos((2 * Math.PI * k * i) / n) + s[e] * Math.sin((2 * Math.PI * k * i) / n)), 0) * (t < 1 ? 1 : 0) + (t < 1 ? 0 : v) + ((high * (1 - t * t) + 0.001 + lift) * out[e]) / size));
+  const wide = 1 - rim / Math.sqrt(Math.abs(size) / (2 * Math.PI)), flip = out[2] > 0;
+  return [surface([1, 0.97, 0.94, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2, 0.1, 1e-3].map((t) => film(t)), flip), surface([film(1, 0.0004), film(wide, 0.0004)], flip)];
+}
 /** A net of thin lines in front of a flat grille. A line stops where the surface stops or makes a step. */
 function net({ box: [[u0, u1], [v0, v1]], from = 'front', pitch = [0.014, 0.014], width = 0.0024, high = 0.0015 }, triangles) {
   const sign = from === 'back' ? -1 : 1, find = onto(triangles, from, [[u0, u1], [v0, v1]]), pos = [], idx = [], step = 0.004;
@@ -352,6 +370,7 @@ export function addOwnParts(doc, scene, parts, paint) {
     const sides = (o.both ?? true) && (o.at ? o.at[0] !== 0 : o.box ? o.from === 'side' : o.path.some((p) => p[0] !== 0)) ? [false, true] : [false];
     if (o.part === 'line') { for (const mirrored of sides) add(`own-${o.color ?? 'dark'}`, strip(o, o.on ? [...paint(), ...paint(o.on)] : paint()), (p) => p, mirrored); continue; }
     if (o.part === 'patch' || o.part === 'net') { for (const mirrored of sides) add(o.part === 'patch' ? o.on : `own-${o.color ?? 'pipe'}`, (o.part === 'patch' ? patch : net)(o, paint(o.on)), (p) => p, mirrored); continue; }
+    if (o.part === 'cover') { const [glass, rim] = cover(o, paint()); for (const mirrored of sides) { add('own-cover', glass, (p) => p, mirrored); add('own-black', rim, (p) => p, mirrored); } continue; }
     if (o.part === 'wiper') { const [blade, arm] = wiper(o, paint(o.on)); for (const mirrored of (o.both ? [false, true] : [false])) { add('own-black', blade, (p) => p, mirrored); add(o.color === 'dark' ? 'own-black' : 'own-pipe', arm, (p) => p, mirrored); } continue; }
     if (!SHAPES[o.part]) throw new Error(`car.json asks for an own part that does not exist: ${o.part}`);
     const [tilt, turn] = [o.tilt ?? 0, (o.turn ?? 0)].map((v) => (v * Math.PI) / 180);

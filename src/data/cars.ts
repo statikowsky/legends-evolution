@@ -463,19 +463,6 @@ export const all: Car[] = [
     sources: ['https://de.wikipedia.org/wiki/VW_T1', 'https://en.wikipedia.org/wiki/Volkswagen_Type_2'],
   },
   {
-    slug: 'maserati-tipo-151', make: 'Maserati', model: 'Tipo 151', country: 'Italy', year: 1962, interior: false,
-    story: 'This car was very fast, but it never won Le Mans: in 1963 one led the race for two hours, and then the transmission failed. Maserati built only three, and in 1962 none of them reached the finish.',
-    specs: [['Engine', '3.9', 'L V8'], ['Power', '268', 'kW (360 hp)'], ['Torque', '488', 'Nm'], ['Weight', '895', 'kg'], ['Drive', 'Rear wheels']],
-    paints: [
-      { name: 'Italian Red', color: '#a3161a', metalness: 0 },
-      { name: 'White', color: '#e6e3da', metalness: 0 },
-      { name: 'Dark Blue', color: '#1b2c4a', metalness: 0.3 },
-      { name: 'Silver', color: '#a9acae', metalness: 0.6 },
-    ],
-    credit: { title: 'Maserati Tipo 151 Le Mans 1962', author: 'Kryox Shade', url: `${sketchfab}807d00afea73430180fc1d06c9fb5d4b` },
-    sources: ['https://en.wikipedia.org/wiki/Maserati_Tipo_151', 'https://supercarnostalgia.com/blog/maserati-151'],
-  },
-  {
     slug: 'renault-estafette', make: 'Renault', model: 'Estafette 800', country: 'France', year: 1962, interior: true, height: 1.93,
     story: 'It was the first Renault with front-wheel drive, before the Renault 4. In France, many people know it as the van of the gendarmes, also from the popular comedy films about them.',
     specs: [['Engine', '1.1', 'L inline 4'], ['Power', '33', 'kW (45 PS)'], ['Weight', '975', 'kg'], ['Load', '800', 'kg'], ['Drive', 'Front wheels']],
@@ -501,6 +488,18 @@ export const all: Car[] = [
     ],
     credit: { title: 'Ferrari 250 GTO', author: 'thomasvansteelandt', url: `${sketchfab}aaedcd7c994d4c2c81f1a1d1b22ae00d` },
     sources: ['https://en.wikipedia.org/wiki/Ferrari_250_GTO'],
+  },
+  {
+    slug: 'maserati-tipo-151', make: 'Maserati', model: 'Tipo 151', country: 'Italy', year: 1963, interior: false,
+    story: 'In 1963 this car led Le Mans for about two hours, ahead of the Ferraris, and then the gearbox failed. For that race it got a new body: each door has two windows, one above the other.',
+    specs: [['Engine', '4.9', 'L V8'], ['Power', '321', 'kW (430 hp)'], ['Top speed', '290', 'km/h'], ['Gearbox', '5-speed manual'], ['Drive', 'Rear wheels']],
+    paints: [
+      { name: 'Red', color: '#a3161a', metalness: 0 },
+      { name: 'White', color: '#e6e3da', metalness: 0 },
+      { name: 'Bare Aluminum', color: '#a9acae', metalness: 0.6 },
+    ],
+    credit: { title: 'Maserati Tipo 151 Le Mans 1962', author: 'Kryox Shade', url: `${sketchfab}807d00afea73430180fc1d06c9fb5d4b` },
+    sources: ['https://en.wikipedia.org/wiki/Maserati_Tipo_151', 'https://en.wikipedia.org/wiki/1963_24_Hours_of_Le_Mans', 'https://www.conceptcarz.com/articles/article.aspx?articleID=781'],
   },
   {
     slug: 'alfa-romeo-giulia-sprint-gt', make: 'Alfa Romeo', model: 'Giulia Sprint GT', chassis: '105.02', country: 'Italy', year: 1963, interior: true,

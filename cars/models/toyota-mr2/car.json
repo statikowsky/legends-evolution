@@ -61,10 +61,13 @@
       "opacity": 0.85
     }
   },
+  "crisp": [
+    "paint"
+  ],
   "lining": true,
   "reduceMm": {
     "*": 0.8,
-    "paint": 0.05,
+    "paint": 0.1,
     "tyre": 1.6,
     "glass": 0.1,
     "lens": 0.8,

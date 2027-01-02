@@ -27,6 +27,9 @@
     "Material",
     "Innenlack"
   ],
+  "crisp": [
+    "paint"
+  ],
   "lining": true,
   "looks": {
     "Kunststoffdach": {

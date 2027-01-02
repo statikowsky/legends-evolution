@@ -100,7 +100,7 @@ What we changed: fewer triangles (from 555,000). The body is one thin sheet, so 
 
 "Isetta" by [PapaX007](https://sketchfab.com/3d-models/9cc125175db746c9b5187d04c6ad52d1), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-What we changed: fewer triangles (from 1,364,000): the rubber and the chrome have new normals for this. Most of the body was inside out, and we turned it, because the page shows the paint from the outside only. The red roof is darker, because it looked pink in our light. We compressed the source file without loss, from 72 MB.
+What we changed: fewer triangles (from 1,364,000): the rubber and the chrome have new normals for this. Most of the body was inside out, and we turned it, because the page shows the paint from the outside only. The red roof is darker, because it looked pink in our light. We compressed the source file without loss, from 72 MB. The paint around the fuel cap has new normals, because the reflections showed a square shadow there.
 
 ### Peugeot 403 (1955)
 
@@ -190,13 +190,7 @@ What we changed: fewer triangles (from 2.1 million). The faces of the front door
 
 "VW Bus" by [PapaX007](https://sketchfab.com/3d-models/dd15ecf964bf46abb3b307bcf6674ad4), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-What we changed: dark glass, because the model has no interior. Fewer triangles (from 668,000). The glass has new normals, because the reflections showed zigzag lines. Only the lower half changes color; the upper half stays white. The headlamps have our own reflectors and bulbs behind the clear glass, because the original has a flat plate there. The rear lamps are our own shapes: an orange upper part, a red lower part and a chrome ring, as on a car of 1962 in a photo. The turn signals are orange. The air slots behind the side windows have dark openings.
-
-### Maserati Tipo 151 (1962)
-
-"Maserati Tipo 151 Le Mans 1962" by [Kryox Shade](https://sketchfab.com/3d-models/807d00afea73430180fc1d06c9fb5d4b), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-
-What we changed: the wire wheels, the tires and the reflectors of the headlamps are our own shapes, because the origin of the original parts was not clear. The covers of the headlamps are clear. The rear lamps are our own lenses with a chrome ring. The air openings in the nose and in the sides are dark inside, and not in the body color. The racing stripes, the number 2 and the screws are not there; in the original, the number on the right side is a mirror image. The windows are dark, because we removed the seat. Fewer triangles (from 2,310,000).
+What we changed: dark glass, because the model has no interior. Fewer triangles (from 668,000). The glass has new normals, because the reflections showed zigzag lines. Only the lower half changes color; the upper half stays white. The headlamps have our own reflectors and bulbs behind the clear glass, because the original has a flat plate there. The rear lamps are our own shapes: an orange upper part, a red lower part and a chrome ring, as on a car of 1962 in a photo. The turn signals are orange. The air slots behind the side windows have dark openings. The paint has new normals at its edges, because the hollows behind the door handles looked jagged.
 
 ### Renault Estafette 800 (1962)
 
@@ -209,6 +203,12 @@ What we changed: fewer triangles (from 2.1 million). The open front door on the 
 "Ferrari 250 GTO" by [thomasvansteelandt](https://sketchfab.com/3d-models/aaedcd7c994d4c2c81f1a1d1b22ae00d), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 What we changed: the left door was open. We closed it with a mirror image of the right door. In the file, the body is a transparent material, so the nose and the tail looked open in our first pictures, but no part is missing: the body is now solid paint. We left out the start number 20, the yellow shields and the small flag. The headlamps, and the lines of the hood and the trunk lid, are our own shapes at the place of the original ones. The lamps, the glass and the metal have new materials, and the body has a black inner side. The plates behind the wheels and the bottom cover are black.
+
+### Maserati Tipo 151 (1963)
+
+"Maserati Tipo 151 Le Mans 1962" by [Kryox Shade](https://sketchfab.com/3d-models/807d00afea73430180fc1d06c9fb5d4b), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+What we changed: the wire wheels, the tires, the headlamps and the clear covers over the headlamps are our own shapes. The origin of the original wheels and lamps was not clear, and the original has no covers. The rear lamps are our own red lenses in the original chrome frames. The air openings in the nose and in the sides, the wheel housings and the gaps around the doors and the hood are dark inside, and not in the body color. The racing stripes, the number 2 and the screws are not there; in the original, the number on the right side is a mirror image. The windows are dark, because we removed the seat, and they have new normals, because the reflections showed zigzag lines. Fewer triangles (from 2,310,000).
 
 ### Alfa Romeo Giulia Sprint GT (1963)
 
@@ -640,7 +640,7 @@ What we changed: dark glass. The rear lights were white in the downloaded file b
 
 "Citroen CX Prestige" by [boitaloran](https://sketchfab.com/3d-models/e211fd880b3b4c639ff354309cce9a7a), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-What we changed: fewer triangles (from 4.7 million). The number plates are blank, and now the white plate is at the front and the yellow plate at the rear, as in France. The three "GTi" badges are removed, because a Prestige did not have them. The lamps, the metal and the plastic parts have new material values.
+What we changed: fewer triangles (from 4.7 million). The number plates are blank, and now the white plate is at the front and the yellow plate at the rear, as in France. The three "GTi" badges are removed, because a Prestige did not have them. The lamps, the metal and the plastic parts have new material values. The paint has new normals at its edges, because the fuel cap cover looked like a cushion.
 
 ### Buick GNX (1987)
 
@@ -688,7 +688,7 @@ What we changed: we removed three stickers and the writing on the wing ("Martini
 
 "Toyota MR2 SW20 Rev 2 (1993)" by [Nominous](https://sketchfab.com/3d-models/2f371671ca984abea31e0f851e62918b), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-What we changed: fewer triangles (from 2.3 million). The wheels are silver instead of black. The text on the rear number plate is removed. The lamps, the glass and the plastic parts have new material values, and the back of the paint is black.
+What we changed: fewer triangles (from 2.3 million). The wheels are silver instead of black. The text on the rear number plate is removed. The lamps, the glass and the plastic parts have new material values, and the back of the paint is black. The paint has new normals at its edges: in the file, the reflections broke into jagged pieces along the covers of the headlamps, the hood and the engine cover.
 
 ### Toyota Supra Turbo (A80) (1993)
 
@@ -758,7 +758,7 @@ What we changed: we gave all parts new materials, because the old ones do not wo
 
 "Lancia Fulvia rallye" by [Floppy](https://sketchfab.com/3d-models/5f02ef9e0daf481aba8c8b51216c0a6b), [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
 
-What we changed: we removed the floor, the shadow and two logos that stood beside the car. The blue of the body is now the paint. The chrome is brighter, and the tires have one plain color. Fewer triangles (from 1.05 million).
+What we changed: we removed the floor, the shadow and two logos that stood beside the car. The blue of the body is now the paint. The chrome is brighter, and the tires have one plain color. Fewer triangles (from 1.05 million). The paint has new normals at its edges, because the reflections had a bend at the door gaps.
 
 ### Alfa Romeo 33 Stradale (1967)
 

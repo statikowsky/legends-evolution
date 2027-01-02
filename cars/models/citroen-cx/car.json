@@ -91,6 +91,9 @@
       "roughness": 0.4
     }
   },
+  "crisp": [
+    "paint"
+  ],
   "lining": true,
   "reduceMm": {
     "*": 0.9,

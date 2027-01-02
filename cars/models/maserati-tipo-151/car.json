@@ -5,132 +5,95 @@
     "Object_119": "glass",
     "Object_121": "glass",
     "Object_123": "glass",
-    "Object_60": "glass"
+    "Object_60": "glass",
+    "Object_111": "opening",
+    "Object_112": "opening",
+    "Object_113": "opening"
   },
-  "materials": {
-    "CP-Ferrari_Red": "paint"
-  },
+  "materials": {"CP-Ferrari_Red": "paint"},
   "looks": {
-    "opening": {
-      "color": "#060607",
-      "metalness": 1,
-      "roughness": 0.9
-    },
-    "Headlight_glass": {
-      "color": "#eef2f4",
-      "metalness": 0,
-      "roughness": 0.05,
-      "opacity": 0.2
-    },
-    "own-red": {
-      "color": "#c41c12",
-      "metalness": 0,
-      "roughness": 0.16
-    }
+    "opening": {"color": "#060607", "metalness": 1, "roughness": 0.9},
+    "own-red": {"color": "#c41c12", "metalness": 0, "roughness": 0.16}
   },
   "join": true,
-  "remove": [
-    "lamp-1",
-    "lamp-2",
-    "Object_58"
-  ],
+  "remove": ["lamp-1", "lamp-2", "Object_52", "Object_54", "Object_58"],
   "split": [
-    {
-      "from": "CP-Ferrari_Red",
-      "to": "opening",
-      "box": [
-        [
-          0.45,
-          0.145,
-          -0.8
-        ],
-        [
-          0.556,
-          0.18,
-          0.72
-        ]
-      ],
-      "both": true
-    },
-    {
-      "from": "CP-Ferrari_Red",
-      "to": "opening",
-      "box": [
-        [
-          0.5,
-          0.19,
-          -0.8
-        ],
-        [
-          0.603,
-          0.232,
-          0.72
-        ]
-      ],
-      "both": true
-    },
-    {
-      "from": "CP-Ferrari_Red",
-      "to": "opening",
-      "box": [
-        [
-          -0.335,
-          0.19,
-          1.8
-        ],
-        [
-          0.335,
-          0.312,
-          1.925
-        ]
-      ]
-    },
-    {
-      "from": "CP-Ferrari_Red",
-      "to": "opening",
-      "box": [
-        [
-          0.37,
-          0.17,
-          1.7
-        ],
-        [
-          0.51,
-          0.36,
-          1.789
-        ]
-      ],
-      "both": true
-    }
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[0.35, 0.202, -0.748], [0.68, 0.2345, -0.592]], "both": true},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[0.35, 0.202, -0.327], [0.68, 0.2345, -0.171]], "both": true},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[0.35, 0.202, 0.105], [0.68, 0.2345, 0.26]], "both": true},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[0.35, 0.202, 0.532], [0.68, 0.2345, 0.688]], "both": true},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[0.35, 0.1465, -0.071], [0.68, 0.1785, 0.087]], "both": true},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[0.35, 0.1465, 0.367], [0.68, 0.1785, 0.524]], "both": true},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[0.3779, 0.1808, 1.7], [0.5091, 0.312, 1.99]], "round": true, "both": true},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[0.5609, 0.2125, 1.692], [0.5944, 0.2505, 1.707]], "both": true},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[0.5512, 0.2125, 1.707], [0.5847, 0.2505, 1.722]], "both": true},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[0.5415, 0.2125, 1.722], [0.58, 0.2505, 1.737]], "both": true},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[0.5318, 0.2125, 1.737], [0.5703, 0.2505, 1.752]], "both": true},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[0.5221, 0.2095, 1.752], [0.5606, 0.2505, 1.767]], "both": true},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[0.5124, 0.2095, 1.767], [0.5509, 0.2505, 1.782]], "both": true},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[0.5027, 0.2095, 1.782], [0.5412, 0.2505, 1.797]], "both": true},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[0.493, 0.2095, 1.797], [0.5315, 0.2505, 1.812]], "both": true},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[-0.338, 0.175, 1.83], [0.338, 0.25, 2.01]], "facing": [0, 1, 0]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[-0.338, 0.24, 1.83], [0.338, 0.318, 2.01]], "facing": [0, -1, 0]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[-0.343, 0.185, 1.83], [0.343, 0.31, 2.01]], "round": true},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[0.51, 0.2, 1.692], [0.62, 0.222, 1.812]], "both": true, "facing": [0, 1, 0.15]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[-0.349, 0.212, 1.83], [-0.28, 0.272, 2.01]], "facing": [1, 0, 0]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[0.28, 0.212, 1.83], [0.349, 0.272, 2.01]], "facing": [-1, 0, 0]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[-0.335, 0.19, 1.83], [0.335, 0.312, 1.9]]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[0.35, 0.198, -0.752], [0.68, 0.204, -0.588]], "both": true, "facing": [0, 1, 0]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[0.35, 0.198, -0.331], [0.68, 0.204, -0.167]], "both": true, "facing": [0, 1, 0]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[0.35, 0.198, 0.101], [0.68, 0.204, 0.264]], "both": true, "facing": [0, 1, 0]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[0.35, 0.198, 0.528], [0.68, 0.204, 0.692]], "both": true, "facing": [0, 1, 0]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[0.35, 0.1425, -0.075], [0.68, 0.1485, 0.091]], "both": true, "facing": [0, 1, 0]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[0.35, 0.1425, 0.363], [0.68, 0.1485, 0.528]], "both": true, "facing": [0, 1, 0]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[0.565, 0.2, 1.675], [0.625, 0.255, 1.715]], "facing": [-0.55, 0, 0.83]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[0.24, 0.18, 1.83], [0.349, 0.245, 2.01]], "facing": [-1, 0.9, 0]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[-0.625, 0.2, 1.675], [-0.565, 0.255, 1.715]], "facing": [0.55, 0, 0.83]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[-0.349, 0.18, 1.83], [-0.24, 0.245, 2.01]], "facing": [1, 0.9, 0]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[0.35, 0.198, -0.752], [0.68, 0.238, -0.588]], "facing": [-0.6, -1, 0]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[-0.68, 0.198, -0.752], [-0.35, 0.238, -0.588]], "facing": [0.6, -1, 0]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[0.35, 0.198, -0.331], [0.68, 0.238, -0.167]], "facing": [-0.6, -1, 0]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[-0.68, 0.198, -0.331], [-0.35, 0.238, -0.167]], "facing": [0.6, -1, 0]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[0.35, 0.198, 0.101], [0.68, 0.238, 0.264]], "facing": [-0.6, -1, 0]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[-0.68, 0.198, 0.101], [-0.35, 0.238, 0.264]], "facing": [0.6, -1, 0]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[0.35, 0.198, 0.528], [0.68, 0.238, 0.692]], "facing": [-0.6, -1, 0]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[-0.68, 0.198, 0.528], [-0.35, 0.238, 0.692]], "facing": [0.6, -1, 0]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[0.35, 0.1425, -0.075], [0.68, 0.182, 0.091]], "facing": [-0.6, -1, 0]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[-0.68, 0.1425, -0.075], [-0.35, 0.182, 0.091]], "facing": [0.6, -1, 0]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[0.35, 0.1425, 0.363], [0.68, 0.182, 0.528]], "facing": [-0.6, -1, 0]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[-0.68, 0.1425, 0.363], [-0.35, 0.182, 0.528]], "facing": [0.6, -1, 0]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[0.35, 0.198, -0.754], [0.68, 0.238, -0.738]], "facing": [-0.3, 0, 1]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[-0.68, 0.198, -0.754], [-0.35, 0.238, -0.738]], "facing": [0.3, 0, 1]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[0.35, 0.198, -0.602], [0.68, 0.238, -0.586]], "facing": [-0.3, 0, -1]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[-0.68, 0.198, -0.602], [-0.35, 0.238, -0.586]], "facing": [0.3, 0, -1]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[0.35, 0.198, -0.333], [0.68, 0.238, -0.317]], "facing": [-0.3, 0, 1]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[-0.68, 0.198, -0.333], [-0.35, 0.238, -0.317]], "facing": [0.3, 0, 1]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[0.35, 0.198, -0.181], [0.68, 0.238, -0.165]], "facing": [-0.3, 0, -1]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[-0.68, 0.198, -0.181], [-0.35, 0.238, -0.165]], "facing": [0.3, 0, -1]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[0.35, 0.198, 0.099], [0.68, 0.238, 0.115]], "facing": [-0.3, 0, 1]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[-0.68, 0.198, 0.099], [-0.35, 0.238, 0.115]], "facing": [0.3, 0, 1]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[0.35, 0.198, 0.25], [0.68, 0.238, 0.266]], "facing": [-0.3, 0, -1]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[-0.68, 0.198, 0.25], [-0.35, 0.238, 0.266]], "facing": [0.3, 0, -1]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[0.35, 0.198, 0.526], [0.68, 0.238, 0.542]], "facing": [-0.3, 0, 1]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[-0.68, 0.198, 0.526], [-0.35, 0.238, 0.542]], "facing": [0.3, 0, 1]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[0.35, 0.198, 0.678], [0.68, 0.238, 0.694]], "facing": [-0.3, 0, -1]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[-0.68, 0.198, 0.678], [-0.35, 0.238, 0.694]], "facing": [0.3, 0, -1]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[0.35, 0.1425, -0.077], [0.68, 0.182, -0.061]], "facing": [-0.3, 0, 1]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[-0.68, 0.1425, -0.077], [-0.35, 0.182, -0.061]], "facing": [0.3, 0, 1]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[0.35, 0.1425, 0.077], [0.68, 0.182, 0.093]], "facing": [-0.3, 0, -1]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[-0.68, 0.1425, 0.077], [-0.35, 0.182, 0.093]], "facing": [0.3, 0, -1]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[0.35, 0.1425, 0.361], [0.68, 0.182, 0.377]], "facing": [-0.3, 0, 1]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[-0.68, 0.1425, 0.361], [-0.35, 0.182, 0.377]], "facing": [0.3, 0, 1]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[0.35, 0.1425, 0.514], [0.68, 0.182, 0.53]], "facing": [-0.3, 0, -1]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[-0.68, 0.1425, 0.514], [-0.35, 0.182, 0.53]], "facing": [0.3, 0, -1]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[0.5, 0.25, 0.78], [0.745, 0.66, 1.08]], "facing": [-0.7, -0.9, 0]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[-0.745, 0.25, 0.78], [-0.5, 0.66, 1.08]], "facing": [0.7, -0.9, 0]},
+    {"from": "CP-Ferrari_Red", "to": "opening", "box": [[0.53, 0.19, -0.77], [0.66, 0.245, -0.58]], "both": true, "facing": [0, 0.6, -1]}
   ],
   "own": [
-    {
-      "part": "headlamp",
-      "at": [
-        0.565,
-        0.453,
-        1.561
-      ],
-      "r": 0.081,
-      "depth": 0.036,
-      "ring": 0,
-      "glass": false
-    },
-    {
-      "part": "lens",
-      "at": [
-        0.48,
-        0.335,
-        -1.994
-      ],
-      "back": true,
-      "size": [
-        0.066,
-        0.11
-      ],
-      "corner": 0.02,
-      "dome": 0.012,
-      "ring": 0.011
-    }
-  ]
+    {"part": "headlamp", "at": [0.5665, 0.4525, 1.55], "r": 0.08, "depth": 0.036, "ring": 0.009, "dome": 0.014, "bulb": 0.011},
+    {"part": "cover", "path": [[0.57, 0.569], [0.53, 0.556], [0.495, 0.53], [0.468, 0.493], [0.456, 0.45], [0.46, 0.412], [0.476, 0.38], [0.505, 0.352], [0.54, 0.332], [0.575, 0.324], [0.612, 0.327], [0.64, 0.34], [0.656, 0.37], [0.666, 0.41], [0.668, 0.45], [0.661, 0.492], [0.643, 0.53], [0.612, 0.558]], "high": 0.01, "rim": 0.004},
+    {"part": "lens", "at": [0.48, 0.335, -1.985], "back": true, "size": [0.065, 0.113], "corner": 0.02, "dome": 0.01, "ring": 0}
+  ],
+  "smooth": ["glass"]
 }
