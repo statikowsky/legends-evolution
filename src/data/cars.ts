@@ -1842,7 +1842,7 @@ export const all: Car[] = [
     story: 'Subaru made about 400 of them for Japan after its third world rally title in a row, and all were sold within days. The wide fenders give the road car the same shape as the rally car.',
     specs: [['Engine', '2.2', 'L flat four'], ['Power', '206', 'kW (280 PS)'], ['Torque', '363', 'Nm'], ['Weight', '1,270', 'kg'], ['Drive', 'All wheels']],
     paints: [
-      { name: 'Sonic Blue Mica', color: '#1453b0', metalness: 0.5 },
+      { name: 'Sonic Blue Mica', color: '#1462b8', metalness: 0.5 },
     ],
     credit: { title: 'Subaru Impreza 22B_v2', author: 'Lukas Scheermann', url: `${sketchfab}dbd871a37f80439f982ca523c1de4eef` },
     sources: ['https://en.wikipedia.org/wiki/Subaru_Impreza_(first_generation)', 'https://www.evo.co.uk/subaru/impreza/207472/subaru-impreza-22b-sti-1998-a-rally-inspired-icon'],

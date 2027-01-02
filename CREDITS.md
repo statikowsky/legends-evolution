@@ -724,7 +724,7 @@ What we changed: we removed the driver, the sea and the animation of the origina
 
 "Subaru Impreza 22B_v2" by [Lukas Scheermann](https://sketchfab.com/3d-models/dbd871a37f80439f982ca523c1de4eef), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-What we changed: the wheels of the original were 13 % too large and stood too far out, so we made them smaller and moved them in. The tires, the wipers, the reflectors of the lamps, the orange lamps in the bumper, the third brake lamp and the black wheel wells are our own shapes. The original body had no lines between its parts, so we added the lines of the doors, the hood, the trunk, the bumpers and the fuel lid. The number plate has no number now. The wheels are gold and not yellow. The glass is dark, because there is no interior. Fewer triangles (from 620,300).
+What we changed: the body of the original was one soft piece without lines between its parts. We made its surface smooth, made its edges sharp, and cut real gaps into it for the doors, the hood, the trunk, the bumpers and the fuel lid. The black frames of the windows, the strips on the roof, the headlamps and the round covers in the front bumper are our own shapes. So are the tires, the wipers, the reflectors of the rear lamps, the third brake lamp and the black wheel wells. The wheels of the original were 13 % too large and stood too far out, so we made them smaller and moved them in. The number plate has no number now. The wheels are gold and not yellow. The glass is dark, because there is no interior.
 
 ### Nissan Skyline GT-R (1999)
 

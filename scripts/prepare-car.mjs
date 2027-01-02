@@ -10,6 +10,8 @@
 //   pose                   [{ nodes: [name], rotation: [x, y, z, w], translation: [x, y, z], scale }] sets the own turn and place of nodes, to close an open door. `scale` makes
 //                          them larger or smaller around their own origin, for example 0.9 for wheels that are too large. It can be a list [x, y, z].
 //   round                  [{ nodes: [name], stepMm, creaseDeg, hold }] makes a body with few triangles round. `scripts/round-body.mjs` describes it.
+//   panels                 { nodes, fair, sharp, gaps, frames, ... } cuts real gaps, window frames and sharp edges into a body that is one soft piece and looks like
+//                          clay. `scripts/panels.mjs` describes it.
 //   even                   [{ names: [material], degree, maxMm }] puts the glass of a side window and its frame on one smooth surface, after `parts`. Each next name is 1 mm deeper. It stops if a point moves too far.
 //   parts                  { name of a node: new material name } gives one part a material of its own, before `looks` and `materials`
 //   split                  [{ from, to, uv: [u0, v0, u1, v1], lines }] gives the part of a material in one area of its texture
@@ -71,6 +73,7 @@ import { MeshoptDecoder, MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer
 import sharp from 'sharp';
 import { addOwnParts } from './own-parts.mjs';
 import { roundParts } from './round-body.mjs';
+import { panelBody } from './panels.mjs';
 
 const slug = process.argv[2];
 if (!slug) throw new Error('Give the slug of the car.');
@@ -155,6 +158,7 @@ for (const { nodes, keep } of cfg.mirror ?? []) for (const name of nodes) {
   }
 }
 if (cfg.round) roundParts(doc, cfg.round);
+if (cfg.panels) panelBody(doc, cfg.panels);
 for (const [part, name] of Object.entries(cfg.parts ?? {})) {
   const meshes = root.listNodes().filter((n) => n.getName() === part).map((n) => n.getMesh()).filter(Boolean);
   if (!meshes.length) throw new Error(`car.json names a part that the model does not have: ${part}`);
