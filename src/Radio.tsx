@@ -1,9 +1,12 @@
 // The panel of the radio, and the player of SoundCloud. src/mixes.ts has the list, the addresses and the messages to the player.
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type FormEvent, type KeyboardEvent as KeyEvent } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type FormEvent, type KeyboardEvent as KeyEvent, type RefObject } from 'react';
 import { contact } from './data/about';
 import { canVolume, own, player, radio, useRadio } from './mixes';
+import { usePull } from './pull';
 
 const Icon = ({ d }: { d: string }) => <svg viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>;
+/** The button that opened the panel: on phones, it is the menu. */
+const opener = () => [...document.querySelectorAll<HTMLElement>('.tune, .menu-key')].find((e) => e.getClientRects().length)?.focus({ preventScroll: true });
 const typing = (e: KeyboardEvent) => e.target instanceof HTMLInputElement && !['radio', 'checkbox', 'range'].includes(e.target.type);
 
 /** The small player. The player of SoundCloud is behind it, and it gets messages from our buttons. If these messages cannot start the music, the person sees the player of SoundCloud, and only the button that takes it away is ours.
@@ -16,7 +19,7 @@ export function MixBar() {
   return (
     <div className="mix-line" role="group" aria-label="Radio">
       <button type="button" aria-label={playing ? 'Pause' : 'Play'} title={`${playing ? 'Pause' : 'Play'} (M)`} onClick={radio.tap}><Icon d={playing ? 'M8.5 6v12M15.5 6v12' : 'M8 5.5l10.5 6.5L8 18.5z'} /></button>
-      <a href={mix.page} target="_blank" rel="noopener" title="Open this mix on SoundCloud"><b>{mix.title}</b><small>{by && by !== mix.artist ? <><span>{`${mix.artist}, `}</span><span>{`from ${by}`}</span></> : <span>{mix.artist}</span>}<span>{' on SoundCloud'}</span></small></a>
+      <a href={mix.page} target="_blank" rel="noopener" title="Open this mix on SoundCloud"><b>{mix.title}</b><small>{by && by !== mix.artist ? <><span className="artist">{`${mix.artist}, `}</span><span><i>from </i>{by}</span></> : <span>{mix.artist}</span>}<span className="cloud"><i> on </i>SoundCloud</span></small></a>
       {stop}
     </div>
   );
@@ -86,7 +89,7 @@ function Line() {
 /** `page`: a page covers the room. In "All cars", the letters go to the search. `ready`: the first car is there. */
 export function Radio({ bare, page: above, ready, phone }: { bare: boolean; page: 'all' | 'other' | null; ready: boolean; phone: () => boolean }) {
   const { open, cloud, asked, offer, list, page, loaded, auto, talks, blocked, volume } = useRadio(), theirs = talks === false || blocked; // the person needs the buttons of SoundCloud
-  const [adding, setAdding] = useState(false), box = useRef<HTMLElement>(null), adds = useRef<HTMLButtonElement>(null);
+  const [adding, setAdding] = useState(false), box = useRef<HTMLElement>(null), adds = useRef<HTMLButtonElement>(null), pull = usePull(box as RefObject<HTMLElement>, () => radio.show(false));
   useEffect(() => { if (open && (bare || above)) radio.show(false); }, [bare, above]); // eslint-disable-line
   const room = asked || (!bare && !above); // the question needs the room, but the music does not
   useEffect(() => {
@@ -111,7 +114,7 @@ export function Radio({ bare, page: above, ready, phone }: { bare: boolean; page
     const key = (e: KeyboardEvent) => {
       if (e.key !== 'Escape' || (typing(e) && !adding)) return;
       e.stopPropagation();
-      if (adding) { setAdding(false); adds.current?.focus(); } else { radio.show(false); document.querySelector<HTMLElement>('.tune')?.focus(); }
+      if (adding) { setAdding(false); adds.current?.focus(); } else { radio.show(false); opener(); }
     };
     addEventListener('pointerdown', press, true); addEventListener('keydown', key, true);
     return () => { removeEventListener('pointerdown', press, true); removeEventListener('keydown', key, true); };
@@ -137,11 +140,12 @@ export function Radio({ bare, page: above, ready, phone }: { bare: boolean; page
     <section className={open ? 'panel radio' : theirs ? 'mix-bar' : 'mix-bar ours'} ref={box} tabIndex={-1} aria-label={open ? 'Radio' : 'The SoundCloud player'} onKeyDown={(e) => { if (/^(Arrow|Home|End)/.test(e.key)) e.nativeEvent.stopPropagation(); }}>
       {/* This must stay the first element, in the panel and in the bar: then it is the same iframe, and the mix continues. Each mix has a new iframe, because a new address in the old one adds a step to the Back button. */}
       {loaded && <iframe key={loaded} ref={radio.frame} src={player(loaded, auto)} title="SoundCloud player" tabIndex={open || theirs ? undefined : -1} allow="autoplay" referrerPolicy="strict-origin" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" />}
+      {open && <div className="grab" {...pull} />}
       {open && !cloud && (
         <div className="ask">
           <h3>Load SoundCloud?</h3>
           <p>The music comes from SoundCloud, not from us. SoundCloud gets your IP address, stores data in your browser and can follow you. After a yes, it also loads on your next visits, until you turn it off.</p>
-          <div><button type="button" onClick={radio.yes}>Load SoundCloud</button><button type="button" onClick={() => { radio.no(); document.querySelector<HTMLElement>('.tune')?.focus({ preventScroll: true }); }}>No music</button></div>
+          <div><button type="button" onClick={radio.yes}>Load SoundCloud</button><button type="button" onClick={() => { radio.no(); opener(); }}>No music</button></div>
         </div>
       )}
       {open && cloud && (
@@ -153,7 +157,7 @@ export function Radio({ bare, page: above, ready, phone }: { bare: boolean; page
               {canVolume && talks !== false && <div className="volume"><Icon d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" /><input type="range" aria-label="Volume" min="0" max="1" step="0.01" value={volume} style={{ '--v': `${volume * 100}%` } as CSSProperties} onChange={(e) => radio.volume(e.target.valueAsNumber)} /></div>}
             </>
           )}
-          <div className="under"><button type="button" ref={adds} onClick={() => setAdding((a) => !a)}>{adding ? 'Cancel' : 'Add a mix'}</button><button type="button" onClick={radio.turnOff}>Turn off SoundCloud</button></div>
+          <div className="under"><button type="button" ref={adds} onClick={() => setAdding((a) => !a)}>{adding ? 'Cancel' : 'Add a mix'}</button>{/* On phones, the small player has no place for this. */}{loaded && <button type="button" className="stop-here" onClick={() => { radio.stop(); radio.show(false); opener(); }}>Stop the mix</button>}<button type="button" onClick={radio.turnOff}>Turn off SoundCloud</button></div>
         </>
       )}
       {!open && blocked && <span className="tap" role="status">Press play</span>}

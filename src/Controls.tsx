@@ -3,7 +3,6 @@ import { cars } from './cars';
 import type { Paint } from './data/cars';
 import type { Tour } from './tours';
 import { decades, everyone, useFilm } from './film';
-import { canFull, toggleFull, useFull } from './full';
 import { small } from './flight';
 import { animations, type Animation } from './play/animations';
 import { radio, useRadio } from './mixes';
@@ -21,15 +20,23 @@ function RadioKey() {
   return list.length ? <Key as={playing || (loaded && talks === false) ? 'tune playing' : 'tune'} name="Radio" icon="M3.5 9h17v9.5h-17zM6.5 13.75h11M7.5 9L16 4.5" lit="M14.5 11.3v4.9" open={open} onClick={() => radio.show(!open)} /> : null;
 }
 
-type Props = {
+export type Props = {
   index: number; set: Tour | null; paint: Paint; turning: boolean; instant: boolean;
-  onSelect: (index: number) => void; onPrevious: () => void; onNext: () => void; onAll: () => void; onSearch: () => void; onPage: () => void; onLeave: () => void; onPaint: (paint: Paint) => void; onTurn: () => void;
+  onSelect: (index: number) => void; onPrevious: () => void; onNext: () => void; onAll: () => void; onPage: () => void; onLeave: () => void; onPaint: (paint: Paint) => void; onTurn: () => void;
   animation: Animation | null; last: Animation; tour: boolean; onPlay: (animation: Animation) => void; onStop: () => void; onTour: (tour: boolean) => void; onDuel: () => void;
 };
 
-/** Opens the list of animations. While one of them plays, the button stops it. */
+/** All animations, and the tour. */
+export const Moves = ({ set, last, tour, onPlay, onTour }: Pick<Props, 'set' | 'last' | 'tour' | 'onPlay' | 'onTour'>) => (
+  <>
+    {animations.map((a) => <button key={a.id} type="button" aria-current={a.id === last || undefined} onClick={() => onPlay(a.id)}>{a.name}</button>)}
+    <label><input type="checkbox" role="switch" checked={tour} onChange={(e) => onTour(e.target.checked)} /><i /><span>{set ? 'Tour of the collection' : 'Tour of all cars'}</span></label>
+  </>
+);
+
+/** Opens the list of animations. While one of them plays, the button stops it. On phones, the list is in the menu (src/Menu.tsx), and only the stop button is here. */
 function PlayMenu({ set, animation, last, tour, onPlay, onStop, onTour, onDuel }: Pick<Props, 'set' | 'animation' | 'last' | 'tour' | 'onPlay' | 'onStop' | 'onTour' | 'onDuel'>) {
-  const [open, setOpen] = useState(false), box = useRef<HTMLDivElement>(null!), full = useFull();
+  const [open, setOpen] = useState(false), box = useRef<HTMLDivElement>(null!);
   useEffect(() => {
     if (!open) return;
     box.current.querySelector<HTMLElement>('[aria-current]')?.focus({ preventScroll: true });
@@ -44,14 +51,12 @@ function PlayMenu({ set, animation, last, tour, onPlay, onStop, onTour, onDuel }
     if (e.key === 'Escape') { setOpen(false); box.current.querySelector<HTMLElement>('.play')?.focus(); e.nativeEvent.stopPropagation(); }
   };
   return (
-    <div className="player" ref={box} onKeyDown={keys} onBlur={(e) => { if (e.relatedTarget && !box.current.contains(e.relatedTarget)) setOpen(false); }}>
+    <div className={animation ? 'player plays' : 'player'} ref={box} onKeyDown={keys} onBlur={(e) => { if (e.relatedTarget && !box.current.contains(e.relatedTarget)) setOpen(false); }}>
       <Key as="play" name={animation ? 'Stop' : 'Play'} icon={animation ? 'M7 7h10v10H7z' : 'M8 5.5l10.5 6.5L8 18.5z'} on={animation ? true : undefined} open={animation ? undefined : open} onClick={() => (animation ? onStop() : setOpen((o) => !o))} />
       {open && !animation && (
         <div className="menu" role="group" aria-label="Animations">
-          {animations.map((a) => <button key={a.id} type="button" aria-current={a.id === last || undefined} onClick={() => { setOpen(false); onPlay(a.id); }}>{a.name}</button>)}
-          <label><input type="checkbox" role="switch" checked={tour} onChange={(e) => onTour(e.target.checked)} /><i />{set ? 'Tour of the collection' : 'Tour of all cars'}</label>
+          <Moves {...{ set, last, tour, onTour }} onPlay={(a) => { setOpen(false); onPlay(a); }} />
           <button type="button" onClick={() => { setOpen(false); onDuel(); }}>Duel<small>car against car</small></button>
-          {canFull && <label className="menu-full"><input type="checkbox" role="switch" checked={full} onChange={() => { setOpen(false); toggleFull(); }} /><i />Full screen</label>}
         </div>
       )}
     </div>
@@ -59,7 +64,7 @@ function PlayMenu({ set, animation, last, tour, onPlay, onStop, onTour, onDuel }
 }
 
 /** Paints, timeline and buttons. The row of car pictures opens above them when the pointer or the focus is on the timeline. */
-export function Controls({ index, set, paint, turning, instant, onSelect, onPrevious, onNext, onAll, onSearch, onPage, onLeave, onPaint, onTurn, animation, last, tour, onPlay, onStop, onTour, onDuel }: Props) {
+export function Controls({ index, set, paint, turning, instant, onSelect, onPrevious, onNext, onAll, onPage, onLeave, onPaint, onTurn, animation, last, tour, onPlay, onStop, onTour, onDuel }: Props) {
   const list = set?.cars ?? everyone, { film, near } = useFilm(list, index, onSelect, instant);
 
   // The row also opens for a short time after a car change or a touch, so that people find it.
@@ -147,7 +152,6 @@ export function Controls({ index, set, paint, turning, instant, onSelect, onPrev
         </div>
         <div className="keys">
           <Key as={cars[index].paints.length > 6 ? 'every slim' : 'every'} name="All cars" icon="M3.5 5.5h7v5.5h-7zM13.5 5.5h7v5.5h-7zM3.5 13.5h7V19h-7zM13.5 13.5h7V19h-7z" onClick={onAll} />
-          <Key as="look-up" name="Search" icon="M4 10.5a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0-13 0M15.3 15.3L20.5 20.5" onClick={onSearch} />
           {/* On a phone in portrait, this button takes the place of "All cars" and of the "Leave" above: two buttons for almost the same thing were too near to each other. */}
           {set && <Key as={cars[index].paints.length > 6 ? 'every slim leave' : 'every leave'} name="Leave" icon="M5 5l14 14M19 5L5 19" onClick={onLeave} />}
           <Key as="previous" name="Previous" icon="M15 5l-7 7 7 7" onClick={onPrevious} />

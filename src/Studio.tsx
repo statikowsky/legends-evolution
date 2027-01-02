@@ -7,7 +7,8 @@ import type { Look } from './looks/looks';
 import { Post } from './looks/Post';
 import { PlayCamera } from './play/PlayCamera';
 import type { Animation } from './play/animations';
-import { Ghost, ghost, type Points } from './Ghost';
+import { Ghost } from './Ghost';
+import { ghost, type Points } from './ghosts';
 import { lampsOf, Night, wire } from './looks/Night';
 import { Street } from './looks/Street';
 import { lamps } from './data/lamps';
@@ -217,7 +218,7 @@ function Framing({ table, half: long, tall, bare, details, instant: calm, look, 
     }
     if (street) { shift.current = lerp2(shift.current, bare ? 0 : wide ? -0.05 : (2.05 - long) * 0.1, /* the front of a long car comes near the left edge */ bare ? (short ? -0.02 : -0.1) : wide ? 0.05 : 0.02, instant ? 1 : 1 - Math.exp(-Math.min(dt, 0.05) * 5)); cam.setViewOffset(size.width, size.height, shift.current[0] * size.width, shift.current[1] * size.height, size.width, size.height); return; }
     const x = bare ? 0 : short ? (details ? 0.19 : -0.02) : wide ? (low > 1.15 ? -0.045 : -0.07) : 0;
-    const y = bare ? 0 : short ? 0.05 : wide ? 0.1 * low : 0.06;
+    const y = bare ? 0 : short ? 0.05 : wide ? 0.1 * low : 0.03;
     const now = shift.current ?? [x, y], k = instant ? 1 : 1 - Math.exp(-Math.min(dt, 0.05) * 5);
     shift.current = [now[0] + (x - now[0]) * k, now[1] + (y - now[1]) * k];
     cam.setViewOffset(size.width, size.height, shift.current[0] * size.width, shift.current[1] * size.height, size.width, size.height);

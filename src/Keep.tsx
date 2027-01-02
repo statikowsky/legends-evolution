@@ -1,9 +1,10 @@
 // The heart next to the name of the car. The first click keeps the car in the favorites. Then the heart opens the list of collections.
-import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type PointerEvent } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react';
 import { flushSync } from 'react-dom';
 import type { Car } from './data/cars';
 import { count, Icon } from './icons';
 import { LONG, mine, useMine } from './mine';
+import { usePull } from './pull';
 
 export function Keep({ car }: { car: Car }) {
   useMine();
@@ -26,7 +27,7 @@ export function Keep({ car }: { car: Car }) {
 
 /** The list of collections, with a check mark for each one that has this car. On phones, it comes from the bottom. */
 function Choose({ car, heart, onClose }: { car: Car; heart: { current: HTMLElement }; onClose: () => void }) {
-  const { sets } = useMine(), [naming, setNaming] = useState(false), box = useRef<HTMLDialogElement>(null!), pull = useRef<number | null>(null);
+  const { sets } = useMine(), [naming, setNaming] = useState(false), box = useRef<HTMLDialogElement>(null!), pull = usePull(box, onClose);
   useLayoutEffect(() => {
     const d = box.current;
     d.showModal();
@@ -37,13 +38,10 @@ function Choose({ car, heart, onClose }: { car: Car; heart: { current: HTMLEleme
     return () => { look.disconnect(); removeEventListener('resize', put); d.close(); };
   }, [heart]);
   const make = (e: FormEvent<HTMLFormElement>) => { e.preventDefault(); mine.make(new FormData(e.currentTarget).get('name') as string, [car.slug]); flushSync(() => setNaming(false)); [...box.current.querySelectorAll('input')].pop()!.focus(); };
-  // On phones, a pull down closes the list.
-  const pulled = (e: PointerEvent) => Math.max(0, e.clientY - pull.current!);
-  const drop = (e: PointerEvent) => { if (pull.current === null) return; const far = pulled(e) > 60; pull.current = null; box.current.style.translate = ''; if (far) onClose(); };
   return (
     <dialog className="choose" ref={box} aria-labelledby="choose" onCancel={(e) => { e.preventDefault(); onClose(); }} onClick={(e) => { if (e.target === box.current) onClose(); }} onKeyDown={(e) => e.nativeEvent.stopPropagation()}>
       <div className="inside">
-        <div className="grab" onPointerDown={(e) => { if (e.pointerType === 'mouse') return; pull.current = e.clientY; e.currentTarget.setPointerCapture(e.pointerId); }} onPointerMove={(e) => { if (pull.current !== null) box.current.style.translate = `0 ${pulled(e)}px`; }} onPointerUp={drop} onPointerCancel={drop}>
+        <div className="grab" {...pull}>
           <h3 id="choose">Keep the {car.model} in</h3>
         </div>
         <ul>

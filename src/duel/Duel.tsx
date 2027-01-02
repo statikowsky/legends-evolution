@@ -4,7 +4,7 @@ import { badge } from '../badge';
 import { at, cars } from '../cars';
 import { terms, type Car } from '../data/cars';
 import { small } from '../flight';
-import { ghost } from '../Ghost';
+import { ghost } from '../ghosts';
 import { Icon } from '../icons';
 import { mine as kept, useMine } from '../mine';
 import { facts, more, score, SET, show, start, used, value, wins, type Fact, type Game } from './game';

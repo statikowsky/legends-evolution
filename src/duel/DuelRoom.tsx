@@ -3,7 +3,8 @@ import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type RefOb
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { lamps } from '../data/lamps';
-import { Ghost, ghost, type Points } from '../Ghost';
+import { Ghost } from '../Ghost';
+import { ghost, type Points } from '../ghosts';
 import { Lamps, lampsOf, NightSky } from '../looks/Night';
 import { Post } from '../looks/Post';
 import { pace } from '../pace';

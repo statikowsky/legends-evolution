@@ -10,6 +10,7 @@ import { Radio } from './Radio';
 import { preload } from './memory';
 import { Studio } from './Studio';
 import { Controls } from './Controls';
+import { Looks, Menu } from './Menu';
 import { AllCars } from './AllCars';
 import { collection, mine, useMine } from './mine';
 import { tours, type Tour } from './tours';
@@ -53,6 +54,7 @@ export function App() {
   const [chosen, setChosen] = useState<Record<string, Paint>>({}); // each car keeps its paint
   const [turning, setTurning] = useState(!reduced);
   const [details, setDetails] = useState(false); // phone only: on a large screen the details are always open
+  const [menu, setMenu] = useState(false); // phone only
   const [bare, setBare] = useState(false); // only the car, without the interface
   const [look, setLook] = useState<Look>(looks.find((l) => l.id === asked)?.id ?? FIRST);
   const [drawn, setDrawn] = useState(look), sharp = drawn === 'studio' || drawn === 'tv'; // the look that the room shows now. The other looks are soft and have grain, so 1.5 pixels for each point look the same as 2
@@ -63,6 +65,7 @@ export function App() {
   const [leaving, setLeaving] = useState(false); // each page has its own step in the history, so that the Back button of a phone closes it
   const [news, setNews] = useState<Look | null>(null); // the name of a new look, for a moment, when the controls are hidden
   useEffect(() => setNews(null), [bare]);
+  useEffect(() => { if (bare || now) setMenu(false); }, [bare, now]);
   const [awake, setAwake] = useState(true); // while an animation plays, the button goes away when the pointer rests
   const pressed = useRef({ x: 0, y: 0 });
   const [here, setHere] = useState(''); // the car that is in the room
@@ -204,7 +207,7 @@ export function App() {
           gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.05 }}>
           <color attach="background" args={['#0b0c0e']} />
           {game ? <Suspense fallback={null}><DuelRoom pair={game.pairs[game.round]} after={game.pairs[game.round + 1]} loser={game.told ? (wins(game.pairs[game.round], game.picks[game.round]) ? 1 : 0) : null} instant={reduced} onReady={setMet} /></Suspense>
-            : <Studio car={car} paint={paint} turning={turning} instant={reduced} bare={bare} details={details} look={look} animation={animation} onNext={animation && (tour || touring) ? next : undefined} onArrive={setHere} onGhost={haunt} onSet={setDrawn} />}
+            : <Studio car={car} paint={paint} turning={turning} instant={reduced} bare={bare} details={details || menu} look={look} animation={animation} onNext={animation && (tour || touring) ? next : undefined} onArrive={setHere} onGhost={haunt} onSet={setDrawn} />}
           <Pace page={!!page && !!here && !leaving && !game} turning={turning} />
           {Debug && <Suspense fallback={null}><Debug look={look} slug={here} /></Suspense>}
         </Canvas>
@@ -235,17 +238,16 @@ export function App() {
           </dl>
         </main>
 
-        <fieldset className="looks" aria-label="Look">
-          {looks.map((l) => <label key={l.id}><input type="radio" name="look" checked={l.id === look} onChange={() => see(l.id)} />{l.name}</label>)}
-        </fieldset>
-        {/* On a phone in portrait, this is in the Play menu. */}
+        {/* On phones, the menu has the looks and the full screen. */}
+        <Looks name="look" look={look} onLook={see} />
         {canFull && <button type="button" className="full-screen" aria-label={full ? 'Leave the full screen' : 'Full screen'} aria-keyshortcuts="F" title={`${full ? 'Leave the full screen' : 'Full screen'} (F)`} onClick={toggleFull}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d={full ? 'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5' : 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'} /></svg></button>}
 
-        <Controls index={index} set={set} paint={paint} turning={turning} instant={reduced} onSelect={go} onPrevious={() => go(beside(-1))} onNext={next} onAll={() => openAll()} onSearch={() => openAll('')}
+        <Controls index={index} set={set} paint={paint} turning={turning} instant={reduced} onSelect={go} onPrevious={() => go(beside(-1))} onNext={next} onAll={() => openAll()}
           onPage={() => { if (history.state?.page) history.back(); else if (set) openPage(set, 1); }} onLeave={() => { history.replaceState(null, '', place(index, null)); setSet(null); }}
           onPaint={(p) => setChosen((c) => ({ ...c, [car.slug]: p }))} onTurn={() => setTurning((t) => !t)}
           animation={animation} last={last} tour={tour} onPlay={play} onStop={stop} onTour={setTour} onDuel={startDuel} />
+        <Menu open={menu} onOpen={(o) => { setMenu(o); if (o) setDetails(false); }} look={look} onLook={see} turning={turning} onTurn={() => setTurning((t) => !t)} set={set} last={last} tour={tour} onPlay={play} onTour={setTour} onDuel={startDuel} onAbout={() => openPage('about', 1)} />
       </div>
       {bare && <p className="caption" key={car.slug} role="status"><span>{car.year}</span>{car.make} {car.model}{set && <small>{set.name}, {set.cars.indexOf(index) + 1} of {set.cars.length}</small>}</p>}
       {bare && news && <p className="look-name" key={news} role="status">{looks.find((l) => l.id === news)!.name}</p>}
