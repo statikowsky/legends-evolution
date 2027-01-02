@@ -48,6 +48,8 @@ type State = {
   talks: boolean | undefined;
   /** The browser wants a press in the player itself before it permits sound. */
   blocked: boolean;
+  /** The account that has the mix. SoundCloud wants to see its name. */
+  by: string;
   playing: boolean; volume: number;
 };
 const read = (): Record<string, unknown> => { try { const k = JSON.parse(localStorage.getItem(KEY) ?? ''); return k && typeof k === 'object' ? k : {}; } catch { return {}; } };
@@ -58,7 +60,7 @@ const begin = (): State => {
     if (at && list.length < mixes.length + MOST && !list.some((x) => same(x.page, at))) list.push(mine(at, m.title, m.artist));
   }
   return {
-    open: false, cloud: cloud === true, asked: asked === true || cloud === true, offer: false, on: on !== false, list, page: (list.find((m) => m.page === page) ?? list[0])?.page ?? '', loaded: null, auto: false, talks: undefined, blocked: false, playing: false,
+    open: false, cloud: cloud === true, asked: asked === true || cloud === true, offer: false, on: on !== false, list, page: (list.find((m) => m.page === page) ?? list[0])?.page ?? '', loaded: null, auto: false, talks: undefined, blocked: false, by: '', playing: false,
     volume: typeof volume === 'number' && volume >= 0 && volume <= 1 ? volume : 0.7,
   };
 };
@@ -112,7 +114,7 @@ addEventListener('message', (e) => {
     if (wanted) { wanted = false; radio.press(); } else if (now.auto) expect();
   }
   if (method === 'play' || (method === 'isPaused' && value === false)) {
-    clearTimeout(after);
+    clearTimeout(after); clearTimeout(silent);
     if (!started && from) ask();
     started = true;
     disarm();
@@ -123,6 +125,7 @@ addEventListener('message', (e) => {
   // A set goes on by itself. If nothing plays after a moment, the next mix comes.
   if (method === 'finish') { clearTimeout(after); after = window.setTimeout(() => { if (now.loaded && !now.playing) radio.next(); }, 1500); }
   if (method === 'getCurrentSound') {
+    set({ by: line(value?.user?.username) });
     const at = now.list.findIndex((m) => m.page === now.loaded && own(m)), m = mine(now.loaded!, value?.title, value?.user?.username);
     if (at >= 0 && value && (m.title !== now.list[at].title || m.artist !== now.list[at].artist)) set({ list: now.list.map((old, i) => (i === at ? m : old)) }, true);
   }
@@ -133,7 +136,7 @@ let begun = false, wanted = false, idle = false, armed = false; // `idle`: a pla
 const play = () => { disarm(); if (now.talks) radio.press(); else wanted = true; };
 const first = (e: Event) => {
   if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return; // for example the Escape key
-  if ((e.target instanceof Element && e.target.closest('.radio, .mix-bar, .stop-mix')) || (e instanceof KeyboardEvent && e.key.toLowerCase() === 'm')) return; // these have their own work
+  if ((e.target instanceof Element && e.target.closest('.radio, .mix-bar, .mix-line, .stop-mix')) || (e instanceof KeyboardEvent && e.key.toLowerCase() === 'm')) return; // these have their own work
   play();
 };
 const disarm = () => { armed = false; removeEventListener('pointerup', first, true); removeEventListener('keydown', first, true); };
@@ -144,7 +147,7 @@ const load = (auto: boolean) => {
   disarm(); begun = true; wanted = false; idle = !auto;
   clearTimeout(after); clearTimeout(silent); calm(); started = false; tries = 0;
   from = now.list.find((m) => m.page === now.page)?.start ?? 0;
-  set({ loaded: now.page, auto, talks: undefined, blocked: false, playing: false });
+  set({ loaded: now.page, auto, talks: undefined, blocked: false, by: '', playing: false });
 };
 const stop = () => { calm(); disarm(); wanted = false; clearTimeout(waits); clearTimeout(after); clearTimeout(silent); set({ loaded: null, playing: false, talks: undefined, blocked: false }); };
 
@@ -176,7 +179,9 @@ export const radio = {
     else if (!now.talks || now.blocked) radio.stop();
     else radio.press();
   },
-  press() { idle = false; if (!now.playing) expect(); send(now.playing ? 'pause' : 'play'); },
+  /** The button of our bar. Before the player answers, it remembers the press. */
+  tap: () => play(),
+  press() { idle = false; clearTimeout(silent); if (!now.playing) expect(); send(now.playing ? 'pause' : 'play'); },
   yes() { set({ cloud: true, asked: true, offer: false }, true); load(true); },
   no() { set({ asked: true, offer: false, open: false }, true); },
   /** The player goes away, and it does not come back by itself. The answer stays. */

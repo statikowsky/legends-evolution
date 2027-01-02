@@ -2,14 +2,16 @@ import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { Canvas } from '@react-three/fiber';
 import * as THREE from 'three';
 import { badge } from './badge';
-import { cars } from './cars';
+import { at, cars } from './cars';
 import { terms, type Paint } from './data/cars';
 import { Pace } from './pace';
 import { Update } from './Update';
 import { Radio } from './Radio';
 import { Studio, preload } from './Studio';
 import { Controls } from './Controls';
-import { AllCars, tours, type Tour } from './AllCars';
+import { AllCars } from './AllCars';
+import { collection, mine, useMine } from './mine';
+import { tours, type Tour } from './tours';
 import { Credit } from './Credit';
 import { Title, preloadBadge } from './Title';
 import { Search } from './Search';
@@ -24,12 +26,18 @@ const asked = new URLSearchParams(location.search).get('look');
 const Debug = new URLSearchParams(location.search).has('debug') ? lazy(() => import('./Debug')) : null;
 const DEFAULTS = ['alfa-romeo-33-stradale', 'porsche-911-turbo-930']; // the first car. The open source code does not have the Alfa Romeo, so it starts with the Porsche.
 type Page = 'all' | 'about' | Tour | null; // the page that covers the room
-/** The address has the place: #porsche-959 (a car), #rally-winners/porsche-959 (a car in a collection), #rally-winners (the page of the collection), #all or #about. */
+type Edit = 'all' | 'page' | null; // the visitor changes an own collection. The value is the page before, for the Back button
+/** The address has the place: #porsche-959 (a car), #rally-winners/porsche-959 (a car in a collection), #rally-winners (the page of the collection), #all or #about.
+ * A collection of a visitor is in the address with its name and its cars: src/mine.ts. The history also has its `id`, because the name and the cars can change. */
 const place = (i: number, set: Tour | null) => `#${set ? `${set.slug}/` : ''}${cars[i].slug}`;
-const fromAddress = (): { index: number; page: Page; set: Tour | null } => {
-  const [a, b] = location.hash.slice(1).split('/'), tour = tours.find((t) => t.slug === a) ?? null, i = cars.findIndex((c) => c.slug === (tour ? b : a));
-  const start = tour ? tour.cars[0] : cars.findIndex((c) => c.slug === DEFAULTS.find((slug) => cars.some((x) => x.slug === slug)));
-  return { index: i >= 0 ? i : start, page: a === 'all' || a === 'about' ? a : tour && i < 0 ? tour : null, set: tour?.cars.includes(i) ? tour : null };
+const fromAddress = (): { index: number; page: Page; edit: Edit; set: Tour | null } => {
+  const [a, ...more] = location.hash.slice(1).split('/'), own = a === 'collection', id: string | undefined = own ? history.state?.id : undefined, last = own ? more[2] : more[0];
+  const tour = id ? mine.tour(id) : own ? collection(more[0], more[1]) : tours.find((t) => t.slug === a) ?? null, gone = !!id && !tour; // the visitor deleted this collection
+  const i = at.get(tour || own ? last : a) ?? -1, start = tour?.cars[0] ?? at.get(DEFAULTS.find((slug) => at.has(slug))!)!;
+  const page = a === 'all' || a === 'about' ? a : i >= 0 ? null : gone ? 'all' : tour, set = tour?.cars.includes(i) ? tour : null;
+  const edit = page && typeof page === 'object' && page.id ? history.state?.edit ?? (page.cars.length ? null : 'all') : null;
+  if (tour?.id || gone) history.replaceState({ ...history.state, id: gone ? undefined : tour!.id, edit: edit ?? undefined }, '', page ? `#${typeof page === 'object' ? page.slug : page}` : place(i, set)); // the collection can have a new name
+  return { index: i >= 0 ? i : start, page, edit, set };
 };
 const first = fromAddress();
 
@@ -46,7 +54,9 @@ export function App() {
   const [drawn, setDrawn] = useState(look), sharp = drawn === 'studio' || drawn === 'tv'; // the look that the room shows now. The other looks are soft and have grain, so 1.5 pixels for each point look the same as 2
   const [animation, setAnimation] = useState<Animation | null>(null), [last, setLast] = useState<Animation>('slow'), [tour, setTour] = useState(false);
   const [set, setSet] = useState(first.set), [touring, setTouring] = useState(false); // the collection that the room shows, and its tour
-  const [page, setPage] = useState(first.page), [leaving, setLeaving] = useState(false); // each page has its own step in the history, so that the Back button of a phone closes it
+  const [now, setPage] = useState(first.page), [edit, setEdit] = useState(first.edit); useMine();
+  const page = (typeof now === 'object' && mine.tour(now?.id)) || now; // a collection of the visitor can change while its page is open
+  const [leaving, setLeaving] = useState(false); // each page has its own step in the history, so that the Back button of a phone closes it
   const [news, setNews] = useState<Look | null>(null); // the name of a new look, for a moment, when the controls are hidden
   useEffect(() => setNews(null), [bare]);
   const [awake, setAwake] = useState(true); // while an animation plays, the button goes away when the pointer rests
@@ -76,8 +86,9 @@ export function App() {
   const full = useFull(), gone = useRef(0), [ask, setAsk] = useState<string | null>(null); // the words for the search of the page "All cars"
   const openPage = useCallback((to: NonNullable<Page>, up: number) => {
     if (!page) leaveRoom(car.slug);
-    history.pushState({ up }, '', `#${typeof to === 'string' ? to : to.slug}`);
-    clearTimeout(gone.current); setLeaving(false); setPage(to); setAsk(null);
+    const own = (typeof to === 'object' && mine.tour(to.id)) || to, empty = typeof own === 'object' && !own.cars.length; // the room can have an old copy
+    history.pushState({ up, id: typeof own === 'object' ? own.id : undefined, edit: empty ? 'all' : undefined }, '', `#${typeof own === 'string' ? own : own.slug}`);
+    clearTimeout(gone.current); setLeaving(false); setPage(own); setEdit(empty ? 'all' : null); setAsk(null);
   }, [page, car]);
   const openAll = useCallback((text: string | null = null) => { openPage('all', 1); setAsk(text); }, [openPage]);
   /** A car from the search. If it is not in the collection of the room, the room leaves the collection. */
@@ -85,17 +96,39 @@ export function App() {
     if (!set || set.cars.includes(i)) return go(i);
     history.replaceState(null, '', place(i, null)); setSet(null); setIndex(i);
   }, [go, set]);
-  const leave = useCallback(() => { setLeaving(true); clearTimeout(gone.current); gone.current = window.setTimeout(() => { setPage(null); setLeaving(false); }, reduced ? 0 : 360); }, []);
+  const leave = useCallback(() => { setLeaving(true); clearTimeout(gone.current); gone.current = window.setTimeout(() => { setPage(null); setEdit(null); setLeaving(false); }, reduced ? 0 : 360); }, []);
   const closePage = useCallback(() => {
     if (history.state?.up) return history.go(-history.state.up);
     history.replaceState(null, '', place(index, null)); setSet(null); leave();
   }, [index, leave]);
   const pageBack = useCallback(() => {
     if (history.state?.up === 2) return history.back();
-    history.replaceState(history.state, '', '#all'); setPage('all');
+    history.replaceState({ up: history.state?.up }, '', '#all'); setPage('all'); setEdit(null);
   }, []);
+
+  /* The collections of the visitor. */
+  const change = useCallback((to: Tour) => {
+    const before = typeof page === 'object' ? 'page' : 'all', up = history.state?.up;
+    history.pushState({ up: up ? up + 1 : 0, id: to.id, edit: before }, '', `#${to.slug}`); setPage(to); setEdit(before);
+  }, [page]);
+  /** A collection that is empty or deleted has no page, so Back goes over it. */
+  const editBack = useCallback((over = typeof page !== 'object' || !page?.cars.length) => { if (edit === 'page') history.go(over && history.state?.up === 3 ? -2 : -1); else pageBack(); }, [edit, page, pageBack]);
+  const editDone = useCallback(() => {
+    if (edit === 'page' || typeof page !== 'object' || !page?.cars.length) return editBack();
+    history.replaceState({ ...history.state, edit: undefined }, '', `#${page.slug}`); setEdit(null);
+  }, [edit, page, editBack]);
+  const remove = useCallback(() => {
+    if (typeof page === 'object' && page?.id) mine.drop(page.id);
+    editBack(true);
+  }, [page, editBack]);
+  const keep = useCallback((to: Tour) => {
+    const own = mine.tour(mine.keep(to).id)!;
+    history.replaceState({ ...history.state, id: own.id }, '', `#${own.slug}`); setPage(own);
+    return own.id!;
+  }, []);
+  useEffect(() => { if (!edit) mine.tidy(); }, [edit]);
   const enter = useCallback((i: number, to: Tour | null, from: HTMLElement | null) => {
-    if (to) history.pushState({ page: typeof page === 'object' }, '', place(i, to)); else history.replaceState(null, '', place(i, null)); // Back goes to the car before
+    if (to) history.pushState({ page: typeof page === 'object', id: to.id }, '', place(i, to)); else history.replaceState(null, '', place(i, null)); // Back goes to the car before
     toRoom(from, cars[i].slug, here);
     setIndex(i); setSet(to); leave();
   }, [page, here, leave]);
@@ -112,7 +145,7 @@ export function App() {
 
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
-      if (e.altKey || e.ctrlKey || e.metaKey || e.target instanceof HTMLInputElement || page) return;
+      if (e.altKey || e.ctrlKey || e.metaKey || e.target instanceof HTMLInputElement || page || document.querySelector('dialog[open]')) return;
       if (e.key === 'ArrowRight') go(beside(1));
       if (e.key === 'ArrowLeft') go(beside(-1));
       if (e.key === '/' && !e.repeat) { e.preventDefault(); openAll(''); } // on a large screen, Search takes this key
@@ -124,7 +157,7 @@ export function App() {
     };
     const address = () => {
       const to = fromAddress();
-      if (to.page) { if (!page) { stop(); leaveRoom(car.slug); } clearTimeout(gone.current); setLeaving(false); setPage(to.page); return; }
+      if (to.page) { if (!page) { stop(); leaveRoom(car.slug); } clearTimeout(gone.current); setLeaving(false); setPage(to.page); setEdit(to.edit); return; }
       if (page) { toRoom(pictureOf(cars[to.index].slug), cars[to.index].slug, here); leave(); }
       setIndex(to.index); setSet(to.set);
     };
@@ -160,7 +193,7 @@ export function App() {
       </div>
       <Update />
 
-      {page && <AllCars page={page} index={index} leaving={leaving} ask={ask} onSelect={enter} onPage={(t) => openPage(t, history.state?.up ? history.state.up + 1 : 0)} onBack={pageBack} onClose={closePage} onTour={(t) => { enter(t.cars[0], t, null); play(last, true); }} />}
+      {page && <AllCars page={page} edit={edit} index={index} leaving={leaving} ask={ask} onSelect={enter} onPage={(t) => openPage(t, history.state?.up ? history.state.up + 1 : 0)} onBack={() => (edit ? editBack() : pageBack())} onClose={closePage} onEdit={change} onDone={editDone} onDelete={remove} onKeep={keep} onTour={(t) => { enter(t.cars[0], t, null); play(last, true); }} />}
 
       <div className={`ui${set ? ' in' : ''}${bare ? ' bare' : ''}`} inert={bare}>
         <header className="top">

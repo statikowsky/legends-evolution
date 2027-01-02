@@ -52,7 +52,7 @@ export function toPage(box: HTMLElement): boolean {
   if (!photo) return false;
   const { slug, picture, at, w, h } = photo, goal = find(box, slug), f = lift(picture, 0, 0, w, h), r = goal?.getBoundingClientRect();
   const cx = r ? r.x + r.width / 2 : w / 2, cy = r ? r.y + r.height / 2 : h / 2;
-  for (const e of box.querySelectorAll<HTMLElement>('.pick')) {
+  for (const e of box.querySelectorAll<HTMLElement>('.cell, .card')) {
     const b = e.getBoundingClientRect();
     if (b.top > h || b.bottom < 0 || b.left > w || b.right < 0 || e.contains(goal ?? null)) continue;
     const dx = b.x + b.width / 2 - cx, dy = b.y + b.height / 2 - cy;

@@ -43,7 +43,7 @@ export function About({ onBack, onClose }: { onBack: () => void; onClose: () => 
           <div>
             <p>In old car games, the showroom was the cozy place. You could look at the cars for a whole evening and not drive at all. We missed that feeling, so we made this room.</p>
             <p>It is also a place for history. Most of these cars stand in museums and private garages. Here everybody can walk around them, at any time, on a phone or a computer.</p>
-            <p>There are no ads, there is nothing to buy, and we do not track you. The <a href={code} target="_blank" rel="noopener">code is open</a>.</p>
+            <p>There are no ads, there is nothing to buy, and we do not track you. Your favorites and your collections stay in your browser. The <a href={code} target="_blank" rel="noopener">code is open</a>.</p>
             <p>Only the music on the radio comes from a different place. It is from SoundCloud, and SoundCloud can follow you, so nothing loads from there before you say yes. After a yes, it also loads on your next visits, until you turn it off in the radio.</p>
             <p>Legends Evolution is not connected with the car makers. Their names and badges belong to them, and we show them only to tell the history of each car.</p>
           </div>

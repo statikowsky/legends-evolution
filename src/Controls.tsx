@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type FocusEvent, type KeyboardEvent, type PointerEvent } from 'react';
 import { cars } from './cars';
 import type { Paint } from './data/cars';
-import type { Tour } from './AllCars';
+import type { Tour } from './tours';
 import { decades, everyone, useFilm } from './film';
 import { canFull, toggleFull, useFull } from './full';
 import { small } from './flight';
@@ -128,7 +128,7 @@ export function Controls({ index, set, paint, turning, instant, onSelect, onPrev
             </label>
           ))}
         </fieldset>
-        <div className={set ? 'decades own' : 'decades'} role="group" aria-label={set?.name ?? 'Years'} {...opens} onKeyDown={ends}
+        <div className={set ? `decades own${set.cars.length > 40 ? ' many' : ''}` : 'decades'} role="group" aria-label={set?.name ?? 'Years'} {...opens} onKeyDown={ends}
           onPointerDown={(e) => { if (!e.button) press.current = { on: true, moved: false, x: e.clientX }; }} onPointerMove={pressMove} onPointerUp={pressUp} onPointerCancel={pressUp}>
           {set ? set.cars.map((i, k) => (
             <button key={i} type="button" aria-label={label(i)} aria-current={k === near || undefined} onClick={(e) => { if (!(press.current.moved && e.detail)) { film.goTo(k); onSelect(i); } }} />

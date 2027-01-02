@@ -6,7 +6,7 @@ The history of cars in 3D. Legends Evolution is a free web page where you look a
 
 **Open it here: [statikowsky.github.io/legends-evolution](https://statikowsky.github.io/legends-evolution/)**
 
-There are no ads and no sales, and we do not track you. The music on the radio comes from SoundCloud, which can follow you, so nothing loads from there before you say yes. After a yes, it also loads on your next visits, until you turn it off.
+There are no ads and no sales, and we do not track you. Your favorites and your collections stay in your browser, and a shared link contains the collection itself. The music on the radio comes from SoundCloud, which can follow you, so nothing loads from there before you say yes. After a yes, it also loads on your next visits, until you turn it off.
 
 ![A Porsche 911 Turbo on the page](brand/page.jpg)
 
@@ -14,6 +14,7 @@ There are no ads and no sales, and we do not track you. The music on the radio c
 
 - Select a car on a timeline that starts in 1886, search for it (key `/`), or open the page with all cars: collections, years, makers and countries.
 - Explore a collection, such as rally winners: read its page, or see only its cars in the showroom.
+- Keep your favorites with the heart, make your own collections, and share them with a link.
 - Turn the car, go closer, and change the paint. The colors are real colors of that car.
 - Read a short story and the specifications. Each number has a source.
 - Change the look of the room: Studio, Film, Sunny, Night or 2004.

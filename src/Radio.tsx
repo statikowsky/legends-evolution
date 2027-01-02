@@ -6,10 +6,20 @@ import { canVolume, own, player, radio, useRadio } from './mixes';
 const Icon = ({ d }: { d: string }) => <svg viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>;
 const typing = (e: KeyboardEvent) => e.target instanceof HTMLInputElement && !['radio', 'checkbox', 'range'].includes(e.target.type);
 
-/** Next to the small bar: takes the player away. A page has its own button, because a dialog blocks all things outside it. */
-export function StopMix() {
-  const { open, loaded } = useRadio();
-  return loaded && !open ? <button type="button" className="stop-mix" aria-label="Stop the mix" title="Stop the mix" onClick={radio.stop}><Icon d="M6 6l12 12M18 6L6 18" /></button> : null;
+/** The small player. The player of SoundCloud is behind it, and it gets messages from our buttons. If these messages cannot start the music, the person sees the player of SoundCloud, and only the button that takes it away is ours.
+ * SoundCloud wants the name of the account, its own name and a link to the mix in each player. A page has its own bar, because a dialog blocks all things outside it. */
+export function MixBar() {
+  const { open, loaded, list, playing, talks, blocked, by } = useRadio(), mix = list.find((m) => m.page === loaded);
+  if (!mix || open) return null;
+  const stop = <button type="button" className="stop-mix" aria-label="Stop the mix" title="Stop the mix" onClick={radio.stop}><Icon d="M6 6l12 12M18 6L6 18" /></button>;
+  if (talks === false || blocked) return stop;
+  return (
+    <div className="mix-line" role="group" aria-label="Radio">
+      <button type="button" aria-label={playing ? 'Pause' : 'Play'} title={`${playing ? 'Pause' : 'Play'} (M)`} onClick={radio.tap}><Icon d={playing ? 'M8.5 6v12M15.5 6v12' : 'M8 5.5l10.5 6.5L8 18.5z'} /></button>
+      <a href={mix.page} target="_blank" rel="noopener" title="Open this mix on SoundCloud"><b>{mix.title}</b><small>{by && by !== mix.artist ? <><span>{`${mix.artist}, `}</span><span>{`from ${by}`}</span></> : <span>{mix.artist}</span>}<span>{' on SoundCloud'}</span></small></a>
+      {stop}
+    </div>
+  );
 }
 
 /** All mixes with their names. A click plays a mix, and a click on the present one is pause or play. */
@@ -75,7 +85,7 @@ function Line() {
 
 /** `page`: a page covers the room. In "All cars", the letters go to the search. `ready`: the first car is there. */
 export function Radio({ bare, page: above, ready, phone }: { bare: boolean; page: 'all' | 'other' | null; ready: boolean; phone: () => boolean }) {
-  const { open, cloud, asked, offer, list, page, loaded, auto, talks, blocked, volume } = useRadio();
+  const { open, cloud, asked, offer, list, page, loaded, auto, talks, blocked, volume } = useRadio(), theirs = talks === false || blocked; // the person needs the buttons of SoundCloud
   const [adding, setAdding] = useState(false), box = useRef<HTMLElement>(null), adds = useRef<HTMLButtonElement>(null);
   useEffect(() => { if (open && (bare || above)) radio.show(false); }, [bare, above]); // eslint-disable-line
   const room = asked || (!bare && !above); // the question needs the room, but the music does not
@@ -114,19 +124,19 @@ export function Radio({ bare, page: above, ready, phone }: { bare: boolean; page
   }, [offer, open]);
   useEffect(() => { if (open && !offer && document.activeElement === document.body) box.current!.focus({ preventScroll: true }); }, [open, cloud, adding, page, blocked]); // the button that had the focus went away
 
-  // A page is a dialog in the top layer. The player must stay visible, so it goes above the page. It stays at its place in the document, because a move loads it again.
+  // A page is a dialog in the top layer. If the player of SoundCloud must be visible, it goes above the page. It stays at its place in the document, because a move loads it again.
   useLayoutEffect(() => {
     const e = box.current;
-    if (!e || !loaded || !above || !('showPopover' in e)) return;
+    if (!e || !loaded || !above || !theirs || !('showPopover' in e)) return;
     e.popover = 'manual'; e.showPopover();
     return () => { e.hidePopover(); e.removeAttribute('popover'); };
-  }, [!loaded, above]); // eslint-disable-line
+  }, [!loaded, above, theirs]); // eslint-disable-line
 
   if (!list.length || (!open && !loaded)) return offer && !bare && !above && list.length ? <Line /> : null;
   return (
-    <section className={open ? 'panel radio' : 'mix-bar'} ref={box} tabIndex={-1} aria-label={open ? 'Radio' : 'The SoundCloud player'} onKeyDown={(e) => { if (/^(Arrow|Home|End)/.test(e.key)) e.nativeEvent.stopPropagation(); }}>
+    <section className={open ? 'panel radio' : theirs ? 'mix-bar' : 'mix-bar ours'} ref={box} tabIndex={-1} aria-label={open ? 'Radio' : 'The SoundCloud player'} onKeyDown={(e) => { if (/^(Arrow|Home|End)/.test(e.key)) e.nativeEvent.stopPropagation(); }}>
       {/* This must stay the first element, in the panel and in the bar: then it is the same iframe, and the mix continues. Each mix has a new iframe, because a new address in the old one adds a step to the Back button. */}
-      {loaded && <iframe key={loaded} ref={radio.frame} src={player(loaded, auto)} title="SoundCloud player" allow="autoplay" referrerPolicy="strict-origin" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" />}
+      {loaded && <iframe key={loaded} ref={radio.frame} src={player(loaded, auto)} title="SoundCloud player" tabIndex={open || theirs ? undefined : -1} allow="autoplay" referrerPolicy="strict-origin" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" />}
       {open && !cloud && (
         <div className="ask">
           <h3>Load SoundCloud?</h3>
@@ -147,7 +157,7 @@ export function Radio({ bare, page: above, ready, phone }: { bare: boolean; page
         </>
       )}
       {!open && blocked && <span className="tap" role="status">Press play</span>}
-      {!above && <StopMix />}
+      {!above && <MixBar />}
     </section>
   );
 }

@@ -5,6 +5,7 @@ import { cars } from './cars';
 import type { Car } from './data/cars';
 import { decade, find } from './find';
 import { Flag } from './Flag';
+import { Keep } from './Keep';
 
 const found = new Map<string, number>();
 const count = (text: string) => { if (!found.has(text)) found.set(text, find(text).found.length); return found.get(text)!; };
@@ -12,9 +13,9 @@ const from = (country: string) => `from ${/^(United|Soviet)/.test(country) ? 'th
 
 export function Title({ car, onAsk, children }: { car: Car; onAsk: (text: string) => void; children: ReactNode }) {
   const mine = badge(car.slug), years = decade(car.year), name = useRef<HTMLHeadingElement>(null!);
-  /* A name with two lines gets the width of its longest line, so that the badge on phones stays next to it. */
+  /* A name with two lines gets the width of its longest line, so that the heart, and the badge on phones, stay next to it. */
   useLayoutEffect(() => {
-    const fit = () => { const h = name.current, r = document.createRange(); h.style.width = ''; r.selectNodeContents(h); if (mine && h.offsetHeight > 1.5 * parseFloat(getComputedStyle(h).lineHeight)) h.style.width = `${Math.ceil(r.getBoundingClientRect().width)}px`; };
+    const fit = () => { const h = name.current, r = document.createRange(); h.style.width = ''; r.selectNodeContents(h); if (h.offsetHeight > 1.5 * parseFloat(getComputedStyle(h).lineHeight)) h.style.width = `${Math.ceil(r.getBoundingClientRect().width)}px`; };
     fit(); document.fonts.ready.then(fit); addEventListener('resize', fit);
     return () => removeEventListener('resize', fit);
   }, [car]); // eslint-disable-line
@@ -29,6 +30,7 @@ export function Title({ car, onAsk, children }: { car: Car; onAsk: (text: string
       <p className="year">{way(years, `from ${car.year < 1900 ? '' : 'the '}${years}`, car.year)}</p>
       <h1 ref={name}>{car.model}</h1>
       {mine && (count(car.make) > 1 ? <button type="button" className="badge" style={look} tabIndex={-1} aria-hidden="true" title={`See all ${count(car.make)} cars of ${car.make}`} onClick={() => onAsk(car.make)}>{picture}</button> : <span className="badge" style={look}>{picture}</span>)}
+      <Keep car={car} />
       <p className="sub">
         {way(car.make, `of ${car.make}`, car.make)}{car.chassis && ` ${car.chassis}`}
         {way(car.country, from(car.country), <><Flag country={car.country} /><span>{car.country}</span></>, /^United/.test(car.country) ? 'land long' : 'land')}
