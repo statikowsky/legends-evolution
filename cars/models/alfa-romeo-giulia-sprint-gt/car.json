@@ -2,6 +2,7 @@
   "lengthMm": 4080,
   "rotateYDeg": 0,
   "turnFaces": true,
+  "fine": true,
   "remove": ["Object_83", "Object_84", "Object_86", "Object_88", "Object_90", "Object_92", "Object_94", "Object_96", "Object_98", "Object_174", "Object_176", "Object_178", "Object_180", "Object_192", "Object_194", "Object_196", "Object_198", "Brake_Disc"],
   "parts": {
     "Object_216": "wheel", "Object_218": "wheel", "Object_206": "brake", "Object_200": "brake",

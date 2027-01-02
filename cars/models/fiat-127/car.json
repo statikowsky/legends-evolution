@@ -19,5 +19,6 @@
     "pogo": { "metalness": 0, "roughness": 0.4 }
   },
   "lining": true,
-  "reduceMm": { "*": 0.5, "paint": 0.2, "Caoutch": 1, "Pneus": 1.2, "Jantes": 0.4, "Chrome": 0.5 }
+  "fine": true,
+  "reduceMm": { "*": 0.5, "paint": 0, "Caoutch": 1, "Pneus": 1.2, "Jantes": 0.4, "Chrome": 0.5 }
 }

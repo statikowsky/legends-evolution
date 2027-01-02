@@ -7,7 +7,8 @@ import { terms, type Paint } from './data/cars';
 import { Pace } from './pace';
 import { Update } from './Update';
 import { Radio } from './Radio';
-import { Studio, preload } from './Studio';
+import { preload } from './memory';
+import { Studio } from './Studio';
 import { Controls } from './Controls';
 import { AllCars } from './AllCars';
 import { collection, mine, useMine } from './mine';
@@ -20,10 +21,13 @@ import { arrived, leaveRoom, pictureOf, toRoom } from './flight';
 import { FIRST, looks, type Look } from './looks/looks';
 import type { Animation } from './play/animations';
 import { open } from './opening';
+import { start, wins, type Game, type Pair } from './duel/game';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const asked = new URLSearchParams(location.search).get('look');
 const Debug = new URLSearchParams(location.search).has('debug') ? lazy(() => import('./Debug')) : null;
+const DuelRoom = lazy(() => import('./duel/DuelRoom').then((m) => ({ default: m.DuelRoom }))), Duel = lazy(() => import('./duel/Duel').then((m) => ({ default: m.Duel })));
+const DUEL = '#duel'; // the address of the duel
 const DEFAULTS = ['alfa-romeo-33-stradale', 'porsche-911-turbo-930']; // the first car. The open source code does not have the Alfa Romeo, so it starts with the Porsche.
 type Page = 'all' | 'about' | Tour | null; // the page that covers the room
 type Edit = 'all' | 'page' | null; // the visitor changes an own collection. The value is the page before, for the Back button
@@ -62,7 +66,9 @@ export function App() {
   const [awake, setAwake] = useState(true); // while an animation plays, the button goes away when the pointer rests
   const pressed = useRef({ x: 0, y: 0 });
   const [here, setHere] = useState(''); // the car that is in the room
-  useEffect(() => { if (here || page) open(); }); // the logo goes away
+  const [game, setGame] = useState<Game | null>(() => (location.hash === DUEL ? start(cars) : null)), [met, setMet] = useState<Pair | null>(null); // the duel, and the two cars that are in the room
+  const [seen, setSeen] = useState(false), haunt = useCallback(() => setSeen(true), []); // the room shows the ghost of the first car
+  useEffect(() => { if (here || page || met || seen) open(); }); // the logo goes away
   const car = cars[index], license = terms(car.credit.license), sign = badge(car.slug);
   const paint = chosen[car.slug] ?? car.paints[0];
 
@@ -106,6 +112,11 @@ export function App() {
     history.replaceState({ up: history.state?.up }, '', '#all'); setPage('all'); setEdit(null);
   }, []);
 
+  /* The duel has its own step in the history, so that the Back button leaves it. */
+  const startDuel = useCallback(() => { history.pushState({ duel: true }, '', DUEL); setMet(null); setGame(start(cars)); }, []);
+  const leaveDuel = useCallback(() => { if (history.state?.duel) return history.back(); history.replaceState(null, '', place(index, null)); setSet(null); setGame(null); }, [index]);
+  const leaveFor = useCallback((i: number) => { history.replaceState(null, '', place(i, null)); setSet(null); setIndex(i); setGame(null); }, []);
+
   /* The collections of the visitor. */
   const change = useCallback((to: Tour) => {
     const before = typeof page === 'object' ? 'page' : 'all', up = history.state?.up;
@@ -145,7 +156,7 @@ export function App() {
 
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
-      if (e.altKey || e.ctrlKey || e.metaKey || e.target instanceof HTMLInputElement || page || document.querySelector('dialog[open]')) return;
+      if (e.altKey || e.ctrlKey || e.metaKey || e.target instanceof HTMLInputElement || page || game || document.querySelector('dialog[open]')) return;
       if (e.key === 'ArrowRight') go(beside(1));
       if (e.key === 'ArrowLeft') go(beside(-1));
       if (e.key === '/' && !e.repeat) { e.preventDefault(); openAll(''); } // on a large screen, Search takes this key
@@ -156,6 +167,8 @@ export function App() {
       if (e.key.toLowerCase() === 'p' && !e.repeat) { if (animation) stop(); else play(last); }
     };
     const address = () => {
+      if (location.hash === DUEL) { stop(); setPage(null); setEdit(null); setLeaving(false); setMet(null); return setGame(start(cars)); }
+      setGame(null);
       const to = fromAddress();
       if (to.page) { if (!page) { stop(); leaveRoom(car.slug); } clearTimeout(gone.current); setLeaving(false); setPage(to.page); setEdit(to.edit); return; }
       if (page) { toRoom(pictureOf(cars[to.index].slug), cars[to.index].slug, here); leave(); }
@@ -164,30 +177,35 @@ export function App() {
     addEventListener('keydown', key);
     addEventListener('popstate', address); // also for a new name after # in the address
     return () => { removeEventListener('keydown', key); removeEventListener('popstate', address); };
-  }, [go, beside, look, see, animation, last, play, stop, page, car, here, leave, openAll]);
+  }, [go, beside, look, see, animation, last, play, stop, page, car, here, leave, openAll, game]);
 
+  useEffect(() => { // the cars of the next round
+    const next = game && met === game.pairs[game.round] && game.pairs[game.round + 1];
+    if (next) for (const c of next) { preload(c.slug); preloadBadge(at.get(c.slug)!); }
+  }, [game, met]);
   useEffect(() => {
-    if (here !== car.slug) return; // the car comes alone, then its neighbors
+    if (here !== car.slug || game) return; // the car comes alone, then its neighbors
     for (const i of [beside(1), beside(-1)]) { preload(cars[i].slug); preloadBadge(i); }
-  }, [car, beside, here]);
+  }, [car, beside, here, game]);
 
   // The name of the site is first, for bookmarks. The first car has no name until a person selects a car.
   const above = leaving ? null : page;
   useEffect(() => {
-    document.title = `Legends Evolution: ${above === 'about' ? 'About' : above === 'all' ? 'All cars' : above ? above.name : location.hash ? `${car.make} ${car.model}` : 'the history of cars in 3D'}`;
-  }, [car, above]);
+    document.title = `Legends Evolution: ${above === 'about' ? 'About' : above === 'all' ? 'All cars' : above ? above.name : game ? 'Duel' : location.hash ? `${car.make} ${car.model}` : 'the history of cars in 3D'}`;
+  }, [car, above, !!game]); // eslint-disable-line
 
   return (
     <>
       {/* A click on the stage brings the interface back. During an animation, a second click hides it again. A drag only turns the camera. */}
-      <div className={awake ? 'stage' : 'stage resting'} data-look={look} onPointerDown={(e) => { pressed.current = { x: e.clientX, y: e.clientY }; }}
-        onPointerMove={(e) => { if (!bare && e.buttons && Math.hypot(e.clientX - pressed.current.x, e.clientY - pressed.current.y) > 10 && phone()) setBare(true); }}
-        onClick={(e) => { if (Math.hypot(e.clientX - pressed.current.x, e.clientY - pressed.current.y) < 6) setBare((b) => animation !== null && !b); }}>
-        <Canvas frameloop="never" shadows="percentage" dpr={[1, sharp ? 2 : 1.5]} camera={{ fov: 17, near: 0.5, far: 90, position: [7.6, 1.75, 13] }}
+      <div className={awake ? 'stage' : 'stage resting'} data-look={game ? 'night' : look} onPointerDown={(e) => { pressed.current = { x: e.clientX, y: e.clientY }; }}
+        onPointerMove={(e) => { if (!bare && !game && e.buttons && Math.hypot(e.clientX - pressed.current.x, e.clientY - pressed.current.y) > 10 && phone()) setBare(true); }}
+        onClick={(e) => { if (Math.hypot(e.clientX - pressed.current.x, e.clientY - pressed.current.y) < 6 && !game) setBare((b) => animation !== null && !b); }}>
+        <Canvas frameloop="never" shadows="percentage" dpr={[1, sharp && !game ? 2 : 1.5]} camera={{ fov: 17, near: 0.5, far: 90, position: [7.6, 1.75, 13] }}
           gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.05 }}>
           <color attach="background" args={['#0b0c0e']} />
-          <Studio car={car} paint={paint} turning={turning} instant={reduced} bare={bare} details={details} look={look} animation={animation} onNext={animation && (tour || touring) ? next : undefined} onArrive={setHere} onSet={setDrawn} />
-          <Pace page={!!page && !!here && !leaving} turning={turning} />
+          {game ? <Suspense fallback={null}><DuelRoom pair={game.pairs[game.round]} after={game.pairs[game.round + 1]} loser={game.told ? (wins(game.pairs[game.round], game.picks[game.round]) ? 1 : 0) : null} instant={reduced} onReady={setMet} /></Suspense>
+            : <Studio car={car} paint={paint} turning={turning} instant={reduced} bare={bare} details={details} look={look} animation={animation} onNext={animation && (tour || touring) ? next : undefined} onArrive={setHere} onGhost={haunt} onSet={setDrawn} />}
+          <Pace page={!!page && !!here && !leaving && !game} turning={turning} />
           {Debug && <Suspense fallback={null}><Debug look={look} slug={here} /></Suspense>}
         </Canvas>
       </div>
@@ -195,7 +213,8 @@ export function App() {
 
       {page && <AllCars page={page} edit={edit} index={index} leaving={leaving} ask={ask} onSelect={enter} onPage={(t) => openPage(t, history.state?.up ? history.state.up + 1 : 0)} onBack={() => (edit ? editBack() : pageBack())} onClose={closePage} onEdit={change} onDone={editDone} onDelete={remove} onKeep={keep} onTour={(t) => { enter(t.cars[0], t, null); play(last, true); }} />}
 
-      <div className={`ui${set ? ' in' : ''}${bare ? ' bare' : ''}`} inert={bare}>
+      {game && <Suspense fallback={null}><Duel game={game} ready={met === game.pairs[game.round]} instant={reduced} onGame={setGame} onLeave={leaveDuel} onCar={leaveFor} /></Suspense>}
+      {!game && <><div className={`ui${set ? ' in' : ''}${bare ? ' bare' : ''}`} inert={bare}>
         <header className="top">
           <button type="button" className="mark" title="About Legends Evolution" onClick={() => openPage('about', 1)}><img src={`${import.meta.env.BASE_URL}logo.webp`} alt="About Legends Evolution" width="172" height="64" /></button>
           {/* On phones, in the details. On a large screen, Credit shows this next to the name of the car. */}
@@ -226,7 +245,7 @@ export function App() {
         <Controls index={index} set={set} paint={paint} turning={turning} instant={reduced} onSelect={go} onPrevious={() => go(beside(-1))} onNext={next} onAll={() => openAll()} onSearch={() => openAll('')}
           onPage={() => { if (history.state?.page) history.back(); else if (set) openPage(set, 1); }} onLeave={() => { history.replaceState(null, '', place(index, null)); setSet(null); }}
           onPaint={(p) => setChosen((c) => ({ ...c, [car.slug]: p }))} onTurn={() => setTurning((t) => !t)}
-          animation={animation} last={last} tour={tour} onPlay={play} onStop={stop} onTour={setTour} />
+          animation={animation} last={last} tour={tour} onPlay={play} onStop={stop} onTour={setTour} onDuel={startDuel} />
       </div>
       {bare && <p className="caption" key={car.slug} role="status"><span>{car.year}</span>{car.make} {car.model}{set && <small>{set.name}, {set.cars.indexOf(index) + 1} of {set.cars.length}</small>}</p>}
       {bare && news && <p className="look-name" key={news} role="status">{looks.find((l) => l.id === news)!.name}</p>}
@@ -235,8 +254,8 @@ export function App() {
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d={`M2.5 12C5 7.5 8.3 5.5 12 5.5s7 2 9.5 6.5c-2.5 4.5-5.8 6.5-9.5 6.5S5 16.5 2.5 12zM9.2 12a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0-5.6 0${bare ? '' : 'M4 20L20 4'}`} /></svg><span className="tag">{bare ? 'Show' : 'Hide'}</span>
         {/* On phones, this is at the edge, above the line of decades. */}
         <span className="edge"><i>{car.year}</i><b>{car.make} {car.model}</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7" /></svg></span>
-      </button>
-      <Radio bare={bare} page={page && (page === 'all' ? page : 'other')} ready={!!here || !!page} phone={phone} />
+      </button></>}
+      <Radio bare={bare || !!game} page={page && (page === 'all' ? page : 'other')} ready={!!here || !!page} phone={phone} />
     </>
   );
 }

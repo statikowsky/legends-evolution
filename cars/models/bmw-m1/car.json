@@ -3,8 +3,15 @@
   "rotateYDeg": 0,
   "reduceMm": {
     "*": 0.6,
-    "paint": 0.1
+    "paint": 0,
+    "material": 0
   },
+  "smooth": [
+    "Reifenflanke",
+    "Laufflaeche",
+    "Gummi"
+  ],
+  "fine": true,
   "looks": {
     "Ruecklicht_Rot": {
       "color": "#c4120d",

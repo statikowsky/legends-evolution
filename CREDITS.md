@@ -214,7 +214,7 @@ What we changed: the wire wheels, the tires, the headlamps and the clear covers 
 
 "Alfa Romeo Giulia - 1965" by [MMC Works](https://sketchfab.com/3d-models/ee5f8e442fc443b284d35c917671d144), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-What we changed: we left out the engine, the exhaust, the springs and the front brake discs, which you cannot see or can almost not see. Small parts have fewer triangles, and the paint has all its triangles. One front seat was inside out in the file and looked gray, so we turned its faces. The headlamps do not glow. The chrome is smooth, without the brushed texture. The tyres have no texture, because it showed the name of a tyre brand.
+What we changed: we left out the engine, the exhaust, the springs and the front brake discs, which you cannot see or can almost not see. Small parts have fewer triangles, and the paint has all its triangles. One front seat was inside out in the file and looked gray, so we turned its faces. The headlamps do not glow. The chrome is smooth, without the brushed texture. The tyres have no texture, because it showed the name of a tyre brand. The surface of the paint is more exact in our file, because the trunk lid had spots in its reflections.
 
 ### Chevrolet Corvette Sting Ray (C2) (1963)
 
@@ -322,7 +322,7 @@ What we changed: the start number 26, the white circles, the badges, the texts o
 
 "Ford GT40" by [PapaX007](https://sketchfab.com/3d-models/58ceb34b4b3f466cbee2acc0c1779497), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-What we changed: we removed the texture of the body: it was a drawing with the start number and the names of sponsors, and it was not sharp. The paint is plain now. The right side of the front lid had an error in its shape, so it is a mirror image of the left side. The orange wheels are gray, because they belong to the racing colors. The windows are dark, because the model has no interior. Fewer triangles (from 611,000). The covers of the headlamps are clear, and two round lamps of our own are behind each cover, as on the real car. We removed a part with chrome strips that was there. The lower front lamps are orange and not red, and the gray of the wheels is lighter.
+What we changed: we removed the texture of the body: it was a drawing with the start number and the names of sponsors, and it was not sharp. The paint is plain now. The right side of the front lid had an error in its shape, so it is a mirror image of the left side. The orange wheels are gray, because they belong to the racing colors. The windows are dark, because the model has no interior. Fewer triangles (from 611,000). The covers of the headlamps are clear, and two round lamps of our own are behind each cover, as on the real car. We removed a part with chrome strips that was there. The lower front lamps are orange and not red, and the gray of the wheels is lighter. The windows have all their triangles, because their reflections had jagged edges.
 
 ### Peugeot 504 (1968)
 
@@ -418,7 +418,7 @@ What we changed: the original is only black, and here the paint can change. The 
 
 "Fiat 127" by [boitaloran](https://sketchfab.com/3d-models/5aa6f7a81c6249018b4fe3bc7e01822a), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-What we changed: fewer triangles (from 2.7 million). The number plates are blank. The front turn signals have a plain orange color and the roof lining has a plain gray color instead of pictures. The lamps, the metal and the plastic parts have new material values.
+What we changed: fewer triangles (from 2.7 million). The number plates are blank. The front turn signals have a plain orange color and the roof lining has a plain gray color instead of pictures. The lamps, the metal and the plastic parts have new material values. The paint has all its triangles, because the reflections on the hood and the doors had jagged edges.
 
 ### Land Rover Series III (109 Station Wagon) (1971)
 
@@ -496,7 +496,7 @@ What we changed: fewer triangles (from 2.4 million). Some body parts were inside
 
 "Renault Alpine A310" by [boitaloran](https://sketchfab.com/3d-models/97d7336f9d9d47b3b4f8d292e23d0d16), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-What we changed: fewer triangles (from 2.9 million). The number plates are black panels without letters, the seats are brown instead of light blue, and the chrome and the black parts have new material values. The side of the white inner trim that you could see in the rear wheel arches is black.
+What we changed: fewer triangles (from 2.9 million). The number plates are black panels without letters, the seats are brown instead of light blue, and the chrome and the black parts have new material values. The side of the white inner trim that you could see in the rear wheel arches is black. The paint and the front spoiler have all their triangles, because their reflections had jagged edges.
 
 ### Honda Accord Hatchback (1976)
 
@@ -532,7 +532,7 @@ What we changed: the roof rack, the luggage, the spare wheel, the bull bar, the 
 
 "BMW M1" by [PapaX007](https://sketchfab.com/3d-models/a65d9f1c5fb64e289c8a0dfebd79ebc7), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-What we changed: fewer triangles (from 914,000). The covers of the headlights were inside out, and we turned them. The back of the paint is black, because you could see through the gap of the doors. The red and orange lenses have a stronger color, and the wheels are a little darker.
+What we changed: fewer triangles (from 914,000). The covers of the headlights were inside out, and we turned them. The back of the paint is black, because you could see through the gap of the doors. The red and orange lenses have a stronger color, and the wheels are a little darker. The paint and the wheels have all their triangles, because their reflections had jagged edges. The tires are smooth: in the file, each of their faces was flat.
 
 ### Renault 4 GTL (1978)
 
@@ -622,7 +622,7 @@ What we changed: fewer triangles (from 3.4 million). The number plates are blank
 
 "RANGE ROVER" by [Configcars](https://sketchfab.com/3d-models/028854cc34a44042afd6bad19a6c0db9), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-What we changed: the number plates are black and empty, because the original plate could be a real number. The sunroof glass is dark. The picture of the engine behind the grille is gone. Fewer triangles (from 708,000). The steel wheels and the road tires are our own shapes, because the original wheels were too modern for this car. The open place of the fuel cap is closed.
+What we changed: the number plates are black and empty, because the original plate could be a real number. The sunroof glass is dark. The picture of the engine behind the grille is gone. Fewer triangles (from 708,000). The wheels and the road tires are our own shapes, because the original wheels were too modern for this car. The wheels have five spokes, as on a photo of a car of 1985. The front turn signals are orange: in the original they were almost red. The open place of the fuel cap is closed.
 
 ### Lamborghini Countach LP5000 QV (1985)
 

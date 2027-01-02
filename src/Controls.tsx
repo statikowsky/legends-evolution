@@ -24,11 +24,11 @@ function RadioKey() {
 type Props = {
   index: number; set: Tour | null; paint: Paint; turning: boolean; instant: boolean;
   onSelect: (index: number) => void; onPrevious: () => void; onNext: () => void; onAll: () => void; onSearch: () => void; onPage: () => void; onLeave: () => void; onPaint: (paint: Paint) => void; onTurn: () => void;
-  animation: Animation | null; last: Animation; tour: boolean; onPlay: (animation: Animation) => void; onStop: () => void; onTour: (tour: boolean) => void;
+  animation: Animation | null; last: Animation; tour: boolean; onPlay: (animation: Animation) => void; onStop: () => void; onTour: (tour: boolean) => void; onDuel: () => void;
 };
 
 /** Opens the list of animations. While one of them plays, the button stops it. */
-function PlayMenu({ set, animation, last, tour, onPlay, onStop, onTour }: Pick<Props, 'set' | 'animation' | 'last' | 'tour' | 'onPlay' | 'onStop' | 'onTour'>) {
+function PlayMenu({ set, animation, last, tour, onPlay, onStop, onTour, onDuel }: Pick<Props, 'set' | 'animation' | 'last' | 'tour' | 'onPlay' | 'onStop' | 'onTour' | 'onDuel'>) {
   const [open, setOpen] = useState(false), box = useRef<HTMLDivElement>(null!), full = useFull();
   useEffect(() => {
     if (!open) return;
@@ -50,6 +50,7 @@ function PlayMenu({ set, animation, last, tour, onPlay, onStop, onTour }: Pick<P
         <div className="menu" role="group" aria-label="Animations">
           {animations.map((a) => <button key={a.id} type="button" aria-current={a.id === last || undefined} onClick={() => { setOpen(false); onPlay(a.id); }}>{a.name}</button>)}
           <label><input type="checkbox" role="switch" checked={tour} onChange={(e) => onTour(e.target.checked)} /><i />{set ? 'Tour of the collection' : 'Tour of all cars'}</label>
+          <button type="button" onClick={() => { setOpen(false); onDuel(); }}>Duel<small>car against car</small></button>
           {canFull && <label className="menu-full"><input type="checkbox" role="switch" checked={full} onChange={() => { setOpen(false); toggleFull(); }} /><i />Full screen</label>}
         </div>
       )}
@@ -58,7 +59,7 @@ function PlayMenu({ set, animation, last, tour, onPlay, onStop, onTour }: Pick<P
 }
 
 /** Paints, timeline and buttons. The row of car pictures opens above them when the pointer or the focus is on the timeline. */
-export function Controls({ index, set, paint, turning, instant, onSelect, onPrevious, onNext, onAll, onSearch, onPage, onLeave, onPaint, onTurn, animation, last, tour, onPlay, onStop, onTour }: Props) {
+export function Controls({ index, set, paint, turning, instant, onSelect, onPrevious, onNext, onAll, onSearch, onPage, onLeave, onPaint, onTurn, animation, last, tour, onPlay, onStop, onTour, onDuel }: Props) {
   const list = set?.cars ?? everyone, { film, near } = useFilm(list, index, onSelect, instant);
 
   // The row also opens for a short time after a car change or a touch, so that people find it.
@@ -152,7 +153,7 @@ export function Controls({ index, set, paint, turning, instant, onSelect, onPrev
           <Key as="previous" name="Previous" icon="M15 5l-7 7 7 7" onClick={onPrevious} />
           <Key as="next" name="Next" icon="M9 5l7 7-7 7" onClick={onNext} />
           <Key as="turn" name="Turntable" icon="M20 12a8 8 0 1 1-2.6-5.9M20 3v5h-5" on={turning} onClick={onTurn} />
-          <PlayMenu {...{ set, animation, last, tour, onPlay, onStop, onTour }} />
+          <PlayMenu {...{ set, animation, last, tour, onPlay, onStop, onTour, onDuel }} />
           <RadioKey />
         </div>
       </div>

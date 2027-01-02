@@ -1,33 +1,35 @@
 import { Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
-import { Environment, Lightformer, MeshReflectorMaterial, OrbitControls, useGLTF } from '@react-three/drei';
+import { Environment, Lightformer, MeshReflectorMaterial, OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
 import type { Car as CarData, Paint } from './data/cars';
 import type { Look } from './looks/looks';
 import { Post } from './looks/Post';
 import { PlayCamera } from './play/PlayCamera';
 import type { Animation } from './play/animations';
-import { Night, wire } from './looks/Night';
+import { Ghost, ghost, type Points } from './Ghost';
+import { lampsOf, Night, wire } from './looks/Night';
 import { Street } from './looks/Street';
+import { lamps } from './data/lamps';
+import { hold, useModel } from './memory';
 import { pace } from './pace';
 import { room } from './room';
+import { calm, warm } from './warm';
 
 const BEST = -0.35; // the angle of the car on the turntable that shows the most of it
+const GHOST = 0.35, EMPTY = 0.24; // seconds before the ghost comes, and the light in the room without a car
 const ease = (t: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3);
 
-type Props = { car: CarData; paint: Paint; turning: boolean; instant: boolean; bare: boolean; details: boolean; look: Look; animation: Animation | null; onNext?: () => void; onArrive: (slug: string) => void; onSet: (look: Look) => void; };
+type Props = { car: CarData; paint: Paint; turning: boolean; instant: boolean; bare: boolean; details: boolean; look: Look; animation: Animation | null; onNext?: () => void; onArrive: (slug: string) => void; onGhost: () => void; onSet: (look: Look) => void; };
 
-const file = (slug: string) => `${import.meta.env.BASE_URL}models/${slug}.glb`;
-export const preload = (slug: string) => useGLTF.preload(file(slug));
 
-export function Studio({ car, paint, turning, instant, bare, details, look, animation, onNext, onArrive, onSet }: Props) {
+export function Studio({ car, paint, turning, instant, bare, details, look, animation, onNext, onArrive, onGhost, onSet }: Props) {
   const { scene, camera } = useThree();
   const table = useRef<THREE.Group>(null!);
   const level = useRef(0); // 0 is a dark room, 1 is full light
   const speed = useRef(0), goal = useRef(0), orbit = useRef(0); // the turntable: its speed, the angle where it stops, and the speed of the camera in the street
   const light = useMemo(() => ({ value: 0 }), []);
   const key = useRef<THREE.SpotLight>(null);
-  const fade = useMemo(() => rings([0.234, '#fff'], [0.579, '#bbb'], [1, '#000']), []);
   const lit = useMemo(() => rings([0.05, '#000'], [0.11, '#6a6a6a'], [0.22, '#a0a0a0'], [0.36, '#fff'], [0.6, '#b4b4b4'], [0.82, '#5a5a5a'], [1, '#000']), []);
 
   // A car change: the light goes down, the car changes in the dark, the light comes up.
@@ -37,9 +39,17 @@ export function Studio({ car, paint, turning, instant, bare, details, look, anim
   const [size, setSize] = useState(() => new THREE.Vector3(1.8, 1.3, 4.4));
   const lens = useMemo(() => ({ focus: 10, aperture: 0 }), []), driven = useRef(false);
   const arrived = useRef(false);
+  // If a car is not there after a short time, its ghost shows in the empty room. Then light goes over the real car, from the nose to the tail. The street is too light for a ghost.
+  const [spirit, setSpirit] = useState<Points | null>(null), wait = useRef({ time: 0, on: false, lamp: 0 }), drawn = useMemo(() => ({ value: 0 }), []);
+  useEffect(() => {
+    let over = false; const sweep = lampsOf(shown.slug).uCarSweep;
+    wait.current = { time: 0, on: false, lamp: 0 }; drawn.value = 0; setSpirit(null);
+    ghost(shown.slug).then((g) => { if (g && !over && !arrived.current) { setSpirit(g); setSize(g.size); } });
+    return () => { over = true; sweep.value = 1; };
+  }, [shown, drawn]);
   const held = useRef(paint); // the car that leaves keeps its paint
   if (car === shown) held.current = paint;
-  const arrive = useCallback((s: THREE.Vector3) => { arrived.current = true; setSize(s); pace.fast(); onArrive(shown.slug); }, [onArrive, shown]);
+  const arrive = useCallback((s: THREE.Vector3) => { arrived.current = true; if (!wait.current.on) setSpirit(null); setSize(s); pace.fast(); onArrive(shown.slug); }, [onArrive, shown]);
   const still = animation !== null || set === 'sunny'; // the camera moves, not the car
   const rests = useRef(still); rests.current = still;
   useEffect(() => {
@@ -57,11 +67,25 @@ export function Studio({ car, paint, turning, instant, bare, details, look, anim
       level.current = quick ? 0 : Math.max(0, level.current - dt / 0.45);
       if (level.current === 0) { if (car !== shown) { arrived.current = false; setShown(car); } setSet(look); }
     } else if (arrived.current) level.current = quick ? 1 : Math.min(1, level.current + dt / (still ? 1.2 : 2.6));
+    const w = wait.current;
+    if (spirit && car === shown && look === set && set !== 'sunny' && !room.flying && (w.on || !arrived.current)) {
+      const c = lampsOf(shown.slug);
+      w.time += dt; pace.fast(200);
+      if (w.time > GHOST && !w.on && !calm.ask) { w.on = true; c.uCarSweep.value = 0; onGhost(); }
+      if (w.on) {
+        c.uLampCar.value.copy(table.current.matrixWorld).invert(); c.uLampZ.value = spirit.size.z / 2;
+        drawn.value = instant ? 1 : Math.min(1, drawn.value + dt / 0.85);
+        if (!arrived.current) level.current = Math.min(Math.max(level.current, EMPTY), level.current + dt / 1.5);
+        else if (drawn.value > 0.7) c.uCarSweep.value = instant ? 1 : Math.min(1, c.uCarSweep.value + dt / 0.9);
+        if (set === 'night' && lamps[shown.slug]) { if (c.uCarSweep.value > 0.8) w.lamp = instant ? 1 : Math.min(1, w.lamp + dt / 0.3); c.uLampOn.value = Math.max(0.001, w.lamp); } // the lamps come on last
+        if (c.uCarSweep.value === 1 && (set !== 'night' || !lamps[shown.slug] || w.lamp === 1)) { w.on = false; setSpirit(null); }
+      }
+    } else if (w.on) { w.on = false; lampsOf(shown.slug).uCarSweep.value = 1; }
     const l = ease(level.current);
     light.value = l;
     scene.environmentIntensity = set === 'sunny' ? 0.72 : set === 'night' ? 1 : 0.02 + l * 0.98;
     if (key.current) key.current.intensity = set === 'night' ? 2.5 : l * (set === 'film' ? 150 : 250);
-    if (!driven.current) { lens.aperture = set === 'sunny' ? 9 : set === 'film' ? 8 : 0; lens.focus = Math.max(3, camera.position.length() - 1); }
+    if (!driven.current) { lens.aperture = set === 'sunny' ? 9 : set === 'film' ? 8 * (w.on ? lampsOf(shown.slug).uCarSweep.value : 1) : 0; lens.focus = Math.max(3, camera.position.length() - 1); }
     // Without a touch, the car makes about one turn and then stops softly at its best angle. In the street, the camera moves, and it stops after the same time.
     const y = table.current.rotation.y, half = y + Math.PI;
     if (!pace.quiet || speed.current > 0.1) goal.current = half + THREE.MathUtils.euclideanModulo(BEST - half, Math.PI * 2);
@@ -81,14 +105,11 @@ export function Studio({ car, paint, turning, instant, bare, details, look, anim
       {set === 'sunny' ? <Street slug={shown.slug} /> : <>
       <Haze light={light} dark={set === 'night' ? 0.13 : 1} />
       <spotLight ref={key} position={[0, 7.6, 0]} angle={0.8} penumbra={1} decay={2} color="#f5f8fc" />
-      <mesh rotation-x={-Math.PI / 2} renderOrder={-1}>
-        <circleGeometry args={[11, 96]} />
-        <MeshReflectorMaterial transparent alphaMap={fade} color={set === 'night' ? '#565c66' : '#c6cdd6'} metalness={0} roughness={set === 'night' ? 0.85 : 0.4} mirror={0.55} mixStrength={2.7} mixBlur={0.45} blur={[110, 35]}
-          resolution={1024} depthScale={0.8} minDepthThreshold={0.2} maxDepthThreshold={1.3} />
-      </mesh></>}
+      <Floor night={set === 'night'} /></>}
       <group ref={table}>
         {/* The key is on Suspense: if not, React hides the old car while the new one loads, and the cached model stays hidden. */}
-        <Suspense key={shown.slug} fallback={null}><Car car={shown} paint={held.current} onArrive={arrive} /></Suspense>
+        <Suspense key={shown.slug} fallback={null}><Car car={shown} paint={held.current} screen={set === 'studio' && !animation} onArrive={arrive} /></Suspense>
+        {spirit && set !== 'sunny' && <Ghost points={spirit} bright={set === 'studio' ? 1 : 2.4} drawn={drawn} gone={lampsOf(shown.slug).uCarSweep} />}
       </group>
       {set === 'night' && <Night table={table} slug={shown.slug} size={size} instant={instant} />}
       {set !== 'night' && set !== 'sunny' && <Environment resolution={512} frames={1}>
@@ -104,6 +125,18 @@ export function Studio({ car, paint, turning, instant, bare, details, look, anim
       {(animation || set !== 'studio') && <Post look={set} lens={lens} light={light} bare={bare} instant={instant} />}
       <OrbitControls makeDefault enablePan={false} enableDamping minPolarAngle={1.18} maxPolarAngle={1.52} minDistance={set === 'sunny' ? 5 : 7} maxDistance={set === 'sunny' ? 12 : 24} autoRotate={set === 'sunny' && turning} />
     </>
+  );
+}
+
+/** The round floor, with a soft reflection of the car. */
+export function Floor({ night, size = 11 }: { night: boolean; size?: number }) {
+  const fade = useMemo(() => rings([0.234, '#fff'], [0.579, '#bbb'], [1, '#000']), []);
+  return (
+    <mesh rotation-x={-Math.PI / 2} renderOrder={-1}>
+      <circleGeometry args={[size, 96]} />
+      <MeshReflectorMaterial transparent alphaMap={fade} color={night ? '#565c66' : '#c6cdd6'} metalness={0} roughness={night ? 0.85 : 0.4} mirror={0.55} mixStrength={2.7} mixBlur={0.45} blur={[110, 35]}
+        resolution={1024} depthScale={0.8} minDepthThreshold={0.2} maxDepthThreshold={1.3} />
+    </mesh>
   );
 }
 
@@ -201,30 +234,34 @@ function measure(scene: THREE.Object3D) {
   return size;
 }
 
-function Car({ car, paint, onArrive }: { car: CarData; paint: Paint; onArrive: (size: THREE.Vector3) => void }) {
-  const { scene } = useGLTF(file(car.slug));
+/** `screen`: see warm.ts. `shade`: false for a car that only prepares itself. */
+export function Car({ car, paint, screen = false, shade = true, onArrive }: { car: CarData; paint: Paint; screen?: boolean; shade?: boolean; onArrive: (size: THREE.Vector3) => void }) {
+  const scene = useModel(car.slug), get = useThree((s) => s.get), flat = useRef(screen); flat.current = screen;
   const body = useMemo(() => new THREE.MeshPhysicalMaterial({ name: 'paint', color: paint.color, metalness: paint.metalness, roughness: 0.38, clearcoat: 1, clearcoatRoughness: 0.03 }), []); // eslint-disable-line
+  const pane = useMemo(() => (car.interior ? clearGlass : darkGlass).clone(), [car]);
   const size = useMemo(() => measure(scene), [scene]);
   const goal = useMemo(() => new THREE.Color(), []);
-  useEffect(() => {
+  useLayoutEffect(() => hold(car.slug, scene), [car, scene]);
+  useLayoutEffect(() => {
+    const { gl, camera, scene: room } = get();
     scene.traverse((o) => {
       if (!(o instanceof THREE.Mesh)) return;
       o.castShadow = o.receiveShadow = true;
       const m = o.material as THREE.MeshStandardMaterial;
       if (m.name === 'paint') o.material = body;
-      if (m.name === 'glass') o.material = car.interior ? clearGlass : darkGlass;
+      if (m.name === 'glass') o.material = pane;
       if (m.name === 'colored-lens') colorLens(o, m);
       if (m.name === 'rim') { m.metalness = 0.9; m.roughness = 0.34; }
     });
-    scene.traverse((o) => { if (o instanceof THREE.Mesh) wire(o.material as THREE.Material, !['paint', 'paint-2', 'glass', 'tyre', 'rim'].includes((o.material as THREE.Material).name)); });
-    onArrive(size);
-  }, [scene, body, car, size, onArrive]);
+    scene.traverse((o) => { if (o instanceof THREE.Mesh) wire(o.material as THREE.Material, !['paint', 'paint-2', 'glass', 'tyre', 'rim'].includes((o.material as THREE.Material).name), car.slug); });
+    return warm(gl, scene, camera, room, flat.current, () => onArrive(size));
+  }, [scene, body, pane, car, size, onArrive, get]);
   useFrame((_, dt) => {
     const k = 1 - Math.exp(-dt * 7);
     body.color.lerp(goal.set(paint.color), k);
     body.metalness += (paint.metalness - body.metalness) * k;
   });
-  return <><primitive object={scene} /><Shade width={size.x} length={size.z} /></>;
+  return <><primitive object={scene} />{shade && <Shade width={size.x} length={size.z} sweep={lampsOf(car.slug).uCarSweep} />}</>;
 }
 
 /** Most models have no interior, so their glass is fully dark. It still reflects the lights. */
@@ -240,24 +277,24 @@ function colorLens(mesh: THREE.Mesh, from: THREE.MeshStandardMaterial) {
 }
 
 /** Soft shade below the car: dark between the wheels, gone half a metre outside the body. */
-function Shade({ width, length }: { width: number; length: number }) {
+function Shade({ width, length, sweep }: { width: number; length: number; sweep: { value: number } }) {
   const material = useMemo(() => new THREE.ShaderMaterial({
     transparent: true, depthWrite: false,
-    uniforms: { uHalf: { value: new THREE.Vector2(width * 0.47, length * 0.478) } },
+    uniforms: { uHalf: { value: new THREE.Vector2(width * 0.47, length * 0.478) }, uSweep: sweep },
     vertexShader: 'varying vec2 vP; void main(){ vP = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-    fragmentShader: `uniform vec2 uHalf; varying vec2 vP;
+    fragmentShader: `uniform vec2 uHalf; uniform float uSweep; varying vec2 vP;
       float box(vec2 p, vec2 b, float r){ vec2 q = abs(p) - b + r; return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r; }
       void main(){
         float d = box(vP, uHalf, 0.35);
         float a = 0.96 * (1.0 - smoothstep(-0.30, 0.10, d)) + 0.42 * (1.0 - smoothstep(-0.1, 0.62, d)) * smoothstep(-0.30, 0.10, d);
-        gl_FragColor = vec4(0.006, 0.006, 0.007, a);
+        gl_FragColor = vec4(0.006, 0.006, 0.007, a * uSweep);
       }`,
-  }), [width, length]);
+  }), [width, length, sweep]);
   return <mesh rotation-x={-Math.PI / 2} position-y={0.004} material={material}><planeGeometry args={[4, 7]} /></mesh>;
 }
 
 /** Cool gray haze: near-black at the left, steel blue at the right, a dark band at the horizon. It follows the camera. */
-function Haze({ light, dark }: { light: { value: number }; dark: number }) {
+export function Haze({ light, dark }: { light: { value: number }; dark: number }) {
   const material = useMemo(() => new THREE.ShaderMaterial({
     side: THREE.BackSide, depthWrite: false,
     uniforms: { uLight: light, uDark: { value: dark } },

@@ -139,5 +139,9 @@
       "glass": false
     }
   ],
-  "texture": 2048
+  "texture": 2048,
+  "textures": {
+    "^(?!paint-lines)": 1024,
+    "^int": 512
+  }
 }

@@ -33,7 +33,7 @@
     "Gummi": 0.5,
     "Material": 0.3,
     "Chrome": 0.25,
-    "glass": 0.5
+    "glass": 0
   },
   "smooth": [
     "material",

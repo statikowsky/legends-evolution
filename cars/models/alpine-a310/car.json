@@ -26,6 +26,11 @@
       "metalness": 0,
       "roughness": 0.45
     },
+    "spoiler": {
+      "color": "#0b0b0c",
+      "metalness": 0,
+      "roughness": 0.45
+    },
     "Pneu": {
       "color": "#0e0e0f",
       "metalness": 0,
@@ -76,9 +81,11 @@
     }
   },
   "lining": true,
+  "fine": true,
   "reduceMm": {
     "*": 0.7,
-    "paint": 0.2,
+    "paint": 0,
+    "spoiler": 0,
     "glass": 0.3,
     "Chrome": 0.6,
     "Argent": 0.7,
@@ -89,6 +96,7 @@
     "Tabord": 3
   },
   "split": [
+    { "from": "Noir brillant", "to": "spoiler", "box": [[-0.85, 0.24, 1.48], [0.85, 0.5, 2.12]], "whole": true },
     { "from": "Blanc", "to": "arch", "box": [[0.6, 0.3, -0.97], [0.78, 0.72, -0.45]], "facing": [1, 0, 0] },
     { "from": "Blanc", "to": "arch", "box": [[-0.78, 0.3, -0.97], [-0.6, 0.72, -0.45]], "facing": [-1, 0, 0] }
   ]

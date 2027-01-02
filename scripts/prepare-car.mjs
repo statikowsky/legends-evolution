@@ -26,6 +26,7 @@
 //   looks                  { name in the file: { color, metalness, roughness, opacity, plain, flat } } for a model without colors.
 //                          `clearcoat: true` adds the same clear layer that our paint has, for a second paint that does not change.
 //                          `gray` takes the color out of the texture, if colors from outside a part show at its edges.
+//                          `hue` turns the colors of the texture by this number of degrees, for example 15 to make a red turn signal orange.
 //                          `plain` also takes the textures away. `flat` takes the normals away, for small parts with hard edges.
 //   tiltDeg                lowers the front (or the back, if negative), for a model that stands on two wheels only
 //   flip                   [{ node, box: [[x0, y0, z0], [x1, y1, z1]] }] turns the triangles and the normals of a part around, for a part
@@ -54,6 +55,8 @@
 //   centerX                the middle of the car from side to side, in units of the file, if a part stands out on one side only, such as
 //                          exhaust pipes. Without this, the middle of the box around the car is used.
 //   texture                the largest size of a picture in pixels. Without this, 1024. Use 2048 only if small letters on the body are not sharp.
+//   textures               { "^int_": 512 } gives a different size for the materials with such a name. The last line that agrees decides. Use it with
+//                          `texture` 2048, because each picture of 2048 pixels needs 22 MB on the graphics card, also if its file is small.
 //   cleanNormals           true: keeps the normal maps without loss, if the compression makes small marks on a smooth metal body.
 //   fine                   true: keeps the position of each point more exactly, if you see short dark lines between the triangles of a flat part.
 import { readFile, stat } from 'node:fs/promises';
@@ -208,6 +211,10 @@ for (const [name, look] of Object.entries(cfg.looks ?? {})) {
   if (look.gray) { // on a copy, because a picture can belong to more than one material
     const old = m.getBaseColorTexture();
     m.setBaseColorTexture(doc.createTexture(`${name}-gray`).setMimeType('image/png').setImage(await sharp(Buffer.from(old.getImage())).greyscale().png().toBuffer()));
+  }
+  if (look.hue) { // also on a copy
+    const old = m.getBaseColorTexture();
+    m.setBaseColorTexture(doc.createTexture(`${name}-hue`).setMimeType('image/png').setImage(await sharp(Buffer.from(old.getImage())).modulate({ hue: look.hue }).png().toBuffer()));
   }
   if (look.flat) for (const p of root.listMeshes().flatMap((o) => o.listPrimitives())) if (p.getMaterial() === m) p.setAttribute('NORMAL', null);
   if (look.clearcoat) m.setExtension('KHR_materials_clearcoat', doc.createExtension(KHRMaterialsClearcoat).createClearcoat().setClearcoatFactor(1).setClearcoatRoughnessFactor(0.03));
@@ -385,6 +392,12 @@ for (const prim of smooth) {
   prim.setAttribute('POSITION', accessor('VEC3', new Float32Array(points))).setAttribute('NORMAL', accessor('VEC3', new Float32Array(normals))).setIndices(accessor('SCALAR', new Uint32Array(corners)));
 }
 const texture = cfg.texture ?? 1024;
+if (cfg.textures) {
+  const names = new Map(root.listTextures().map((t) => [t, t.getName()])), sizes = Object.entries(cfg.textures);
+  for (const t of names.keys()) { const of = t.listParents().filter((p) => p.propertyType === 'Material').map((m) => m.getName()), found = sizes.findLast(([name]) => of.some((m) => new RegExp(name).test(m))); t.setName(`size ${found?.[1] ?? texture}.`); }
+  for (const size of new Set(sizes.map(([, s]) => s))) await doc.transform(textureCompress({ encoder: sharp, targetFormat: 'webp', resize: [size, size], pattern: new RegExp(`^size ${size}\\.`) }));
+  for (const [t, name] of names) t.setName(name);
+}
 await doc.transform(prune(), ...(cfg.join ? [join()] : []),
   ...(cfg.cleanNormals ? [textureCompress({ encoder: sharp, targetFormat: 'webp', resize: [texture, texture], slots: /^normalTexture$/, lossless: true }), textureCompress({ encoder: sharp, targetFormat: 'webp', resize: [texture, texture], slots: /^(?!normalTexture)/ })]
     : [textureCompress({ encoder: sharp, targetFormat: 'webp', resize: [texture, texture] })]),

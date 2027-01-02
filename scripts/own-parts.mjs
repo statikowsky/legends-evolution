@@ -17,6 +17,8 @@
 //   { part: 'wheel', at, profile: [[out, radius], ...], color }   a steel wheel: a line from the edge to the middle, turned around the axis. `out` is the distance to
 //                          the outside from `at`. `windows: { count, radius: [from, to], share, start }` leaves openings in the wheel: `share` is the part of the circle that is
 //                          open, and `start` is the angle of the middle of the first one, from the top to the front. Put a dark wheel behind them. With `turn: 90` and `both: false`, a tire and a wheel are a spare wheel that looks to the rear.
+//                          `windows: { count, radius: [from, to], spoke, round, wall, start }` makes spokes that have the same width everywhere, in meters. `round` is the radius of the
+//                          corners of the openings, and `wall` is the thickness of the metal at their edges.
 //   { part: 'arch', at, r, width, from: 0, to: 180 }   a black inner side for a wheel arch that is open to the room. `at` is the middle of the wheel in the plane of the
 //                          fender, `r` is a little larger than the opening, `width` goes to the inside (negative for the
 //                          right side, if `both` is false). `from` and `to` are angles: 0 is the front, 90 is the top. `edge` is a list of distances from `from` to
@@ -124,6 +126,46 @@ function opened(profile, { count, radius: [near, far], share, start = 0 }, steps
     if (r < near || r > far || Math.abs(turn - 0.5) > share / 2) left.push(...idx.slice(i, i + 6));
   }
   return { pos, idx: left, sharp: true };
+}
+/** A wheel with spokes of the same width everywhere. The openings have round corners and a wall. */
+function spoked(profile, { count, radius: [near, far], spoke, round = 0.01, wall = 0.01, start = 0 }, steps = 48) {
+  const inside = (r) => r > near - 1e-9 && r < far + 1e-9, rings = [], half = Math.PI / count;
+  profile.forEach(([x, r], k) => { // more rings where the openings are, and one at each end of them
+    rings.push([x, r]);
+    const [x2, r2] = profile[k + 1] ?? [x, r], stops = Array.from({ length: 41 }, (_, i) => near + ((far - near) * i) / 40).filter((q) => (q - r) * (q - r2) < -1e-12);
+    const slope = (i) => { const [u, v] = [profile[Math.max(0, i - 1)], profile[Math.min(profile.length - 1, i + 1)]]; return (v[0] - u[0]) / (v[1] - u[1] || 1e-9); }, size = r2 - r;
+    for (const q of r2 < r ? stops.reverse() : stops) { // on a soft curve, or the metal shows a step at each point of the profile
+      const t = (q - r) / size;
+      rings.push([(2 * t ** 3 - 3 * t ** 2 + 1) * x + (t ** 3 - 2 * t ** 2 + t) * size * slope(k) + (3 * t ** 2 - 2 * t ** 3) * x2 + (t ** 3 - t ** 2) * size * slope(k + 1), q]);
+    }
+  });
+  const open = ([, r]) => { // half of the angle of an opening at this radius
+    if (!inside(r)) return 0;
+    const d = Math.max(0, round - Math.min(r - near, far - r)), w = r * (half - Math.asin(Math.min(1, spoke / 2 / r))) - (round - Math.sqrt(round ** 2 - d ** 2));
+    return Math.max(0, w / r);
+  };
+  const pos = [], idx = [], ids = new Map(), n = rings.length, put = (p, more = '') => { const key = p.map((v) => v.toFixed(6)).join() + more; if (!ids.has(key)) { ids.set(key, pos.length); pos.push(p); } return ids.get(key); };
+  const at = ([x, r], t, back = 0) => [x - back, r * Math.cos(t), r * Math.sin(t)];
+  for (let s = 0; s < count; s++) {
+    const from = (start * Math.PI) / 180 + s * 2 * half, angle = (k, j, h = open(rings[k])) => from + h + ((2 * half - 2 * h) * j) / steps;
+    for (let k = 0; k + 1 < n; k++) {
+      const h = [open(rings[k]), open(rings[k + 1])], solid = !(inside(rings[k][1]) && inside(rings[k + 1][1])), v = (o, j) => put(at(rings[k + o], angle(k + o, j, solid ? 0 : h[o])), solid ? '' : 'spoke');
+      for (let j = 0; j < steps; j++) idx.push(v(0, j), v(1, j + 1), v(1, j), v(0, j), v(0, j + 1), v(1, j + 1));
+      if (solid || !(h[0] + h[1])) continue;
+      for (const [j, turn] of [[0, 1], [steps, -1]]) { // the two sides of a spoke
+        const q = [at(rings[k], angle(k, j, h[0])), at(rings[k + 1], angle(k + 1, j, h[1])), at(rings[k + 1], angle(k + 1, j, h[1]), wall), at(rings[k], angle(k, j, h[0]), wall)].map((o) => put(o, `side${turn}`));
+        idx.push(...(turn > 0 ? [q[0], q[1], q[2], q[0], q[2], q[3]] : [q[0], q[2], q[1], q[0], q[3], q[2]]));
+      }
+    }
+    for (const ring of rings.filter(([, r]) => Math.abs(r - near) < 1e-9 || Math.abs(r - far) < 1e-9)) { // the flat ends of an opening
+      const h = open(ring), out = Math.abs(ring[1] - near) < 1e-9;
+      for (let j = 0; j < 24; j++) {
+        const t = [j, j + 1].map((i) => from - h + (2 * h * i) / 24), q = [at(ring, t[0]), at(ring, t[1]), at(ring, t[1], wall), at(ring, t[0], wall)].map((o) => put(o, 'end'));
+        idx.push(...(out ? [q[0], q[2], q[1], q[0], q[3], q[2]] : [q[0], q[1], q[2], q[0], q[2], q[3]]));
+      }
+    }
+  }
+  return { pos, idx, sharp: true };
 }
 /** The inner side of a wheel arch: a part of a drum around the wheel, with a wall at its inner end. */
 function arch({ r, width, from = 0, to = 180, edge = [0, 0] }, steps = 48) {
@@ -291,7 +333,7 @@ const SHAPES = {
   },
   tire: (o) => [['own-rubber', o.tread === 'lugs' ? lugs(o) : tire(o)]],
   arch: (o) => [['own-dark', arch(o)]],
-  wheel: (o) => [[`own-${o.color ?? 'chrome'}`, o.windows ? opened(o.profile, o.windows) : lathe(o.profile, 120)]],
+  wheel: (o) => [[`own-${o.color ?? 'chrome'}`, o.windows ? (o.windows.spoke ? spoked : opened)(o.profile, o.windows) : lathe(o.profile, 120)]],
   mirror({ r = 0.05, high = 0.08, out = 0.05, long = 0.06, bar: q = 0.005 }) { // the glass looks to the rear (-z)
     const turn = ({ pos, idx }, x, y) => ({ pos: pos.map(([a, b, c]) => [c + x, b + y, a]), idx: idx.toReversed(), sharp: true });
     const shell = lathe([[-0.21, 0], [-0.21, 0.92], [-0.25, 0.94], [-0.2, 1], [0, 0.97], [0.3, 0.78], [0.55, 0.46], [0.68, 0.2], [0.72, 0.001]].map(([x, y]) => [x * long, y * r]), 40);
