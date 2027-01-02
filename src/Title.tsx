@@ -4,7 +4,7 @@ import { badge } from './badge';
 import { cars } from './cars';
 import type { Car } from './data/cars';
 import { decade, find } from './find';
-import { Flag, flags } from './Flag';
+import { Flag } from './Flag';
 
 const found = new Map<string, number>();
 const count = (text: string) => { if (!found.has(text)) found.set(text, find(text).found.length); return found.get(text)!; };
@@ -31,7 +31,7 @@ export function Title({ car, onAsk, children }: { car: Car; onAsk: (text: string
       {mine && (count(car.make) > 1 ? <button type="button" className="badge" style={look} tabIndex={-1} aria-hidden="true" title={`See all ${count(car.make)} cars of ${car.make}`} onClick={() => onAsk(car.make)}>{picture}</button> : <span className="badge" style={look}>{picture}</span>)}
       <p className="sub">
         {way(car.make, `of ${car.make}`, car.make)}{car.chassis && ` ${car.chassis}`}
-        {way(car.country, from(car.country), <><Flag country={car.country} /><span>{car.country}</span></>, flags.has(car.country) && car.country.length > 8 ? 'land long' : 'land')}
+        {way(car.country, from(car.country), <><Flag country={car.country} /><span>{car.country}</span></>, /^United/.test(car.country) ? 'land long' : 'land')}
         {children}
       </p>
       <p className="story">{car.story}</p>
